@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Quiz App Home</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+    :root {
+        --bg-main: #141414;
+        --bg-sidebar: #1e1e1e;
+        --bg-card: #252525;
+        --bg-hover: #333333;
+        --text-primary: #f0f0f0;
+        --text-secondary: #a0a0a0;
+        --accent-cyan: #02cdd1;
+        --tag-pedagogy: #5EC433;
+        --tag-adm: #E248AC;
+        --tag-si: #FFA500;
+        --tag-news: #72ABFF;
+        --border-color: #2c2c2c;
+    }
+
+    * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+        background-color: var(--bg-main);
+        color: var(--text-primary);
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    /* Top Navbar */
+    .main-navbar {
+        height: 60px;
+        background-color: var(--bg-sidebar);
+        border-bottom: 1px solid var(--border-color);
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 0 20px;
+        z-index: 10;
+    }
+
+    .main-navbar-left {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .logo {
+        font-size: 24px;
+        font-weight: bold;
+        color: var(--text-primary);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .logo i {
+        color: var(--accent-cyan);
+    }
+
+    .search-input {
+        background-color: var(--bg-main);
+        border: 1px solid var(--border-color);
+        color: var(--text-primary);
+        padding: 8px 15px;
+        border-radius: 20px;
+        outline: none;
+        width: 250px;
+        transition: border-color 0.3s;
+    }
+
+    .search-input:focus {
+        border-color: var(--accent-cyan);
+    }
+
+    .main-navbar-user-nav {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .user-profile {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        cursor: pointer;
+    }
+
+    .user-avatar {
+        width: 35px;
+        height: 35px;
+        background-color: var(--accent-cyan);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #000;
+        font-weight: bold;
+    }
+
+    /* Layout Wrapper */
+    .page-wrapper {
+        display: flex;
+        flex: 1;
+        overflow: hidden;
+    }
+
+    /* Sidebar */
+    .page-sidebar {
+        width: 220px;
+        background-color: var(--bg-sidebar);
+        border-right: 1px solid var(--border-color);
+        display: flex;
+        flex-direction: column;
+        padding-top: 20px;
+    }
+
+    .sidebar-menu {
+        list-style: none;
+    }
+
+    .sidebar-menu li a {
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        padding: 15px 20px;
+        color: var(--text-secondary);
+        text-decoration: none;
+        transition: all 0.2s;
+        border-left: 3px solid transparent;
+    }
+
+    .sidebar-menu li a:hover, .sidebar-menu li a.active {
+        color: var(--text-primary);
+        background-color: var(--bg-hover);
+        border-left-color: var(--accent-cyan);
+    }
+
+    /* Main Content */
+    .page-content {
+        flex: 1;
+        padding: 30px;
+        overflow-y: auto;
+    }
+
+    .page-header {
+        margin-bottom: 30px;
+    }
+
+    .page-header h1 {
+        font-size: 28px;
+        font-weight: 600;
+    }
+
+    /* Quiz Cards */
+    .quizzes-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+        gap: 20px;
+    }
+
+    .quiz-card {
+        background-color: var(--bg-card);
+        border-radius: 8px;
+        border: 1px solid var(--border-color);
+        padding: 20px;
+        transition: transform 0.2s, box-shadow 0.2s;
+        cursor: pointer;
+    }
+
+    .quiz-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+        border-color: var(--accent-cyan);
+    }
+
+    .card-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        margin-bottom: 15px;
+    }
+
+    .tag {
+        font-size: 12px;
+        font-weight: bold;
+        padding: 4px 8px;
+        border-radius: 4px;
+        color: #000;
+    }
+
+    .tag.pedagogy { background-color: var(--tag-pedagogy); }
+    .tag.adm { background-color: var(--tag-adm); }
+    .tag.si { background-color: var(--tag-si); }
+    .tag.news { background-color: var(--tag-news); }
+
+    .quiz-title {
+        font-size: 18px;
+        margin-bottom: 10px;
+        color: var(--text-primary);
+    }
+
+    .quiz-meta {
+        font-size: 14px;
+        color: var(--text-secondary);
+        display: flex;
+        gap: 15px;
+        margin-bottom: 20px;
+    }
+
+    .quiz-meta i {
+        margin-right: 5px;
+    }
+
+    .btn-start {
+        display: inline-block;
+        width: 100%;
+        text-align: center;
+        background-color: transparent;
+        color: var(--accent-cyan);
+        border: 1px solid var(--accent-cyan);
+        padding: 10px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.2s;
+    }
+
+    .quiz-card:hover .btn-start {
+        background-color: var(--accent-cyan);
+        color: #000;
+    }
+
+    /* Banner / Stats Area */
+    .stats-banner {
+        background: linear-gradient(135deg, rgba(2,205,209,0.1) 0%, rgba(30,30,30,1) 100%);
+        border: 1px solid var(--accent-cyan);
+        border-radius: 8px;
+        padding: 30px;
+        margin-bottom: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+
+    .stats-info h2 {
+        font-size: 24px;
+        margin-bottom: 10px;
+    }
+
+    .stats-info p {
+        color: var(--text-secondary);
+    }
+
+    .stats-numbers {
+        display: flex;
+        gap: 40px;
+    }
+
+    .stat-box text {
+        display: block;
+    }
+
+    .stat-value {
+        font-size: 32px;
+        font-weight: bold;
+        color: var(--accent-cyan);
+    }
+
+    .stat-label {
+        font-size: 14px;
+        color: var(--text-secondary);
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+</style>
+</head>
+<body>
+
+    <div class="main-navbar">
+        <div class="main-navbar-left">
+            <a href="#" class="logo"><i class="fa-solid fa-layer-group"></i> Quiz42</a>
+            <form>
+                <input type="text" class="search-input" placeholder="Search quizzes...">
+            </form>
+        </div>
+        <div class="main-navbar-user-nav">
+            <i class="fa-regular fa-bell" style="font-size: 20px; cursor: pointer;"></i>
+            <div class="user-profile">
+                <span>student-login</span>
+                <div class="user-avatar">SL</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="page-wrapper">
+        
+        <div class="page-sidebar">
+            <ul class="sidebar-menu">
+                <li><a href="#" class="active"><i class="fa-solid fa-house"></i> Home</a></li>
+                <li><a href="#"><i class="fa-solid fa-book-open"></i> My Quizzes</a></li>
+                <li><a href="#"><i class="fa-solid fa-chart-simple"></i> Leaderboard</a></li>
+                <li><a href="#"><i class="fa-solid fa-compass"></i> Explore</a></li>
+                <li><a href="#"><i class="fa-solid fa-gear"></i> Settings</a></li>
+            </ul>
+        </div>
+
+        <div class="page-content">
+            
+            <div class="page-header">
+                <h1>Dashboard</h1>
+            </div>
+
+            <div class="stats-banner">
+                <div class="stats-info">
+                    <h2>Welcome back, ready to learn?</h2>
+                    <p>You have 3 pending assignments to complete this week.</p>
+                </div>
+                <div class="stats-numbers">
+                    <div class="stat-box">
+                        <span class="stat-value">12</span>
+                        <span class="stat-label">Completed</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">94%</span>
+                        <span class="stat-label">Avg Score</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-value">4.2k</span>
+                        <span class="stat-label">XP Earned</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-header">
+                <h2>Recommended For You</h2>
+            </div>
+
+            <div class="quizzes-grid">
+                
+                <div class="quiz-card">
+                    <div class="card-header">
+                        <span class="tag pedagogy">Pedagogy</span>
+                        <i class="fa-solid fa-ellipsis-vertical" style="color: var(--text-secondary);"></i>
+                    </div>
+                    <h3 class="quiz-title">Advanced Data Structures</h3>
+                    <div class="quiz-meta">
+                        <span><i class="fa-regular fa-clock"></i> 30 mins</span>
+                        <span><i class="fa-solid fa-list-ol"></i> 20 Questions</span>
+                    </div>
+                    <a href="#" class="btn-start">Start Quiz</a>
+                </div>
+
+                <div class="quiz-card">
+                    <div class="card-header">
+                        <span class="tag si">Algorithms</span>
+                        <i class="fa-solid fa-ellipsis-vertical" style="color: var(--text-secondary);"></i>
+                    </div>
+                    <h3 class="quiz-title">Sorting & Searching 101</h3>
+                    <div class="quiz-meta">
+                        <span><i class="fa-regular fa-clock"></i> 45 mins</span>
+                        <span><i class="fa-solid fa-list-ol"></i> 25 Questions</span>
+                    </div>
+                    <a href="#" class="btn-start">Start Quiz</a>
+                </div>
+
+                <div class="quiz-card">
+                    <div class="card-header">
+                        <span class="tag adm">System</span>
+                        <i class="fa-solid fa-ellipsis-vertical" style="color: var(--text-secondary);"></i>
+                    </div>
+                    <h3 class="quiz-title">Unix File System Basics</h3>
+                    <div class="quiz-meta">
+                        <span><i class="fa-regular fa-clock"></i> 15 mins</span>
+                        <span><i class="fa-solid fa-list-ol"></i> 10 Questions</span>
+                    </div>
+                    <a href="#" class="btn-start">Start Quiz</a>
+                </div>
+
+                <div class="quiz-card">
+                    <div class="card-header">
+                        <span class="tag news">New</span>
+                        <i class="fa-solid fa-ellipsis-vertical" style="color: var(--text-secondary);"></i>
+                    </div>
+                    <h3 class="quiz-title">Weekly Tech Trivia</h3>
+                    <div class="quiz-meta">
+                        <span><i class="fa-regular fa-clock"></i> 10 mins</span>
+                        <span><i class="fa-solid fa-list-ol"></i> 5 Questions</span>
+                    </div>
+                    <a href="#" class="btn-start">Start Quiz</a>
+                </div>
+
+            </div>
+
+        </div>
+    </div>
+
+</body>
+</html>
