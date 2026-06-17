@@ -68,7 +68,7 @@ export default function Header({ isAuthenticated = false }) {
         <div className="w-[85%] max-w-[1200px] h-full rounded-full flex justify-between items-center bg-[#1e212a]/95 backdrop-blur-xl shadow-[0_10px_40px_rgba(0,0,0,0.3)] px-6 border border-white/10 pointer-events-auto transition-all duration-300">
           
           <div className="flex-1 flex justify-start items-center  pl-2">
-            <Image src={logo} alt="42 Quiz Logo" className="h-9 w-9 object-contain drop-shadow-[0_0_8px_rgba(0,186,188,0.5)]" />
+            <Image src={logo} loading="eager"alt="42 Quiz Logo" className="h-9 w-9 object-contain drop-shadow-[0_0_8px_rgba(0,186,188,0.5)]" />
             <Link href="/">
               <h1 className="text-xl font-black italic tracking-widest cursor-pointer transition-colors flex items-center gap-1.5">
                 <span className="text-[#00babc]">42</span>
