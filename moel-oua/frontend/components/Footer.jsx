@@ -7,7 +7,7 @@ import { fas } from "@fortawesome/free-solid-svg-icons";
 
 export default function Footer() {
   return (
-    <div className="w-full flex justify-center  mb-8 md:mb-12 px-4 md:px-10  relative z-10">
+    <div className="w-full flex justify-center  mb-8 md:mb-12 px-4 md:px-10  mt-24 relative z-10">
       <footer className="w-full max-w-[1200px] bg-[#1e212a]/90 backdrop-blur-xl shadow-[0_10px_40px_rgba(0,0,0,0.3)] border border-white/10 rounded-[2.5rem] p-8 md:p-12 flex flex-col">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-10">
           <div className="flex flex-col items-start max-w-sm">

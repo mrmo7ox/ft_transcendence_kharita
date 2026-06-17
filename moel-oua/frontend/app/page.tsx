@@ -5,8 +5,9 @@ import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { fas } from "@fortawesome/free-solid-svg-icons";
 
-// Import your newly created component!
+// --- IMPORT YOUR COMPONENTS ---
 import QuizCard from "@/components/QuizCard"; 
+import FeedbackCard from "@/components/FeedbackCard";
 
 const QUIZ_SLIDES = [
   {
@@ -38,24 +39,45 @@ const QUIZ_SLIDES = [
   }
 ];
 
+const FEEDBACKS = [
+  {
+    name: "khalid oukoujan",
+    level: "Level 4 - 21%",
+    quote: "test.",
+    stars: 5,
+  },
+  {
+    name: "imad hamani",
+    level: "Level 7 - 84%",
+    quote: "test.",
+    stars: 5,
+  },
+  {
+    name: "zakaria kharbach",
+    level: "Level 2 - 12%",
+    quote: "test.",
+    stars: 4,
+  }
+];
+
 export default function Home() {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [selectedOption, setSelectedOption] = useState(null);
+
   const nextSlide = () => {
     setCurrentSlide((prev) => (prev === QUIZ_SLIDES.length - 1 ? 0 : prev + 1));
     setSelectedOption(null);
   };
+
   const prevSlide = () => {
     setCurrentSlide((prev) => (prev === 0 ? QUIZ_SLIDES.length - 1 : prev - 1));
     setSelectedOption(null);
   };
 
   return (
-    <main className="flex flex-col items-center justify-start text-white pt-32 pb-32 px-6 relative overflow-hidden">
-      
+    <main className="flex flex-col items-center justify-start min-h-screen text-white pt-32 px-6 relative overflow-hidden">
       <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-[#00babc] opacity-[0.07] blur-[120px] rounded-full pointer-events-none"></div>
       <div className="absolute bottom-[10%] right-[-5%] w-[400px] h-[400px] bg-[#00babc] opacity-[0.05] blur-[100px] rounded-full pointer-events-none"></div>
-
       <section className="w-full max-w-5xl flex flex-col items-center text-center mt-12 md:mt-20 z-10">
         <div className="mb-8 px-4 py-1.5 rounded-full border border-[#00babc]/30 bg-[#00babc]/10 text-[#00babc] text-[11px] font-bold tracking-widest uppercase shadow-[0_0_15px_rgba(0,186,188,0.15)] flex items-center gap-2">
           <span className="w-2 h-2 rounded-full bg-[#00babc] animate-pulse"></span>
@@ -92,7 +114,6 @@ export default function Home() {
             Rebuild your own bash. Master processes, file descriptors, pipes, and signal handling in C.
           </p>
         </div>
-
         <div className="group bg-[#1e212a]/80 backdrop-blur-md p-8 rounded-3xl border border-white/5 hover:border-[#00babc]/40 hover:shadow-[0_10px_40px_rgba(0,186,188,0.1)] transition-all duration-500 flex flex-col items-center text-center relative overflow-hidden">
           <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-[#00babc]/50 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
           <div className="w-16 h-16 rounded-2xl bg-white/5 flex items-center justify-center mb-6 group-hover:scale-110 group-hover:bg-[#00babc]/20 transition-all duration-300 shadow-inner">
@@ -117,15 +138,14 @@ export default function Home() {
         <h2 className="text-3xl md:text-4xl font-black italic tracking-tight mb-10 text-white uppercase">
           Quick <span className="text-[#00babc]">Preview</span>
         </h2>
-        
         <div className="w-full flex items-center justify-center gap-4 md:gap-8 relative">
-          
           <button 
             onClick={prevSlide}
             className="hidden md:flex w-12 h-12 rounded-full bg-white/5 border border-white/10 items-center justify-center text-[#8f9ba8] hover:bg-[#00babc]/20 hover:text-[#00babc] hover:border-[#00babc]/50 transition-all duration-300"
           >
             <FontAwesomeIcon icon={fas.faChevronLeft} />
           </button>
+
           <QuizCard 
             key={currentSlide}
             rank={QUIZ_SLIDES[currentSlide].rank}
@@ -162,12 +182,26 @@ export default function Home() {
               />
             ))}
           </div>
-
           <button onClick={nextSlide} className="md:hidden text-[#8f9ba8] hover:text-[#00babc] p-2">
              <FontAwesomeIcon icon={fas.faChevronRight} />
           </button>
         </div>
-
+      </section>
+      <section className="w-full max-w-6xl mt-24 md:mt-32 mb-10 z-10 flex flex-col items-center">
+        <h2 className="text-3xl md:text-4xl font-black italic tracking-tight mb-10 text-white uppercase text-center">
+          Peer to Peer <span className="text-[#00babc]">Reviews</span>
+        </h2>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 w-full">
+          {FEEDBACKS.map((feedback, idx) => (
+            <FeedbackCard 
+              key={idx} 
+              name={feedback.name}
+              level={feedback.level}
+              quote={feedback.quote}
+              stars={feedback.stars}
+            />
+          ))}
+        </div>
       </section>
     </main>
   );
