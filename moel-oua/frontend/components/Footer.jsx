@@ -25,11 +25,11 @@ export default function Footer() {
           <div className="flex flex-row gap-12 md:gap-20">
             <div className="flex flex-col gap-3">
               <h4 className="text-white font-bold tracking-widest text-xs uppercase mb-2">Platform</h4>
-              <Link href="/quiz" className="text-[#8f9ba8] text-sm hover:text-[#00babc] hover:translate-x-1 transition-all duration-300">
-                Start Quiz
+              <Link href="/about" className="text-[#8f9ba8] text-sm hover:text-[#00babc] hover:translate-x-1 transition-all duration-300">
+                About Us
               </Link>
-              <Link href="/leaderboard" className="text-[#8f9ba8] text-sm hover:text-[#00babc] hover:translate-x-1 transition-all duration-300">
-                Leaderboard
+              <Link href="/contact" className="text-[#8f9ba8] text-sm hover:text-[#00babc] hover:translate-x-1 transition-all duration-300">
+                Contact
               </Link>
               <Link href="/profile" className="text-[#8f9ba8] text-sm hover:text-[#00babc] hover:translate-x-1 transition-all duration-300">
                 My Profile
@@ -41,7 +41,7 @@ export default function Footer() {
             <h4 className="text-white font-bold tracking-widest text-xs uppercase">Open Source</h4>
             <div className="flex gap-4">
               <a 
-                href="https://github.com" 
+                href="https://github.com/mrmo7ox/ft_transcendence" 
                 target="_blank" 
                 rel="noreferrer"
                 className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center border border-transparent hover:bg-[#00babc]/15 hover:border-[#00babc]/30 hover:shadow-[0_0_15px_rgba(0,186,188,0.3)] transition-all duration-300 group"

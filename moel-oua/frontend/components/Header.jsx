@@ -13,7 +13,7 @@ const MAIN_NAV_ITEMS = [
   { id: 'plugins', label: 'Quiz', icon: fas.faPuzzlePiece, href: '/quiz', iconClass: 'text-[18px]' },
 ];
 
-export default function Header({ isAuthenticated = false }) {
+export default function Header({ isAuthenticated = true }) {
   
   const authItems = isAuthenticated 
     ? [

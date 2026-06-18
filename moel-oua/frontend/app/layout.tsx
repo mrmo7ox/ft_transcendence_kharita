@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
-import "./globals.css";
+import "@/app/globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 const inter = Inter({
@@ -26,14 +26,12 @@ export default function RootLayout({
       lang="en"
       className={`${inter.variable} h-full antialiased`}
     >
-      <body 
+      <body
         suppressHydrationWarning 
         className={`${inter.className} min-h-full flex flex-row`}
       >
         <div className="flex-1 flex flex-col min-h-screen bg-[#15181e]">
-          <Header />
           {children}
-          <Footer />
         </div>
       </body>
     </html>
