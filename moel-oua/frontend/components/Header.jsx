@@ -9,8 +9,8 @@ import { far } from "@fortawesome/free-regular-svg-icons";
 import logo from "@/public/logo.png";
 
 const MAIN_NAV_ITEMS = [
-  { id: 'profile', label: 'Profile', icon: far.faUser, href: '/profile', iconClass: 'text-[18px]' },
-  { id: 'plugins', label: 'Quiz', icon: fas.faPuzzlePiece, href: '/quiz', iconClass: 'text-[18px]' },
+  { id: 'profile', label: 'Profile', icon: far.faUser, href: '/profile/me', iconClass: 'text-[18px]' },
+  { id: 'quiz', label: 'Quiz', icon: fas.faPuzzlePiece, href: '/quiz', iconClass: 'text-[18px]' },
 ];
 
 export default function Header({ isAuthenticated = false }) {
