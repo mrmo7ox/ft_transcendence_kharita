@@ -31,7 +31,7 @@ export default function RootLayout({
         className={`${inter.className} min-h-full flex flex-row`}
       >
         <div className="flex-1 flex flex-col min-h-screen bg-[#15181e]">
-          <Header isAuthenticated={false} />
+          <Header isAuthenticated={true} />
           {children}
           <Footer />
         </div>
