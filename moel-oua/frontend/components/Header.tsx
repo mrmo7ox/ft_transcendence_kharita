@@ -11,6 +11,7 @@ import logo from "@/public/logo.png";
 const MAIN_NAV_ITEMS = [
   { id: 'profile', label: 'Profile', icon: far.faUser, href: '/profile/me', iconClass: 'text-[18px]' },
   { id: 'quiz', label: 'Quiz', icon: fas.faPuzzlePiece, href: '/quiz', iconClass: 'text-[18px]' },
+  { id: 'rank', label: 'Rank', icon: fas.faRankingStar, href: '/rank', iconClass: 'text-[18px]' },
 ];
 
 interface NavItem {

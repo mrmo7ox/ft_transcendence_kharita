@@ -14,7 +14,7 @@ export default function LoginPage() {
     console.log("Standard login attempted with:", { username, password });
     const secureToken = `valid_session_for_${username}_${Date.now()}`;
     document.cookie = `auth-token=${secureToken}; path=/; max-age=86400;`;
-    window.location.href = "/profile/me";
+    window.location.href = "/quiz";
   };
 
   
