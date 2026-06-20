@@ -5,7 +5,6 @@ import Link from "next/link";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { fas } from "@fortawesome/free-solid-svg-icons";
 
-// --- IMPORT YOUR COMPONENTS ---
 import QuizCard from "@/components/QuizCard"; 
 import FeedbackCard from "@/components/FeedbackCard";
 

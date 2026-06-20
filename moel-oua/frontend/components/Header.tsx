@@ -5,7 +5,7 @@ import Image from "next/image";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { fas } from "@fortawesome/free-solid-svg-icons";
 import { far } from "@fortawesome/free-regular-svg-icons";
-
+import { useAuth } from "./AuthContext";
 import logo from "@/public/logo.png";
 
 const MAIN_NAV_ITEMS = [
@@ -13,11 +13,20 @@ const MAIN_NAV_ITEMS = [
   { id: 'quiz', label: 'Quiz', icon: fas.faPuzzlePiece, href: '/quiz', iconClass: 'text-[18px]' },
 ];
 
-export default function Header({ isAuthenticated = false }) {
-  
+interface NavItem {
+  id: string;
+  label: string;
+  icon: any;
+  iconClass?: string; 
+  href?: string;
+  onClick?: () => void;
+}
+
+export default function Header() {
+  const { isAuthenticated, setIsAuthenticated } = useAuth();
   const authItems = isAuthenticated 
     ? [
-        { id: 'logout', label: 'Logout', icon: fas.faPersonWalkingDashedLineArrowRight, onClick: () => console.log('Log out'), iconClass: 'text-[18px]' }
+        { id: 'logout', label: 'Logout', icon: fas.faPersonWalkingDashedLineArrowRight, href: '/logout', iconClass: 'text-[18px]' }
       ]
     : [
         { id: 'login', label: 'Login', icon: fas.faRightToBracket, href: '/login', iconClass: 'text-[18px]' },
@@ -26,7 +35,7 @@ export default function Header({ isAuthenticated = false }) {
 
   const mobileItems = isAuthenticated ? [...MAIN_NAV_ITEMS, ...authItems] : [...authItems];
 
-  const NavButton = ({ item, isMobile = false }) => {
+  const NavButton = ({ item, isMobile = false }: {item: NavItem; isMobile?: boolean;}) => {
     const interactableClasses = `relative group cursor-pointer flex flex-col items-center justify-center transition-all duration-300 ease-out ${
       isMobile 
         ? 'w-full h-full hover:bg-[#00babc]/10' 

@@ -8,11 +8,13 @@ import { fas } from "@fortawesome/free-solid-svg-icons";
 export default function LoginPage() {
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
-
   
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     console.log("Standard login attempted with:", { username, password });
+    const secureToken = `valid_session_for_${username}_${Date.now()}`;
+    document.cookie = `auth-token=${secureToken}; path=/; max-age=86400;`;
+    window.location.href = "/profile/me";
   };
 
   
