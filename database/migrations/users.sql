@@ -22,6 +22,12 @@ CREATE TABLE IF NOT EXISTS users (
   can_afford_private_school boolean NOT NULL DEFAULT false,
   max_private_school_budget integer DEFAULT 0,
 
+  profile_pic text,
+  two_factor_secret varchar,
+  is_2fa_enabled boolean NOT NULL DEFAULT false,
+  pending_2fa_code varchar,
+  pending_2fa_expires_at timestamptz,
+
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),
 

@@ -11,13 +11,20 @@ services:
       - database_data:/var/lib/postgresql/data
     networks:
       - transcendence_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
 
   migrator:
     build: 
       context: ./database
     container_name: db_migrator
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     working_dir: /usr/src/app
     env_file:
       - .env
