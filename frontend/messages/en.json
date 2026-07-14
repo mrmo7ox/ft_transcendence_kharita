@@ -1,0 +1,35 @@
+{
+    "logo": "Kharita",
+    "metadata": {
+        "title": "Kharita | Your guide to higher education in Morocco",
+        "description": "Explore Moroccan universities, programs, and opportunities. Find your path with Kharita - by Moroccan students, for Moroccan futures.",
+        "keywords": "Morocco, higher education, universities, orientation, study in Morocco, engineering schools, business schools, architecture, Kharita"
+    },
+    "navbar": {
+        "links": {
+            "map": "Map",
+            "universities": "Universities"
+        },
+        "getStarted": "Get Started",
+        "profile": "Profile",
+        "language": {
+            "en": "EN",
+            "fr": "FR",
+            "ar": "AR"
+        }
+    },
+    "footer": {
+        "phrase": "By Moroccan students, for Moroccan futures.",
+        "links": {
+            "reddit": "Reddit",
+            "supportUs": "Support Us",
+            "privacy": "Privacy"
+        }
+    },
+    "homePage": "By Moroccan students, for Moroccan futures.",
+    "notFound": {
+        "title": "Page not found",
+        "description": "The page you're looking for doesn't exist.",
+        "home": "Go back home"
+    }
+}

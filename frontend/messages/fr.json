@@ -1,0 +1,35 @@
+{
+    "logo": "Kharita",
+    "metadata": {
+        "title": "Kharita | Votre guide de l'enseignement supérieur au Maroc",
+        "description": "Découvrez les universités marocaines, les programmes et les opportunités. Trouvez votre voie avec Kharita - par des étudiants marocains, pour l'avenir du Maroc.",
+        "keywords": "Maroc, enseignement supérieur, universités, orientation, études au Maroc, écoles d'ingénieurs, écoles de commerce, architecture, Kharita"
+    },
+    "navbar": {
+        "links": {
+        "map": "Carte",
+        "universities": "Universités"
+        },
+        "getStarted": "Commencer",
+        "profile": "Profil",
+        "language": {
+        "en": "EN",
+        "fr": "FR",
+        "ar": "AR"
+        }
+    },
+    "footer": {
+        "phrase": "Par les étudiants marocains, pour les avenirs marocains.",
+        "links": {
+        "reddit": "Reddit",
+        "supportUs": "Nous soutenir",
+        "privacy": "Confidentialité"
+        }
+    },
+    "homePage": "Par des étudiants marocains, pour l'avenir du Maroc.",
+    "notFound": {
+        "title": "Page introuvable",
+        "description": "La page que vous cherchez n'existe pas.",
+        "home": "Retourner à l'accueil"
+    }
+}
