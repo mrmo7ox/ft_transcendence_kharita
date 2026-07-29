@@ -7,23 +7,23 @@
     },
     "navbar": {
         "links": {
-        "map": "Carte",
-        "universities": "Universités"
+            "map": "Carte",
+            "universities": "Universités"
         },
         "getStarted": "Commencer",
         "profile": "Profil",
         "language": {
-        "en": "EN",
-        "fr": "FR",
-        "ar": "AR"
+            "en": "EN",
+            "fr": "FR",
+            "ar": "AR"
         }
     },
     "footer": {
         "phrase": "Par les étudiants marocains, pour les avenirs marocains.",
         "links": {
-        "reddit": "Reddit",
-        "supportUs": "Nous soutenir",
-        "privacy": "Confidentialité"
+            "reddit": "Reddit",
+            "supportUs": "Nous soutenir",
+            "privacy": "Confidentialité"
         }
     },
     "homePage": "Par des étudiants marocains, pour l'avenir du Maroc.",
@@ -31,5 +31,128 @@
         "title": "Page introuvable",
         "description": "La page que vous cherchez n'existe pas.",
         "home": "Retourner à l'accueil"
+    },
+    "register": {
+        "title": "Rejoignez\nLe Réseau.",
+        "subtitle": "LA PORTE D'ENTRÉE // INITIALISATION DE L'IDENTITÉ",
+        "continueWithGoogle": "Continuer avec Google",
+        "orEnterManually": "Ou continuer manuellement",
+        "email": {
+            "label": "Adresse e-mail",
+            "placeholder": "nomad@kharita.io"
+        },
+        "password": {
+            "label": "Mot de passe",
+            "placeholder": "••••••••",
+            "helper": "Minimum 8 caractères avec une majuscule, une minuscule, un chiffre et un symbole."
+        },
+        "submit": "INITIALISER LE PROTOCOLE",
+        "submitting": "INITIALISATION...",
+        "terms": {
+            "prefix": "En continuant, vous acceptez les",
+            "link": "Conditions d'utilisation",
+            "suffix": "."
+        },
+        "login": {
+            "text": "Vous avez déjà un compte ?",
+            "link": "Se connecter"
+        }
+    },
+    "login": {
+        "title": "ACCÉDER\nAU RÉSEAU.",
+        "subtitle": "PROTOCOLE // AUTHENTIFICATION",
+        "continueWithGoogle": "CONTINUER AVEC GOOGLE",
+        "orEnterManually": "OU SAISIR MANUELLEMENT",
+        "email": {
+            "label": "ADRESSE EMAIL",
+            "placeholder": "nomad@kharita.ma"
+        },
+        "password": {
+            "label": "MOT DE PASSE",
+            "placeholder": "••••••••"
+        },
+        "submit": "INITIALISER LA CONNEXION",
+        "submitting": "INITIALISATION...",
+        "errors": {
+            "invalidCredentials": "Identifiants invalides. Veuillez réessayer."
+        },
+        "unregisteredEntity": "Entité non enregistrée ?",
+        "register": "S'INSCRIRE"
+    },
+    "forgotPassword": {
+        "title1": "MOT DE PASSE OUBLIÉ?",
+        "title": "RÉINITIALISER L'ACCÈS",
+        "description": "Vous avez perdu vos identifiants dans la grille ? Fournissez votre identifiant principal pour initialiser la séquence de récupération sécurisée.",
+        "rememberPassword": "Vous vous souvenez de votre mot de passe ?",
+        "backToLogin": "Retour à la connexion",
+        "emailLabel": "Adresse e-mail",
+        "emailPlaceholder": "nomade@kharita.ma",
+        "sendResetLink": "INITIALISER LA RÉCUPÉRATION",
+        "sending": "INITIALISATION...",
+        "success": "Un lien de réinitialisation de mot de passe a été envoyé à votre adresse e-mail.",
+        "error": "Une erreur s'est produite."
+    },
+    "resetPassword": {
+        "title": "RÉINITIALISER LE MOT DE PASSE",
+        "description": "Entrez vos nouveaux identifiants pour réaccéder à la grille.",
+        "passwordLabel": "Nouveau mot de passe",
+        "passwordPlaceholder": "••••••••",
+        "passwordHelper": "8 caractères minimum, incluant majuscule, minuscule, chiffre et symbole.",
+        "confirmPasswordLabel": "Confirmer le mot de passe",
+        "confirmPasswordPlaceholder": "••••••••",
+        "submit": "METTRE À JOUR",
+        "submitting": "MISE À JOUR...",
+        "success": "Mot de passe mis à jour avec succès. Redirection vers la connexion...",
+        "rememberPassword": "Vous vous souvenez de votre mot de passe ?",
+        "backToLogin": "Retour à la connexion",
+        "errors": {
+        "missingToken": "Jeton de réinitialisation invalide ou manquant. Veuillez demander un nouveau lien.",
+        "generic": "Une erreur s'est produite. Veuillez réessayer."
+        }
+    },
+    "validation": {
+        "emailRequired": "L'e-mail est requis.",
+        "emailInvalid": "Veuillez saisir une adresse e-mail valide.",
+        "passwordRequired": "Le mot de passe est requis.",
+        "passwordInvalid": "8 caractères minimum, incluant majuscule, minuscule, chiffre et symbole.",
+        "confirmPasswordRequired": "Veuillez confirmer votre mot de passe.",
+        "passwordsDoNotMatch": "Les mots de passe ne correspondent pas."
+    },
+    "verify2fa": {
+        "title": "VÉRIFIER L'IDENTITÉ",
+        "description": "Entrez le code à 6 chiffres envoyé à votre e-mail pour terminer l'authentification.",
+        "instruction": "Entrez le code de vérification",
+        "verify": "Vérifier le code",
+        "verifying": "Vérification...",
+        "resendCode": "Renvoyer le code",
+        "sending": "Envoi...",
+        "backToLogin": "Retour à la connexion",
+        "codeExpiresIn": "Le code expire dans :",
+        "codeExpired": "Le code a expiré. Veuillez en demander un nouveau.",
+        "tryAgainIn": "Réessayez dans :",
+        "loading": "Chargement...",
+        "requestNewCode": "Demander un nouveau code",
+        "errors": {
+            "invalidCode": "Veuillez entrer un code valide à 6 chiffres.",
+            "missingToken": "Session de vérification invalide. Veuillez vous reconnecter.",
+            "tooManyRequests": "Trop de demandes. Veuillez patienter avant de réessayer.",
+            "generic": "Une erreur s'est produite. Veuillez réessayer.",
+            "sessionExpired": "Votre session de vérification a expiré. Veuillez vous reconnecter."
+        }
+    },
+    "profile": {
+        "logout": "Déconnexion",
+        "2fa": {
+            "title": "Authentification à deux facteurs",
+            "enabledDescription": "2FA est activé pour votre compte.",
+            "disabledDescription": "2FA est désactivé pour votre compte.",
+            "confirmPassword": "Confirmez votre mot de passe pour continuer :",
+            "passwordPlaceholder": "Entrez votre mot de passe...",
+            "confirm": "Confirmer",
+            "cancel": "Annuler",
+            "enabled": "2FA a été activé avec succès.",
+            "disabled": "2FA a été désactivé avec succès.",
+            "toggleError": "Échec de la mise à jour de 2FA. Vérifiez votre mot de passe et réessayez."
+        }
     }
 }

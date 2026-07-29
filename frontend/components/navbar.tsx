@@ -7,6 +7,8 @@ import { useRouter, usePathname } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import FullButton from './full-button';
 import IconButton from './icon-button';
+import LanguageIcon from '@/public/icons/navbar/LanguageIcon';
+import BellIcon from '@/public/icons/navbar/BellIcon';
 
 type AuthStatus = 'loading' | 'signed-out' | 'signed-in';
 
@@ -20,6 +22,7 @@ export default function Navbar() {
   const [authStatus, setAuthStatus] = useState<AuthStatus>('loading');
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [notificationsMenuOpen, setNotificationsMenuOpen] = useState(false);
 
   const menuRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
@@ -41,7 +44,8 @@ export default function Navbar() {
         });
         setAuthStatus(response.ok ? 'signed-in' : 'signed-out');
       } catch {
-        if (!controller.signal.aborted) setAuthStatus('signed-out');
+        if (!controller.signal.aborted) 
+          setAuthStatus('signed-out');
       }
     }
 
@@ -54,6 +58,7 @@ export default function Navbar() {
       if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
         setLanguageMenuOpen(false);
         setMobileMenuOpen(false);
+        setNotificationsMenuOpen(false);
       }
     }
     document.addEventListener('mousedown', handleClickOutside);
@@ -98,7 +103,7 @@ export default function Navbar() {
             onClick={() => setMobileMenuOpen(false)}
             className="text-2xl font-extrabold tracking-tight sm:text-3xl"
           >
-            KHARITA  {/* or use t('logo') if you want translated logo */}
+            KHARITA
           </Link>
 
           <nav className="hidden items-center gap-10 md:flex">
@@ -126,7 +131,25 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
-            <FullButton href={cta.href} text={cta.label} backgroundColor="var(--color-accent-soft)" />
+
+            <button
+              type="button"
+              aria-label="Notifications"
+              onClick={() => setNotificationsMenuOpen((open) => !open)}
+              className={`
+                grid h-10 w-10 cursor-pointer place-items-center
+                border-2 hover:bg-white
+                ${
+                  notificationsMenuOpen
+                    ? 'border-(--color-text) rounded-none'
+                    : 'border-transparent hover:border-(--color-text)'
+                }
+              `}
+            >
+              <BellIcon aria-hidden="true" width={23} height={23} />
+            </button>
+
+            <FullButton href={cta.href} text={cta.label} backgroundColor="var(--color-accent-soft)" className="justify-center" />
 
             <div className="hidden md:block">
               <div className={`relative ${languageMenuOpen ? 'shadow-[2px_2px_0_0_var(--color-text)]' : ''}`}>
@@ -144,7 +167,7 @@ export default function Navbar() {
                     }
                   `}
                 >
-                  <Image src="/icons/navbar/language.svg" alt="language icon" width={23} height={23} aria-hidden />
+                  <LanguageIcon aria-hidden="true" width={23} height={23} />
                 </button>
 
                 {languageMenuOpen && (
@@ -200,10 +223,10 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <>
           <div
-            className="fixed inset-0 top-[72px] z-40 bg-black/30 backdrop-blur-sm"
+            className="fixed inset-0 top-18 z-40 bg-black/30 backdrop-blur-sm"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <div className="fixed left-0 right-0 top-[72px] z-50 border-b-2 border-(--color-text) bg-(--color-surface) shadow-[4px_4px_0_0_var(--color-text)]">
+          <div className="fixed left-0 right-0 top-18 z-50 border-b-2 border-(--color-text) bg-(--color-surface) shadow-[4px_4px_0_0_var(--color-text)]">
             <div className="flex flex-col gap-4 p-6">
               <IconButton
                 href="/map"

@@ -31,5 +31,128 @@
         "title": "Page not found",
         "description": "The page you're looking for doesn't exist.",
         "home": "Go back home"
+    },
+    "register": {
+        "title": "Join\nThe Network.",
+        "subtitle": "THE GATEWAY // INITIALIZING IDENTITY",
+        "continueWithGoogle": "Continue with Google",
+        "orEnterManually": "Or enter manually",
+        "email": {
+            "label": "Email address",
+            "placeholder": "nomad@kharita.io"
+        },
+        "password": {
+            "label": "Password",
+            "placeholder": "••••••••",
+            "helper": "Minimum 8 characters with uppercase, lowercase, a number, and a symbol."
+        },
+        "submit": "INITIALIZE PROTOCOLE",
+        "submitting": "INITIALIZING...",
+        "terms": {
+            "prefix": "By proceeding, you accept the",
+            "link": "Terms of Service",
+            "suffix": "."
+        },
+        "login": {
+            "text": "Already have an account?",
+            "link": "Log in"
+        }
+    },
+    "login": {
+        "title": "ACCESS\nTHE GRID.",
+        "subtitle": "PROTOCOL // AUTHENTICATION",
+        "continueWithGoogle": "CONTINUE WITH GOOGLE",
+        "orEnterManually": "OR ENTER MANUALLY",
+        "email": {
+            "label": "EMAIL ADDRESS",
+            "placeholder": "nomad@kharita.ma"
+        },
+        "password": {
+            "label": "PASSWORD",
+            "placeholder": "••••••••"
+        },
+        "submit": "INITIALIZE LOGIN",
+        "submitting": "INITIALIZING...",
+        "errors": {
+            "invalidCredentials": "Invalid credentials. Please try again."
+        },
+        "unregisteredEntity": "Unregistered entity?",
+        "register": "REGISTER"
+    },
+    "forgotPassword": {
+        "title1": "FORGOT PASSWORD?",
+        "title": "RESET ACCESS",
+        "description": "Lost your credentials in the grid? Provide your primary identifier to initialize the secure recovery sequence.",
+        "rememberPassword": "Remember your password?",
+        "backToLogin": "Back to login",
+        "emailLabel": "Email Address",
+        "emailPlaceholder": "nomad@kharita.ma",
+        "sendResetLink": "INITIALIZE RECOVERY",
+        "sending": "INITIALIZING...",
+        "success": "A password reset link has been sent to your email.",
+        "error": "Something went wrong."
+    },
+    "resetPassword": {
+        "title": "RESET PASSWORD",
+        "description": "Enter your new credentials to regain access to the grid.",
+        "passwordLabel": "New Password",
+        "passwordPlaceholder": "••••••••",
+        "passwordHelper": "8 characters minimum, including uppercase, lowercase, number and symbol.",
+        "confirmPasswordLabel": "Confirm Password",
+        "confirmPasswordPlaceholder": "••••••••",
+        "submit": "UPDATE PASSWORD",
+        "submitting": "UPDATING...",
+        "success": "Password updated successfully. Redirecting to login...",
+        "rememberPassword": "Remember your password?",
+        "backToLogin": "Back to login",
+        "errors": {
+        "missingToken": "Invalid or missing reset token. Please request a new password reset link.",
+        "generic": "Something went wrong. Please try again."
+        }
+    },
+    "validation": {
+        "emailRequired": "Email is required.",
+        "emailInvalid": "Please enter a valid email address.",
+        "passwordRequired": "Password is required.",
+        "passwordInvalid": "8 characters minimum, including uppercase, lowercase, number and symbol.",
+        "confirmPasswordRequired": "Please confirm your password.",
+        "passwordsDoNotMatch": "Passwords do not match."
+    },
+    "verify2fa": {
+        "title": "VERIFY IDENTITY",
+        "description": "Enter the 6-digit code sent to your email to complete authentication.",
+        "instruction": "Enter the verification code",
+        "verify": "Verify Code",
+        "verifying": "Verifying...",
+        "resendCode": "Resend code",
+        "sending": "Sending...",
+        "backToLogin": "Back to Login",
+        "codeExpiresIn": "Code expires in:",
+        "codeExpired": "Code has expired. Please request a new one.",
+        "tryAgainIn": "Try again in:",
+        "loading": "Loading...",
+        "requestNewCode": "Request new code",
+        "errors": {
+            "invalidCode": "Please enter a valid 6-digit code.",
+            "missingToken": "Invalid verification session. Please log in again.",
+            "tooManyRequests": "Too many requests. Please wait before trying again.",
+            "generic": "Something went wrong. Please try again.",
+            "sessionExpired": "Your verification session has expired. Please log in again."
+        }
+    },
+    "profile": {
+        "logout": "Logout",
+        "2fa": {
+            "title": "Two-Factor Authentication",
+            "enabledDescription": "2FA is enabled for your account.",
+            "disabledDescription": "2FA is disabled for your account.",
+            "confirmPassword": "Confirm your password to continue:",
+            "passwordPlaceholder": "Enter your password...",
+            "confirm": "Confirm",
+            "cancel": "Cancel",
+            "enabled": "2FA has been enabled successfully.",
+            "disabled": "2FA has been disabled successfully.",
+            "toggleError": "Failed to update 2FA settings. Please check your password and try again."
+        }
     }
 }
