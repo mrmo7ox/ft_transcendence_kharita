@@ -91,13 +91,13 @@ export default function Navbar() {
   };
 
   return (
-    <div ref={menuRef} className="relative">
+    <div ref={menuRef} className="relative z-999">
       <header
         className={`border-2 border-x-0 border-t-0 border-(--color-text) bg-(--color-surface) ${
           mobileMenuOpen ? '' : 'shadow-[4px_4px_0_0_var(--color-text)]'
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
+        <div className="mx-auto flex container items-center justify-between gap-4 px-5 py-3 sm:px-8">
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}

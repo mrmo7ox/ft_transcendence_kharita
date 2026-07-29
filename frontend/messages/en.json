@@ -154,5 +154,39 @@
             "disabled": "2FA has been disabled successfully.",
             "toggleError": "Failed to update 2FA settings. Please check your password and try again."
         }
-    }
+    },
+    "home": {
+        "hero": {
+          "badge": "System Override Initiated",
+          "titleLine1": "Map Your",
+          "titleLine2": "Rebellion.",
+          "description": "Traditional pathways are broken. Kharita is the brutalist compass for the next generation of students. Decode the system, share intel, and forge your own trajectory.",
+          "enterGrid": "Enter the Grid",
+          "viewDossier": "View Dossier"
+        },
+        "trajet": {
+          "title": "Our Trajectories"
+        },
+        "about": {
+          "badge": "About Us",
+          "title": "The Swarm",
+          "quote": "Built by students, for students. A decentralized network of shared academic intelligence.",
+          "description": "We aren't guidance counselors in suits. We are the ones currently navigating the trenches of higher education. Kharita aggregates raw data, personal experiences, and unfiltered advice to help you survive and thrive.",
+          "members": "10k+ Members",
+          "institutions": "50+ Institutions"
+        },
+        "contact": {
+          "badge": "Incoming Signal",
+          "titleLine1": "Open",
+          "titleLine2": "Frequency",
+          "description": "Signal lost? Need to establish a direct connection to the mainframe? Drop your coordinates below. Our operatives are standing by to decode your transmission.",
+          "nameLabel": "Operative Name",
+          "namePlaceholder": "Enter identifier...",
+          "emailLabel": "Comms Link (Email)",
+          "emailPlaceholder": "username@domain.com",
+          "messageLabel": "Transmission Payload",
+          "messagePlaceholder": "Type your message here...",
+          "send": "Send Message"
+        }
+      }
 }
