@@ -35,7 +35,11 @@ export default function ProfilePage() {
   }, [isInitialized, user, accessToken, refreshToken, router]);
 
   useEffect(() => {
-    if (!isInitialized || !user) return;
+    if (!isInitialized) return;
+    if (!user) {
+      setLoadingProfile(false);
+      return;
+    }
 
     const fetchProfile = async () => {
       const token = accessToken || localStorage.getItem('kharita_access_token');
@@ -168,7 +172,14 @@ export default function ProfilePage() {
     );
   }
 
-  if (!user || !fullUser) return null;
+  if (!user) {
+    return (
+      <div className="flex items-center justify-center min-h-screen dotted-bg">
+        <div className="text-xl font-bold">Loading...</div>
+      </div>
+    );
+  } 
+  if (!fullUser) return null;
 
   return (
     <main className="min-h-screen flex items-center justify-center p-6 dotted-bg">

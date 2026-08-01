@@ -206,7 +206,8 @@ const messages = {
 
 function getMessage(key, locale = 'en') {
   const entry = messages[key];
-  if (!entry) return key;
+  if (!entry) 
+    return key;
   return entry[locale] || entry.en;
 }
 

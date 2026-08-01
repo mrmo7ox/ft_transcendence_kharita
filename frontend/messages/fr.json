@@ -35,8 +35,8 @@
     "register": {
         "title": "Rejoignez\nLe Réseau.",
         "subtitle": "LA PORTE D'ENTRÉE // INITIALISATION DE L'IDENTITÉ",
-        "continueWithGoogle": "CONTINUER AVEC GOOGLE",
-        "orEnterManually": "OU SAISIR MANUELLEMENT",
+        "continueWithGoogle": "Continuer avec Google",
+        "orEnterManually": "Ou continuer manuellement",
         "email": {
             "label": "Adresse e-mail",
             "placeholder": "nomad@kharita.io"
@@ -138,6 +138,15 @@
             "tooManyRequests": "Trop de demandes. Veuillez patienter avant de réessayer.",
             "generic": "Une erreur s'est produite. Veuillez réessayer.",
             "sessionExpired": "Votre session de vérification a expiré. Veuillez vous reconnecter."
+        },
+        "revoke": {
+            "title": "Étiez-vous ?",
+            "successTitle": "Compte sécurisé",
+            "description": "Si vous n'êtes pas à l'origine de cette connexion, cliquez sur confirmer pour révoquer toutes les sessions actives et sécuriser votre compte.",
+            "success": "Toutes les sessions actives ont été révoquées. Vous serez redirigé vers la page de connexion.",
+            "confirm": "Confirmer",
+            "revoking": "Révocation...",
+            "cancel": "Annuler"
         }
     },
     "profile": {
@@ -154,39 +163,5 @@
             "disabled": "2FA a été désactivé avec succès.",
             "toggleError": "Échec de la mise à jour de 2FA. Vérifiez votre mot de passe et réessayez."
         }
-    },
-    "home": {
-        "hero": {
-          "badge": "Système en cours de piratage",
-          "titleLine1": "Trace ta",
-          "titleLine2": "Rébellion.",
-          "description": "Les parcours classiques sont dépassés. Kharita est la boussole brute pour la nouvelle génération d'étudiants. Décode le système, partage l'info, trace ta propre trajectoire.",
-          "enterGrid": "Entrer dans le réseau",
-          "viewDossier": "Voir le dossier"
-        },
-        "trajet": {
-          "title": "Nos Trajets"
-        },
-        "about": {
-          "badge": "Qui sommes-nous",
-          "title": "The Swarm",
-          "quote": "Construit par des étudiants, pour des étudiants. Un réseau décentralisé de savoir académique partagé.",
-          "description": "Nous ne sommes pas des conseillers d'orientation en costume. Nous sommes ceux qui vivent au quotidien les tranchées de l'enseignement supérieur. Kharita rassemble des données brutes, des expériences réelles et des conseils sans filtre pour t'aider à survivre et réussir.",
-          "members": "+10k Membres",
-          "institutions": "+50 Établissements"
-        },
-        "contact": {
-          "badge": "Signal entrant",
-          "titleLine1": "Ouvrir la",
-          "titleLine2": "Fréquence",
-          "description": "Signal perdu ? Besoin d'établir une connexion directe avec le mainframe ? Laisse tes coordonnées ci-dessous. Nos opérateurs sont prêts à décoder ta transmission.",
-          "nameLabel": "Nom de l'opérateur",
-          "namePlaceholder": "Entrez votre identifiant...",
-          "emailLabel": "Lien de communication (Email)",
-          "emailPlaceholder": "nom@domaine.com",
-          "messageLabel": "Message à transmettre",
-          "messagePlaceholder": "Écris ton message ici...",
-          "send": "Envoyer le message"
-        }
-      }
+    }
 }

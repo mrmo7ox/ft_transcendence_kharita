@@ -5,6 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter, usePathname } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
+import { useAuth } from '@/app/providers/AuthProvider';
 import FullButton from './full-button';
 import IconButton from './icon-button';
 import LanguageIcon from '@/public/icons/navbar/LanguageIcon';
@@ -19,7 +20,7 @@ const LANGUAGES = [
 ];
 
 export default function Navbar() {
-  const [authStatus, setAuthStatus] = useState<AuthStatus>('loading');
+  const { user, isLoading } = useAuth();
   const [languageMenuOpen, setLanguageMenuOpen] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [notificationsMenuOpen, setNotificationsMenuOpen] = useState(false);
@@ -31,27 +32,6 @@ export default function Navbar() {
   const t = useTranslations('navbar');
 
   const isActiveRoute = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
-
-  useEffect(() => {
-    const controller = new AbortController();
-
-    async function loadProfile() {
-      try {
-        const response = await fetch(`${process.env.NEXT_PUBLIC_AUTH_API_URL}/api/auth/profile`, {
-          method: 'GET',
-          credentials: 'include',
-          signal: controller.signal,
-        });
-        setAuthStatus(response.ok ? 'signed-in' : 'signed-out');
-      } catch {
-        if (!controller.signal.aborted) 
-          setAuthStatus('signed-out');
-      }
-    }
-
-    loadProfile();
-    return () => controller.abort();
-  }, []);
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {
@@ -76,6 +56,8 @@ export default function Navbar() {
     };
   }, [mobileMenuOpen]);
 
+  const authStatus: AuthStatus = isLoading ? 'loading' : user ? 'signed-in' : 'signed-out';
+
   const cta = useMemo(() => {
     if (authStatus === 'signed-in') {
       return { label: t('profile'), href: '/profile' };
@@ -91,13 +73,13 @@ export default function Navbar() {
   };
 
   return (
-    <div ref={menuRef} className="relative z-999">
+    <div ref={menuRef} className="relative">
       <header
         className={`border-2 border-x-0 border-t-0 border-(--color-text) bg-(--color-surface) ${
           mobileMenuOpen ? '' : 'shadow-[4px_4px_0_0_var(--color-text)]'
         }`}
       >
-        <div className="mx-auto flex container items-center justify-between gap-4 px-5 py-3 sm:px-8">
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
           <Link
             href="/"
             onClick={() => setMobileMenuOpen(false)}
@@ -131,23 +113,24 @@ export default function Navbar() {
           </nav>
 
           <div className="flex items-center gap-3">
-
-            <button
-              type="button"
-              aria-label="Notifications"
-              onClick={() => setNotificationsMenuOpen((open) => !open)}
-              className={`
-                grid h-10 w-10 cursor-pointer place-items-center
-                border-2 hover:bg-white
-                ${
-                  notificationsMenuOpen
-                    ? 'border-(--color-text) rounded-none'
-                    : 'border-transparent hover:border-(--color-text)'
-                }
-              `}
-            >
-              <BellIcon aria-hidden="true" width={23} height={23} />
-            </button>
+            {user && 
+              <button
+                type="button"
+                aria-label="Notifications"
+                onClick={() => setNotificationsMenuOpen((open) => !open)}
+                className={`
+                  grid h-10 w-10 cursor-pointer place-items-center
+                  border-2 hover:bg-white
+                  ${
+                    notificationsMenuOpen
+                      ? 'border-(--color-text) rounded-none'
+                      : 'border-transparent hover:border-(--color-text)'
+                  }
+                `}
+              >
+                <BellIcon aria-hidden="true" width={23} height={23} />
+              </button>
+            }
 
             <FullButton href={cta.href} text={cta.label} backgroundColor="var(--color-accent-soft)" className="justify-center" />
 

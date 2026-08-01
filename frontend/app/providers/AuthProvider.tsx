@@ -181,23 +181,31 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setStoredToken(token);
   };
 
-  const clearAuth = () => {
+  const clearAuth = async (): Promise<void> => {
     const token = accessToken || getStoredToken();
 
     const headers: HeadersInit = { 'Content-Type': 'application/json' };
-    if (token) 
-      headers['Authorization'] = `Bearer ${token}`;
+    if (token) headers['Authorization'] = `Bearer ${token}`;
 
-    fetch(`${process.env.NEXT_PUBLIC_AUTH_API_URL}/api/auth/logout`, {
-      method: 'POST',
-      credentials: 'include',
-      headers,
-    }).catch((error) => console.error('Logout API error:', error));
+    const controller = new AbortController();
+    const timeoutId = setTimeout(() => controller.abort(), 5000);
 
-    setAccessToken(null);
-    setUser(null);
-    setStoredToken(null);
-    router.replace('/login');
+    try {
+      await fetch(`${process.env.NEXT_PUBLIC_AUTH_API_URL}/api/auth/logout`, {
+        method: 'POST',
+        credentials: 'include',
+        headers,
+        signal: controller.signal,
+      });
+    } catch (error) {
+      console.error('Logout API error:', error);
+    } finally {
+      clearTimeout(timeoutId);
+      setAccessToken(null);
+      setUser(null);
+      setStoredToken(null);
+      router.replace('/login');
+    }
   };
 
   return (

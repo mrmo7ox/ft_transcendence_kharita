@@ -33,9 +33,9 @@
         "home": "Go back home"
     },
     "register": {
-        "title": "JOIN\nTHE NETWORK.",
+        "title": "Join\nThe Network.",
         "subtitle": "THE GATEWAY // INITIALIZING IDENTITY",
-        "continueWithGoogle": "CONTINUE WITH GOOGLE",
+        "continueWithGoogle": "Continue with Google",
         "orEnterManually": "Or enter manually",
         "email": {
             "label": "Email address",
@@ -108,6 +108,11 @@
         "errors": {
         "missingToken": "Invalid or missing reset token. Please request a new password reset link.",
         "generic": "Something went wrong. Please try again."
+        },
+        "validation": {
+            "passwordRequired": "Password is required.",
+            "passwordInvalid": "Password must be at least 8 characters and include uppercase, lowercase, a number, and a special character.",
+            "passwordsDoNotMatch": "Passwords do not match."
         }
     },
     "validation": {
@@ -138,6 +143,15 @@
             "tooManyRequests": "Too many requests. Please wait before trying again.",
             "generic": "Something went wrong. Please try again.",
             "sessionExpired": "Your verification session has expired. Please log in again."
+        },
+        "revoke": {
+            "title": "Was this you?",
+            "successTitle": "Account Secured",
+            "description": "If you did not initiate this login, click confirm to revoke all active sessions and secure your account.",
+            "success": "All active sessions have been revoked. You will be redirected to login.",
+            "confirm": "Confirm",
+            "revoking": "Revoking...",
+            "cancel": "Cancel"
         }
     },
     "profile": {
@@ -154,39 +168,5 @@
             "disabled": "2FA has been disabled successfully.",
             "toggleError": "Failed to update 2FA settings. Please check your password and try again."
         }
-    },
-    "home": {
-        "hero": {
-          "badge": "System Override Initiated",
-          "titleLine1": "Map Your",
-          "titleLine2": "Rebellion.",
-          "description": "Traditional pathways are broken. Kharita is the brutalist compass for the next generation of students. Decode the system, share intel, and forge your own trajectory.",
-          "enterGrid": "Enter the Grid",
-          "viewDossier": "View Dossier"
-        },
-        "trajet": {
-          "title": "Our Trajectories"
-        },
-        "about": {
-          "badge": "About Us",
-          "title": "The Swarm",
-          "quote": "Built by students, for students. A decentralized network of shared academic intelligence.",
-          "description": "We aren't guidance counselors in suits. We are the ones currently navigating the trenches of higher education. Kharita aggregates raw data, personal experiences, and unfiltered advice to help you survive and thrive.",
-          "members": "10k+ Members",
-          "institutions": "50+ Institutions"
-        },
-        "contact": {
-          "badge": "Incoming Signal",
-          "titleLine1": "Open",
-          "titleLine2": "Frequency",
-          "description": "Signal lost? Need to establish a direct connection to the mainframe? Drop your coordinates below. Our operatives are standing by to decode your transmission.",
-          "nameLabel": "Operative Name",
-          "namePlaceholder": "Enter identifier...",
-          "emailLabel": "Comms Link (Email)",
-          "emailPlaceholder": "username@domain.com",
-          "messageLabel": "Transmission Payload",
-          "messagePlaceholder": "Type your message here...",
-          "send": "Send Message"
-        }
-      }
+    }
 }

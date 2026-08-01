@@ -1,14 +1,12 @@
 import Link from 'next/link';
 import FullButton from '@/components/full-button';
 import LoginForm from './LoginForm';
-import { getLocale, getTranslations } from 'next-intl/server';
+import { getTranslations } from 'next-intl/server';
 import GoogleMonoIcon from '@/public/icons/auth/GoogleMonoIcon';
 import GoogleIcon from '@/public/icons/auth/GoogleIcon';
 
 export default async function LoginPage() {
   const t = await getTranslations('login');
-  const locale = await getLocale();
-  const isArabic = locale === 'ar';
 
   return (
     <div className="flex-1 dotted-bg flex items-center justify-center p-4">
@@ -30,7 +28,6 @@ export default async function LoginPage() {
             <FullButton
               text={t('continueWithGoogle')}
               className="w-full justify-center h-12"
-              buttonDir={isArabic ? 'rtl' : 'ltr'}
             >
               <GoogleMonoIcon className="w-5 h-5 text-black" />
               {/* <GoogleIcon className="w-5 h-5" /> */}

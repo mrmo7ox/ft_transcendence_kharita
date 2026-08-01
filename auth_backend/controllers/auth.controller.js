@@ -1032,6 +1032,14 @@ async function revokeAllOnSuspicion(req, res, next) {
     // stop tokens
     await refreshTokenModel.revokeAllUserTokens(userId);
 
+    // untrust ALL devices
+    await pool.query(
+      `UPDATE user_devices
+       SET is_trusted = false, trusted_until = NULL
+       WHERE user_id = $1`,
+      [userId]
+    );
+
     // reset 2fa
     await pool.query(
       `UPDATE users 

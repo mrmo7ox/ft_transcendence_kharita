@@ -11,10 +11,9 @@ interface FullButtonProps {
   onClick?: () => void;
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
-  buttonDir?: 'rtl' | 'ltr' | undefined;
 }
 
-export default function FullButton({ children, text, backgroundColor, href, className = '', classNameText = '', onClick, type = 'button', disabled = false, buttonDir }: FullButtonProps) {
+export default function FullButton({ children, text, backgroundColor, href, className = '', classNameText = '', onClick, type = 'button', disabled = false }: FullButtonProps) {
   const content = children ?? text;
 
   const baseStyles = `
@@ -36,8 +35,6 @@ export default function FullButton({ children, text, backgroundColor, href, clas
       active:shadow-none
     `;
 
-  const flexDirection = buttonDir === 'rtl' ? 'flex-row-reverse' : '';
-
   if (href) {
     return (
       <Link
@@ -56,7 +53,7 @@ export default function FullButton({ children, text, backgroundColor, href, clas
       type={type}
       onClick={onClick}
       style={{ backgroundColor }}
-      className={`cursor-pointer inline-flex items-center gap-2 ${flexDirection} ${interactiveStyles} ${baseStyles} disabled:opacity-50 disabled:cursor-not-allowed`}
+      className={`cursor-pointer inline-flex items-center gap-2 ${interactiveStyles} ${baseStyles} disabled:opacity-50 disabled:cursor-not-allowed`}
       disabled={disabled}
     >
       {children}

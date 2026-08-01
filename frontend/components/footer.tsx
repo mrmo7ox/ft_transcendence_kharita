@@ -17,7 +17,7 @@ export default function Footer() {
 
   return (
     <footer className="bg-black text-white">
-      <div className="mx-auto container px-5 py-6 lg:px-8">
+      <div className="mx-auto max-w-7xl px-5 py-6 lg:px-8">
         {/* Mobile layout */}
         <div className="flex flex-col items-center gap-4 lg:hidden">
           <div className="flex flex-col items-center gap-4 md:flex-row">

@@ -40,7 +40,8 @@ export default function Verify2FAForm() {
       sessionStorage.setItem('pending_2fa_token', token);
     } else {
       const stored = sessionStorage.getItem('pending_2fa_token');
-      if (stored) setPendingToken(stored);
+      if (stored) 
+        setPendingToken(stored);
     }
 
     if (expiresAt) {
