@@ -11,9 +11,10 @@ interface FullButtonProps {
   onClick?: () => void;
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
+  buttonDir?: 'rtl' | 'ltr' | undefined;
 }
 
-export default function FullButton({ children, text, backgroundColor, href, className = '', classNameText = '', onClick, type = 'button', disabled = false }: FullButtonProps) {
+export default function FullButton({ children, text, backgroundColor, href, className = '', classNameText = '', onClick, type = 'button', disabled = false, buttonDir }: FullButtonProps) {
   const content = children ?? text;
 
   const baseStyles = `
