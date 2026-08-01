@@ -34,17 +34,34 @@ services:
     networks:
       - transcendence_network
 
-  pgadmin:
-    image: dpage/pgadmin4:9.10
-    container_name: pgadmin
+  # pgadmin:
+  #   image: dpage/pgadmin4:9.10
+  #   container_name: pgadmin
+  #   env_file:
+  #     - .env
+  #   ports:
+  #     - "8080:80"
+  #   volumes:
+  #     - pgadmin_data:/var/lib/pgadmin
+  #   depends_on:
+  #     - db
+  #   networks:
+  #     - transcendence_network
+
+  auth_backend:
+    build:
+      context: ./auth_backend
+    container_name: auth_backend
     env_file:
       - .env
     ports:
-      - "8080:80"
+      - "5000:5000"
     volumes:
-      - pgadmin_data:/var/lib/pgadmin
+      - ./auth_backend:/usr/src/app 
+      - /usr/src/app/node_modules
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     networks:
       - transcendence_network
 
@@ -56,9 +73,6 @@ services:
       - .env
     ports:
       - "3000:3000"
-    depends_on:
-      db:
-        condition: service_healthy
     volumes:
       - ./frontend:/app
       - /app/node_modules

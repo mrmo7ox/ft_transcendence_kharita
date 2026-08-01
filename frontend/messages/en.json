@@ -33,9 +33,9 @@
         "home": "Go back home"
     },
     "register": {
-        "title": "Join\nThe Network.",
+        "title": "JOIN\nTHE NETWORK.",
         "subtitle": "THE GATEWAY // INITIALIZING IDENTITY",
-        "continueWithGoogle": "Continue with Google",
+        "continueWithGoogle": "CONTINUE WITH GOOGLE",
         "orEnterManually": "Or enter manually",
         "email": {
             "label": "Email address",

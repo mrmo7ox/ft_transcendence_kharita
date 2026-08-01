@@ -13,7 +13,7 @@ populate:
 
 reset:
 	docker compose down -v
-	@make build
+	@make up
 	@until docker compose exec -T db pg_isready -U admin; do sleep 1; done
 	@make populate
 

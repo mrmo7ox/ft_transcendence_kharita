@@ -83,7 +83,7 @@ export default function TwoFactorInput({
   };
 
   return (
-    <div className={`flex gap-2 justify-center ${className}`}>
+    <div className={`flex gap-2 justify-center ${className}`} dir="ltr">
       {Array.from({ length }, (_, index) => (
         <input
           key={index}

@@ -1,7 +1,7 @@
 -- ---------------------------------------------------------------------------
 -- EXTENSIONS
 -- ---------------------------------------------------------------------------
-CREATE EXTENSION IF NOT EXISTS pgcrypto;
+CREATE EXTENSION IF NOT EXISTS "uuid-ossp";
 
 -- ---------------------------------------------------------------------------
 -- ENUMS
@@ -55,10 +55,11 @@ EXCEPTION
 END $$;
 
 DO $$ BEGIN
-  CREATE TYPE user_type AS ENUM ('ADMIN', 'USER');
+  CREATE TYPE user_type AS ENUM ('SUPERADMIN', 'ADMIN', 'USER'); -- 'UNI_ADMIN'
 EXCEPTION
   WHEN duplicate_object THEN NULL;
 END $$;
+
 
 DO $$ BEGIN
   CREATE TYPE auth_provider_type AS ENUM ('LOCAL', 'GOOGLE');

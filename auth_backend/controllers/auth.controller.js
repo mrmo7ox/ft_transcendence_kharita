@@ -1,0 +1,1212 @@
+const bcrypt = require('bcrypt');
+const pool = require('../db');
+const { getMessage } = require('../errors/messages');
+const { blacklistAccessToken, generateResetToken, hashResetToken, verifyPendingToken, 
+  generateRefreshToken,
+  hashRefreshToken,
+  generateAccessToken,
+  getDeviceFingerprint,
+    generatePendingToken,
+  decodeToken,
+  generateDeviceIdentifier,
+  hashDeviceIdentifier,
+  generateRevokeToken, 
+} = require("./auth.helpers")
+const refreshTokenModel = require('../models/refreshToken.model');
+const { sendResetEmail, sendOTPEmail, sendLockoutAlertEmail, sendNewDeviceAlertEmail } = require('../utils/email');
+const getLocale = require('../utils/locale');
+const logger = require('../utils/logger');
+const { generateOTP, hashOTP, verifyOTP } = require('../utils/otp');
+const { getLocationFromIP } = require('../utils/geo');
+
+
+const REFRESH_TOKEN_EXPIRES_IN_SECONDS = parseInt(process.env.REFRESH_TOKEN_EXPIRES_IN) || 604800;
+const REFRESH_TOKEN_EXPIRES_IN_MS = REFRESH_TOKEN_EXPIRES_IN_SECONDS * 1000;
+
+async function register(req, res, next) {
+  try {
+    const locale = getLocale(req);
+    const { email, password, first_name, last_name } = req.body;
+    const normalizedEmail = email.toLowerCase().trim();
+
+    const existing = await pool.query(
+      'SELECT id FROM users WHERE email = $1',
+      [normalizedEmail]
+    );
+    if (existing.rows.length > 0) {
+      return res.status(409).json({
+        error: getMessage('auth/email_in_use', locale),
+      });
+    }
+
+    const saltRounds = parseInt(process.env.BCRYPT_ROUNDS) || 12;
+    const passwordHash = await bcrypt.hash(password, saltRounds);
+
+    const result = await pool.query(
+      `INSERT INTO users (email, first_name, last_name, password_hash, auth_provider)
+       VALUES ($1, $2, $3, $4, 'LOCAL')
+       RETURNING id, email, first_name, last_name, role, created_at`,
+      [normalizedEmail, first_name, last_name, passwordHash]
+    );
+    const user = result.rows[0];
+
+    // make device
+    const fingerprint = getDeviceFingerprint(req);
+    const rawDeviceId = generateDeviceIdentifier();
+    const deviceIdHash = hashDeviceIdentifier(rawDeviceId);
+
+    const newDevice = await pool.query(
+      `INSERT INTO user_devices (user_id, device_id, device_identifier_hash, device_name, user_agent, ip_address)
+       VALUES ($1, $2, $3, $4, $5, $6)
+       RETURNING id`,
+      [
+        user.id,
+        fingerprint,
+        deviceIdHash,
+        req.body.deviceName || 'Unknown',
+        req.headers['user-agent'],
+        req.ip
+      ]
+    );
+    const deviceId = newDevice.rows[0].id;
+
+    const accessTokenPayload = { id: user.id, role: user.role };
+    const accessToken = generateAccessToken(accessTokenPayload);
+
+    const refreshTokenRaw = generateRefreshToken();
+    const refreshTokenHash = hashRefreshToken(refreshTokenRaw);
+    const expiresAt = new Date(Date.now() + REFRESH_TOKEN_EXPIRES_IN_MS);
+
+    await refreshTokenModel.createRefreshToken({
+      userId: user.id,
+      tokenHash: refreshTokenHash,
+      deviceId: deviceId,
+      expiresAt,
+    });
+
+    // set cookies
+    res.cookie('refresh_token', refreshTokenRaw, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: parseInt(REFRESH_TOKEN_EXPIRES_IN_MS),
+    });
+    res.cookie('device_id', rawDeviceId, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: 365 * 24 * 60 * 60 * 1000, // 1 year
+    });
+
+    return res.status(201).json({
+      user: {
+        id: user.id,
+        email: user.email,
+        first_name: user.first_name,
+        last_name: user.last_name,
+        role: user.role,
+      },
+      accessToken,
+    });
+
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function login(req, res, next) {
+  try {
+    const locale = getLocale(req);
+    const { email, password } = req.body;
+    const normalizedEmail = email.toLowerCase().trim();
+
+    // find user
+    const userResult = await pool.query(
+      `SELECT id, email, password_hash, first_name, last_name, role,
+              failed_login_attempts, locked_until, is_2fa_enabled,
+              pending_2fa_code, pending_2fa_expires_at, pending_2fa_attempts,
+              pending_2fa_request_count, pending_2fa_request_reset, must_change_password
+       FROM users
+       WHERE email = $1 AND auth_provider = 'LOCAL'`,
+      [normalizedEmail]
+    );
+    if (userResult.rows.length === 0) {
+      return res.status(401).json({
+        error: getMessage('auth/invalid_credentials', locale),
+      });
+    }
+
+    const user = userResult.rows[0];
+
+    // check lock
+    if (user.locked_until && new Date(user.locked_until) > new Date()) {
+      return res.status(403).json({
+        error: getMessage('auth/account_locked', locale),
+      });
+    }
+
+    // check pass
+    const isValid = await bcrypt.compare(password, user.password_hash);
+    if (!isValid) {
+      const newAttempts = (user.failed_login_attempts || 0) + 1;
+      let locked = null;
+
+      if (newAttempts >= 5) {
+        locked = new Date(Date.now() + 15 * 60 * 1000);
+        await sendLockoutAlertEmail({ to: user.email, locale });
+      }
+
+      await pool.query(
+        `UPDATE users
+         SET failed_login_attempts = $1, locked_until = $2
+         WHERE id = $3`,
+        [newAttempts, locked, user.id]
+      );
+
+      return res.status(401).json({
+        error: getMessage('auth/invalid_credentials', locale),
+      });
+    }
+
+    // clear lock
+    await pool.query(
+      `UPDATE users
+       SET failed_login_attempts = 0, locked_until = NULL
+       WHERE id = $1`,
+      [user.id]
+    );
+
+    // check device
+    const deviceCookie = req.cookies?.device_id;
+    let deviceId = null;
+    let deviceResult = null;
+    let isNewDevice = false;
+
+    if (deviceCookie) {
+      const deviceIdHash = hashDeviceIdentifier(deviceCookie);
+
+      deviceResult = await pool.query(
+        `SELECT id, is_trusted, trusted_until
+         FROM user_devices
+         WHERE user_id = $1 AND device_identifier_hash = $2`,
+        [user.id, deviceIdHash]
+      );
+    }
+
+    if (deviceResult && deviceResult.rows.length > 0) {
+      // old device
+      deviceId = deviceResult.rows[0].id;
+
+      await pool.query(
+        `UPDATE user_devices SET last_used_at = NOW()
+         WHERE id = $1`,
+        [deviceId]
+      );
+    } else {
+      // new device
+      isNewDevice = true;
+
+      const fingerprint = getDeviceFingerprint(req);
+      const rawDeviceId = generateDeviceIdentifier();
+      const deviceIdHash = hashDeviceIdentifier(rawDeviceId);
+
+      const newDevice = await pool.query(
+        `INSERT INTO user_devices (user_id, device_id, device_identifier_hash, device_name, user_agent, ip_address)
+         VALUES ($1, $2, $3, $4, $5, $6)
+         RETURNING id`,
+        [
+          user.id,
+          fingerprint,
+          deviceIdHash,
+          req.body.deviceName || 'Unknown',
+          req.headers['user-agent'],
+          req.ip
+        ]
+      );
+
+      deviceId = newDevice.rows[0].id;
+
+      // load device
+      deviceResult = await pool.query(
+        `SELECT id, is_trusted, trusted_until
+         FROM user_devices
+         WHERE id = $1`,
+        [deviceId]
+      );
+
+      // set cookie
+      res.cookie('device_id', rawDeviceId, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        maxAge: 365 * 24 * 60 * 60 * 1000,
+      });
+    }
+
+    // in case the user revoked the sessions but didn't change the password
+    if (user.must_change_password) {
+      const pendingToken = generatePendingToken(user.id, deviceId);
+      res.clearCookie('refresh_token');
+
+      return res.status(200).json({
+        requires_password_change: true,
+        pending_token: pendingToken,
+        user: {
+          id: user.id,
+          email: user.email,
+          role: user.role,
+        },
+      });
+    }
+
+    const device = deviceResult.rows[0];
+    const isTrusted = device.is_trusted && new Date(device.trusted_until) > new Date();
+
+    // skip 2fa
+    if (isTrusted) {
+      const accessTokenPayload = { id: user.id, role: user.role };
+      const accessToken = generateAccessToken(accessTokenPayload);
+
+      const refreshTokenRaw = generateRefreshToken();
+      const refreshTokenHash = hashRefreshToken(refreshTokenRaw);
+      const expiresAt = new Date(Date.now() + REFRESH_TOKEN_EXPIRES_IN_MS);
+
+      await refreshTokenModel.createRefreshToken({
+        userId: user.id,
+        tokenHash: refreshTokenHash,
+        deviceId: deviceId,
+        expiresAt,
+      });
+
+      // set cookie
+      res.cookie('refresh_token', refreshTokenRaw, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        maxAge: parseInt(REFRESH_TOKEN_EXPIRES_IN_MS),
+      });
+
+      return res.json({
+        user: {
+          id: user.id,
+          email: user.email,
+          first_name: user.first_name,
+          last_name: user.last_name,
+          role: user.role,
+        },
+        accessToken,
+      });
+    }
+
+    // need 2fa
+    const isAdmin = user.role === 'ADMIN' || user.role === 'SUPERADMIN';
+    const requires2FA = isAdmin || user.is_2fa_enabled;
+
+    if (requires2FA) {
+      // limit otp
+      const now = new Date();
+      let requestCount = user.pending_2fa_request_count || 0;
+      let requestReset = user.pending_2fa_request_reset;
+
+      if (requestReset && new Date(requestReset) < now) {
+        requestCount = 0;
+        requestReset = null;
+      }
+
+      if (requestCount >= 5) {
+        return res.status(429).json({
+          error: getMessage('auth/2fa_request_limit', locale),
+        });
+      }
+
+      const otp = generateOTP();
+      const otpHash = hashOTP(otp);
+      const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
+
+      await pool.query(
+        `UPDATE users
+         SET pending_2fa_code = $1,
+             pending_2fa_expires_at = $2,
+             pending_2fa_attempts = 0,
+             pending_2fa_request_count = $3,
+             pending_2fa_request_reset = $4
+         WHERE id = $5`,
+        [
+          otpHash,
+          expiresAt,
+          requestCount + 1,
+          requestReset || new Date(Date.now() + 60 * 60 * 1000),
+          user.id
+        ]
+      );
+
+      const pendingToken = generatePendingToken(user.id, deviceId);
+
+      await sendOTPEmail({
+        to: user.email,
+        otp,
+        locale,
+        pendingToken
+      });
+
+      return res.status(200).json({
+        needs_2fa: true,
+        pending_token: pendingToken,
+        otp_expires_at: expiresAt.toISOString(),
+        user: {
+          id: user.id,
+          email: user.email,
+          role: user.role,
+        },
+      });
+    }
+
+    // no 2FA required, send alert
+    if (isNewDevice) {
+      const revokeToken = generateRevokeToken(user.id, deviceId);
+      
+      const location = await getLocationFromIP(req.ip);
+      const ipAddress = req.ip || req.headers['x-forwarded-for'] || 'Unknown IP';
+
+      await sendNewDeviceAlertEmail({
+        to: user.email,
+        deviceName: req.body.deviceName || 'Unknown',
+        locale,
+        revokeToken,
+        ip: ipAddress,
+        location,
+      });
+    }
+
+    // make token
+    const accessTokenPayload = { id: user.id, role: user.role };
+    const accessToken = generateAccessToken(accessTokenPayload);
+
+    const refreshTokenRaw = generateRefreshToken();
+    const refreshTokenHash = hashRefreshToken(refreshTokenRaw);
+    const expiresAt = new Date(Date.now() + REFRESH_TOKEN_EXPIRES_IN_MS);
+
+    await refreshTokenModel.createRefreshToken({
+      userId: user.id,
+      tokenHash: refreshTokenHash,
+      deviceId: deviceId,
+      expiresAt,
+    });
+
+    // set cookie
+    res.cookie('refresh_token', refreshTokenRaw, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: parseInt(REFRESH_TOKEN_EXPIRES_IN_MS),
+    });
+
+    return res.json({
+      user: {
+        id: user.id,
+        email: user.email,
+        first_name: user.first_name,
+        last_name: user.last_name,
+        role: user.role,
+      },
+      accessToken,
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function refreshToken(req, res, next) {
+  try {
+    const locale = getLocale(req);
+    const refreshToken = req.cookies?.refresh_token;
+    const deviceCookie = req.cookies?.device_id;
+
+    // check token
+    if (!refreshToken) {
+      return res.status(400).json({
+        error: getMessage('auth/missing_refresh_token', locale),
+      });
+    }
+
+    const tokenHash = hashRefreshToken(refreshToken);
+    const storedToken = await refreshTokenModel.findRefreshTokenByHash(tokenHash);
+
+    // bad token
+    if (!storedToken) {
+      return res.status(401).json({
+        error: getMessage('auth/invalid_token', locale),
+      });
+    }
+
+    // check reuse
+    if (storedToken.revoked_at) {
+      await refreshTokenModel.revokeAllUserTokens(storedToken.user_id);
+      res.clearCookie('refresh_token');
+      res.clearCookie('device_id');
+
+      return res.status(401).json({
+        error: getMessage('auth/refresh_token_revoked', locale),
+      });
+    }
+
+    // check time
+    if (new Date(storedToken.expires_at) < new Date()) {
+      await refreshTokenModel.revokeRefreshToken(storedToken.id);
+      res.clearCookie('refresh_token');
+      res.clearCookie('device_id');
+
+      return res.status(401).json({
+        error: getMessage('auth/refresh_token_expired', locale),
+      });
+    }
+
+    // check device
+    if (!deviceCookie) {
+      await refreshTokenModel.revokeAllUserTokens(storedToken.user_id);
+      res.clearCookie('refresh_token');
+      res.clearCookie('device_id');
+
+      return res.status(401).json({
+        error: getMessage('auth/refresh_token_revoked', locale),
+      });
+    }
+
+    const deviceIdHash = hashDeviceIdentifier(deviceCookie);
+
+    const deviceResult = await pool.query(
+      `SELECT id FROM user_devices
+       WHERE id = $1 AND device_identifier_hash = $2`,
+      [storedToken.device_id, deviceIdHash]
+    );
+
+    // bad device
+    if (deviceResult.rows.length === 0) {
+      await refreshTokenModel.revokeAllUserTokens(storedToken.user_id);
+      res.clearCookie('refresh_token');
+      res.clearCookie('device_id');
+
+      return res.status(401).json({
+        error: getMessage('auth/refresh_token_revoked', locale),
+      });
+    }
+
+    // save token
+    const oldAccessToken = req.headers.authorization?.split(' ')[1];
+
+    if (oldAccessToken) {
+      const decoded = decodeToken(oldAccessToken);
+
+      const alreadyBlacklisted = await pool.query(
+        `SELECT 1 FROM blacklisted_tokens WHERE token = $1`,
+        [oldAccessToken]
+      );
+
+      // token reused
+      if (alreadyBlacklisted.rows.length > 0) {
+        await refreshTokenModel.revokeAllUserTokens(storedToken.user_id);
+        res.clearCookie('refresh_token');
+        res.clearCookie('device_id');
+
+        return res.status(401).json({
+          error: getMessage('auth/refresh_token_revoked', locale),
+        });
+      }
+
+      if (decoded && decoded.exp) {
+        const result = await blacklistAccessToken(oldAccessToken);
+
+        if (!result.success) {
+          console.warn('Failed to blacklist old access token:', oldAccessToken);
+        }
+      } else {
+        console.warn('Old access token malformed or missing exp');
+      }
+    } else {
+      console.log('No access token provided');
+    }
+
+    // get user
+    const user = await pool.query(
+      'SELECT id, role FROM users WHERE id = $1',
+      [storedToken.user_id]
+    );
+
+    // no user
+    if (user.rows.length === 0) {
+      res.clearCookie('refresh_token');
+      res.clearCookie('device_id');
+
+      return res.status(401).json({
+        error: getMessage('auth/invalid_token', locale),
+      });
+    }
+
+    // new token
+    await refreshTokenModel.revokeRefreshToken(storedToken.id);
+
+    const accessTokenPayload = {
+      id: user.rows[0].id,
+      role: user.rows[0].role
+    };
+
+    const newAccessToken = generateAccessToken(accessTokenPayload);
+
+    const newRefreshTokenRaw = generateRefreshToken();
+    const newRefreshTokenHash = hashRefreshToken(newRefreshTokenRaw);
+    const expiresAt = new Date(Date.now() + REFRESH_TOKEN_EXPIRES_IN_MS);
+
+    await refreshTokenModel.createRefreshToken({
+      userId: user.rows[0].id,
+      tokenHash: newRefreshTokenHash,
+      deviceId: storedToken.device_id,
+      expiresAt,
+    });
+
+    // keep cookie
+    res.cookie('device_id', deviceCookie, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: 365 * 24 * 60 * 60 * 1000,
+    });
+
+    // set cookie
+    res.cookie('refresh_token', newRefreshTokenRaw, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: parseInt(REFRESH_TOKEN_EXPIRES_IN_MS),
+    });
+
+    return res.json({
+      accessToken: newAccessToken
+    });
+
+  } catch (error) {
+    next(error);
+  }
+}
+
+
+async function logout(req, res, next) {
+  try {
+    const locale = getLocale(req);
+
+    // get token
+    const token = req.headers.authorization?.split(' ')[1];
+    if (token) 
+      await blacklistAccessToken(token);
+
+    // check token
+    const refreshToken = req.cookies?.refresh_token;
+    if (refreshToken) {
+      const tokenHash = hashRefreshToken(refreshToken);
+      const stored = await refreshTokenModel.findRefreshTokenByHash(tokenHash);
+
+      // stop token
+      if (stored && !stored.revoked_at) {
+        await refreshTokenModel.revokeRefreshToken(stored.id);
+      }
+    }
+
+    // clear cookie
+    res.clearCookie('refresh_token');
+
+    return res.json({
+      message: getMessage('success/logged_out', locale)
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function logoutAll(req, res, next) {
+  try {
+
+    const locale = getLocale(req);
+  
+    const token = req.headers.authorization?.split(' ')[1];
+    if (token)
+      await blacklistAccessToken(token);
+  
+    const userId = req.user.id;
+  
+    await refreshTokenModel.revokeAllUserTokens(userId);
+    res.clearCookie('refresh_token');
+    return res.json({ message: getMessage('success/logged_out_all', locale) });
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function getProfile(req, res, next) {
+  try {
+    const locale = getLocale(req);
+    const userId = req.user.id;
+    const result = await pool.query(
+      `SELECT id, email, first_name, last_name, role, profile_pic,
+              school_level, filiere_id, degree, bac_year, bac_grade,
+              is_2fa_enabled, created_at
+       FROM users
+       WHERE id = $1`,
+      [userId]
+    );
+    if (result.rows.length === 0) {
+      return res.status(404).json({
+        error: getMessage('auth/user_not_found', locale),
+      });
+    }
+    return res.json({ user: result.rows[0] });
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function validateToken(req, res, next) {
+  try {
+    const locale = getLocale(req);
+    const user = req.user;
+    
+    const result = await pool.query(
+      `SELECT id, role
+       FROM users
+       WHERE id = $1`,
+      [user.id]
+    );
+    
+    if (result.rows.length === 0) {
+      return res.status(401).json({ 
+        valid: false, 
+        error: getMessage('auth/user_not_found', locale)
+      });
+    }
+    
+    const userData = result.rows[0];
+    
+    return res.status(200).json({
+      valid: true,
+      user: {
+        id: userData.id,
+        role: userData.role
+      }
+    });
+  } catch (error) {
+    error.sendValid = true;
+    next(error);
+  }
+}
+
+async function cleanupBlacklistedTokens(req, res, next) { // hadi khasha tkon cron job
+  try {
+    await pool.query('DELETE FROM blacklisted_tokens WHERE expires_at < NOW()');
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function forgotPassword(req, res) {
+  const locale = getLocale(req);
+  const genericMessage = getMessage('auth/reset_email_sent', locale);
+  try {
+    const { email } = req.body;
+    const normalizedEmail = email.toLowerCase().trim();
+
+
+    const userResult = await pool.query(
+      `SELECT id, email FROM users WHERE email = $1 AND auth_provider = 'LOCAL'`,
+      [normalizedEmail]
+    );
+
+    if (userResult.rows.length === 0)
+      return res.json({ message: genericMessage });
+
+    const user = userResult.rows[0];
+
+    await pool.query(
+      `UPDATE password_reset_tokens SET used_at = NOW()
+       WHERE user_id = $1 AND used_at IS NULL`,
+      [user.id]
+    );
+
+    const rawToken = generateResetToken();
+    const tokenHash = hashResetToken(rawToken);
+    const expiresAt = new Date(Date.now() + parseInt(process.env.FORGOT_PASSWORD_EXPIRES_IN) );
+
+    await pool.query(
+      `INSERT INTO password_reset_tokens (user_id, token_hash, expires_at)
+       VALUES ($1, $2, $3)`,
+      [user.id, tokenHash, expiresAt]
+    );
+
+    const frontendBase = process.env.FRONTEND_URL;
+    const resetLink = `${frontendBase}/reset-password?token=${rawToken}`;
+
+    await sendResetEmail({ to: user.email, resetLink, locale });
+
+    return res.json({ message: genericMessage });
+  } catch (error) {
+    logger.error('Forgot password error', {
+      error: error.message,
+      stack: error.stack,
+      requestId: req.requestId,
+    });
+    return res.json({ message: genericMessage });
+  }
+}
+
+async function resetPassword(req, res, next) {
+  try {
+    const locale = getLocale(req);
+    const { password } = req.body;
+    const stored = req.resetToken;   // attached by tokenAttemptLimiter middleware
+
+    if (!stored || !stored.user_id) {
+      return res.status(400).json({
+        error: getMessage('auth/invalid_token', locale),
+      });
+    }
+
+    await pool.query(
+      `UPDATE password_reset_tokens SET attempts = attempts + 1, used_at = NOW() WHERE id = $1`,
+      [stored.id]
+    );
+
+    const saltRounds = parseInt(process.env.BCRYPT_ROUNDS) || 12;
+    const passwordHash = await bcrypt.hash(password, saltRounds);
+
+    await pool.query(
+      `UPDATE users 
+       SET password_hash = $1,
+           failed_login_attempts = 0,
+           locked_until = NULL,
+           pending_2fa_request_count = 0,
+           pending_2fa_request_reset = NULL,
+           pending_2fa_code = NULL,
+           pending_2fa_expires_at = NULL,
+           pending_2fa_attempts = 0
+       WHERE id = $2`,
+      [passwordHash, stored.user_id]
+    );
+
+    await pool.query(
+      `UPDATE users SET password_hash = $1 WHERE id = $2`,
+      [passwordHash, stored.user_id]
+    );
+
+    await refreshTokenModel.revokeAllUserTokens(stored.user_id);
+
+    return res.json({ message: getMessage('auth/password_reset_success', locale) });
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function cleanupPasswordResetTokens(req, res, next) { // hadi khasha tkon cron job
+  try {
+    await pool.query(
+      `DELETE FROM password_reset_tokens WHERE expires_at < NOW() OR used_at IS NOT NULL`
+    );
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function verify2FA(req, res, next) {
+  try {
+    const locale = getLocale(req);
+    const { pending_token, code } = req.body;
+
+    if (!pending_token || !code) {
+      return res.status(400).json({
+        error: getMessage('validation/required_field', locale),
+      });
+    }
+
+    const decoded = verifyPendingToken(pending_token);
+    if (!decoded) {
+      return res.status(410).json({
+        error: getMessage('auth/invalid_token', locale),
+      });
+    }
+
+    const userId = decoded.id;
+    const deviceId = decoded.deviceId;
+
+    const userResult = await pool.query(
+      `SELECT id, email, first_name, last_name, role,
+              pending_2fa_code, pending_2fa_expires_at, pending_2fa_attempts
+       FROM users
+       WHERE id = $1 AND auth_provider = 'LOCAL'`,
+      [userId]
+    );
+    if (userResult.rows.length === 0) {
+      return res.status(410).json({
+        error: getMessage('auth/invalid_token', locale),
+      });
+    }
+
+    const user = userResult.rows[0];
+
+    if (!user.pending_2fa_code || !user.pending_2fa_expires_at || new Date(user.pending_2fa_expires_at) < new Date()) {
+      return res.status(400).json({
+        error: getMessage('auth/2fa_invalid_code', locale),
+      });
+    }
+
+    const attempts = user.pending_2fa_attempts || 0;
+    if (attempts >= 3) {
+      await pool.query(
+        `UPDATE users SET pending_2fa_code = NULL, pending_2fa_expires_at = NULL WHERE id = $1`,
+        [userId]
+      );
+      return res.status(429).json({
+        error: getMessage('auth/2fa_too_many_attempts', locale),
+      });
+    }
+
+    const isValid = verifyOTP(code, user.pending_2fa_code);
+    if (!isValid) {
+      await pool.query(
+        `UPDATE users SET pending_2fa_attempts = $1 WHERE id = $2`,
+        [attempts + 1, userId]
+      );
+      return res.status(401).json({
+        error: getMessage('auth/2fa_invalid_code', locale),
+      });
+    }
+
+    await pool.query(
+      `UPDATE users
+       SET pending_2fa_code = NULL,
+           pending_2fa_expires_at = NULL,
+           pending_2fa_attempts = 0
+       WHERE id = $1`,
+      [userId]
+    );
+
+    await pool.query(
+      `UPDATE user_devices
+       SET is_trusted = true,
+           trusted_until = NOW() + INTERVAL '30 days'
+       WHERE id = $1`,
+      [deviceId]
+    );
+
+    const accessTokenPayload = { id: user.id, role: user.role };
+    const accessToken = generateAccessToken(accessTokenPayload);
+
+    const refreshTokenRaw = generateRefreshToken();
+    const refreshTokenHash = hashRefreshToken(refreshTokenRaw);
+    const expiresAt = new Date(Date.now() + REFRESH_TOKEN_EXPIRES_IN_MS);
+
+    await refreshTokenModel.createRefreshToken({
+      userId: user.id,
+      tokenHash: refreshTokenHash,
+      deviceId: deviceId,
+      expiresAt,
+    });
+
+    res.cookie('refresh_token', refreshTokenRaw, {
+      httpOnly: true,
+      secure: process.env.NODE_ENV === 'production',
+      sameSite: 'lax',
+      maxAge: parseInt(REFRESH_TOKEN_EXPIRES_IN_MS),
+    });
+
+    return res.json({
+      user: {
+        id: user.id,
+        email: user.email,
+        first_name: user.first_name,
+        last_name: user.last_name,
+        role: user.role,
+      },
+      accessToken,
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function toggle2FA(req, res, next) {
+  try {
+    const locale = getLocale(req);
+    const { password, enabled } = req.body;
+
+    if (typeof enabled !== 'boolean') {
+      return res.status(400).json({
+        error: getMessage('validation/required_field', locale),
+      });
+    }
+
+    const userId = req.user.id;
+
+    const userResult = await pool.query(
+      `SELECT id, password_hash, toggle_2fa_attempts, toggle_2fa_locked_until
+       FROM users WHERE id = $1 AND auth_provider = 'LOCAL'`,
+      [userId]
+    );
+
+    if (userResult.rows.length === 0) {
+      return res.status(404).json({
+        error: getMessage('auth/user_not_found', locale),
+      });
+    }
+
+    const user = userResult.rows[0];
+
+    if (user.toggle_2fa_locked_until && new Date(user.toggle_2fa_locked_until) > new Date()) {
+      return res.status(429).json({
+        error: getMessage('auth/toggle_2fa_locked', locale),
+        locked_until: user.toggle_2fa_locked_until,
+      });
+    }
+
+    const isValid = await bcrypt.compare(password, user.password_hash);
+    if (!isValid) {
+      const newAttempts = (user.toggle_2fa_attempts || 0) + 1;
+      let lockedUntil = null;
+      if (newAttempts >= 5) {
+        lockedUntil = new Date(Date.now() + 15 * 60 * 1000);
+      }
+      await pool.query(
+        `UPDATE users
+         SET toggle_2fa_attempts = $1, toggle_2fa_locked_until = $2
+         WHERE id = $3`,
+        [newAttempts, lockedUntil, userId]
+      );
+      return res.status(401).json({
+        error: getMessage('auth/invalid_password', locale),
+      });
+    }
+
+    await pool.query(
+      `UPDATE users
+       SET is_2fa_enabled = $1,
+           toggle_2fa_attempts = 0,
+           toggle_2fa_locked_until = NULL
+       WHERE id = $2`,
+      [enabled, userId]
+    );
+
+    return res.json({
+      message: getMessage('success/2fa_toggled', locale),
+      is_2fa_enabled: enabled,
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function revokeAllOnSuspicion(req, res, next) {
+  try {
+    const locale = getLocale(req);
+    const { pending_token } = req.body;
+
+    // check token
+    const decoded = verifyPendingToken(pending_token);
+    if (!decoded) {
+      return res.status(410).json({
+        error: getMessage('auth/invalid_token', locale),
+      });
+    }
+
+    const userId = decoded.id;
+
+    // get user
+    const userResult = await pool.query(
+      `SELECT id, email, role FROM users WHERE id = $1`,
+      [userId]
+    );
+
+    // no user
+    if (userResult.rows.length === 0) {
+      return res.status(404).json({
+        error: getMessage('auth/user_not_found', locale),
+      });
+    }
+
+    const user = userResult.rows[0];
+
+    // stop tokens
+    await refreshTokenModel.revokeAllUserTokens(userId);
+
+    // reset 2fa
+    await pool.query(
+      `UPDATE users 
+       SET pending_2fa_code = NULL, 
+           pending_2fa_expires_at = NULL, 
+           pending_2fa_attempts = 0,
+           must_change_password = true
+       WHERE id = $1`,
+      [userId]
+    );
+
+    // new token
+    const pendingToken = generatePendingToken(user.id);
+
+    // clear cookie
+    res.clearCookie('refresh_token');
+    res.clearCookie('device_id');
+
+    return res.status(200).json({
+      requires_password_change: true,
+      pending_token: pendingToken,
+      user: {
+        id: user.id,
+        email: user.email,
+        role: user.role,
+      },
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function changePassword(req, res, next) {
+  try {
+    const locale = getLocale(req);
+    const { pending_token, new_password } = req.body;
+
+    if (!pending_token || !new_password) {
+      return res.status(400).json({
+        error: getMessage('validation/required_field', locale),
+      });
+    }
+
+    const decoded = verifyPendingToken(pending_token);
+    if (!decoded) {
+      return res.status(401).json({
+        error: getMessage('auth/invalid_token', locale),
+      });
+    }
+
+    const userId = decoded.id;
+
+    const saltRounds = parseInt(process.env.BCRYPT_ROUNDS) || 12;
+    const passwordHash = await bcrypt.hash(new_password, saltRounds);
+
+    await pool.query(
+      `UPDATE users 
+       SET password_hash = $1,
+           must_change_password = false,
+           failed_login_attempts = 0,
+           locked_until = NULL,
+           pending_2fa_request_count = 0,
+           pending_2fa_request_reset = NULL,
+           pending_2fa_code = NULL,
+           pending_2fa_expires_at = NULL,
+           pending_2fa_attempts = 0
+       WHERE id = $2`,
+      [passwordHash, userId]
+    );
+
+    await refreshTokenModel.revokeAllUserTokens(userId);
+
+    return res.json({
+      message: getMessage('auth/password_reset_success', locale),
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+async function resend2FA(req, res, next) {
+  try {
+    const locale = getLocale(req);
+    const { pending_token } = req.body;
+
+    if (!pending_token) {
+      return res.status(400).json({
+        error: getMessage('validation/required_field', locale),
+      });
+    }
+
+    const decoded = verifyPendingToken(pending_token);
+    if (!decoded) {
+      return res.status(410).json({
+        error: getMessage('auth/invalid_token', locale),
+      });
+    }
+
+    const userId = decoded.id;
+    const deviceId = decoded.deviceId;
+
+    const userResult = await pool.query(
+      `SELECT id, email, role, pending_2fa_request_count, pending_2fa_request_reset
+       FROM users WHERE id = $1`,
+      [userId]
+    );
+
+    if (userResult.rows.length === 0) {
+      return res.status(404).json({
+        error: getMessage('auth/user_not_found', locale),
+      });
+    }
+
+    const user = userResult.rows[0];
+
+    const now = new Date();
+    let requestCount = user.pending_2fa_request_count || 0;
+    let requestReset = user.pending_2fa_request_reset;
+
+    if (requestReset && new Date(requestReset) < now) {
+      requestCount = 0;
+      requestReset = null;
+    }
+
+    if (requestCount >= 5) {
+      const resetAfter = Math.floor((new Date(requestReset).getTime() - now.getTime()) / 1000);
+      return res.status(429).json({
+        error: getMessage('auth/2fa_request_limit', locale),
+        reset_after: resetAfter,
+      });
+    }
+
+    const otp = generateOTP();
+    const otpHash = hashOTP(otp);
+    const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
+
+    await pool.query(
+      `UPDATE users
+       SET pending_2fa_code = $1,
+           pending_2fa_expires_at = $2,
+           pending_2fa_attempts = 0,
+           pending_2fa_request_count = $3,
+           pending_2fa_request_reset = $4
+       WHERE id = $5`,
+      [otpHash, expiresAt, requestCount + 1, requestReset || new Date(Date.now() + 60 * 60 * 1000), userId]
+    );
+
+    const newPendingToken = generatePendingToken(user.id, deviceId);
+    await sendOTPEmail({ to: user.email, otp, locale, pendingToken: newPendingToken });
+
+    return res.json({
+      message: getMessage('auth/otp_sent', locale),
+      pending_token: newPendingToken,
+      otp_expires_at: expiresAt.toISOString(),
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
+module.exports = {
+  register,
+  login,
+  refreshToken,
+  logout,
+  logoutAll,
+  getProfile,
+  validateToken,
+  cleanupBlacklistedTokens,
+  resetPassword,
+  forgotPassword,
+  cleanupPasswordResetTokens,
+  toggle2FA,
+  verify2FA,
+  revokeAllOnSuspicion,
+  resend2FA,
+  changePassword
+};

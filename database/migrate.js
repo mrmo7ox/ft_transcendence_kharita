@@ -20,11 +20,14 @@ const MIGRATION_ORDER = [
   'program_allowed_filieres.sql',
   'users.sql',
   'user_devices.sql',
+  'refresh_tokens.sql',
   'uni_images.sql',
   'notifications.sql',
   'user_interested_categories.sql',
   'user_interested_cities.sql',
   'favoris.sql',
+  'blacklisted_tokens.sql',
+  'password_reset_tokens.sql',
 ];
 
 const MIGRATIONS_DIR = path.join(__dirname, 'migrations');

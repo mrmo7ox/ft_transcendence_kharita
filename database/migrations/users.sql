@@ -1,7 +1,7 @@
 CREATE TABLE IF NOT EXISTS users (
   id UUID PRIMARY KEY DEFAULT gen_random_uuid(),
-  first_name varchar NOT NULL,
-  last_name varchar NOT NULL,
+  first_name varchar,
+  last_name varchar,
   role user_type NOT NULL DEFAULT 'USER',
   email varchar,
   password_hash varchar,
@@ -23,10 +23,21 @@ CREATE TABLE IF NOT EXISTS users (
   max_private_school_budget integer DEFAULT 0,
 
   profile_pic text,
-  two_factor_secret varchar,
+
   is_2fa_enabled boolean NOT NULL DEFAULT false,
   pending_2fa_code varchar,
   pending_2fa_expires_at timestamptz,
+  pending_2fa_request_count SMALLINT DEFAULT 0,
+  pending_2fa_attempts SMALLINT DEFAULT 0,
+  pending_2fa_request_reset TIMESTAMPTZ,
+  toggle_2fa_attempts SMALLINT DEFAULT 0,
+  toggle_2fa_locked_until TIMESTAMPTZ,
+
+  must_change_password BOOLEAN DEFAULT false,
+
+  -- university_id UUID REFERENCES universities(id) ON DELETE SET NULL, in case drna UNI_ADMIN
+  failed_login_attempts smallint DEFAULT 0,
+  locked_until timestamptz,
 
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now(),

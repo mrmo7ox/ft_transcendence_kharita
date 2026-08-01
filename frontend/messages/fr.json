@@ -35,8 +35,8 @@
     "register": {
         "title": "Rejoignez\nLe Réseau.",
         "subtitle": "LA PORTE D'ENTRÉE // INITIALISATION DE L'IDENTITÉ",
-        "continueWithGoogle": "Continuer avec Google",
-        "orEnterManually": "Ou continuer manuellement",
+        "continueWithGoogle": "CONTINUER AVEC GOOGLE",
+        "orEnterManually": "OU SAISIR MANUELLEMENT",
         "email": {
             "label": "Adresse e-mail",
             "placeholder": "nomad@kharita.io"
