@@ -10,7 +10,7 @@ function hashOTP(otp) {
 
 function verifyOTP(otp, hash) {
   const hashInput = hashOTP(otp);
-  /// An attacker can try thousands of OTPs and measure how long the server takes to respond. If it takes 1ms longer for a code starting with 1234xx versus 9999xx, the attacker knows they are on the right track. This is called a timing side‑channel attack.
+  // An attacker can try thousands of OTPs and measure how long the server takes to respond. If it takes 1ms longer for a code starting with 1234xx versus 9999xx, the attacker knows they are on the right track. This is called a timing side‑channel attack.
   return crypto.timingSafeEqual( 
     Buffer.from(hashInput, 'utf8'),
     Buffer.from(hash, 'utf8')

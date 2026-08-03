@@ -2,10 +2,8 @@ import RegisterForm from './RegisterForm';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import FullButton from '@/components/full-button';
-import Input from '@/components/input';
 import GoogleMonoIcon from '@/public/icons/auth/GoogleMonoIcon';
 import GoogleIcon from '@/public/icons/auth/GoogleIcon';
-import ArrowRight from '@/public/icons/auth/ArrowRight';
 
 export default function RegisterPage() {
   const t = useTranslations('register');
@@ -29,6 +27,7 @@ export default function RegisterPage() {
                   <FullButton
                     text={t('continueWithGoogle')}
                     className="w-full justify-center h-12"
+                    href={`${process.env.NEXT_PUBLIC_AUTH_API_URL}/api/auth/google`}
                   >
                     <GoogleMonoIcon className="w-5 h-5 text-black" />
                     {/* <GoogleIcon className="w-5 h-5" /> */}

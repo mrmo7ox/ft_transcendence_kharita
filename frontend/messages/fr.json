@@ -129,7 +129,7 @@
         "backToLogin": "Retour à la connexion",
         "codeExpiresIn": "Le code expire dans :",
         "codeExpired": "Le code a expiré. Veuillez en demander un nouveau.",
-        "tryAgainIn": "Réessayez dans :",
+        "tryAgainIn": "Vous pouvez réessayer dans :",
         "loading": "Chargement...",
         "requestNewCode": "Demander un nouveau code",
         "errors": {

@@ -12,9 +12,8 @@ CREATE TABLE IF NOT EXISTS user_devices (
   created_at timestamptz NOT NULL DEFAULT now()
 );
 
--- refreshToken and login
-CREATE INDEX IF NOT EXISTS idx_user_devices_device_identifier_hash
-  ON user_devices (device_identifier_hash);
+CREATE INDEX IF NOT EXISTS idx_user_devices_user_id_hash
+  ON user_devices (user_id, device_identifier_hash);
 
 -- user lookup
 CREATE INDEX IF NOT EXISTS idx_user_devices_user_id

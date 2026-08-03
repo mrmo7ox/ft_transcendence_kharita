@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 
 interface User {
@@ -47,17 +47,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isInitialized, setIsInitialized] = useState(false);
   const router = useRouter();
 
-  const refreshToken = async (): Promise<void> => {
-    if (refreshPromise) {
+  const refreshToken = useCallback(async (): Promise<void> => {
+    if (refreshPromise) 
       return refreshPromise;
-    }
 
     refreshPromise = (async () => {
       const controller = new AbortController();
       const timeoutId = setTimeout(() => controller.abort(), 8000);
 
       try {
-        const currentToken = accessToken || getStoredToken();
+        const currentToken = getStoredToken();
 
         const headers: HeadersInit = { 'Content-Type': 'application/json' };
         if (currentToken) headers['Authorization'] = `Bearer ${currentToken}`;
@@ -123,7 +122,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })();
 
     return refreshPromise;
-  };
+  }, []);
 
   useEffect(() => {
     const initAuth = async () => {
@@ -181,8 +180,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setStoredToken(token);
   };
 
-  const clearAuth = async (): Promise<void> => {
-    const token = accessToken || getStoredToken();
+  const clearAuth = useCallback(async (): Promise<void> => {
+    const token = getStoredToken();
 
     const headers: HeadersInit = { 'Content-Type': 'application/json' };
     if (token) headers['Authorization'] = `Bearer ${token}`;
@@ -206,7 +205,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setStoredToken(null);
       router.replace('/login');
     }
-  };
+  }, [router]);
 
   return (
     <AuthContext.Provider

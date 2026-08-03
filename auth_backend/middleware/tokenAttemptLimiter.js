@@ -8,8 +8,6 @@ async function tokenAttemptLimiter(req, res, next) {
     const token = req.query.token || req.body.token;
     const locale = getLocale(req);
 
-    console.log("token: ", token);
-
     if (!token) {
       return res.status(400).json({
         error: getMessage('auth/missing_reset_token', locale),

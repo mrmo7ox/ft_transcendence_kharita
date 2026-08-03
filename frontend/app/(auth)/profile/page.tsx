@@ -5,9 +5,11 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/app/providers/AuthProvider';
 import { useTranslations } from 'next-intl';
 import Input from '@/components/input';
+import { useAuthFetch } from '@/app/hooks/useAuthFetch';
 
 export default function ProfilePage() {
   const { user, accessToken, isLoading, isInitialized, refreshToken, clearAuth } = useAuth();
+  const authFetch = useAuthFetch();
   const [fullUser, setFullUser] = useState<any>(null);
   const [loadingProfile, setLoadingProfile] = useState(true);
   const [is2FAEnabled, setIs2FAEnabled] = useState(false);
@@ -42,26 +44,14 @@ export default function ProfilePage() {
     }
 
     const fetchProfile = async () => {
-      const token = accessToken || localStorage.getItem('kharita_access_token');
-      if (!token) {
-        router.replace('/login');
-        return;
-      }
-
       try {
-        const res = await fetch(`${process.env.NEXT_PUBLIC_AUTH_API_URL}/api/auth/profile`, {
+        const res = await authFetch(`${process.env.NEXT_PUBLIC_AUTH_API_URL}/api/auth/profile`, {
           method: 'GET',
-          headers: {
-            'Authorization': `Bearer ${token}`,
-            'Content-Type': 'application/json',
-          },
         });
 
-        if (res.status === 401 || res.status === 403) {
-          await clearAuth();
-          return;
+        if (res.status === 403) {
+          throw new Error('Forbidden');
         }
-
         if (!res.ok) {
           throw new Error('Failed to fetch profile');
         }
@@ -70,7 +60,6 @@ export default function ProfilePage() {
         setFullUser(data.user);
       } catch (error) {
         console.error('Profile fetch error:', error);
-        await clearAuth();
       } finally {
         setLoadingProfile(false);
       }
@@ -99,14 +88,10 @@ export default function ProfilePage() {
     setToggling2FA(true);
 
     try {
-      const res = await fetch(
+      const res = await authFetch(
         `${process.env.NEXT_PUBLIC_AUTH_API_URL}/api/auth/profile/2fa`,
         {
           method: 'PATCH',
-          headers: {
-            'Content-Type': 'application/json',
-            'Authorization': `Bearer ${accessToken}`,
-          },
           body: JSON.stringify({ password, enabled }),
         }
       );

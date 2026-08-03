@@ -4,7 +4,7 @@ const getLocale = require('../utils/locale');
 
 module.exports = rateLimit({
   windowMs: 15 * 60 * 1000,
-  max: parseInt(process.env.AUTH_RATE_LIMIT_MAX) || 1000,
+  max: parseInt(process.env.AUTH_RATE_LIMIT_MAX),
   standardHeaders: true,
   legacyHeaders: false,
   handler: (req, res) => {

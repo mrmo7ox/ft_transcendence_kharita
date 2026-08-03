@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { useRouter } from 'next/navigation';
+import { useEffect, useState } from 'react';
+import { useRouter, useSearchParams } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { useMutation } from '@tanstack/react-query';
 import { useAuth } from '@/app/providers/AuthProvider';
@@ -20,6 +20,7 @@ export default function RegisterForm() {
   const isArabic = locale === 'ar';
   const t = useTranslations();
   const router = useRouter();
+  const searchParams = useSearchParams();
 
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -30,6 +31,13 @@ export default function RegisterForm() {
   }>({});
 
   const [generalError, setGeneralError] = useState<string | null>(null);
+
+  useEffect(() => {
+    const error = searchParams.get('error');
+    if (error) {
+      setGeneralError(decodeURIComponent(error));
+    }
+  }, [searchParams]);
 
   const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 
@@ -164,7 +172,7 @@ export default function RegisterForm() {
         type="submit"
         disabled={isPending}
         backgroundColor="var(--color-accent-soft)"
-        className="w-full justify-between h-16 text-xl"
+        className="w-full justify-between h-16 text-xl flex-row!"
       >
         {isPending ? t('register.submitting').toUpperCase() : t('register.submit').toUpperCase()}
         <ArrowRightIcon

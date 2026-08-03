@@ -33,7 +33,7 @@ app.use(compression());
 app.use(cors({
   origin: process.env.CLIENT_ORIGIN || 'http://localhost:3000',
   credentials: true,
-}));
+exposedHeaders: ['RateLimit-Limit', 'RateLimit-Remaining', 'RateLimit-Reset'],}));
 
 app.use(cookieParser());
 app.use(express.json({ limit: '10mb' }));

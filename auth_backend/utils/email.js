@@ -316,9 +316,10 @@ ${c.footer}
   });
 }
 
-async function sendNewDeviceAlertEmail({ to, deviceName, locale, revokeToken, ip, location }) {
+async function sendNewDeviceAlertEmail({ to, deviceName, locale, revokeToken, ip, location, authProvider }) {
   const frontendBase = process.env.FRONTEND_URL;
   const revokeUrl = `${frontendBase}/2fa-revoke?token=${revokeToken}`;
+  const isGoogle = authProvider === 'GOOGLE';
 
   const content = {
     en: {
@@ -328,7 +329,9 @@ async function sendNewDeviceAlertEmail({ to, deviceName, locale, revokeToken, ip
       location: `📍 Location: ${location || 'Unknown'}`,
       ipInfo: `🌐 IP Address: ${ip || 'Unknown'}`,
       action: 'If this was you, no further action is needed.',
-      warning: 'If this was not you, click the button below to immediately revoke all sessions and secure your account.',
+      warning: isGoogle
+        ? 'If this was not you, click the button below to revoke all sessions and review your Google account security settings.'
+        : 'If this was not you, change your password immediately and revoke all sessions from your profile.',
       button: 'This wasn\'t me – Secure my account',
       footer: 'For your security, do not share this email with anyone.',
     },
@@ -339,7 +342,9 @@ async function sendNewDeviceAlertEmail({ to, deviceName, locale, revokeToken, ip
       location: `📍 Localisation : ${location || 'Inconnue'}`,
       ipInfo: `🌐 Adresse IP : ${ip || 'Inconnue'}`,
       action: 'Si c\'était vous, aucune action n\'est nécessaire.',
-      warning: 'Si ce n\'était pas vous, cliquez sur le bouton ci-dessous pour révoquer immédiatement toutes les sessions et sécuriser votre compte.',
+      warning: isGoogle
+        ? "Si ce n'était pas vous, cliquez sur le bouton ci-dessous pour révoquer toutes les sessions et vérifiez les paramètres de sécurité de votre compte Google."
+        : "Si ce n'était pas vous, changez immédiatement votre mot de passe et révoquez toutes les sessions depuis votre profil.",
       button: 'Ce n\'était pas moi – Sécuriser mon compte',
       footer: 'Pour votre sécurité, ne partagez cet email avec personne.',
     },
@@ -350,7 +355,9 @@ async function sendNewDeviceAlertEmail({ to, deviceName, locale, revokeToken, ip
       location: `📍 الموقع: ${location || 'غير معروف'}`,
       ipInfo: `🌐 عنوان IP: ${ip || 'غير معروف'}`,
       action: 'إذا كنت أنت من قام بذلك، لا حاجة لاتخاذ أي إجراء.',
-      warning: 'إذا لم تكن أنت، انقر على الزر أدناه لإلغاء جميع الجلسات فوراً وتأمين حسابك.',
+      warning: isGoogle
+        ? "إذا لم تكن أنت، فانقر على الزر أدناه لإلغاء جميع الجلسات ومراجعة إعدادات أمان حسابك على Google."
+        : "إذا لم تكن أنت، فغيّر كلمة المرور الخاصة بك فورًا وألغِ جميع الجلسات من ملفك الشخصي.",
       button: 'لست أنا – قم بتأمين حسابي',
       footer: 'لأسباب أمنية، لا تشارك هذا البريد الإلكتروني مع أي شخص.',
     },

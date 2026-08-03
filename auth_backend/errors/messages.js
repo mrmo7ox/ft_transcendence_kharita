@@ -124,6 +124,31 @@ const messages = {
     fr: 'Un nouveau code de vérification a été envoyé à votre email.',
     ar: 'تم إرسال رمز تحقق جديد إلى بريدك الإلكتروني.',
   },
+  'auth/2fa_not_available_for_google': {
+    en: 'Two-factor authentication is only available for LOCAL accounts.',
+    fr: 'L\'authentification à deux facteurs est uniquement disponible pour les comptes LOCAUX.',
+    ar: 'المصادقة ذات العاملين متاحة فقط للحسابات المحلية.',
+  },
+  'auth/oauth_invalid_state': {
+    en: 'Invalid OAuth session. Please try again.',
+    fr: 'Session OAuth invalide. Veuillez réessayer.',
+    ar: 'جلسة OAuth غير صالحة. يرجى المحاولة مرة أخرى.',
+  },
+  'auth/oauth_email_unverified': {
+    en: 'Your Google email is not verified. Please verify your email and try again.',
+    fr: 'Votre e-mail Google n\'est pas vérifié. Veuillez vérifier votre e-mail et réessayer.',
+    ar: 'بريدك الإلكتروني في Google غير مُتحقق. يرجى التحقق من بريدك الإلكتروني والمحاولة مرة أخرى.',
+  },
+  'auth/oauth_email_registered_local': {
+    en: 'This email is already registered with a password. Please log in using your password.',
+    fr: 'Cet e-mail est déjà enregistré avec un mot de passe. Veuillez vous connecter avec votre mot de passe.',
+    ar: 'هذا البريد الإلكتروني مسجل بالفعل بكلمة مرور. يرجى تسجيل الدخول باستخدام كلمة المرور الخاصة بك.',
+  },
+  'auth/oauth_not_allowed_for_role': {
+    en: 'Google sign-in is not available for administrator accounts. Please sign in using your password.',
+    fr: 'La connexion avec Google n’est pas disponible pour les comptes administrateur. Veuillez vous connecter avec votre mot de passe.',
+    ar: 'تسجيل الدخول باستخدام Google غير متاح لحسابات المسؤولين. يرجى تسجيل الدخول باستخدام كلمة المرور الخاصة بك.',
+  },
 
   'success/logged_out': {
     fr: 'Déconnecté avec succès.',

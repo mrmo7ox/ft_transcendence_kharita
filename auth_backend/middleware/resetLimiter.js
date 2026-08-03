@@ -3,8 +3,11 @@ const { getMessage } = require('../errors/messages');
 const getLocale = require('../utils/locale');
 
 const resetLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000,   // 15 minutes
-  max: 5,
+  windowMs: 15 * 60 * 1000, // 15min
+  max: parseInt(process.env.RESET_LIMIT_MAX),
+  keyGenerator: (req) => {
+    return req.body.email || req.ip;
+  },
   standardHeaders: true,
   legacyHeaders: false,
   handler: (req, res) => {

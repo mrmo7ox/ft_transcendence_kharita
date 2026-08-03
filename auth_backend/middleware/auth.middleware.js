@@ -8,6 +8,7 @@ async function authenticate(req, res, next) {
   const locale = getLocale(req);
   if (!authHeader || !authHeader.startsWith('Bearer ')) {
     return res.status(401).json({
+      valid: false,
       error: getMessage('auth/unauthorized', locale),
     });
   }

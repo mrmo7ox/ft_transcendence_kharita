@@ -10,7 +10,8 @@ const { blacklistAccessToken, generateResetToken, hashResetToken, verifyPendingT
   decodeToken,
   generateDeviceIdentifier,
   hashDeviceIdentifier,
-  generateRevokeToken, 
+  generateRevokeToken,
+  generateRandomHex, 
 } = require("./auth.helpers")
 const refreshTokenModel = require('../models/refreshToken.model');
 const { sendResetEmail, sendOTPEmail, sendLockoutAlertEmail, sendNewDeviceAlertEmail } = require('../utils/email');
@@ -18,10 +19,186 @@ const getLocale = require('../utils/locale');
 const logger = require('../utils/logger');
 const { generateOTP, hashOTP, verifyOTP } = require('../utils/otp');
 const { getLocationFromIP } = require('../utils/geo');
+const { OAuth2Client } = require('google-auth-library');
+
 
 
 const REFRESH_TOKEN_EXPIRES_IN_SECONDS = parseInt(process.env.REFRESH_TOKEN_EXPIRES_IN) || 604800;
 const REFRESH_TOKEN_EXPIRES_IN_MS = REFRESH_TOKEN_EXPIRES_IN_SECONDS * 1000;
+
+const googleClient = new OAuth2Client(
+  process.env.GOOGLE_CLIENT_ID,
+  process.env.GOOGLE_CLIENT_SECRET,
+  process.env.GOOGLE_CALLBACK_URL
+);
+
+
+// reused bits
+async function issueTokensAndRespond({ user, deviceId, res, locale, redirectBase }) {
+  const accessTokenPayload = { id: user.id, role: user.role };
+  const accessToken = generateAccessToken(accessTokenPayload);
+
+  const refreshTokenRaw = generateRefreshToken();
+  const refreshTokenHash = hashRefreshToken(refreshTokenRaw);
+  const expiresAt = new Date(Date.now() + REFRESH_TOKEN_EXPIRES_IN_MS);
+
+  await refreshTokenModel.createRefreshToken({
+    userId: user.id,
+    tokenHash: refreshTokenHash,
+    deviceId: deviceId,
+    expiresAt,
+  });
+
+  res.cookie('refresh_token', refreshTokenRaw, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    maxAge: parseInt(REFRESH_TOKEN_EXPIRES_IN_MS),
+  });
+
+  // OAuth flow redirect
+  if (redirectBase) {
+    return res.redirect(`${redirectBase}/profile?oauth=success`);
+  }
+
+  return res.json({
+    user: {
+      id: user.id,
+      email: user.email,
+      first_name: user.first_name,
+      last_name: user.last_name,
+      role: user.role,
+    },
+    accessToken,
+  });
+}
+
+async function sendOTPChallenge({ user, deviceId, locale, res, redirectBase }) {
+  const now = new Date();
+  let requestCount = user.pending_2fa_request_count || 0;
+  let requestReset = user.pending_2fa_request_reset;
+
+  if (requestReset && new Date(requestReset) < now) {
+    requestCount = 0;
+    requestReset = null;
+  }
+
+  if (requestCount >= 5) {
+    return res.status(429).json({
+      error: getMessage('auth/2fa_request_limit', locale),
+    });
+  }
+
+  const otp = generateOTP();
+  const otpHash = hashOTP(otp);
+  const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
+
+  await pool.query(
+    `UPDATE users
+     SET pending_2fa_code = $1,
+         pending_2fa_expires_at = $2,
+         pending_2fa_attempts = 0,
+         pending_2fa_request_count = $3,
+         pending_2fa_request_reset = $4
+     WHERE id = $5`,
+    [otpHash, expiresAt, requestCount + 1, requestReset || new Date(Date.now() + 60 * 60 * 1000), user.id]
+  );
+
+  const pendingToken = generatePendingToken(user.id, deviceId);
+
+  await sendOTPEmail({
+    to: user.email,
+    otp,
+    locale,
+    pendingToken,
+  });
+
+  // For OAuth (redirect flow) vs LOCAL (JSON flow)
+  if (redirectBase) {
+    const redirectUrl = `${redirectBase}/verify-2fa?token=${pendingToken}&email=${encodeURIComponent(user.email)}&expires_at=${expiresAt.toISOString()}`;
+    return res.redirect(redirectUrl);
+  }
+
+  return res.status(200).json({
+    needs_2fa: true,
+    pending_token: pendingToken,
+    otp_expires_at: expiresAt.toISOString(),
+    user: {
+      id: user.id,
+      email: user.email,
+      role: user.role,
+    },
+  });
+}
+
+async function completeAuthentication({ user, deviceId, isNewDevice, req, res, redirectBase }) {
+  const locale = getLocale(req);
+
+  // google users skip forced password change
+  if (user.auth_provider === 'LOCAL' && user.must_change_password) {
+    const pendingToken = generatePendingToken(user.id, deviceId);
+    res.clearCookie('refresh_token');
+
+    // If OAuth flow, redirect to change-password page
+    if (redirectBase) {
+      return res.redirect(`${redirectBase}/force-change-password?token=${pendingToken}`);
+    }
+
+    return res.status(200).json({
+      requires_password_change: true,
+      pending_token: pendingToken,
+      user: {
+        id: user.id,
+        email: user.email,
+        role: user.role,
+      },
+    });
+  }
+
+  // device is trusted
+  const deviceResult = await pool.query(
+    `SELECT is_trusted, trusted_until FROM user_devices WHERE id = $1`,
+    [deviceId]
+  );
+  const device = deviceResult.rows[0];
+  const isTrusted = device.is_trusted && new Date(device.trusted_until) > new Date();
+
+  if (isTrusted) {
+    return issueTokensAndRespond({ user, deviceId, res, locale, redirectBase });
+  }
+
+  // 2FA is required
+  const isAdmin = user.role === 'ADMIN' || user.role === 'SUPERADMIN';
+  const requires2FA = isAdmin || user.is_2fa_enabled;
+
+  if (requires2FA) {
+    return sendOTPChallenge({ user, deviceId, locale, res, redirectBase });
+  }
+
+  // No 2FA required, send new device alert
+  if (isNewDevice) {
+    const revokeToken = generateRevokeToken(user.id, deviceId);
+    const location = await getLocationFromIP(req.ip);
+    const ipAddress = req.ip || req.headers['x-forwarded-for'] || 'Unknown IP';
+
+    await sendNewDeviceAlertEmail({
+      to: user.email,
+      deviceName: req.body.deviceName || 'Unknown',
+      locale,
+      revokeToken,
+      ip: ipAddress,
+      location,
+      authProvider: user.auth_provider,
+    });
+  }
+
+  return issueTokensAndRespond({ user, deviceId, res, locale, redirectBase });
+}
+
+
+
+
+///////////////////////////////////////
 
 async function register(req, res, next) {
   try {
@@ -145,7 +322,6 @@ async function login(req, res, next) {
       });
     }
 
-    // check pass
     const isValid = await bcrypt.compare(password, user.password_hash);
     if (!isValid) {
       const newAttempts = (user.failed_login_attempts || 0) + 1;
@@ -176,7 +352,7 @@ async function login(req, res, next) {
       [user.id]
     );
 
-    // check device
+    // device handling
     const deviceCookie = req.cookies?.device_id;
     let deviceId = null;
     let deviceResult = null;
@@ -184,7 +360,6 @@ async function login(req, res, next) {
 
     if (deviceCookie) {
       const deviceIdHash = hashDeviceIdentifier(deviceCookie);
-
       deviceResult = await pool.query(
         `SELECT id, is_trusted, trusted_until
          FROM user_devices
@@ -194,16 +369,13 @@ async function login(req, res, next) {
     }
 
     if (deviceResult && deviceResult.rows.length > 0) {
-      // old device
       deviceId = deviceResult.rows[0].id;
-
       await pool.query(
         `UPDATE user_devices SET last_used_at = NOW()
          WHERE id = $1`,
         [deviceId]
       );
     } else {
-      // new device
       isNewDevice = true;
 
       const fingerprint = getDeviceFingerprint(req);
@@ -225,8 +397,6 @@ async function login(req, res, next) {
       );
 
       deviceId = newDevice.rows[0].id;
-
-      // load device
       deviceResult = await pool.query(
         `SELECT id, is_trusted, trusted_until
          FROM user_devices
@@ -234,7 +404,6 @@ async function login(req, res, next) {
         [deviceId]
       );
 
-      // set cookie
       res.cookie('device_id', rawDeviceId, {
         httpOnly: true,
         secure: process.env.NODE_ENV === 'production',
@@ -243,174 +412,15 @@ async function login(req, res, next) {
       });
     }
 
-    // in case the user revoked the sessions but didn't change the password
-    if (user.must_change_password) {
-      const pendingToken = generatePendingToken(user.id, deviceId);
-      res.clearCookie('refresh_token');
-
-      return res.status(200).json({
-        requires_password_change: true,
-        pending_token: pendingToken,
-        user: {
-          id: user.id,
-          email: user.email,
-          role: user.role,
-        },
-      });
-    }
-
-    const device = deviceResult.rows[0];
-    const isTrusted = device.is_trusted && new Date(device.trusted_until) > new Date();
-
-    // skip 2fa
-    if (isTrusted) {
-      const accessTokenPayload = { id: user.id, role: user.role };
-      const accessToken = generateAccessToken(accessTokenPayload);
-
-      const refreshTokenRaw = generateRefreshToken();
-      const refreshTokenHash = hashRefreshToken(refreshTokenRaw);
-      const expiresAt = new Date(Date.now() + REFRESH_TOKEN_EXPIRES_IN_MS);
-
-      await refreshTokenModel.createRefreshToken({
-        userId: user.id,
-        tokenHash: refreshTokenHash,
-        deviceId: deviceId,
-        expiresAt,
-      });
-
-      // set cookie
-      res.cookie('refresh_token', refreshTokenRaw, {
-        httpOnly: true,
-        secure: process.env.NODE_ENV === 'production',
-        sameSite: 'lax',
-        maxAge: parseInt(REFRESH_TOKEN_EXPIRES_IN_MS),
-      });
-
-      return res.json({
-        user: {
-          id: user.id,
-          email: user.email,
-          first_name: user.first_name,
-          last_name: user.last_name,
-          role: user.role,
-        },
-        accessToken,
-      });
-    }
-
-    // need 2fa
-    const isAdmin = user.role === 'ADMIN' || user.role === 'SUPERADMIN';
-    const requires2FA = isAdmin || user.is_2fa_enabled;
-
-    if (requires2FA) {
-      // limit otp
-      const now = new Date();
-      let requestCount = user.pending_2fa_request_count || 0;
-      let requestReset = user.pending_2fa_request_reset;
-
-      if (requestReset && new Date(requestReset) < now) {
-        requestCount = 0;
-        requestReset = null;
-      }
-
-      if (requestCount >= 5) {
-        return res.status(429).json({
-          error: getMessage('auth/2fa_request_limit', locale),
-        });
-      }
-
-      const otp = generateOTP();
-      const otpHash = hashOTP(otp);
-      const expiresAt = new Date(Date.now() + 5 * 60 * 1000);
-
-      await pool.query(
-        `UPDATE users
-         SET pending_2fa_code = $1,
-             pending_2fa_expires_at = $2,
-             pending_2fa_attempts = 0,
-             pending_2fa_request_count = $3,
-             pending_2fa_request_reset = $4
-         WHERE id = $5`,
-        [
-          otpHash,
-          expiresAt,
-          requestCount + 1,
-          requestReset || new Date(Date.now() + 60 * 60 * 1000),
-          user.id
-        ]
-      );
-
-      const pendingToken = generatePendingToken(user.id, deviceId);
-
-      await sendOTPEmail({
-        to: user.email,
-        otp,
-        locale,
-        pendingToken
-      });
-
-      return res.status(200).json({
-        needs_2fa: true,
-        pending_token: pendingToken,
-        otp_expires_at: expiresAt.toISOString(),
-        user: {
-          id: user.id,
-          email: user.email,
-          role: user.role,
-        },
-      });
-    }
-
-    // no 2FA required, send alert
-    if (isNewDevice) {
-      const revokeToken = generateRevokeToken(user.id, deviceId);
-      
-      const location = await getLocationFromIP(req.ip);
-      const ipAddress = req.ip || req.headers['x-forwarded-for'] || 'Unknown IP';
-
-      await sendNewDeviceAlertEmail({
-        to: user.email,
-        deviceName: req.body.deviceName || 'Unknown',
-        locale,
-        revokeToken,
-        ip: ipAddress,
-        location,
-      });
-    }
-
-    // make token
-    const accessTokenPayload = { id: user.id, role: user.role };
-    const accessToken = generateAccessToken(accessTokenPayload);
-
-    const refreshTokenRaw = generateRefreshToken();
-    const refreshTokenHash = hashRefreshToken(refreshTokenRaw);
-    const expiresAt = new Date(Date.now() + REFRESH_TOKEN_EXPIRES_IN_MS);
-
-    await refreshTokenModel.createRefreshToken({
-      userId: user.id,
-      tokenHash: refreshTokenHash,
-      deviceId: deviceId,
-      expiresAt,
+    return completeAuthentication({
+      user,
+      deviceId,
+      isNewDevice,
+      req,
+      res,
+      redirectBase: null, // LOCAL flow uses JSON responses
     });
 
-    // set cookie
-    res.cookie('refresh_token', refreshTokenRaw, {
-      httpOnly: true,
-      secure: process.env.NODE_ENV === 'production',
-      sameSite: 'lax',
-      maxAge: parseInt(REFRESH_TOKEN_EXPIRES_IN_MS),
-    });
-
-    return res.json({
-      user: {
-        id: user.id,
-        email: user.email,
-        first_name: user.first_name,
-        last_name: user.last_name,
-        role: user.role,
-      },
-      accessToken,
-    });
   } catch (error) {
     next(error);
   }
@@ -616,25 +626,6 @@ async function logout(req, res, next) {
     return res.json({
       message: getMessage('success/logged_out', locale)
     });
-  } catch (error) {
-    next(error);
-  }
-}
-
-async function logoutAll(req, res, next) {
-  try {
-
-    const locale = getLocale(req);
-  
-    const token = req.headers.authorization?.split(' ')[1];
-    if (token)
-      await blacklistAccessToken(token);
-  
-    const userId = req.user.id;
-  
-    await refreshTokenModel.revokeAllUserTokens(userId);
-    res.clearCookie('refresh_token');
-    return res.json({ message: getMessage('success/logged_out_all', locale) });
   } catch (error) {
     next(error);
   }
@@ -943,8 +934,8 @@ async function toggle2FA(req, res, next) {
     const userId = req.user.id;
 
     const userResult = await pool.query(
-      `SELECT id, password_hash, toggle_2fa_attempts, toggle_2fa_locked_until
-       FROM users WHERE id = $1 AND auth_provider = 'LOCAL'`,
+      `SELECT id, password_hash, toggle_2fa_attempts, toggle_2fa_locked_until, auth_provider
+       FROM users WHERE id = $1`,
       [userId]
     );
 
@@ -955,6 +946,12 @@ async function toggle2FA(req, res, next) {
     }
 
     const user = userResult.rows[0];
+
+    if (user.auth_provider !== 'LOCAL') {
+      return res.status(400).json({
+        error: getMessage('auth/2fa_not_available_for_google', locale)
+      });
+    }
 
     if (user.toggle_2fa_locked_until && new Date(user.toggle_2fa_locked_until) > new Date()) {
       return res.status(429).json({
@@ -1200,12 +1197,141 @@ async function resend2FA(req, res, next) {
   }
 }
 
+// GOOGLE
+async function googleRedirect(req, res) {
+  const state = generateRandomHex(16);
+  res.cookie('google_oauth_state', state, {
+    httpOnly: true,
+    secure: process.env.NODE_ENV === 'production',
+    sameSite: 'lax',
+    maxAge: 5 * 60 * 1000, // 5 minutes
+  });
+
+  const url = googleClient.generateAuthUrl({
+    scope: ['openid', 'email', 'profile'],
+    state,
+    prompt: 'select_account',
+  });
+
+  res.redirect(url);
+}
+
+async function googleCallback(req, res, next) {
+  try {
+    const locale = getLocale(req);
+    const { code, state } = req.query;
+    const expectedState = req.cookies?.google_oauth_state;
+    res.clearCookie('google_oauth_state');
+
+    // CSRF validation kayna fl RFC 
+    if (!code || !state || !expectedState || state !== expectedState) {
+      return res.redirect(`${process.env.FRONTEND_URL}/login?error=${getMessage('auth/oauth_invalid_state', locale)}`);
+    }
+
+    // Exchange code for tokens
+    const { tokens } = await googleClient.getToken({
+      code,
+      redirect_uri: process.env.GOOGLE_CALLBACK_URL,
+    });
+
+    // Verify ID token
+    const ticket = await googleClient.verifyIdToken({
+      idToken: tokens.id_token,
+      audience: process.env.GOOGLE_CLIENT_ID,
+    });
+    const payload = ticket.getPayload();
+
+    // CHECK EMAIL VERIFIED FIRST
+    if (!payload.email_verified) {
+      return res.redirect(`${process.env.FRONTEND_URL}/login?error=${getMessage('auth/oauth_email_unverified', locale)}`);
+    }
+
+    const googleId = payload.sub;
+    const email = payload.email.toLowerCase().trim();
+    const firstName = payload.given_name || null;
+    const lastName = payload.family_name || null;
+
+    let userResult = await pool.query(
+      `SELECT * FROM users WHERE google_id = $1 AND auth_provider = 'GOOGLE'`,
+      [googleId]
+    );
+
+    let user = userResult.rows[0];
+    if (!user) {
+      // Check if email is already used by a LOCAL account
+      const emailMatch = await pool.query(
+        `SELECT id, auth_provider FROM users WHERE LOWER(email) = LOWER($1)`,
+        [email]
+      );
+
+      if (emailMatch.rows.length > 0 && emailMatch.rows[0].auth_provider === 'LOCAL') {
+        return res.redirect(`${process.env.FRONTEND_URL}/login?error=${getMessage('auth/oauth_email_registered_local', locale)}`);
+      }
+
+      const created = await pool.query(
+        `INSERT INTO users (email, first_name, last_name, google_id, auth_provider)
+         VALUES ($1, $2, $3, $4, 'GOOGLE')
+         RETURNING *`,
+        [email, firstName, lastName, googleId]
+      );
+      user = created.rows[0];
+    }
+
+    if (user.role === 'ADMIN' || user.role === 'SUPERADMIN') {
+      return res.redirect(`${process.env.FRONTEND_URL}/login?error=${getMessage('auth/oauth_not_allowed_for_role', locale)}`);
+    }
+
+    // Device handling
+    const fingerprint = getDeviceFingerprint(req);
+    let deviceResult = await pool.query(
+      `SELECT id FROM user_devices WHERE user_id = $1 AND device_id = $2`,
+      [user.id, fingerprint]
+    );
+
+    let deviceId, isNewDevice = false;
+    if (deviceResult.rows.length > 0) {
+      deviceId = deviceResult.rows[0].id;
+      await pool.query(`UPDATE user_devices SET last_used_at = NOW() WHERE id = $1`, [deviceId]);
+    } else {
+      isNewDevice = true;
+      const rawDeviceId = generateDeviceIdentifier();
+      const deviceIdHash = hashDeviceIdentifier(rawDeviceId);
+
+      const newDevice = await pool.query(
+        `INSERT INTO user_devices (user_id, device_id, device_identifier_hash, device_name, user_agent, ip_address)
+         VALUES ($1, $2, $3, $4, $5, $6)
+         RETURNING id`,
+        [user.id, fingerprint, deviceIdHash, req.body.deviceName || 'Unknown', req.headers['user-agent'], req.ip]
+      );
+      deviceId = newDevice.rows[0].id;
+
+      res.cookie('device_id', rawDeviceId, {
+        httpOnly: true,
+        secure: process.env.NODE_ENV === 'production',
+        sameSite: 'lax',
+        maxAge: 365 * 24 * 60 * 60 * 1000,
+      });
+    }
+
+    // Complete authentication
+    return completeAuthentication({
+      user,
+      deviceId,
+      isNewDevice,
+      req,
+      res,
+      redirectBase: process.env.FRONTEND_URL, // OAuth flow uses redirects
+    });
+  } catch (error) {
+    next(error);
+  }
+}
+
 module.exports = {
   register,
   login,
   refreshToken,
   logout,
-  logoutAll,
   getProfile,
   validateToken,
   cleanupBlacklistedTokens,
@@ -1216,5 +1342,7 @@ module.exports = {
   verify2FA,
   revokeAllOnSuspicion,
   resend2FA,
-  changePassword
+  changePassword,
+  googleRedirect,
+  googleCallback
 };

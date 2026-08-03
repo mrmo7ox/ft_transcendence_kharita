@@ -35,7 +35,7 @@
     "register": {
         "title": "Join\nThe Network.",
         "subtitle": "THE GATEWAY // INITIALIZING IDENTITY",
-        "continueWithGoogle": "Continue with Google",
+        "continueWithGoogle": "CONTINUE WITH GOOGLE",
         "orEnterManually": "Or enter manually",
         "email": {
             "label": "Email address",
@@ -134,7 +134,7 @@
         "backToLogin": "Back to Login",
         "codeExpiresIn": "Code expires in:",
         "codeExpired": "Code has expired. Please request a new one.",
-        "tryAgainIn": "Try again in:",
+        "tryAgainIn": "You can try again in:",
         "loading": "Loading...",
         "requestNewCode": "Request new code",
         "errors": {

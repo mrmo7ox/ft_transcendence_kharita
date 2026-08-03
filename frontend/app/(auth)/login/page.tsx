@@ -28,6 +28,7 @@ export default async function LoginPage() {
             <FullButton
               text={t('continueWithGoogle')}
               className="w-full justify-center h-12"
+              href={`${process.env.NEXT_PUBLIC_AUTH_API_URL}/api/auth/google`}
             >
               <GoogleMonoIcon className="w-5 h-5 text-black" />
               {/* <GoogleIcon className="w-5 h-5" /> */}

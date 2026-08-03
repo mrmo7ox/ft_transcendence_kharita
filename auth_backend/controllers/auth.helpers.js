@@ -94,6 +94,11 @@ function generateRevokeToken(userId, deviceId) {
   );
 }
 
+function generateRandomHex(bytes = 16) {
+  return crypto.randomBytes(bytes).toString('hex');
+}
+
+
 module.exports = {
   generateRefreshToken,
   hashRefreshToken,
@@ -108,5 +113,6 @@ module.exports = {
   decodeToken,
   generateDeviceIdentifier,
   hashDeviceIdentifier,
-  generateRevokeToken
+  generateRevokeToken,
+  generateRandomHex
 };
