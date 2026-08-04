@@ -5,3 +5,4 @@ logs/
 .next
 /npm-debug.log
 .DS_Store
+dist/
