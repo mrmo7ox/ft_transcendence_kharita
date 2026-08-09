@@ -1,2 +1,3 @@
-def find_paths(category_id, diploma_id):
-    return []
+class PathFinder:
+    def find_paths(self, category_id, starting_diploma_id):
+        return []
