@@ -28,24 +28,22 @@ class BaseModel(Model):
         database = db
 
 
+
+class CreatedAtModel(BaseModel):
+    created_at = DateTimeField(default=datetime.datetime.now)
+
+class TimestampedModel(CreatedAtModel):
+    updated_at = DateTimeField(default=datetime.datetime.now)
+
 UNIVERSITY_TYPE = (('PUBLIC', 'PUBLIC'), ('SEMI_PUBLIC', 'SEMI_PUBLIC'), ('PRIVATE', 'PRIVATE'))
 DIPLOMA_RECOGNITION = (('RECOGNIZED', 'RECOGNIZED'), ('EVALUATION_REQUIRED', 'EVALUATION_REQUIRED'), ('NOT_RECOGNIZED', 'NOT_RECOGNIZED'))
 SCHOOL_LEVEL = (('MIDDLE_SCHOOL', 'MIDDLE_SCHOOL'), ('HIGH_SCHOOL', 'HIGH_SCHOOL'))
 USER_TYPE = (('SUPERADMIN', 'SUPERADMIN'), ('ADMIN', 'ADMIN'), ('USER', 'USER'))
 AUTH_PROVIDER = (('LOCAL', 'LOCAL'), ('GOOGLE', 'GOOGLE'))
-LOCALE_TYPE = (('EN', 'EN'), ('FR', 'FR'), ('AR', 'AR'))
-NOTIFICATION_CATEGORY = (
-    ('USER_ADD_UNIVERSITY', 'USER_ADD_UNIVERSITY'), ('USER_ADD_PROGRAM', 'USER_ADD_PROGRAM'), 
-    ('USER_REPORT_ISSUE', 'USER_REPORT_ISSUE'), ('ADMIN_APPROVE_UNIVERSITY', 'ADMIN_APPROVE_UNIVERSITY'), 
-    ('ADMIN_DECLINE_UNIVERSITY', 'ADMIN_DECLINE_UNIVERSITY'), ('ADMIN_APPROVE_PROGRAM', 'ADMIN_APPROVE_PROGRAM'), 
-    ('ADMIN_DECLINE_PROGRAM', 'ADMIN_DECLINE_PROGRAM')
-)
 
-class Category(BaseModel):
+class Category(TimestampedModel):
     id = UUIDField(primary_key=True, default=uuid.uuid4)
     name = CharField(max_length=255)
-    created_at = DateTimeField(default=datetime.now)
-    updated_at = DateTimeField(default=datetime.now)
     
     def __str__(self):
         return self.name
@@ -54,20 +52,18 @@ class Category(BaseModel):
         table_name = 'categories'
 
 
-class JobTitle(BaseModel):
+class JobTitle(TimestampedModel):
     id = UUIDField(primary_key=True, default=uuid.uuid4)
     title = TextField(unique=True, null=False)
     salary = IntegerField(null=False)
-    created_at = DateTimeField(default=datetime.now)
-    updated_at = DateTimeField(default=datetime.now)
-    
+
     def __str__(self):
         return self.title
 
     class Meta:
         table_name = 'job_titles'
 
-class University(BaseModel):
+class University(TimestampedModel):
     id = UUIDField(primary_key=True, default=uuid.uuid4)
     name = CharField(max_length=255, unique=True)
     type = CharField(choices=UNIVERSITY_TYPE)
@@ -76,8 +72,6 @@ class University(BaseModel):
     internat_available = BooleanField(default=False)
     bourse_available = BooleanField(default=False)
     abreviation = TextField(null=True)
-    created_at = DateTimeField(default=datetime.now)
-    updated_at = DateTimeField(default=datetime.now)
     
     def __str__(self):
         return self.name
@@ -98,7 +92,7 @@ class Diploma(BaseModel):
         table_name = 'diplomas'
 
 
-class Program(BaseModel):
+class Program(TimestampedModel):
     id = UUIDField(primary_key=True, default=uuid.uuid4)
     University = ForeignKeyField(University, backref='programs', on_delete='CASCADE')
     Category = ForeignKeyField(Category, backref='programs', on_delete='CASCADE')
@@ -112,11 +106,95 @@ class Program(BaseModel):
     diploma_recognition_abroad_status = CharField(choices=DIPLOMA_RECOGNITION, null=True)
     diploma_recognition_morocco_status = CharField(choices=DIPLOMA_RECOGNITION, null=True)
     is_approved = BooleanField(default=False)
-
-    created_at = DateTimeField(default=datetime.datetime.now)
-    updated_at = DateTimeField(default=datetime.datetime.now)
     
     def __str__(self):
         return self.title
     
+
+    @property
+    def required_diplomas(self):
+        return (Diploma
+                .select()
+                .join(ProgramRequirement)
+                .where(ProgramRequirement.program == self))
+
+    def add_required_diploma(self, diploma, min_grade=None, max_years_since_graduation=None):
+        return ProgramRequirement.create(
+            program=self,
+            required_diploma=diploma,
+            min_grade=min_grade,
+            max_years_since_graduation=max_years_since_graduation
+        )
     
+    class Meta:
+        table_name = 'programs'
+
+class ProgramRequirement(TimestampedModel):
+    id = UUIDField(primary_key=True, default=uuid.uuid4)
+    Program = ForeignKeyField(Program, backref='admission_requirements', on_delete='CASCADE')
+    required_diploma = ForeignKeyField(Diploma, backref='required_by_programs', on_delete='CASCADE')
+    min_grade = DecimalField(max_digits=4, decimal_places=2, null=True)
+    max_years_since_graduation = SmallIntegerField(null=True)
+
+    def __str__(self):
+            return f"Req: {self.required_diploma} for {self.program}"
+    
+    class Meta:
+        table_name = 'program_requirements'
+        indexes = (
+            (('program', 'required_diploma'), True),
+        )
+
+class ProgramJobTitle(BaseModel):
+    id = UUIDField(primary_key=True, default=uuid.uuid4)
+    program = ForeignKeyField(Program, backref='potential_jobs', on_delete='CASCADE')
+    job_title = ForeignKeyField(JobTitle, backref='qualifying_programs', on_delete='CASCADE')
+
+    def __str__(self):
+        return f"{self.job_title} via {self.program}"
+
+    class Meta:
+        table_name = 'program_job_titles'
+        indexes = (
+            (('program', 'job_title'), True),
+        )
+
+
+class User(TimestampedModel):
+    id = UUIDField(primary_key=True, default=uuid.uuid4)
+    first_name = CharField(null=True)
+    last_name = CharField(null=True)
+    role = CharField(choices=USER_TYPE, default='USER')
+    email = CharField(unique=True, null=True)
+    password_hash = CharField(null=True)
+    auth_provider = CharField(choices=AUTH_PROVIDER, default='LOCAL')
+    google_id = CharField(null=True)
+    year_of_birth = SmallIntegerField(null=True)
+    profile_pic = TextField(null=True)
+    is_2fa_enabled = BooleanField(default=False)
+    pending_2fa_code = CharField(null=True)
+    pending_2fa_expires_at = DateTimeField(null=True)
+    pending_2fa_request_count = SmallIntegerField(default=0, null=True)
+    pending_2fa_attempts = SmallIntegerField(default=0, null=True)
+    pending_2fa_request_reset = DateTimeField(null=True)
+    toggle_2fa_attempts = SmallIntegerField(default=0, null=True)
+    toggle_2fa_locked_until = DateTimeField(null=True)
+    must_change_password = BooleanField(default=False, null=True)
+    failed_login_attempts = SmallIntegerField(default=0, null=True)
+    locked_until = DateTimeField(null=True)
+
+    def __str__(self):
+        return f"{self.first_name} {self.last_name}"
+
+    class Meta:
+        table_name = 'users'
+
+class UserDiploma(CreatedAtModel):
+    id = UUIDField(primary_key=True, default=uuid.uuid4)
+    user = ForeignKeyField(User, backref='academic_history', on_delete='CASCADE')
+    diploma = ForeignKeyField(Diploma, backref='awarded_to_users', on_delete='CASCADE')
+    obtained_year = SmallIntegerField()
+    general_grade = DecimalField(max_digits=4, decimal_places=2, null=True)
+
+    class Meta:
+        table_name = 'user_diplomas'
