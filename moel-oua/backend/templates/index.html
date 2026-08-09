@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test API</title>
+</head>
+<body>
+    <h1>PathFinder Test</h1>
+    
+    <label>Category ID:</label>
+    <input type="text" id="category_id">
+    <br><br>
+    
+    <label>Starting Diploma ID:</label>
+    <input type="text" id="starting_diploma_id">
+    <br><br>
+    
+    <button onclick="runTest()">Find Paths</button>
+    
+    <hr>
+    
+    <h3>Response:</h3>
+    <pre id="output"></pre>
+
+    <script>
+        async function runTest() {
+            const categoryId = document.getElementById('category_id').value;
+            const diplomaId = document.getElementById('starting_diploma_id').value;
+            const outputElement = document.getElementById('output');
+
+            outputElement.textContent = "Loading...";
+
+            try {
+                const response = await fetch('/api/find-paths', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        category_id: categoryId,
+                        starting_diploma_id: diplomaId
+                    })
+                });
+
+                const data = await response.json();
+                outputElement.textContent = JSON.stringify(data, null, 4);
+            } catch (error) {
+                outputElement.textContent = error;
+            }
+        }
+    </script>
+</body>
+</html>

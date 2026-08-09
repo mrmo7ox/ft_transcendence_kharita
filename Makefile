@@ -2,8 +2,8 @@
 
 
 all:
-	source ~/goinfre/global-env/bin/activate
-	python3 app.py
+# 	source ~/goinfre/global-env/bin/activate
+	python3 moel-oua/backend/app.py
 
 in:
 	source ~/goinfre/global-env/bin/activate 
