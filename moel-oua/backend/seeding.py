@@ -12,7 +12,7 @@ def seed_database():
     models.db.create_tables(model_classes, safe=True)
     for model_name, records in data.items():
         ModelClass = getattr(models, model_name)
-        print(f"Clearing and seeding {model_name}...")
+        print(f"clearing and seeding {model_name}...")
         ModelClass.delete().execute()
         for row in records:
             ref_id = row.pop('_ref', None)
