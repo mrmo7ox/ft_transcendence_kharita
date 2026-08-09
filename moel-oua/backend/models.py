@@ -66,4 +66,57 @@ class JobTitle(BaseModel):
 
     class Meta:
         table_name = 'job_titles'
-        
+
+class University(BaseModel):
+    id = UUIDField(primary_key=True, default=uuid.uuid4)
+    name = CharField(max_length=255, unique=True)
+    type = CharField(choices=UNIVERSITY_TYPE)
+    logo_url = TextField(null=False)
+    is_approved = BooleanField(default=False)
+    internat_available = BooleanField(default=False)
+    bourse_available = BooleanField(default=False)
+    abreviation = TextField(null=True)
+    created_at = DateTimeField(default=datetime.now)
+    updated_at = DateTimeField(default=datetime.now)
+    
+    def __str__(self):
+        return self.name
+    
+    class Meta:
+        table_name = 'universities'
+
+class Diploma(BaseModel):
+    id = UUIDField(default=uuid.uuid4, primary_key=True)
+    name = CharField(unique=True, max_length=255)
+    code = CharField(unique=True, max_length=100)
+    diploma_group = CharField(max_length=50)
+    created_at = DateTimeField(default=datetime.now)
+    
+    def __str__(self):
+        return f"{self.code} - {self.name}"
+    class Meta:
+        table_name = 'diplomas'
+
+
+class Program(BaseModel):
+    id = UUIDField(primary_key=True, default=uuid.uuid4)
+    University = ForeignKeyField(University, backref='programs', on_delete='CASCADE')
+    Category = ForeignKeyField(Category, backref='programs', on_delete='CASCADE')
+    output_diploma = ForeignKeyField(Diploma, backref='programs_awarding', null=True, on_delete='CASCADE')
+    
+    title = CharField(null=False, max_length=255)
+    years_of_study = SmallIntegerField()
+    monthly_subscription = DecimalField(max_digits=10, decimal_places=2, null=True)
+    max_age = SmallIntegerField(null=True)
+    has_concours = BooleanField(default=False)
+    diploma_recognition_abroad_status = CharField(choices=DIPLOMA_RECOGNITION, null=True)
+    diploma_recognition_morocco_status = CharField(choices=DIPLOMA_RECOGNITION, null=True)
+    is_approved = BooleanField(default=False)
+
+    created_at = DateTimeField(default=datetime.datetime.now)
+    updated_at = DateTimeField(default=datetime.datetime.now)
+    
+    def __str__(self):
+        return self.title
+    
+    
