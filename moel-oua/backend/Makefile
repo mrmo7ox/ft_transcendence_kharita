@@ -3,7 +3,7 @@
 
 all:
 # 	source ~/goinfre/global-env/bin/activate
-	python3 moel-oua/backend/app.py
+	python3 app.py
 
 in:
 	source ~/goinfre/global-env/bin/activate 
@@ -11,3 +11,6 @@ in:
 
 create:
 	python3 -m venv ~/goinfre/global-env/bin/activate
+
+seed:
+	python3 seeding.py

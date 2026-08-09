@@ -67,7 +67,7 @@ class University(TimestampedModel):
     id = UUIDField(primary_key=True, default=uuid.uuid4)
     name = CharField(max_length=255, unique=True)
     type = CharField(choices=UNIVERSITY_TYPE)
-    logo_url = TextField(null=False)
+    logo_url = TextField(null=True)
     is_approved = BooleanField(default=False)
     internat_available = BooleanField(default=False)
     bourse_available = BooleanField(default=False)
@@ -94,8 +94,8 @@ class Diploma(BaseModel):
 
 class Program(TimestampedModel):
     id = UUIDField(primary_key=True, default=uuid.uuid4)
-    University = ForeignKeyField(University, backref='programs', on_delete='CASCADE')
-    Category = ForeignKeyField(Category, backref='programs', on_delete='CASCADE')
+    university = ForeignKeyField(University, backref='programs', on_delete='CASCADE')
+    category = ForeignKeyField(Category, backref='programs', on_delete='CASCADE')
     output_diploma = ForeignKeyField(Diploma, backref='programs_awarding', null=True, on_delete='CASCADE')
     
     title = CharField(null=False, max_length=255)
@@ -131,7 +131,7 @@ class Program(TimestampedModel):
 
 class ProgramRequirement(TimestampedModel):
     id = UUIDField(primary_key=True, default=uuid.uuid4)
-    Program = ForeignKeyField(Program, backref='admission_requirements', on_delete='CASCADE')
+    program = ForeignKeyField(Program, backref='admission_requirements', on_delete='CASCADE')
     required_diploma = ForeignKeyField(Diploma, backref='required_by_programs', on_delete='CASCADE')
     min_grade = DecimalField(max_digits=4, decimal_places=2, null=True)
     max_years_since_graduation = SmallIntegerField(null=True)
