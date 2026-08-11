@@ -2,29 +2,46 @@ const fs = require('fs');
 const path = require('path');
 const { Client } = require('pg');
 
-require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
+if (process.env.NODE_ENV !== 'production') {
+  require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
+}
 
 const MIGRATION_ORDER = [
   '00_enums.sql',
-  'filieres.sql',
-  'filiere_translations.sql',
+
   'categories.sql',
   'category_translations.sql',
+
   'cities.sql',
   'city_translations.sql',
+
   'universities.sql',
   'university_translations.sql',
   'university_locations.sql',
+
+  // Diplomas must exist before programs
+  'diplomas.sql',
+  'diploma_translations.sql',
+
+  'fields.sql',
+  'field_translations.sql',
+  'diploma_fields.sql',
+  'job_titles.sql',
+  
+  // Now programs can reference diplomas
   'programs.sql',
   'program_translations.sql',
-  'program_allowed_filieres.sql',
+  'program_job_titles.sql',
+  'program_requirements.sql',
+
   'users.sql',
   'user_devices.sql',
   'refresh_tokens.sql',
-  'uni_images.sql',
+
+  'user_diplomas.sql',
+  'user_diploma_fields.sql',
   'notifications.sql',
   'user_interested_categories.sql',
-  'user_interested_cities.sql',
   'favoris.sql',
   'blacklisted_tokens.sql',
   'password_reset_tokens.sql',

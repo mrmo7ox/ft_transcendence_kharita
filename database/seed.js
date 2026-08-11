@@ -2,27 +2,42 @@ const fs = require('fs');
 const path = require('path');
 const { Client } = require('pg');
 
-require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
+if (process.env.NODE_ENV !== 'production') {
+  require('dotenv').config({ path: path.join(__dirname, '..', '.env') });
+}
 
 const SEED_ORDER = [
-  'filieres.sql',
-  'filiere_translations.sql',
   'categories.sql',
   'category_translations.sql',
+
   'cities.sql',
   'city_translations.sql',
+
+  'diplomas.sql',
+  'diploma_translations.sql',
+
+  'fields.sql',
+  'field_translations.sql',
+  'diploma_fields.sql',
+
   'universities.sql',
   'university_translations.sql',
   'university_locations.sql',
+
   'programs.sql',
   'program_translations.sql',
-  'program_allowed_filieres.sql',
+
+  'job_titles.sql',
+  'program_job_titles.sql',
+  'program_requirements.sql',
+
   'users.sql',
+  'user_diplomas.sql',
+  'user_diploma_fields.sql',
+
   'user_devices.sql',
-  'uni_images.sql',  
   'notifications.sql',
   'user_interested_categories.sql',
-  'user_interested_cities.sql',
   'favoris.sql',
 ];
 
