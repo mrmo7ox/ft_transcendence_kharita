@@ -11,7 +11,8 @@ const { blacklistAccessToken, generateResetToken, hashResetToken, verifyPendingT
   generateDeviceIdentifier,
   hashDeviceIdentifier,
   generateRevokeToken,
-  generateRandomHex, 
+  generateRandomHex,
+  getFullUserProfile
 } = require("./auth.helpers")
 const refreshTokenModel = require('../models/refreshToken.model');
 const { sendResetEmail, sendOTPEmail, sendLockoutAlertEmail, sendNewDeviceAlertEmail } = require('../utils/email');
@@ -34,7 +35,7 @@ const googleClient = new OAuth2Client(
 
 
 // reused bits
-async function issueTokensAndRespond({ user, deviceId, res, locale, redirectBase }) {
+async function issueTokensAndRespond({ user, deviceId, res, redirectBase, newGoogleUser }) {
   const accessTokenPayload = { id: user.id, role: user.role };
   const accessToken = generateAccessToken(accessTokenPayload);
 
@@ -58,7 +59,14 @@ async function issueTokensAndRespond({ user, deviceId, res, locale, redirectBase
 
   // OAuth flow redirect
   if (redirectBase) {
-    return res.redirect(`${redirectBase}/profile?oauth=success`);
+    redirectBase += newGoogleUser ? '/onboarding' : '/profile';
+    if (newGoogleUser) {
+      res.cookie('onboarding_entry', 'granted', { 
+        httpOnly: false,
+        maxAge: 5 * 60 * 1000 // 5min
+      });
+    }
+    return res.redirect(`${redirectBase}?oauth=success`);
   }
 
   return res.json({
@@ -68,6 +76,7 @@ async function issueTokensAndRespond({ user, deviceId, res, locale, redirectBase
       first_name: user.first_name,
       last_name: user.last_name,
       role: user.role,
+      profile_pic: user.profile_pic, 
     },
     accessToken,
   });
@@ -131,7 +140,7 @@ async function sendOTPChallenge({ user, deviceId, locale, res, redirectBase }) {
   });
 }
 
-async function completeAuthentication({ user, deviceId, isNewDevice, req, res, redirectBase }) {
+async function completeAuthentication({ user, deviceId, isNewDevice, req, res, redirectBase, newGoogleUser }) {
   const locale = getLocale(req);
 
   // google users skip forced password change
@@ -164,7 +173,7 @@ async function completeAuthentication({ user, deviceId, isNewDevice, req, res, r
   const isTrusted = device.is_trusted && new Date(device.trusted_until) > new Date();
 
   if (isTrusted) {
-    return issueTokensAndRespond({ user, deviceId, res, locale, redirectBase });
+    return issueTokensAndRespond({ user, deviceId, res, redirectBase });
   }
 
   // 2FA is required
@@ -192,7 +201,7 @@ async function completeAuthentication({ user, deviceId, isNewDevice, req, res, r
     });
   }
 
-  return issueTokensAndRespond({ user, deviceId, res, locale, redirectBase });
+  return issueTokensAndRespond({ user, deviceId, res, redirectBase, newGoogleUser });
 }
 
 
@@ -272,7 +281,12 @@ async function register(req, res, next) {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
-      maxAge: 365 * 24 * 60 * 60 * 1000, // 1 year
+      maxAge: 30 * 24 * 60 * 60 * 1000, // 30fays
+    });
+
+    res.cookie('onboarding_entry', 'granted', { // if you need to update it, update it in google too
+      httpOnly: false,
+      maxAge: 5 * 60 * 1000 // 5min
     });
 
     return res.status(201).json({
@@ -299,7 +313,7 @@ async function login(req, res, next) {
 
     // find user
     const userResult = await pool.query(
-      `SELECT id, email, password_hash, first_name, last_name, role,
+      `SELECT id, email, password_hash, first_name, last_name, role, auth_provider,
               failed_login_attempts, locked_until, is_2fa_enabled,
               pending_2fa_code, pending_2fa_expires_at, pending_2fa_attempts,
               pending_2fa_request_count, pending_2fa_request_reset, must_change_password
@@ -434,6 +448,8 @@ async function refreshToken(req, res, next) {
 
     // check token
     if (!refreshToken) {
+      res.clearCookie('refresh_token');
+      res.clearCookie('device_id');
       return res.status(400).json({
         error: getMessage('auth/missing_refresh_token', locale),
       });
@@ -444,6 +460,8 @@ async function refreshToken(req, res, next) {
 
     // bad token
     if (!storedToken) {
+      res.clearCookie('refresh_token');
+      res.clearCookie('device_id');
       return res.status(401).json({
         error: getMessage('auth/invalid_token', locale),
       });
@@ -635,20 +653,13 @@ async function getProfile(req, res, next) {
   try {
     const locale = getLocale(req);
     const userId = req.user.id;
-    const result = await pool.query(
-      `SELECT id, email, first_name, last_name, role, profile_pic,
-              school_level, filiere_id, degree, bac_year, bac_grade,
-              is_2fa_enabled, created_at
-       FROM users
-       WHERE id = $1`,
-      [userId]
-    );
-    if (result.rows.length === 0) {
+    const user = await getFullUserProfile(userId, locale);
+    if (!user) {
       return res.status(404).json({
         error: getMessage('auth/user_not_found', locale),
       });
     }
-    return res.json({ user: result.rows[0] });
+    return res.json({ user });
   } catch (error) {
     next(error);
   }
@@ -722,7 +733,7 @@ async function forgotPassword(req, res) {
 
     const rawToken = generateResetToken();
     const tokenHash = hashResetToken(rawToken);
-    const expiresAt = new Date(Date.now() + parseInt(process.env.FORGOT_PASSWORD_EXPIRES_IN) );
+    const expiresAt = new Date(Date.now() + (parseInt(process.env.FORGOT_PASSWORD_EXPIRES_IN) * 1000) );
 
     await pool.query(
       `INSERT INTO password_reset_tokens (user_id, token_hash, expires_at)
@@ -777,11 +788,6 @@ async function resetPassword(req, res, next) {
            pending_2fa_expires_at = NULL,
            pending_2fa_attempts = 0
        WHERE id = $2`,
-      [passwordHash, stored.user_id]
-    );
-
-    await pool.query(
-      `UPDATE users SET password_hash = $1 WHERE id = $2`,
       [passwordHash, stored.user_id]
     );
 
@@ -934,7 +940,7 @@ async function toggle2FA(req, res, next) {
     const userId = req.user.id;
 
     const userResult = await pool.query(
-      `SELECT id, password_hash, toggle_2fa_attempts, toggle_2fa_locked_until, auth_provider
+      `SELECT id, role, password_hash, toggle_2fa_attempts, toggle_2fa_locked_until, auth_provider
        FROM users WHERE id = $1`,
       [userId]
     );
@@ -944,8 +950,14 @@ async function toggle2FA(req, res, next) {
         error: getMessage('auth/user_not_found', locale),
       });
     }
-
+    
     const user = userResult.rows[0];
+    
+    if (user.role === 'ADMIN' || user.role === 'SUPERADMIN') {
+      return res.status(403).json({
+        error: getMessage('auth/2fa_admin_required', locale),
+      });
+    }
 
     if (user.auth_provider !== 'LOCAL') {
       return res.status(400).json({
@@ -1208,7 +1220,7 @@ async function googleRedirect(req, res) {
   });
 
   const url = googleClient.generateAuthUrl({
-    scope: ['openid', 'email', 'profile'],
+    scope: ['openid', 'email', 'profile'], // profile pic, first name, last name
     state,
     prompt: 'select_account',
   });
@@ -1250,6 +1262,7 @@ async function googleCallback(req, res, next) {
     const email = payload.email.toLowerCase().trim();
     const firstName = payload.given_name || null;
     const lastName = payload.family_name || null;
+    const profilePic = payload.picture || null;
 
     let userResult = await pool.query(
       `SELECT * FROM users WHERE google_id = $1 AND auth_provider = 'GOOGLE'`,
@@ -1257,6 +1270,7 @@ async function googleCallback(req, res, next) {
     );
 
     let user = userResult.rows[0];
+    let newGoogleUser = false;
     if (!user) {
       // Check if email is already used by a LOCAL account
       const emailMatch = await pool.query(
@@ -1269,12 +1283,13 @@ async function googleCallback(req, res, next) {
       }
 
       const created = await pool.query(
-        `INSERT INTO users (email, first_name, last_name, google_id, auth_provider)
-         VALUES ($1, $2, $3, $4, 'GOOGLE')
+        `INSERT INTO users (email, first_name, last_name, google_id, auth_provider, profile_pic)
+         VALUES ($1, $2, $3, $4, 'GOOGLE', $5)
          RETURNING *`,
-        [email, firstName, lastName, googleId]
+        [email, firstName, lastName, googleId, profilePic]
       );
       user = created.rows[0];
+      newGoogleUser = true;
     }
 
     if (user.role === 'ADMIN' || user.role === 'SUPERADMIN') {
@@ -1321,9 +1336,129 @@ async function googleCallback(req, res, next) {
       req,
       res,
       redirectBase: process.env.FRONTEND_URL, // OAuth flow uses redirects
+      newGoogleUser
     });
   } catch (error) {
     next(error);
+  }
+}
+
+///////////////////////// UPDATE PROFILE
+async function replaceUserInterests(userId, ids, tableName, idColumn) {
+  if (!Array.isArray(ids)) 
+    return;
+  await pool.query('BEGIN');
+  try {
+    await pool.query(`DELETE FROM ${tableName} WHERE user_id = $1`, [userId]);
+    if (ids.length > 0) {
+      const placeholders = ids.map((_, i) => `($1, $${i + 2})`).join(', ');
+      await pool.query(
+        `INSERT INTO ${tableName} (user_id, ${idColumn}) VALUES ${placeholders}`,
+        [userId, ...ids]
+      );
+    }
+    await pool.query('COMMIT');
+  } catch (err) {
+    await pool.query('ROLLBACK');
+    throw err;
+  }
+}
+
+async function updateProfile(req, res, next) {
+  const client = await pool.connect();
+  try {
+    const locale = getLocale(req);
+    const userId = req.user.id;
+
+    const {
+      first_name, last_name, year_of_birth, is_dropout,
+      diploma_id, diploma_note, diploma_year, diploma_fields,
+      interested_category_ids,
+    } = req.body;
+
+    const updates = [];
+    const values = [];
+    let paramIndex = 1;
+
+    const addField = (field, value) => {
+      if (value !== undefined && value !== null && value !== '') {
+        updates.push(`${field} = $${paramIndex}`);
+        values.push(value);
+        paramIndex++;
+      }
+    };
+
+    addField('first_name', first_name?.trim());
+    addField('last_name', last_name?.trim());
+    addField('year_of_birth', year_of_birth);
+    addField('is_dropout', is_dropout);
+
+    const hasAnyUpdate =
+      updates.length > 0 ||
+      interested_category_ids !== undefined ||
+      diploma_id !== undefined;
+
+    if (!hasAnyUpdate) {
+      return res.status(400).json({ error: getMessage('validation/no_fields_to_update', locale) });
+    }
+
+    await client.query('BEGIN');
+
+    if (updates.length > 0) {
+      values.push(userId);
+      await client.query(
+        `UPDATE users SET ${updates.join(', ')}, updated_at = NOW() WHERE id = $${paramIndex}`,
+        values
+      );
+    }
+
+    if (interested_category_ids !== undefined) {
+      await client.query('DELETE FROM user_interested_categories WHERE user_id = $1', [userId]);
+      if (Array.isArray(interested_category_ids) && interested_category_ids.length > 0) {
+        const placeholders = interested_category_ids.map((_, i) => `($1, $${i + 2})`).join(',');
+        await client.query(
+          `INSERT INTO user_interested_categories (user_id, category_id) VALUES ${placeholders}`,
+          [userId, ...interested_category_ids]
+        );
+      }
+    }
+
+    if (diploma_id) {
+      const upserted = await client.query(
+        `INSERT INTO user_diplomas (user_id, diploma_id, general_grade, obtained_year)
+         VALUES ($1, $2, $3, $4)
+         ON CONFLICT (user_id) DO UPDATE
+           SET diploma_id = EXCLUDED.diploma_id,
+               general_grade = EXCLUDED.general_grade,
+               obtained_year = EXCLUDED.obtained_year,
+               updated_at = NOW()
+         RETURNING id`,
+        [userId, diploma_id, diploma_note ?? null, diploma_year ?? null]
+      );
+      const userDiplomaId = upserted.rows[0].id;
+
+      if (Array.isArray(diploma_fields) && diploma_fields.length > 0) {
+        for (const { field_id, value } of diploma_fields) {
+          await client.query(
+            `INSERT INTO user_diploma_fields (user_diploma_id, field_id, value)
+             VALUES ($1, $2, $3)
+             ON CONFLICT (user_diploma_id, field_id) DO UPDATE
+               SET value = EXCLUDED.value, updated_at = NOW()`,
+            [userDiplomaId, field_id, value]
+          );
+        }
+      }
+    }
+
+    await client.query('COMMIT');
+
+    const user = await getFullUserProfile(userId, locale);
+    return res.json({ user, message: getMessage('success/profile_updated', locale) });
+  } catch (error) {
+    await client.query('ROLLBACK');
+    next(error);
+  } finally {
+    client.release();
   }
 }
 
@@ -1344,5 +1479,6 @@ module.exports = {
   resend2FA,
   changePassword,
   googleRedirect,
-  googleCallback
+  googleCallback,
+  updateProfile,
 };

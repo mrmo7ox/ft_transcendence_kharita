@@ -10,7 +10,7 @@ export function useAuthFetch() {
 
   const authFetch = useCallback(
     async (input: string, init: RequestInit = {}, isRetry = false): Promise<Response> => {
-      const token = typeof window !== 'undefined' ? localStorage.getItem(TOKEN_KEY) : null;
+      const token = typeof window !== 'undefined' ? sessionStorage.getItem(TOKEN_KEY) : null;
 
       const res = await fetch(input, {
         ...init,

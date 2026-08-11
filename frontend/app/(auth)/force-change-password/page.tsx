@@ -12,13 +12,22 @@ export default function ForceChangePasswordPage() {
   const t = useTranslations('resetPassword');
   const router = useRouter();
   const searchParams = useSearchParams();
-  const token = searchParams.get('token') || sessionStorage.getItem('force_change_token');
 
+  const [token, setToken] = useState<string | null>(null);
   const [password, setPassword] = useState('');
   const [confirmPassword, setConfirmPassword] = useState('');
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
+
+  // ✅ Safely read sessionStorage after mount
+  useEffect(() => {
+    const urlToken = searchParams.get('token');
+    const storedToken = typeof window !== 'undefined'
+      ? sessionStorage.getItem('force_change_token')
+      : null;
+    setToken(urlToken || storedToken);
+  }, [searchParams]);
 
   useEffect(() => {
     if (!token) {
@@ -100,6 +109,7 @@ export default function ForceChangePasswordPage() {
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <Input
             type="password"
+            dir="ltr"
             label={t('passwordLabel')}
             placeholder={t('passwordPlaceholder')}
             helper={t('passwordHelper')}
@@ -110,6 +120,7 @@ export default function ForceChangePasswordPage() {
 
           <Input
             type="password"
+            dir="ltr"
             label={t('confirmPasswordLabel')}
             placeholder={t('confirmPasswordPlaceholder')}
             value={confirmPassword}

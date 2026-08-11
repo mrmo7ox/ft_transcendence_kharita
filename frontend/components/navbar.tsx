@@ -75,9 +75,8 @@ export default function Navbar() {
   return (
     <div ref={menuRef} className="relative">
       <header
-        className={`border-2 border-x-0 border-t-0 border-(--color-text) bg-(--color-surface) ${
-          mobileMenuOpen ? '' : 'shadow-[4px_4px_0_0_var(--color-text)]'
-        }`}
+        className={`border-2 border-x-0 border-t-0 border-(--color-text) bg-(--color-surface) ${mobileMenuOpen ? '' : 'shadow-[4px_4px_0_0_var(--color-text)]'
+          }`}
       >
         <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 sm:px-8">
           <Link
@@ -91,40 +90,37 @@ export default function Navbar() {
           <nav className="hidden items-center gap-10 md:flex">
             <Link
               href="/map"
-              className={`text-sm font-medium underline decoration-3 underline-offset-10 transition-all duration-150 ${
-                isActiveRoute('/map')
+              className={`text-sm font-medium underline decoration-3 underline-offset-10 transition-all duration-150 ${isActiveRoute('/map')
                   ? '-translate-y-0.5 decoration-(--color-text) text-(--color-text)'
                   : 'decoration-transparent hover:-translate-y-0.5 hover:text-(--color-text) hover:decoration-(--color-text)'
-              }`}
+                }`}
             >
               {t('links.map')}
             </Link>
 
             <Link
               href="/universities"
-              className={`text-sm font-medium underline decoration-3 underline-offset-10 transition-all duration-150 ${
-                isActiveRoute('/universities')
+              className={`text-sm font-medium underline decoration-3 underline-offset-10 transition-all duration-150 ${isActiveRoute('/universities')
                   ? '-translate-y-0.5 decoration-(--color-text) text-(--color-text)'
                   : 'decoration-transparent hover:-translate-y-0.5 hover:text-(--color-text) hover:decoration-(--color-text)'
-              }`}
+                }`}
             >
               {t('links.universities')}
             </Link>
           </nav>
 
           <div className="flex items-center gap-3">
-            {user && 
+            {user &&
               <button
                 type="button"
                 aria-label="Notifications"
                 onClick={() => setNotificationsMenuOpen((open) => !open)}
                 className={`
                   grid h-10 w-10 cursor-pointer place-items-center
-                  border-2 hover:bg-white
-                  ${
-                    notificationsMenuOpen
-                      ? 'border-(--color-text) rounded-none'
-                      : 'border-transparent hover:border-(--color-text)'
+                  border-2 hover:bg-(--color-light)
+                  ${notificationsMenuOpen
+                    ? 'border-(--color-text) rounded-none'
+                    : 'border-transparent hover:border-(--color-text)'
                   }
                 `}
               >
@@ -142,11 +138,10 @@ export default function Navbar() {
                   onClick={() => setLanguageMenuOpen((open) => !open)}
                   className={`
                     grid h-10 w-10 cursor-pointer place-items-center
-                    border-2 hover:bg-white
-                    ${
-                      languageMenuOpen
-                        ? 'border-(--color-text) border-b-transparent rounded-none'
-                        : 'border-transparent hover:border-(--color-text)'
+                    border-2 hover:bg-(--color-light)
+                    ${languageMenuOpen
+                      ? 'border-(--color-text) border-b-transparent rounded-none'
+                      : 'border-transparent hover:border-(--color-text)'
                     }
                   `}
                 >
@@ -183,19 +178,16 @@ export default function Navbar() {
             >
               <span className="relative flex h-5 w-5 items-center justify-center">
                 <span
-                  className={`absolute h-0.5 w-5 bg-(--color-text) transition-transform duration-200 ${
-                    mobileMenuOpen ? 'translate-y-0 rotate-45' : '-translate-y-1.5'
-                  }`}
+                  className={`absolute h-0.5 w-5 bg-(--color-text) transition-transform duration-200 ${mobileMenuOpen ? 'translate-y-0 rotate-45' : '-translate-y-1.5'
+                    }`}
                 />
                 <span
-                  className={`absolute h-0.5 w-5 bg-(--color-text) transition-opacity duration-200 ${
-                    mobileMenuOpen ? 'opacity-0' : 'opacity-100'
-                  }`}
+                  className={`absolute h-0.5 w-5 bg-(--color-text) transition-opacity duration-200 ${mobileMenuOpen ? 'opacity-0' : 'opacity-100'
+                    }`}
                 />
                 <span
-                  className={`absolute h-0.5 w-5 bg-(--color-text) transition-transform duration-200 ${
-                    mobileMenuOpen ? 'translate-y-0 -rotate-45' : 'translate-y-1.5'
-                  }`}
+                  className={`absolute h-0.5 w-5 bg-(--color-text) transition-transform duration-200 ${mobileMenuOpen ? 'translate-y-0 -rotate-45' : 'translate-y-1.5'
+                    }`}
                 />
               </span>
             </IconButton>

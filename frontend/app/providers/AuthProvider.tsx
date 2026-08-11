@@ -26,15 +26,15 @@ const STORAGE_KEYS = {
 
 function getStoredToken(): string | null {
   if (typeof window === 'undefined') return null;
-  return localStorage.getItem(STORAGE_KEYS.ACCESS_TOKEN);
+  return sessionStorage.getItem(STORAGE_KEYS.ACCESS_TOKEN);
 }
 
 function setStoredToken(token: string | null) {
   if (typeof window === 'undefined') return;
   if (token) {
-    localStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN, token);
+    sessionStorage.setItem(STORAGE_KEYS.ACCESS_TOKEN, token);
   } else {
-    localStorage.removeItem(STORAGE_KEYS.ACCESS_TOKEN);
+    sessionStorage.removeItem(STORAGE_KEYS.ACCESS_TOKEN);
   }
 }
 

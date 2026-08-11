@@ -14,16 +14,15 @@ const transporter = isTest
     });
 
 function logTestEmail({ to, subject, text, html, resetLink, otp, revokeUrl }) {
-  // console.log('📧 [TEST] Email would be sent:');
-  // console.log('  To:', to);
-  // console.log('  Subject:', subject);
-  // if (resetLink) 
-  //   console.log('  Reset Link:', resetLink);
-  // if (otp) 
-  //   console.log('  OTP:', otp);
-  // if (revokeUrl) 
-  //   console.log('  Revoke URL:', revokeUrl);
-  // console.log('---');
+  console.log(`📧 [TEST] Would send email to ${to}`);
+  console.log('  Subject:', subject);
+  if (resetLink) 
+    console.log('  Reset Link:', resetLink);
+  if (otp) 
+    console.log('  OTP:', otp);
+  if (revokeUrl) 
+    console.log('  Revoke URL:', revokeUrl);
+  console.log('---');
 }
 
 async function sendResetEmail({ to, resetLink, locale }) {
@@ -317,6 +316,10 @@ ${c.footer}
 }
 
 async function sendNewDeviceAlertEmail({ to, deviceName, locale, revokeToken, ip, location, authProvider }) {
+  if (isTest) {
+    console.log(`📧 [TEST] Would send new device alert to ${to}`);
+    return;
+  }
   const frontendBase = process.env.FRONTEND_URL;
   const revokeUrl = `${frontendBase}/2fa-revoke?token=${revokeToken}`;
   const isGoogle = authProvider === 'GOOGLE';
@@ -332,7 +335,7 @@ async function sendNewDeviceAlertEmail({ to, deviceName, locale, revokeToken, ip
       warning: isGoogle
         ? 'If this was not you, click the button below to revoke all sessions and review your Google account security settings.'
         : 'If this was not you, change your password immediately and revoke all sessions from your profile.',
-      button: 'This wasn\'t me – Secure my account',
+      button: 'This wasn\'t me - Secure my account',
       footer: 'For your security, do not share this email with anyone.',
     },
     fr: {
@@ -345,7 +348,7 @@ async function sendNewDeviceAlertEmail({ to, deviceName, locale, revokeToken, ip
       warning: isGoogle
         ? "Si ce n'était pas vous, cliquez sur le bouton ci-dessous pour révoquer toutes les sessions et vérifiez les paramètres de sécurité de votre compte Google."
         : "Si ce n'était pas vous, changez immédiatement votre mot de passe et révoquez toutes les sessions depuis votre profil.",
-      button: 'Ce n\'était pas moi – Sécuriser mon compte',
+      button: 'Ce n\'était pas moi - Sécuriser mon compte',
       footer: 'Pour votre sécurité, ne partagez cet email avec personne.',
     },
     ar: {
@@ -358,7 +361,7 @@ async function sendNewDeviceAlertEmail({ to, deviceName, locale, revokeToken, ip
       warning: isGoogle
         ? "إذا لم تكن أنت، فانقر على الزر أدناه لإلغاء جميع الجلسات ومراجعة إعدادات أمان حسابك على Google."
         : "إذا لم تكن أنت، فغيّر كلمة المرور الخاصة بك فورًا وألغِ جميع الجلسات من ملفك الشخصي.",
-      button: 'لست أنا – قم بتأمين حسابي',
+      button: 'لست أنا - قم بتأمين حسابي',
       footer: 'لأسباب أمنية، لا تشارك هذا البريد الإلكتروني مع أي شخص.',
     },
   };

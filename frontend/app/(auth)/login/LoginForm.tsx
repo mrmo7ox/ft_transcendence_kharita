@@ -169,16 +169,18 @@ export default function LoginForm() {
     <form onSubmit={handleSubmit} className="space-y-4">
       <Input
         label={t('login.email.label')}
-        type="email"
         placeholder={t('login.email.placeholder')}
+        dir="ltr"
         value={email}
         onChange={handleEmailChange}
         error={fieldErrors.email}
         disabled={isPending}
+        tabIndex={2}
       />
 
       <Input
         label={t('login.password.label')}
+        dir="ltr"
         type="password"
         placeholder={t('login.password.placeholder')}
         forgotPasswordHref="/forgot-password"
@@ -186,6 +188,7 @@ export default function LoginForm() {
         onChange={handlePasswordChange}
         error={fieldErrors.password}
         disabled={isPending}
+        tabIndex={3}
       />
 
       {generalError && (
@@ -198,7 +201,8 @@ export default function LoginForm() {
         type="submit"
         disabled={isPending}
         backgroundColor="var(--color-accent-soft)"
-        className="w-full justify-between h-16 text-xl flex-row!"
+        className="w-full justify-between h-16 text-[15px] sm:text-xl flex-row!"
+        tabIndex={5}
       >
         {isPending ? t('login.submitting').toUpperCase() : t('login.submit').toUpperCase()}
 

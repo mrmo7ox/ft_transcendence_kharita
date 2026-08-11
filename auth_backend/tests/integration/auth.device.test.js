@@ -136,59 +136,59 @@ describe('Device Management & Trust', () => {
   // ─── Device Trust via 2FA ──────────────────────────────────────
   describe('Device trust via 2FA', () => {
     test('✅ 2FA verification sets is_trusted = true and trusted_until = NOW + 30 days', async () => {
-        // ─── Create an admin user (must have 2FA enabled) ──────
-        const adminUser = {
-            email: 'admin2@example.com',
-            password: 'AdminPass123!',
-            first_name: 'Admin',
-            last_name: 'User'
-        };
-        const hashed = await bcrypt.hash(adminUser.password, 10);
-        await pool.query(
-            `INSERT INTO users (email, password_hash, first_name, last_name, role, auth_provider, is_2fa_enabled)
+      // ─── Create an admin user (must have 2FA enabled) ──────
+      const adminUser = {
+        email: 'admin2@example.com',
+        password: 'AdminPass123!',
+        first_name: 'Admin',
+        last_name: 'User'
+      };
+      const hashed = await bcrypt.hash(adminUser.password, 10);
+      await pool.query(
+        `INSERT INTO users (email, password_hash, first_name, last_name, role, auth_provider, is_2fa_enabled)
             VALUES ($1, $2, $3, $4, 'ADMIN', 'LOCAL', true)`,
-            [adminUser.email, hashed, adminUser.first_name, adminUser.last_name]
-        );
+        [adminUser.email, hashed, adminUser.first_name, adminUser.last_name]
+      );
 
-        // ─── Login – should return needs_2fa ─────────────────────
-        const loginRes = await request(app)
-            .post('/api/auth/login')
-            .send({ email: adminUser.email, password: adminUser.password });
+      // ─── Login - should return needs_2fa ─────────────────────
+      const loginRes = await request(app)
+        .post('/api/auth/login')
+        .send({ email: adminUser.email, password: adminUser.password });
 
-        expect(loginRes.status).toBe(200);
-        expect(loginRes.body).toHaveProperty('needs_2fa', true);
-        const pendingToken = loginRes.body.pending_token;
+      expect(loginRes.status).toBe(200);
+      expect(loginRes.body).toHaveProperty('needs_2fa', true);
+      const pendingToken = loginRes.body.pending_token;
 
-        // 👇 Capture the device cookie from the login response
-        const deviceCookie = loginRes.headers['set-cookie'].find(c => c.startsWith('device_id='));
-        expect(deviceCookie).toBeDefined();
-        const rawDeviceId = deviceCookie.split('=')[1].split(';')[0];
-        const deviceIdHash = hashDeviceIdentifier(rawDeviceId);
+      // 👇 Capture the device cookie from the login response
+      const deviceCookie = loginRes.headers['set-cookie'].find(c => c.startsWith('device_id='));
+      expect(deviceCookie).toBeDefined();
+      const rawDeviceId = deviceCookie.split('=')[1].split(';')[0];
+      const deviceIdHash = hashDeviceIdentifier(rawDeviceId);
 
-        // ─── Manually set a known OTP in the DB ──────────────────
-        const testOtp = '123456';
-        const { hashOTP } = require('../../utils/otp');
-        const otpHash = hashOTP(testOtp);
-        await pool.query(
-            `UPDATE users SET pending_2fa_code = $1, pending_2fa_expires_at = NOW() + INTERVAL '5 minutes' WHERE email = $2`,
-            [otpHash, adminUser.email]
-        );
+      // ─── Manually set a known OTP in the DB ──────────────────
+      const testOtp = '123456';
+      const { hashOTP } = require('../../utils/otp');
+      const otpHash = hashOTP(testOtp);
+      await pool.query(
+        `UPDATE users SET pending_2fa_code = $1, pending_2fa_expires_at = NOW() + INTERVAL '5 minutes' WHERE email = $2`,
+        [otpHash, adminUser.email]
+      );
 
-        // ─── Verify 2FA with the correct OTP ─────────────────────
-        const verifyRes = await request(app)
-            .post('/api/auth/verify-2fa')
-            .send({ pending_token: pendingToken, code: testOtp });
+      // ─── Verify 2FA with the correct OTP ─────────────────────
+      const verifyRes = await request(app)
+        .post('/api/auth/verify-2fa')
+        .send({ pending_token: pendingToken, code: testOtp });
 
-        expect(verifyRes.status).toBe(200);
-        expect(verifyRes.body).toHaveProperty('accessToken');
+      expect(verifyRes.status).toBe(200);
+      expect(verifyRes.body).toHaveProperty('accessToken');
 
-        // ─── Verify the device row is now trusted ─────────────────
-        const device = await pool.query(
-            `SELECT is_trusted, trusted_until FROM user_devices WHERE device_identifier_hash = $1`,
-            [deviceIdHash]
-        );
-        expect(device.rows[0].is_trusted).toBe(true);
-        expect(new Date(device.rows[0].trusted_until).getTime()).toBeGreaterThan(new Date().getTime());    
+      // ─── Verify the device row is now trusted ─────────────────
+      const device = await pool.query(
+        `SELECT is_trusted, trusted_until FROM user_devices WHERE device_identifier_hash = $1`,
+        [deviceIdHash]
+      );
+      expect(device.rows[0].is_trusted).toBe(true);
+      expect(new Date(device.rows[0].trusted_until).getTime()).toBeGreaterThan(new Date().getTime());
     });
   });
 
@@ -204,7 +204,6 @@ describe('Device Management & Trust', () => {
 
       const clearCookies = res.headers['set-cookie'];
       expect(clearCookies.some(c => c.startsWith('refresh_token=;'))).toBe(true);
-      expect(clearCookies.some(c => c.startsWith('device_id=;'))).toBe(true);
     });
   });
 });

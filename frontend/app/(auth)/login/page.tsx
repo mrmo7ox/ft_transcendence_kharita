@@ -29,6 +29,7 @@ export default async function LoginPage() {
               text={t('continueWithGoogle')}
               className="w-full justify-center h-12"
               href={`${process.env.NEXT_PUBLIC_AUTH_API_URL}/api/auth/google`}
+              tabIndex={1}
             >
               <GoogleMonoIcon className="w-5 h-5 text-black" />
               {/* <GoogleIcon className="w-5 h-5" /> */}
@@ -58,6 +59,7 @@ export default async function LoginPage() {
             <Link
               href="/register"
               className="font-bold text-(--color-text) underline decoration-2 underline-offset-4 hover:text-(--color-accent)"
+              tabIndex={6}
             >
               {t('register')}
             </Link>

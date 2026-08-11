@@ -113,7 +113,6 @@ export default function ForgotPasswordForm() {
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-4 p-5 sm:px-8">
       <Input
-        type="email"
         label={t('forgotPassword.emailLabel')}
         placeholder={t('forgotPassword.emailPlaceholder')}
         dir="ltr"
@@ -149,7 +148,7 @@ export default function ForgotPasswordForm() {
         type="submit"
         disabled={isPending || rateLimitTimer !== null}
         backgroundColor="var(--color-accent-soft)"
-        className="w-full justify-center h-16 text-lg sm:text-xl gap-2"
+        className="w-full justify-center h-16 text-[15px] sm:text-xl gap-2"
       >
         {isPending
           ? t('forgotPassword.sending').toUpperCase()

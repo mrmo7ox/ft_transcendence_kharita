@@ -13,7 +13,7 @@ export default function RegisterPage() {
       <div className="container flex justify-center">
         <div className="w-full sm:max-w-[70%] lg:max-w-[50%] bg-(--color-surface) border-2 border-(--color-text) shadow-[4px_4px_0_0_var(--color-text)]">
 
-                <div className="bg-(--color-accent-soft) border-b-[3px] border-b-black p-6 sm:p-8">
+                <div className="bg-(--color-highlight) border-b-[3px] border-b-black p-6 sm:p-8">
                   <h1 className="uppercase font-black leading-none tracking-tight text-4xl sm:text-6xl lg:text-7xl">
                     {t('title')}
                   </h1>
@@ -27,6 +27,7 @@ export default function RegisterPage() {
                   <FullButton
                     text={t('continueWithGoogle')}
                     className="w-full justify-center h-12"
+                    classNameText='text-md'
                     href={`${process.env.NEXT_PUBLIC_AUTH_API_URL}/api/auth/google`}
                   >
                     <GoogleMonoIcon className="w-5 h-5 text-black" />

@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import { ReactNode } from 'react';
 
-interface FullButtonProps {
+interface FullButtonProps{
   children?: ReactNode;
   text?: string;
   backgroundColor?: string;
@@ -11,15 +11,16 @@ interface FullButtonProps {
   onClick?: () => void;
   type?: 'button' | 'submit' | 'reset';
   disabled?: boolean;
+  tabIndex?: number; 
 }
 
-export default function FullButton({ children, text, backgroundColor, href, className = '', classNameText = '', onClick, type = 'button', disabled = false }: FullButtonProps) {
-  const content = children ?? text;
+export default function FullButton({ children, text, backgroundColor, href, className = '', classNameText = '', onClick, type = 'button', disabled = false, tabIndex }: FullButtonProps) {
 
   const baseStyles = `
     border-2 border-(--color-text) 
-    px-3 sm:px-6 py-2 text-sm font-semibold 
-    shadow-[4px_4px_0_0_var(--color-text)]  
+    px-3 sm:px-6 py-2 text-xs sm:text-sm font-semibold 
+    shadow-[4px_4px_0_0_var(--color-text)] 
+    rtl:flex-row-reverse 
     ${className}
   `;
 
@@ -35,13 +36,24 @@ export default function FullButton({ children, text, backgroundColor, href, clas
       active:shadow-none
     `;
 
+  const sharedClasses = `inline-flex items-center gap-2 ${interactiveStyles} ${baseStyles} disabled:opacity-50 disabled:cursor-not-allowed`;
+
+  const content = (
+    <>
+      {children}
+      {text && <span className={classNameText}>{text}</span>}
+    </>
+  );
+
   if (href) {
     return (
       <Link
         href={href}
         onClick={onClick}
         style={{ backgroundColor }}
-        className={`inline-block text-center ${baseStyles} ${interactiveStyles} disabled:opacity-50 disabled:cursor-not-allowed`}
+        aria-disabled={disabled}
+        className={`justify-center ${sharedClasses} ${disabled ? 'pointer-events-none' : 'cursor-pointer'}`}
+        tabIndex={tabIndex}
       >
         {content}
       </Link>
@@ -53,11 +65,11 @@ export default function FullButton({ children, text, backgroundColor, href, clas
       type={type}
       onClick={onClick}
       style={{ backgroundColor }}
-      className={`cursor-pointer inline-flex items-center gap-2 ${interactiveStyles} ${baseStyles} disabled:opacity-50 disabled:cursor-not-allowed`}
+      className={`cursor-pointer justify-between ${sharedClasses}`}
       disabled={disabled}
+      tabIndex={tabIndex}
     >
-      {children}
-      {text && <span className={classNameText}>{text}</span>}
+      {content}
     </button>
   );
 }

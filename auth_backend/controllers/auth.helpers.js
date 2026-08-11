@@ -98,6 +98,76 @@ function generateRandomHex(bytes = 16) {
   return crypto.randomBytes(bytes).toString('hex');
 }
 
+async function getUserDiplomaWithFields(userId, locale) {
+  const result = await pool.query(
+    `SELECT 
+       ud.id AS user_diploma_id,
+       ud.general_grade,
+       ud.obtained_year,
+       d.id AS diploma_id,
+       d.code AS diploma_name,
+       COALESCE(dt.name, d.code) AS diploma_name,
+       json_agg(
+         json_build_object(
+           'field_id', f.id,
+           'field_name', COALESCE(ft.name, f.id::text),
+           'value', udf.value
+         )
+       ) FILTER (WHERE f.id IS NOT NULL) AS fields
+     FROM user_diplomas ud
+     JOIN diplomas d ON d.id = ud.diploma_id
+     LEFT JOIN diploma_translations dt ON dt.diploma_id = d.id AND dt.locale = $2
+     LEFT JOIN user_diploma_fields udf ON udf.user_diploma_id = ud.id
+     LEFT JOIN fields f ON f.id = udf.field_id
+     LEFT JOIN field_translations ft ON ft.field_id = f.id AND ft.locale = $2
+     WHERE ud.user_id = $1
+     GROUP BY ud.id, d.id, dt.name
+  `,
+    [userId, locale]
+  );
+  return result.rows[0] || null;
+}
+
+async function getUserInterestedCategories(userId, locale) {
+  const result = await pool.query(
+    `SELECT 
+       c.id AS category_id,
+       COALESCE(ct.name, c.name) AS category_name,
+       c.name AS category_slug
+     FROM user_interested_categories uic
+     JOIN categories c ON c.id = uic.category_id
+     LEFT JOIN category_translations ct ON ct.category_id = c.id AND ct.locale = $2
+     WHERE uic.user_id = $1
+     ORDER BY category_name
+    `,
+    [userId, locale]
+  );
+  return result.rows;
+}
+
+async function getFullUserProfile(userId, locale) {
+  locale = locale.toUpperCase();
+  const userResult = await pool.query(
+    `SELECT id, first_name, last_name, email, role, year_of_birth, is_dropout,     
+      profile_pic, auth_provider, is_2fa_enabled, created_at, updated_at
+     FROM users
+     WHERE id = $1`,
+    [userId]
+  );
+  if (userResult.rows.length === 0) return null;
+  const user = userResult.rows[0];
+
+  const diploma = await getUserDiplomaWithFields(userId, locale);
+
+  const categories = await getUserInterestedCategories(userId, locale);
+
+  return {
+    ...user,
+    diploma: diploma || null,
+    interested_categories: categories || [],
+  };
+}
+
 
 module.exports = {
   generateRefreshToken,
@@ -114,5 +184,9 @@ module.exports = {
   generateDeviceIdentifier,
   hashDeviceIdentifier,
   generateRevokeToken,
-  generateRandomHex
+  generateRandomHex,
+
+  getFullUserProfile,
+  getUserDiplomaWithFields,
+  getUserInterestedCategories
 };

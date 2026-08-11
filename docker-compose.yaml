@@ -34,19 +34,19 @@ services:
     networks:
       - transcendence_network
 
-  # pgadmin:
-  #   image: dpage/pgadmin4:9.10
-  #   container_name: pgadmin
-  #   env_file:
-  #     - .env
-  #   ports:
-  #     - "8080:80"
-  #   volumes:
-  #     - pgadmin_data:/var/lib/pgadmin
-  #   depends_on:
-  #     - db
-  #   networks:
-  #     - transcendence_network
+  pgadmin:
+    image: dpage/pgadmin4:9.10
+    container_name: pgadmin
+    env_file:
+      - .env
+    ports:
+      - "8080:80"
+    volumes:
+      - pgadmin_data:/var/lib/pgadmin
+    depends_on:
+      - db
+    networks:
+      - transcendence_network
 
   auth_backend:
     build:

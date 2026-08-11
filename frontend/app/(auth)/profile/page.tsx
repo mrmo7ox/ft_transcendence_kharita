@@ -6,6 +6,40 @@ import { useAuth } from '@/app/providers/AuthProvider';
 import { useTranslations } from 'next-intl';
 import Input from '@/components/input';
 import { useAuthFetch } from '@/app/hooks/useAuthFetch';
+import EditIcon from '@/public/icons/auth/EditIcon';
+import LogoutIcon from '@/public/icons/auth/LogoutIcon';
+import FullButton from '@/components/full-button';
+import { useMediaQuery } from '@/app/hooks/useMediaQuery';
+
+// Add these imports after your existing imports
+import AgricultureIcon from '@/public/icons/auth/categories/AgricultureIcon';
+import CommunicationIcon from '@/public/icons/auth/categories/CommunicationIcon';
+import DefenseIcon from '@/public/icons/auth/categories/DefenseIcon';
+import EconomyIcon from '@/public/icons/auth/categories/EconomyIcon';
+import EducationIcon from '@/public/icons/auth/categories/EducationIcon';
+import HealthIcon from '@/public/icons/auth/categories/HealthIcon';
+import IslamIcon from '@/public/icons/auth/categories/IslamIcon';
+import MarineIcon from '@/public/icons/auth/categories/MarineIcon';
+import ScienceIcon from '@/public/icons/auth/categories/ScienceIcon';
+import SportIcon from '@/public/icons/auth/categories/SportIcon';
+import TourismeIcon from '@/public/icons/auth/categories/TourismeIcon';
+import UrbanismeIcon from '@/public/icons/auth/categories/UrbanismeIcon';
+import ToggleSwitch from '@/components/toggle-switch';
+
+const categoryIconMap: Record<string, React.ComponentType<React.SVGProps<SVGSVGElement>>> = {
+  'AGRICULTURE_ENVIRONMENT_SUSTAINABLE': AgricultureIcon,
+  'DEFENSE_SECURITY': DefenseIcon,
+  'ECONOMICS_TRADE_MANAGEMENT': EconomyIcon,
+  'EDUCATION_TEACHING': EducationIcon,
+  'ISLAMIC_SCIENCES': IslamIcon,
+  'LANGUAGES_CULTURE_ARTS_SOCIAL': CommunicationIcon,
+  'MARITIME': MarineIcon,
+  'MEDICAL_PARAMEDICAL': HealthIcon,
+  'SCIENCE_TECHNOLOGY_ENGINEERING': ScienceIcon,
+  'SPORTS_PHYSICAL_EDUCATION': SportIcon,
+  'TOURISM_HOSPITALITY': TourismeIcon,
+  'URBAN_PLANNING_PUBLIC_WORKS_LOGISTICS': UrbanismeIcon,
+};
 
 export default function ProfilePage() {
   const { user, accessToken, isLoading, isInitialized, refreshToken, clearAuth } = useAuth();
@@ -20,9 +54,17 @@ export default function ProfilePage() {
   const [successMessage, setSuccessMessage] = useState<string | null>(null);
   const [isLocked, setIsLocked] = useState(false);
   const lockTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const [lockRemainingSeconds, setLockRemainingSeconds] = useState<number | null>(null);
+  const lockIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
   const router = useRouter();
   const t = useTranslations();
+
+  const isMdOrLarger = useMediaQuery("768px");
+
+
+  const isAdmin = user?.role === 'ADMIN' || user?.role === 'SUPERADMIN';
+  const isGoogleUser = fullUser?.auth_provider === 'GOOGLE';
 
   useEffect(() => {
     if (!isInitialized) return;
@@ -105,18 +147,45 @@ export default function ProfilePage() {
           const now = new Date();
           const seconds = Math.floor((lockTime.getTime() - now.getTime()) / 1000);
 
-          setToggleError(`${data.error} (${formatTime(seconds)} remaining)`);
           setIsLocked(true);
+          setLockRemainingSeconds(seconds);
+          setToggleError(`${data.error} (${formatTime(seconds)} ${t('profile.2fa.remaining')})`);
 
+          if (lockIntervalRef.current) {
+            clearInterval(lockIntervalRef.current);
+            lockIntervalRef.current = null;
+          }
           if (lockTimeoutRef.current) {
             clearTimeout(lockTimeoutRef.current);
+            lockTimeoutRef.current = null;
           }
 
+          lockIntervalRef.current = setInterval(() => {
+            setLockRemainingSeconds((prev) => {
+              if (prev === null || prev <= 1) {
+                clearInterval(lockIntervalRef.current!);
+                lockIntervalRef.current = null;
+                setIsLocked(false);
+                setLockRemainingSeconds(null);
+                setToggleError(null);
+                return null;
+              }
+              const newSeconds = prev - 1;
+              setToggleError(`${data.error} (${formatTime(newSeconds)} ${t('profile.2fa.remaining')})`);
+              return newSeconds;
+            });
+          }, 1000);
+
           lockTimeoutRef.current = setTimeout(() => {
+            if (lockIntervalRef.current) {
+              clearInterval(lockIntervalRef.current);
+              lockIntervalRef.current = null;
+            }
             setIsLocked(false);
+            setLockRemainingSeconds(null);
             setToggleError(null);
             lockTimeoutRef.current = null;
-          }, seconds * 1000);
+          }, seconds * 1000 + 1000); // extra second for safety
 
           return;
         }
@@ -152,7 +221,7 @@ export default function ProfilePage() {
   if (!isInitialized || isLoading || loadingProfile) {
     return (
       <div className="flex items-center justify-center min-h-screen dotted-bg">
-        <div className="text-xl font-bold">Loading...</div>
+        <div className="text-xl font-bold">{t('profile.loading')}</div>
       </div>
     );
   }
@@ -160,125 +229,311 @@ export default function ProfilePage() {
   if (!user) {
     return (
       <div className="flex items-center justify-center min-h-screen dotted-bg">
-        <div className="text-xl font-bold">Loading...</div>
+        <div className="text-xl font-bold">{t('profile.redirecting')}</div>
       </div>
     );
-  } 
+  }
+
   if (!fullUser) return null;
 
+  const truncateName = (str: string | null | undefined, maxLength: number = 20): string => {
+    if (!str) return '-';
+    if (str.length <= maxLength) return str;
+    return str.slice(0, maxLength - 3) + '...';
+  };
+
+  let sharedStyles = "bg-(--color-surface) border-2 border-(--color-text) shadow-[4px_4px_0_0_var(--color-text)] p-4 sm:p-8 mb-8";
+  let labelStyle = "text-xs uppercase font-bold text-(--color-text) mb-1 whitespace-nowrap";
+  let inputStyle = "bg-(--color-light) text-lg font-semibold border-2 px-3 py-2 whitespace-nowrap";
+
   return (
-    <main className="min-h-screen flex items-center justify-center p-6 dotted-bg">
-      <div className="w-full max-w-xl bg-(--color-surface) border-2 border-(--color-text) shadow-[4px_4px_0_0_var(--color-text)] p-6">
-        <h1 className="text-3xl font-black uppercase mb-6">Profile</h1>
+    <main className="min-h-screen p-6 dotted-bg">
+      <div className="max-w-7xl mx-auto">
 
-        <div className="mb-4 inline-block border-2 border-(--color-text) px-3 py-1 text-xs font-bold uppercase">
-          Role: {user.role}
-        </div>
-
-        <div className="space-y-4">
-          {Object.entries(fullUser).map(([key, value]) => (
-            <div key={key}>
-              <p className="text-xs uppercase font-bold text-(--color-muted)">{key}</p>
-              <p className="text-lg font-semibold">{String(value)}</p>
-            </div>
-          ))}
-
-          {/* 2FA Toggle Section */}
-          <div className="border-t-2 border-(--color-text) pt-4 mt-4">
-            <div className="flex items-center justify-between">
-              <div>
-                <p className="text-sm font-bold uppercase tracking-wide">
-                  {t('profile.2fa.title')}
-                </p>
-                <p className="text-xs text-(--color-muted)">
-                  {is2FAEnabled
-                    ? t('profile.2fa.enabledDescription')
-                    : t('profile.2fa.disabledDescription')}
-                </p>
-              </div>
-              <button
-                onClick={() => {
-                  if (isLocked) return;
-                  setShowPasswordConfirm(true);
-                }}
-                disabled={toggling2FA || isLocked}
-                className={`
-                  relative w-14 h-8 rounded-full transition-colors duration-200
-                  ${is2FAEnabled ? 'bg-green-600' : 'bg-(--color-muted)'}
-                  ${toggling2FA || isLocked ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer'}
-                `}
-              >
-                <span
-                  className={`
-                    absolute top-1 left-1 w-6 h-6 bg-white rounded-full transition-transform duration-200
-                    ${is2FAEnabled ? 'translate-x-6' : ''}
-                  `}
-                />
-              </button>
-            </div>
-
-            {successMessage && (
-              <div className="mt-3 border-2 border-green-600 bg-green-50 p-2 text-sm font-semibold text-green-700 shadow-[2px_2px_0_0_green]">
-                {successMessage}
+        {/* ─── Header ─────────────────────────────────────────── */}
+        <div className={`${sharedStyles} flex flex-wrap items-center justify-between gap-4`}>
+          <div className="flex flex-wrap justify-center items-center gap-4">
+            {fullUser.profile_pic ? (
+              <img
+                src={fullUser.profile_pic}
+                alt={t('profile.profilePicture')}
+                className="w-20 h-20 object-cover border-2 border-(--color-text) bg-(--color-grey)"
+              />
+            ) : (
+              <div className="w-20 h-20 border-2 border-(--color-text) bg-(--color-grey) flex items-center justify-center text-3xl font-bold text-(--color-muted)">
+                {fullUser.first_name?.[0] || '?'}
               </div>
             )}
-
-            {showPasswordConfirm && (
-              <div className="mt-4 p-4 border-2 border-(--color-text) bg-(--color-surface)">
-                <p className="text-sm font-bold uppercase tracking-wide mb-2">
-                  {t('profile.2fa.confirmPassword')}
-                </p>
-
-                <Input
-                  type="password"
-                  placeholder={t('profile.2fa.passwordPlaceholder')}
-                  value={password}
-                  onChange={(e) => {
-                    setPassword(e.target.value);
-                    setToggleError(null);
-                  }}
-                  error={toggleError}
-                  disabled={isLocked || toggling2FA}
-                  className="w-full"
-                  containerClassName="w-full"
-                />
-
-                <div className="flex gap-2 mt-3">
-                  <button
-                    onClick={() => {
-                      if (password && !isLocked) {
-                        handleToggle2FA(!is2FAEnabled);
-                      }
-                    }}
-                    disabled={!password || toggling2FA || isLocked}
-                    className="border-2 border-(--color-text) px-4 py-1 font-bold hover:bg-(--color-accent-soft) disabled:opacity-50"
-                  >
-                    {t('profile.2fa.confirm')}
-                  </button>
-                  <button
-                    onClick={closePasswordModal}
-                    className="border-2 border-(--color-text) px-4 py-1 font-bold hover:bg-(--color-grey)"
-                  >
-                    {t('profile.2fa.cancel')}
-                  </button>
-                </div>
-
-                {isLocked && toggleError && (
-                  <div className="mt-2 text-xs text-red-600 font-semibold">
-                    {toggleError}
-                  </div>
-                )}
+            <div>
+              <h1 className="text-3xl text-center font-black uppercase">
+                <span title={fullUser.first_name || ''}>
+                  {isMdOrLarger
+                    ? truncateName(fullUser.first_name)
+                    : truncateName(fullUser.first_name, 10)
+                  }
+                </span>
+                {' '}
+                <span title={fullUser.last_name || ''}>
+                  {isMdOrLarger
+                    ? truncateName(fullUser.last_name)
+                    : truncateName(fullUser.last_name, 10)
+                  }
+                </span>
+              </h1>
+              <div className="flex justify-center sm:justify-start items-center gap-3 mt-1">
+                <span className="border-2 border-(--color-text) bg-(--color-accent-soft) px-3 py-0.5 text-xs font-bold uppercase">
+                  {t('profile.role')}: {user.role}
+                </span>
               </div>
-            )}
+            </div>
+          </div>
+
+          <div className="w-full md:w-auto flex flex-row flex-wrap md:flex-col gap-2">
+            <FullButton
+              text={t('profile.edit')}
+              className="flex-1 justify-center"
+              classNameText='text-md font-bold text-(--color-text) whitespace-nowrap'
+              backgroundColor="var(--color-highlight)"
+            >
+              <EditIcon className="w-5 h-5 text-(--color-text)" />
+            </FullButton>
+            <FullButton
+              onClick={clearAuth}
+              text={t('profile.logout')}
+              className="flex-1 justify-center"
+              classNameText='text-md font-bold text-(--color-text) whitespace-nowrap'
+              backgroundColor="var(--color-error)"
+            >
+              <LogoutIcon className="w-5 h-5 text-(--color-text)" />
+            </FullButton>
           </div>
         </div>
 
-        <button
-          onClick={clearAuth}
-          className="mt-6 border-2 border-red-600 px-4 py-2 font-bold hover:bg-red-100 transition-colors"
-        >
-          {t('profile.logout')}
-        </button>
+        {/* ─── Personal Information ──────────────────────────── */}
+        <section className={`${sharedStyles}`}>
+          <h2 className="text-xl font-bold uppercase tracking-wide border-b-2 border-(--color-text) pb-2 mb-4">
+            {t('profile.personalInfo')}
+          </h2>
+          <div className="flex flex-col gap-4">
+            <div className="flex flex-wrap gap-4">
+              <div className="flex-1">
+                <p className={`${labelStyle}`}>
+                  {t('profile.firstName')}
+                </p>
+                <p className={`${inputStyle}`} title={fullUser.first_name || ''}>
+                  {isMdOrLarger
+                    ? fullUser.first_name || '-'
+                    : truncateName(fullUser.first_name)
+                  }
+                </p>
+              </div>
+              <div className="flex-1">
+                <p className={`${labelStyle}`}>
+                  {t('profile.lastName')}
+                </p>
+                <p className={`${inputStyle}`} title={fullUser.last_name || ''}>
+                  {isMdOrLarger
+                    ? fullUser.last_name || '-'
+                    : truncateName(fullUser.last_name)
+                  }
+                </p>
+              </div>
+            </div>
+            <div className='flex flex-wrap gap-4'>
+              <div className="flex-1">
+                <p className={`${labelStyle}`}>
+                  {t('profile.email')}
+                </p>
+                <p className={`${inputStyle}`} title={fullUser.email}>
+                  {isMdOrLarger
+                    ? truncateName(fullUser.email, 40)
+                    : truncateName(fullUser.email)
+                  }
+                </p>
+              </div>
+              <div className="flex-1">
+                <p className={`${labelStyle}`}>{t('profile.yearOfBirth')}</p>
+                <p className={`${inputStyle}`}>{fullUser.year_of_birth || '-'}</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ─── Academic Information ───────────────────────────── */}
+        <section className={`${sharedStyles}`}>
+          <h2 className="text-xl font-bold uppercase tracking-wide border-b-2 border-(--color-text) pb-2 mb-4">
+            {t('profile.academicInfo')}
+          </h2>
+          {/* <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div>
+              <p className={`${labelStyle}`}>{t('profile.dropout')}</p>
+              <p className={`${inputStyle}`}>{fullUser.is_dropout ? t('profile.yes') : t('profile.no')}</p>
+            </div>
+          </div> */}
+
+          {fullUser.diploma && (
+            <div className="border-(--color-text) pt-2 flex gap-3 flex-wrap w-full">
+              {/* First div */}
+              <div className="border-2 px-5 py-4 flex flex-col gap-5 flex-1 bg-(--color-light) justify-between">
+                <div>
+                  <p className={`${labelStyle} text-(--color-muted)`}>{t('profile.diplomaName')}</p>
+                  <p className="text-md sm:text-2xl font-semibold px-3 py-2 border-3 uppercase bg-(--color-highlight) w-fit">
+                    {fullUser.diploma.diploma_name || '-'}
+                  </p>
+                </div>
+                <div className="flex justify-between gap-2 flex-wrap">
+                  <div>
+                    <p className={`${labelStyle} text-(--color-muted)`}>{t('profile.diplomaNote')}</p>
+                    <p className="text-2xl font-semibold text-(--color-accent) truncate">
+                      {fullUser.diploma.general_grade !== null ? fullUser.diploma.general_grade : '-'}
+                    </p>
+                  </div>
+                  <div>
+                    <p className={`${labelStyle} text-(--color-muted)`}>{t('profile.classOf')}</p>
+                    <p className="text-2xl font-semibold truncate">{fullUser.diploma.obtained_year || '-'}</p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Second div (fields) */}
+              {fullUser.diploma.fields && fullUser.diploma.fields.length > 0 && (
+                <div className="border-2 px-5 py-4 flex flex-col gap-5 flex-1 bg-(--color-light)">
+                  <p className="text-xs uppercase font-bold text-(--color-muted) mb-2 whitespace-nowrap">
+                    {t('profile.diplomaFields')}
+                  </p>
+                  <div className="flex gap-3 flex-wrap">
+                    {fullUser.diploma.fields.map((field: any) => (
+                      <div key={field.field_id} className="flex-1">
+                        <p className={`${labelStyle}`} title={field.field_name}>
+                          {isMdOrLarger
+                            ? truncateName(field.field_name, 40)
+                            : truncateName(field.field_name, 25)
+                          }
+                          </p>
+                        <p className={`${inputStyle} w-full truncate`}>{field.value !== null ? field.value : '-'}</p>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </div>
+          )}
+        </section>
+
+        <div className='flex gap-8 flex-wrap'>
+          {/* ─── Interests ───────────────────────────────────────── */}
+          <section className={`${sharedStyles} flex-1 m-0!`}>
+            <h2 className="text-xl font-bold uppercase tracking-wide border-b-2 border-(--color-text) pb-2 mb-4">
+              {t('profile.interests')}
+            </h2>
+            
+            {fullUser.interested_categories && fullUser.interested_categories.length > 0 ? (
+              <div className="flex gap-3 flex-wrap flex-col sm:flex-row">
+                {fullUser.interested_categories.map((category: any) => {
+                  const IconComponent = categoryIconMap[category.category_slug];
+                  return (
+                    <div
+                      key={category.category_id}
+                      className="border-2 border-(--color-text) bg-(--color-surface) p-3 flex flex-col items-center justify-center gap-2 hover:bg-(--color-highlight) transition-colors flex-1"
+                    >
+                      {IconComponent && (
+                        <IconComponent className="w-8 h-8 text-(--color-text)" />
+                      )}
+                      <p className="text-xs font-bold uppercase text-center leading-tight wrap-break-word" title={category.category_name}>
+                        {isMdOrLarger
+                          ? truncateName(category.category_name, 30)
+                          : truncateName(category.category_name, 25)
+                        }
+                      </p>
+                    </div>
+                  );
+                })}
+              </div>
+            ) : (
+              <p className="text-lg font-semibold">-</p>
+            )}
+          </section>
+
+          {/* ─── Security Settings (2FA) ─────────────────────────────── */}
+          {!isGoogleUser && (
+            <section className={`${sharedStyles} flex-1 m-0!`}>
+              <h2 className="text-xl font-bold uppercase tracking-wide border-b-2 border-(--color-text) pb-2 mb-4">
+                {t('profile.securitySettings')}
+              </h2>
+
+              <div className={`flex flex-col gap-4 ${inputStyle} `}>
+                <ToggleSwitch
+                  label={
+                    isMdOrLarger
+                      ? truncateName(t('profile.2fa.title'), 30)
+                      : truncateName(t('profile.2fa.title'))
+                    
+                  }
+                  checked={is2FAEnabled}
+                  onChange={() => {
+                    if (isLocked || isAdmin) return;
+                    setShowPasswordConfirm(true);
+                  }}
+                  disabled={toggling2FA || isLocked || isAdmin}
+                  statusLabel={t('profile.2fa.status')}
+                  statusEnabled={t('profile.2fa.enabledStatus')}
+                  statusDisabled={t('profile.2fa.disabledStatus')}
+                  title={t('profile.2fa.title')}
+                />
+
+                {/* Success / error messages and password modal */}
+                {successMessage && (
+                  <div className="border-2 border-green-600 bg-green-50 p-2 text-sm font-semibold text-green-700 shadow-[2px_2px_0_0_green]">
+                    {successMessage}
+                  </div>
+                )}
+
+              </div>
+              {showPasswordConfirm && (
+                <div className={`${inputStyle} border-t-0`}>
+                  <p className="text-sm font-bold uppercase tracking-wide mb-2">
+                    {t('profile.2fa.confirmPassword')}
+                  </p>
+
+                  <Input
+                    type="password"
+                    placeholder={t('profile.2fa.passwordPlaceholder')}
+                    value={password}
+                    dir="ltr"
+                    onChange={(e) => {
+                      setPassword(e.target.value);
+                      setToggleError(null);
+                    }}
+                    error={toggleError}
+                    disabled={isLocked || toggling2FA}
+                    className="w-full"
+                    containerClassName="w-full"
+                  />
+
+                  <div className="flex gap-2 mt-3">
+                    <button
+                      onClick={() => {
+                        if (password && !isLocked) {
+                          handleToggle2FA(!is2FAEnabled);
+                        }
+                      }}
+                      disabled={!password || toggling2FA || isLocked}
+                      className="cursor-pointer border-2 border-(--color-text) px-4 py-1 font-bold hover:bg-(--color-accent-soft) disabled:opacity-50 disabled:hover:bg-transparent disabled:cursor-not-allowed"
+                    >
+                      {t('profile.2fa.confirm')}
+                    </button>
+                    <button
+                      onClick={closePasswordModal}
+                      className="cursor-pointer border-2 border-(--color-text) px-4 py-1 font-bold hover:bg-(--color-grey)"
+                    >
+                      {t('profile.2fa.cancel')}
+                    </button>
+                  </div>
+                </div>
+              )}
+            </section>
+          )}
+        </div>
       </div>
     </main>
   );

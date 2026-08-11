@@ -71,9 +71,24 @@ describe('POST /api/auth/login with must_change_password flag', () => {
   });
 
   test('🔒 should return requires_password_change when flag is true', async () => {
+    // Ensure the flag is set
+    await pool.query(
+      `UPDATE users SET must_change_password = true WHERE email = $1`,
+      [userEmail]
+    );
+
+    const check = await pool.query(
+      'SELECT must_change_password FROM users WHERE email = $1',
+      [userEmail]
+    );
+    console.log('must_change_password in DB:', check.rows[0].must_change_password);
+    expect(check.rows[0].must_change_password).toBe(true);
+
     const res = await request(app)
       .post('/api/auth/login')
       .send({ email: userEmail, password: userPassword });
+
+    console.log('Login response body:', JSON.stringify(res.body, null, 2));
 
     expect(res.status).toBe(200);
     expect(res.body).toHaveProperty('requires_password_change', true);

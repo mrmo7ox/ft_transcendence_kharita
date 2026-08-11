@@ -59,7 +59,7 @@ export default function RegisterForm() {
     },
     onSuccess: (data) => {
       setAuth(data.accessToken, data.user);
-      router.replace('/profile?registered=true');
+      router.replace('/onboarding');
     },
     onError: (error: any) => {
       setFieldErrors({});
@@ -143,8 +143,8 @@ export default function RegisterForm() {
     <form onSubmit={handleSubmit} className="space-y-4">
       <Input
         label={t('register.email.label')}
-        type="email"
         placeholder={t('register.email.placeholder')}
+        dir="ltr"
         value={email}
         onChange={handleEmailChange}
         error={fieldErrors.email}
@@ -153,6 +153,7 @@ export default function RegisterForm() {
 
       <Input
         label={t('register.password.label')}
+        dir="ltr"
         type="password"
         placeholder={t('register.password.placeholder')}
         helper={t('register.password.helper')}
@@ -171,8 +172,8 @@ export default function RegisterForm() {
       <FullButton
         type="submit"
         disabled={isPending}
-        backgroundColor="var(--color-accent-soft)"
-        className="w-full justify-between h-16 text-xl flex-row!"
+        backgroundColor="var(--color-highlight)"
+        className="w-full justify-between h-16 flex-row! text-[15px] sm:text-xl"
       >
         {isPending ? t('register.submitting').toUpperCase() : t('register.submit').toUpperCase()}
         <ArrowRightIcon

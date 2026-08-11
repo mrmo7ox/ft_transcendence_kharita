@@ -29,7 +29,6 @@ async function getLocationFromIP(ip) {
     const country = response.country_name || 'Unknown Country';
     return `${city}, ${country}`;
   } catch (error) {
-    console.error('Geolocation error:', error.message);
     return 'Unknown Location';
   }
 }

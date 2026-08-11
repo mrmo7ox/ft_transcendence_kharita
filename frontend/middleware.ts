@@ -1,10 +1,6 @@
 import { NextResponse } from 'next/server';
 import type { NextRequest } from 'next/server';
 
-function hasValidRefreshToken(request: NextRequest): boolean {
-  return request.cookies.has('refresh_token');
-}
-
 export function middleware(request: NextRequest) {
   const { pathname, searchParams } = request.nextUrl;
 
@@ -12,7 +8,6 @@ export function middleware(request: NextRequest) {
   if (locale && ['en', 'fr', 'ar'].includes(locale)) {
     const newUrl = request.nextUrl.clone();
     newUrl.searchParams.delete('locale');
-    
     const response = NextResponse.redirect(newUrl);
     response.cookies.set('locale', locale, {
       path: '/',
@@ -21,17 +16,26 @@ export function middleware(request: NextRequest) {
     return response;
   }
 
+  const hasRefreshToken = request.cookies.has('refresh_token');
   const isProtectedRoute = pathname.startsWith('/profile');
   const isAuthRoute = pathname === '/login' || pathname === '/register' || pathname === '/forgot-password';
-  
-  const hasRefreshToken = hasValidRefreshToken(request);
+
+  if (isAuthRoute && hasRefreshToken) {
+    return NextResponse.redirect(new URL('/profile', request.url));
+  }
 
   if (isProtectedRoute && !hasRefreshToken) {
     return NextResponse.redirect(new URL('/login', request.url));
   }
 
-  if (isAuthRoute && hasRefreshToken) {
-    return NextResponse.redirect(new URL('/profile', request.url));
+  if (pathname === '/onboarding') {
+    if (!hasRefreshToken)
+      return NextResponse.redirect(new URL('/login', request.url));
+    
+    const onboardingCookie = request.cookies.get('onboarding_entry');
+    if (!onboardingCookie || onboardingCookie.value !== 'granted') {
+      return NextResponse.redirect(new URL('/', request.url));
+    }
   }
 
   return NextResponse.next();

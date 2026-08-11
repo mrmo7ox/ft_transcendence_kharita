@@ -49,8 +49,6 @@ export default function ResetPasswordForm() {
       );
 
       const json = await res.json();
-      console.log("data: ", data);
-      console.log("json: ", json);
 
       if (!res.ok) {
         throw new Error(json.error || json.errors || json.message || t('resetPassword.errors.generic'));
@@ -130,6 +128,7 @@ export default function ResetPasswordForm() {
     <form onSubmit={handleSubmit} className="flex flex-col gap-4 p-5 sm:px-8">
       <Input
         type="password"
+        dir="ltr"
         label={t('resetPassword.passwordLabel')}
         placeholder={t('resetPassword.passwordPlaceholder')}
         helper={t('resetPassword.passwordHelper')}
@@ -141,6 +140,7 @@ export default function ResetPasswordForm() {
 
       <Input
         type="password"
+        dir="ltr"
         label={t('resetPassword.confirmPasswordLabel')}
         placeholder={t('resetPassword.confirmPasswordPlaceholder')}
         value={confirmPassword}
@@ -165,7 +165,7 @@ export default function ResetPasswordForm() {
         type="submit"
         disabled={isPending || !token}
         backgroundColor="var(--color-accent-soft)"
-        className="w-full justify-center h-16 text-lg sm:text-xl gap-2"
+        className="w-full justify-center h-16 text-[15px] sm:text-xl gap-2"
       >
         {isPending
           ? t('resetPassword.submitting').toUpperCase()

@@ -149,6 +149,11 @@ const messages = {
     fr: 'La connexion avec Google n’est pas disponible pour les comptes administrateur. Veuillez vous connecter avec votre mot de passe.',
     ar: 'تسجيل الدخول باستخدام Google غير متاح لحسابات المسؤولين. يرجى تسجيل الدخول باستخدام كلمة المرور الخاصة بك.',
   },
+  'auth/2fa_admin_required': {
+    en: 'Two-factor authentication is required for admin accounts and cannot be disabled.',
+    fr: 'L\'authentification à deux facteurs est obligatoire pour les comptes administrateur et ne peut pas être désactivée.',
+    ar: 'المصادقة ذات العاملين إلزامية لحسابات المدير ولا يمكن تعطيلها.',
+  },
 
   'success/logged_out': {
     fr: 'Déconnecté avec succès.',
@@ -170,6 +175,11 @@ const messages = {
     fr: 'Toutes les sessions actives ont été révoquées avec succès.',
     ar: 'تم إلغاء جميع الجلسات النشطة بنجاح.',
   },
+  'success/profile_updated': {
+    en: 'Profile updated successfully.',
+    fr: 'Profil mis à jour avec succès.',
+    ar: 'تم تحديث الملف الشخصي بنجاح.',
+  },
 
   'validation/password_length_invalid': {
     fr: 'Le mot de passe doit contenir entre 8 et 128 caractères.',
@@ -185,6 +195,15 @@ const messages = {
     fr: 'Le nom doit contenir entre 2 et 30 caractères.',
     en: 'Last name must be between 2 and 30 characters.',
     ar: 'يجب أن يتكون اسم العائلة من 2 إلى 30 حرفًا.',
+  },
+  'validation/first_name_invalid_chars': { 
+    fr: 'Le prénom contient des caractères invalides.', 
+    en: 'First name contains invalid characters.', 
+    ar: 'يحتوي الاسم على أحرف غير صالحة.', 
+  }, 'validation/last_name_invalid_chars': { 
+    fr: 'Le nom contient des caractères invalides.', 
+    en: 'Last name contains invalid characters.', 
+    ar: 'يحتوي اسم العائلة على أحرف غير صالحة.',
   },
   'validation/email_too_long': {
     fr: "L'adresse e-mail ne doit pas dépasser 254 caractères.",
@@ -220,6 +239,56 @@ const messages = {
     fr: 'Locale non prise en charge.', 
     en: 'Unsupported locale.', 
     ar: 'لغة غير مدعومة.' 
+  },
+  'validation/invalid_year': {
+    en: 'Please enter a valid year of birth.',
+    fr: 'Veuillez entrer une année de naissance valide.',
+    ar: 'يرجى إدخال سنة ميلاد صالحة.',
+  },
+  'validation/invalid_school_level': {
+    en: 'Invalid school level. Must be MIDDLE_SCHOOL or HIGH_SCHOOL.',
+    fr: 'Niveau scolaire invalide. Doit être MIDDLE_SCHOOL ou HIGH_SCHOOL.',
+    ar: 'مستوى دراسي غير صالح. يجب أن يكون MIDDLE_SCHOOL أو HIGH_SCHOOL.',
+  },
+  'validation/invalid_degree': {
+    en: 'Invalid degree type.',
+    fr: 'Type de diplôme invalide.',
+    ar: 'نوع الشهادة غير صالح.',
+  },
+  'validation/invalid_bac_year': {
+    en: 'Please enter a valid baccalaureate year.',
+    fr: 'Veuillez entrer une année de baccalauréat valide.',
+    ar: 'يرجى إدخال سنة بكالوريا صالحة.',
+  },
+  'validation/invalid_grade': {
+    en: 'Grade must be between 0 and 100.',
+    fr: 'La note doit être comprise entre 0 et 100.',
+    ar: 'يجب أن تكون النقطة بين 0 و 100.',
+  },
+  'validation/invalid_uuid_array': {
+    en: 'Invalid format. Please provide an array of valid UUIDs.',
+    fr: 'Format invalide. Veuillez fournir un tableau d\'UUID valides.',
+    ar: 'تنسيق غير صالح. يرجى تقديم مصفوفة من المعرفات الصالحة.',
+  },
+  'validation/invalid_uuid': {
+    en: 'Invalid UUID format.',
+    fr: 'Format UUID invalide.',
+    ar: 'تنسيق UUID غير صالح.',
+  },
+  'validation/no_fields_to_update': {
+    en: 'No fields to update.',
+    fr: 'Aucun champ à mettre à jour.',
+    ar: 'لا توجد حقول للتحديث.',
+  },
+  'validation/invalid_number': {
+    fr: 'Le nombre doit être compris entre 0 et 999.',
+    en: 'The number must be between 0 and 999.',
+    ar: 'يجب أن يكون الرقم بين 0 و 999.',
+  },
+  'validation/invalid_diploma_field': {
+    fr: 'Le champ du diplôme est invalide.',
+    en: 'Invalid diploma field.',
+    ar: 'حقل الشهادة غير صالح.',
   },
 
   'internal_error': { 

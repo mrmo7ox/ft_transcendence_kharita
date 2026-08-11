@@ -20,6 +20,9 @@ const { getMessage } = require('./errors/messages');
 const logger = require('./utils/logger');
 
 const authRoutes = require('./routes/auth.routes');
+const categoriesController = require('./controllers/categories.controller');
+const citiesController = require('./controllers/cities.controller');
+const diplomatController = require('./controllers/diplomat.controller');
 
 const app = express();
 const PORT = process.env.AUTH_BACKEND_PORT || 5000;
@@ -78,6 +81,12 @@ app.use('/api', (req, res, next) => {
 
 // routes
 app.use('/api/auth', authRoutes);
+
+// hado khashom it7eto 3nd youssef
+app.get('/api/categories', categoriesController.getCategories);
+app.get('/api/cities', citiesController.getCities);
+app.get('/api/diplomas', diplomatController.getDiplomas);
+app.get('/api/diplomas/:id/fields', diplomatController.getDiplomaFields);
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });

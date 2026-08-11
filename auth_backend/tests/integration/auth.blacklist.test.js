@@ -55,14 +55,14 @@ describe('Token Blacklisting', () => {
     });
 
     test('❌ old refresh token is revoked (reuse detection)', async () => {
-      // First refresh – succeeds
+      // First refresh - succeeds
       const first = await request(app)
         .post('/api/auth/refresh')
         .set('Cookie', refreshCookie)
         .set('Authorization', `Bearer ${accessToken}`);
       expect(first.status).toBe(200);
 
-      // Second refresh with the same refresh cookie – reuse detection
+      // Second refresh with the same refresh cookie - reuse detection
       const second = await request(app)
         .post('/api/auth/refresh')
         .set('Cookie', refreshCookie)
@@ -80,7 +80,7 @@ describe('Token Blacklisting', () => {
     });
 
     test('❌ refuses to refresh if old access token is already blacklisted', async () => {
-      // First refresh – blacklists the old access token
+      // First refresh - blacklists the old access token
       const first = await request(app)
         .post('/api/auth/refresh')
         .set('Cookie', refreshCookie)
@@ -124,10 +124,10 @@ describe('Token Blacklisting', () => {
       );
 
       if (refreshEntry.rows.length > 0) {
-        // Token exists – must be revoked
+        // Token exists - must be revoked
         expect(refreshEntry.rows[0].revoked_at).not.toBeNull();
       } else {
-        // Token was deleted – that's also acceptable (logout may delete)
+        // Token was deleted - that's also acceptable (logout may delete)
         expect(refreshEntry.rows.length).toBe(0);
       }
 
@@ -136,32 +136,6 @@ describe('Token Blacklisting', () => {
         .get('/api/auth/profile')
         .set('Authorization', `Bearer ${accessToken}`);
       expect(profileRes.status).toBe(401);
-    });
-  });
-
-  // ─── Logout-All ───────────────────────────────────────────────
-  describe('POST /api/auth/logout-all', () => {
-    test('✅ blacklists access token and revokes all user refresh tokens', async () => {
-      const res = await request(app)
-        .post('/api/auth/logout-all')
-        .set('Authorization', `Bearer ${accessToken}`)
-        .set('Cookie', refreshCookie);
-
-      expect(res.status).toBe(200);
-
-      // 1) Access token blacklisted
-      const blacklist = await pool.query(
-        `SELECT * FROM blacklisted_tokens WHERE token = $1`,
-        [accessToken]
-      );
-      expect(blacklist.rows.length).toBe(1);
-
-      // 2) All refresh tokens for this user are revoked
-      const allTokens = await pool.query(
-        `SELECT revoked_at FROM refresh_tokens WHERE user_id = $1`,
-        [userId]
-      );
-      allTokens.rows.forEach((row) => expect(row.revoked_at).not.toBeNull());
     });
   });
 

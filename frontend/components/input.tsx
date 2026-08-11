@@ -1,6 +1,6 @@
 'use client';
 
-import { forwardRef, useState, InputHTMLAttributes, ReactNode, ChangeEvent } from 'react';
+import { forwardRef, useState, InputHTMLAttributes, ReactNode, ChangeEvent, useId } from 'react';
 import { FiEye, FiEyeOff } from 'react-icons/fi';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -8,6 +8,7 @@ import { useTranslations } from 'next-intl';
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
   forgotPasswordHref?: string;
+  icon?: ReactNode;
   helper?: ReactNode;
   error?: string | null;
   containerClassName?: string;
@@ -18,6 +19,8 @@ const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
 const Input = forwardRef<HTMLInputElement, InputProps>(({
   label,
+  icon,
+  id: externalId,
   helper,
   error: externalError,
   type,
@@ -36,10 +39,16 @@ const Input = forwardRef<HTMLInputElement, InputProps>(({
   const [internalError, setInternalError] = useState<string | null>(null);
   const [touched, setTouched] = useState(false);
 
+  // Generate a unique ID for accessibility if no ID is passed in
+  const generatedId = useId();
+  const inputId = externalId || generatedId;
+
   const isPassword = type === 'password';
   const isEmail = type === 'email';
   const inputType = isPassword ? (showPassword ? 'text' : 'password') : type;
   const dir = inputDir || (type === 'email' || type === 'password' ? 'ltr' : undefined);
+  const linkTabIndex = typeof props.tabIndex === 'number' ? props.tabIndex + 1 : undefined;
+
 
   const error = externalError || internalError;
 
@@ -74,7 +83,11 @@ const Input = forwardRef<HTMLInputElement, InputProps>(({
     <div className={`flex flex-col gap-1 ${containerClassName ?? ''}`}>
       <div className="flex items-center justify-between">
         {label && (
-          <label className="text-sm font-bold uppercase tracking-wide text-(--color-text)">
+          <label 
+            htmlFor={inputId} 
+            className="text-sm font-bold uppercase tracking-wide text-(--color-text) flex gap-2 items-center"
+          >
+            {icon && icon}
             {label}
           </label>
         )}
@@ -82,6 +95,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(({
           <Link
             href={forgotPasswordHref}
             className="text-xs font-medium text-(--color-primary) hover:underline transition-all"
+            tabIndex={linkTabIndex}
           >
             {t('forgotPassword.title1')}
           </Link>
@@ -91,6 +105,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(({
       <div className="relative">
         <input
           ref={ref}
+          id={inputId} // Associate with the label
           type={inputType}
           value={value}
           onChange={handleChange}
@@ -128,7 +143,7 @@ const Input = forwardRef<HTMLInputElement, InputProps>(({
       </div>
 
       {message && (
-        <span className={`text-xs ${error ? 'text-red-700 font-semibold' : 'text-(--color-muted)'}`}>
+        <span className={`text-xs break-words whitespace-normal block ${error ? 'text-red-700 font-semibold' : 'text-(--color-muted)'}`}>
           {message}
         </span>
       )}

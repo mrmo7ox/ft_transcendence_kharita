@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { authenticate, authorize } = require('../middleware/auth.middleware');
 const validate = require('../middleware/validate');
-const { registerSchema, loginSchema, changePasswordSchema } = require('../middleware/validationSchemas');
+const { registerSchema, loginSchema, changePasswordSchema, updateProfileSchema } = require('../middleware/validationSchemas');
 const authController = require('../controllers/auth.controller');
 const authLimiter = require('../middleware/authLimiter');
 const resetLimiter = require('../middleware/resetLimiter');
@@ -17,6 +17,7 @@ router.post('/refresh', authLimiter, validate, authController.refreshToken);
 router.post('/logout', authController.logout);
 
 router.get('/profile', authenticate, authController.getProfile);
+router.patch('/profile', authenticate, updateProfileSchema, validate, authController.updateProfile);
 
 router.post('/forgot-password', resetLimiter, forgotPasswordSchema, validate, authController.forgotPassword);
 router.post('/reset-password', tokenAttemptLimiter, resetPasswordSchema, validate, authController.resetPassword);

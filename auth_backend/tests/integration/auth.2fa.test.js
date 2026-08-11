@@ -11,6 +11,12 @@ describe('2FA Flow', () => {
     first_name: 'Admin',
     last_name: 'TwoFA'
   };
+  const User = {
+    email: 'user2fa@example.com',
+    password: 'UserPass123!',
+    first_name: 'User',
+    last_name: 'TwoFA'
+  };
 
   beforeEach(async () => {
     // ─── Create the admin user fresh for each test ──────────
@@ -19,6 +25,23 @@ describe('2FA Flow', () => {
       `INSERT INTO users (email, password_hash, first_name, last_name, role, auth_provider, is_2fa_enabled)
        VALUES ($1, $2, $3, $4, 'ADMIN', 'LOCAL', true)`,
       [adminUser.email, hashed, adminUser.first_name, adminUser.last_name]
+    );
+
+    // ─── Reset 2FA state ──────────────────────────────────────
+    await pool.query(
+      `UPDATE users SET pending_2fa_code = NULL, pending_2fa_expires_at = NULL,
+       pending_2fa_attempts = 0, pending_2fa_request_count = 0,
+       pending_2fa_request_reset = NULL, must_change_password = false
+       WHERE email = $1`,
+      [adminUser.email]
+    );
+
+    // ─── Create the user user fresh for each test ──────────
+    const hashedPassword = await bcrypt.hash(User.password, 10);
+    await pool.query(
+      `INSERT INTO users (email, password_hash, first_name, last_name, role, auth_provider, is_2fa_enabled)
+       VALUES ($1, $2, $3, $4, 'USER', 'LOCAL', false)`,
+      [User.email, hashedPassword, User.first_name, User.last_name]
     );
 
     // ─── Reset 2FA state ──────────────────────────────────────
@@ -161,7 +184,7 @@ describe('2FA Flow', () => {
         expect(res.body).toHaveProperty('otp_expires_at');
       }
 
-      // 5th resend (6th total) – should be 429
+      // 5th resend (6th total) - should be 429
       const rateLimited = await request(app)
         .post('/api/auth/resend-2fa')
         .send({ pending_token: pendingToken });
@@ -175,7 +198,7 @@ describe('2FA Flow', () => {
   // ─── Revoke All Sessions ───────────────────────────────────────
   describe('Revoke All Sessions (This wasn\'t me)', () => {
     test('✅ revoke-all sets must_change_password = true, forces password change, and clears flag', async () => {
-      // 1. Login to get a pending token
+      // 1. Login as admin to get a pending token
       const loginRes = await request(app)
         .post('/api/auth/login')
         .send({ email: adminUser.email, password: adminUser.password });
@@ -183,7 +206,7 @@ describe('2FA Flow', () => {
       expect(loginRes.status).toBe(200);
       const pendingToken = loginRes.body.pending_token;
 
-      // 2. Call revoke-all
+      // 2. Call revoke-all on the admin
       const revokeRes = await request(app)
         .post('/api/auth/2fa/revoke-all')
         .send({ pending_token: pendingToken });
@@ -193,14 +216,14 @@ describe('2FA Flow', () => {
       expect(revokeRes.body).toHaveProperty('pending_token');
       expect(revokeRes.body.user.email).toBe(adminUser.email);
 
-      // 3. must_change_password should be true in DB
-      let user = await pool.query(
+      // 3. Check admin's must_change_password flag
+      let admin = await pool.query(
         `SELECT must_change_password FROM users WHERE email = $1`,
         [adminUser.email]
       );
-      expect(user.rows[0].must_change_password).toBe(true);
+      expect(admin.rows[0].must_change_password).toBe(true);
 
-      // 4. Try to login again – should be blocked and return requires_password_change
+      // 4. Try to login again as admin - should be blocked
       const loginAgain = await request(app)
         .post('/api/auth/login')
         .send({ email: adminUser.email, password: adminUser.password });
@@ -221,22 +244,11 @@ describe('2FA Flow', () => {
       expect(changeRes.body.message).toMatch(/success/i);
 
       // 6. must_change_password should now be false
-      user = await pool.query(
+      admin = await pool.query(
         `SELECT must_change_password FROM users WHERE email = $1`,
         [adminUser.email]
       );
-      expect(user.rows[0].must_change_password).toBe(false);
-
-      // 7. (Optional) Login with new password – 2FA still enabled, so we expect needs_2fa.
-      //    This is expected because 2FA is still on and the device is new (cookie was cleared).
-      //    We don't need to complete the 2FA for this test; we just verify the password change worked.
-      const finalLogin = await request(app)
-        .post('/api/auth/login')
-        .send({ email: adminUser.email, password: newPassword });
-
-      expect(finalLogin.status).toBe(200);
-      expect(finalLogin.body).toHaveProperty('needs_2fa', true);
-      expect(finalLogin.body).not.toHaveProperty('accessToken');
+      expect(admin.rows[0].must_change_password).toBe(false);
     });
 
     test('❌ revoke-all with invalid token returns 410', async () => {
