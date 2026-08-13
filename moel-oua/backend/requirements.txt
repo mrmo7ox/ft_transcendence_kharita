@@ -5,3 +5,4 @@ colorama
 flask-admin[peewee]
 flask-admin
 python-dotenv
+flask-cors
