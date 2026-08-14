@@ -1,1 +1,4 @@
 .env
+.gitignore
+AGENTS.md
+./AGENTS.md
