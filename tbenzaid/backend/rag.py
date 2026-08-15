@@ -9,15 +9,6 @@ load_dotenv()
 
 dev = os.getenv("DEV", True)
 
-def load_config():
-    f = open("config.json")
-    data = json.load(f)
-    f.close()
-    return data
-
-
-config = load_config()
-
 sessions = {}
 profiles = {}
 
@@ -340,7 +331,7 @@ def call_llm(messages, config):
         print(e)
 
 
-def classify_question(question, profile_text ,config):
+def classify_question(question, profile_text):
     prompt = f"""User profile:
 {profile_text}
 
@@ -375,7 +366,6 @@ OUT_OF_DOMAIN
     try:
         answer = call_llm(
             [{"role": "user", "content": prompt}],
-            config
         )
     except Exception:
         return "GENERAL"

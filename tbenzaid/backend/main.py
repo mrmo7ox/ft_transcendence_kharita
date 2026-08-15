@@ -3,7 +3,6 @@ from pydantic import BaseModel
 from fastapi.middleware.cors import CORSMiddleware
 
 from rag import (
-    config,
     profiles,
     sessions,
     build_system_prompt,
@@ -87,7 +86,7 @@ def chat(req: ChatRequest):
             }
         ]
 
-    category = classify_question(req.question, profile_text, config)
+    category = classify_question(req.question, profile_text)
 
     user_message = f"""
     LANGUAGE:

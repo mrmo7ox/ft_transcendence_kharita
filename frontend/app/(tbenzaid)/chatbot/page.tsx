@@ -4,7 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { sendMessage } from "../lib/api";
 import ReactMarkdown from "react-markdown";
 import { useLocale,useTranslations } from "next-intl";
-import { useMediaQuery } from "@/app/hooks/useMediaQuery";
+import { useMediaQuery } from "@/app/(zguellou)/hooks/useMediaQuery";
 
 const AnimatedMessage = ({ text }: { text: string }) => {
   const [displayed, setDisplayed] = useState<string>("");

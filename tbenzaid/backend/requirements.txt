@@ -4,3 +4,8 @@ httpx
 fastapi
 uvicorn
 python-dotenv
+sentence_transformers
+
+
+
+

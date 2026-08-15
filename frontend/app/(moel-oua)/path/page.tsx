@@ -45,10 +45,10 @@ export default function Path() {
       try {
         const [catRes, dipRes] = await Promise.all([
           fetch(
-            `http://localhost:5000/api/categories?${new URLSearchParams({ locale: auth.local })}`
+            `http://localhost:5001/api/categories?${new URLSearchParams({ locale: auth.local })}`
           ),
           fetch(
-            `http://localhost:5000/api/diplomas?${new URLSearchParams({ locale: auth.local })}`
+            `http://localhost:5001/api/diplomas?${new URLSearchParams({ locale: auth.local })}`
           ),
         ]);
 
