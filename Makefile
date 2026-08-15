@@ -7,10 +7,6 @@ down:
 build:
 	docker compose up -d --build 
 
-populate:
-	docker compose exec migrator node migrate.js
-	docker compose exec migrator node seed.js
-
 reset:
 	docker compose down -v
 	@make up

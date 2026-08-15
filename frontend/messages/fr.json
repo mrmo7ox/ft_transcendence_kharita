@@ -318,5 +318,16 @@
         "subtitle": "Sélectionnez vos centres d'intérêt et vos villes pour finaliser votre carte de carrière personnalisée.",
         "categoriesTitle": "Sélectionnez vos centres d'intérêt (choisissez 1 ou plus)"
     }
-    }
+    },
+    "chatbot": {
+    "title": "Assistant d'orientation universitaire IA",
+     "greeting": "Bonjour {userId} ! 👋 Je suis votre assistant d'orientation universitaire IA. Posez-moi vos questions sur les universités, écoles ou parcours professionnels au Maroc.",
+    "subtitle": "Posez vos questions sur les universités, écoles et parcours professionnels au Maroc.",
+    "placeholder": "Posez une question sur les universités, écoles ou parcours professionnels...",
+    "reset": "Réinitialiser",
+    "send": "Envoyer",
+    "thinking": "Pensée...",
+    "cmdPrompt": "CMD_PROMPT",
+    "moroccanOrientation": "Orientation marocaine"
+  }
 }

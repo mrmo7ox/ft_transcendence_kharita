@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { useRouter, usePathname } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
-import { useAuth } from '@/app/providers/AuthProvider';
+import { useAuth } from '@/app/(zguellou)/providers/AuthProvider';
 import FullButton from './full-button';
 import IconButton from './icon-button';
 import LanguageIcon from '@/public/icons/navbar/LanguageIcon';

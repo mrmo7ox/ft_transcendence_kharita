@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { getLocale, getMessages } from 'next-intl/server';
 import { Inter, Cairo } from "next/font/google";
 import "./globals.css";
-import Providers from "./providers";
+import Providers from "./(zguellou)/providers";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo" });

@@ -324,5 +324,16 @@
             "allUniversities": "All Universities",
             "remove": "Delete"
         }
-      }
+      },
+    "chatbot": {
+        "title": "AI University Orientation Assistant",
+        "greeting": "Hello {userId}! 👋 I'm your AI University Orientation Assistant. Ask me anything about Moroccan universities, schools, or career paths.",
+        "subtitle": "Ask anything about Moroccan universities, schools and career paths.",
+        "reset": "Reset Chat",
+        "placeholder": "Ask a question about universities, schools or career paths...",
+        "send": "Send",
+        "thinking": "Thinking...",
+        "cmdPrompt": "CMD_PROMPT",
+        "moroccanOrientation": "Moroccan Orientation"
+  }
 }

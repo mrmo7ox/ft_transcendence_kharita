@@ -1,8 +1,4 @@
 .env
-.env.test
-node_modules/
-logs/
-.next
-/npm-debug.log
-.DS_Store
-dist/
+.gitignore
+AGENTS.md
+./AGENTS.md

@@ -1,9 +1,4 @@
-FROM node:20-alpine
+FROM postgres:16-alpine
 
-WORKDIR /usr/src/app
-
-COPY package*.json ./
-
-RUN npm install
-
-CMD ["tail", "-f", "/dev/null"]
+COPY migrations/ /docker-entrypoint-initdb.d/
+COPY seeds/30_seed_repo.sql seeds/31_seed_testdb.sql /docker-entrypoint-initdb.d/

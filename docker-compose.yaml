@@ -1,14 +1,15 @@
 services:
   db:
-    image: postgres:16-alpine
+    build:
+      context: ./database
     container_name: database
     restart: always
     env_file:
-      - .env
+      - .env.global
     ports:
       - "5432:5432"
     volumes:
-      - database_data:/var/lib/postgresql/data
+      - ./database/data:/var/lib/postgresql/data
     networks:
       - transcendence_network
     healthcheck:
@@ -18,46 +19,18 @@ services:
       retries: 5
       start_period: 10s
 
-  migrator:
-    build: 
-      context: ./database
-    container_name: db_migrator
-    depends_on:
-      db:
-        condition: service_healthy
-    working_dir: /usr/src/app
-    env_file:
-      - .env
-    volumes:
-      - ./database:/usr/src/app
-      - /usr/src/app/node_modules
-    networks:
-      - transcendence_network
-
-  pgadmin:
-    image: dpage/pgadmin4:9.10
-    container_name: pgadmin
-    env_file:
-      - .env
-    ports:
-      - "8080:80"
-    volumes:
-      - pgadmin_data:/var/lib/pgadmin
-    depends_on:
-      - db
-    networks:
-      - transcendence_network
-
-  auth_backend:
+#---------------zguellou-----------------------
+  zguellou-backend:
     build:
-      context: ./auth_backend
-    container_name: auth_backend
+      context: ./zguellou/backend
+    container_name: zguellou-backend
     env_file:
-      - .env
+      - ./zguellou/backend/.env
+      - .env.global
     ports:
       - "5000:5000"
     volumes:
-      - ./auth_backend:/usr/src/app 
+      - ./zguellou/backend:/usr/src/app
       - /usr/src/app/node_modules
     depends_on:
       db:
@@ -65,8 +38,66 @@ services:
     networks:
       - transcendence_network
 
+#---------------moel-oua-----------------------
+  moel-oua-backend:
+    build:
+      context: ./moel-oua
+    container_name: moel-oua-backend
+    env_file:
+      - ./moel-oua/backend/.env
+      - .env.global
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./moel-oua/backend:/usr/src/app
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - transcendence_network
+
+#---------------tbenzaid-----------------------
+  tbenzaid-backend:
+    build:
+      context: ./tbenzaid
+    container_name: tbenzaid-backend
+    env_file:
+      - ./tbenzaid/backend/.env
+    ports:
+      - "5002:5002"
+    volumes:
+      - ./tbenzaid/backend:/usr/src/app
+      - ./storage/pdfs:/usr/src/app/pdfs
+      - ./storage/vectorstore:/usr/src/app/vectorstore
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - transcendence_network
+
+#---------------yabounna-----------------------
+
+  yabounna-backend:
+    build:
+      context: ./yabounna
+    container_name: yabounna-backend
+    env_file:
+      - ./yabounna/backend/.env
+      - .env.global
+    ports:
+      - "5003:5003"
+    volumes:
+      - ./yabounna/backend:/usr/src/app
+      - ./storage/uploads:/usr/src/app/uploads
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - transcendence_network
+
+#---------------FRONTEND-----------------------
   frontend:
-    build: 
+    build:
       context: frontend/
     container_name: frontend
     env_file:
@@ -76,15 +107,12 @@ services:
     volumes:
       - ./frontend:/app
       - /app/node_modules
+    depends_on:
+      - zguellou-backend
+      - moel-oua-backend
+      - tbenzaid-backend
     networks:
       - transcendence_network
-
-
-volumes:
-  database_data:
-    driver: local
-  pgadmin_data:
-    driver: local
 
 networks:
   transcendence_network:
