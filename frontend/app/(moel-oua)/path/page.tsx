@@ -2,7 +2,7 @@
 import { useState, useEffect } from "react";
 import dynamic from "next/dynamic";
 
-const PathFinder = dynamic(() => import("@/components/path"), {
+const PathFinder = dynamic(() => import("@/components/(moel-oua)/path"), {
   ssr: false,
 });
 

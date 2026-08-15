@@ -2,7 +2,7 @@
 import { useState, useMemo, useCallback, useEffect } from "react";
 import ReactFlow, { Controls, Node, Edge, MarkerType } from "reactflow";
 import "reactflow/dist/style.css";
-import ProgramDetailsSidebar from "@/components/ProgramDetailsSidebar";
+import ProgramDetailsSidebar from "@/components/(moel-oua)/ProgramDetailsSidebar";
 import { PathGraphProps, JobTitleItem } from "./types";
 import { nodeTypes } from "./graph-nodes";
 import { PATH_COLORS, AutoCenter } from "./graph-layout";

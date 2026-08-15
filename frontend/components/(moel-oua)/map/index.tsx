@@ -1,7 +1,7 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import { Card } from "@/components/ui/card";
+import { Card } from "@/components/(moel-oua)/ui/card";
 import { MapViewProps } from "./types";
 
 const MapView = dynamic(() => import("./map-view"), {

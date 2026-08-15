@@ -2,7 +2,7 @@
 
 import dynamic from "next/dynamic";
 
-const MyMap = dynamic(() => import("@/components/map"), {
+const MyMap = dynamic(() => import("@/components/(moel-oua)/map"), {
   ssr: false,
   loading: () => (
     <div className="w-full h-[550px] border-2 border-black bg-amber-200 rounded-3xl shadow-[6px_6px_0px_#000] flex items-center justify-center font-black text-sm text-black animate-pulse">

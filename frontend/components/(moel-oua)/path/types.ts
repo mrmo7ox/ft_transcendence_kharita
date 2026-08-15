@@ -28,7 +28,7 @@ export interface PathGraphProps {
   categories_id: string;
   user_diploma_id: string;
   selectedJobId: string;
-  selectedProgram: import("@/components/ProgramDetailsSidebar").ProgramDetails | null;
+  selectedProgram: import("@/components/(moel-oua)/ProgramDetailsSidebar").ProgramDetails | null;
   onCategoryChange?: (id: string) => void;
   onDiplomaChange?: (id: string) => void;
   onJobChange?: (id: string) => void;

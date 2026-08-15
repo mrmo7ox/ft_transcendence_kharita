@@ -1,7 +1,7 @@
 "use client";
 import { useState, useEffect } from "react";
 import { ReactFlowProvider, MarkerType } from "reactflow";
-import { ProgramDetails } from "@/components/ProgramDetailsSidebar";
+import { ProgramDetails } from "@/components/(moel-oua)/ProgramDetailsSidebar";
 import { PathFinderProps, GraphData, JobTitleItem } from "./types";
 import { NODE_W, NODE_H, START_W, START_H } from "./graph-nodes";
 import { applyDagreLayout } from "./graph-layout";

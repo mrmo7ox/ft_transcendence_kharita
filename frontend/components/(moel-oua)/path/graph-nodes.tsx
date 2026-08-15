@@ -1,5 +1,5 @@
 import { Handle, Position, NodeProps } from "reactflow";
-import Card from "@/components/Card";
+import Card from "@/components/(moel-oua)/Card";
 
 export const NODE_W = 270;
 export const NODE_H = 125;

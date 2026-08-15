@@ -3,7 +3,7 @@
 import { useState, useMemo, useEffect } from "react";
 import { MapContainer, TileLayer, GeoJSON, Marker, Popup } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-import { Card } from "@/components/ui/card";
+import { Card } from "@/components/(moel-oua)/ui/card";
 import { CityGroup, MapViewProps } from "./types";
 import { schools, MOROCCO_BOUNDS_LEAFLET, DEFAULT_CENTER } from "./data";
 import { createCityIcon, createSchoolIcon } from "./icons";
@@ -61,9 +61,8 @@ export function MapView({ className = "h-[600px] w-full" }: MapViewProps) {
         <div className="flex items-center gap-2 flex-wrap">
           <button
             onClick={handleReset}
-            className={`px-3 py-1 rounded-xl border-2 border-black font-black text-xs uppercase shadow-[2px_2px_0px_#000] transition-all cursor-pointer ${
-              !selectedCity ? "bg-[#ccee00] text-black" : "bg-white text-slate-700 hover:bg-slate-100"
-            }`}
+            className={`px-3 py-1 rounded-xl border-2 border-black font-black text-xs uppercase shadow-[2px_2px_0px_#000] transition-all cursor-pointer ${!selectedCity ? "bg-[#ccee00] text-black" : "bg-white text-slate-700 hover:bg-slate-100"
+              }`}
           >
             All Cities ({schools.length})
           </button>
@@ -71,11 +70,10 @@ export function MapView({ className = "h-[600px] w-full" }: MapViewProps) {
             <button
               key={g.city}
               onClick={() => handleCityClick(g)}
-              className={`px-2.5 py-1 rounded-xl border-2 border-black font-black text-xs uppercase shadow-[2px_2px_0px_#000] transition-all cursor-pointer flex items-center gap-1.5 ${
-                selectedCity === g.city
-                  ? `${g.color} text-black ring-2 ring-black`
-                  : "bg-white text-black hover:bg-slate-50"
-              }`}
+              className={`px-2.5 py-1 rounded-xl border-2 border-black font-black text-xs uppercase shadow-[2px_2px_0px_#000] transition-all cursor-pointer flex items-center gap-1.5 ${selectedCity === g.city
+                ? `${g.color} text-black ring-2 ring-black`
+                : "bg-white text-black hover:bg-slate-50"
+                }`}
             >
               <span>{g.city}</span>
               <span className="w-4 h-4 rounded-full bg-black text-white text-[9px] font-black flex items-center justify-center">
