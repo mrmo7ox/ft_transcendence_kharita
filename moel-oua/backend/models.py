@@ -5,8 +5,8 @@ from peewee import *
 from dotenv import load_dotenv
 
 load_dotenv()
-SQLLITE = True
 
+SQLLITE = os.getenv('DEV', True)
 if SQLLITE:
     db = SqliteDatabase('test.db')
 else :

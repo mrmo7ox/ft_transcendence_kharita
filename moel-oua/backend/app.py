@@ -191,4 +191,4 @@ def find_path():
 if __name__ == "__main__":
 
     CORS(app, origins=["http://localhost:3000"])
-    app.run(debug=True)
+    app.run(debug=True, port=5001)
