@@ -319,7 +319,7 @@
         "categoriesTitle": "Sélectionnez vos centres d'intérêt (choisissez 1 ou plus)"
     }
     },
-    "chatbot": {
+     "chatbot": {
     "title": "Assistant d'orientation universitaire IA",
      "greeting": "Bonjour {userId} ! 👋 Je suis votre assistant d'orientation universitaire IA. Posez-moi vos questions sur les universités, écoles ou parcours professionnels au Maroc.",
     "subtitle": "Posez vos questions sur les universités, écoles et parcours professionnels au Maroc.",
@@ -328,6 +328,14 @@
     "send": "Envoyer",
     "thinking": "Pensée...",
     "cmdPrompt": "CMD_PROMPT",
-    "moroccanOrientation": "Orientation marocaine"
+    "moroccanOrientation": "Orientation marocaine",
+    "title_sug": "Questions suggérées",
+    "questions": [
+      "Quelles sont les conditions d'admission ?",
+      "Quelle est la différence entre l'EST et la FST ?",
+      "Puis-je étudier l'informatique après mon bac ?",
+      "Quelles opportunités sont disponibles après l'obtention du diplôme ?",
+      "Que puis-je faire si je ne suis pas accepté ?"
+    ]
   }
 }

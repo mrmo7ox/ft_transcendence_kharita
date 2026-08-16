@@ -165,7 +165,7 @@ def chat(req: ChatRequest):
     })
 
     try:
-        answer = call_llm(sessions[req.user_id], config)
+        answer = call_llm(sessions[req.user_id])
     except Exception as e:
         sessions[req.user_id].pop()
         return {"error": str(e)}

@@ -124,7 +124,7 @@ async function resetChat() {
         <div className="w-full flex overflow-hidden border-[3px] border-black bg-white shadow-[8px_8px_0px_#000]">
           {isMobile 
           ?  (<div className={`border-2 border-black p-6`}>
-            <h2 className="text-2xl font-black tracking-wide">
+            <h2 className="w-48 text-2xl font-black tracking-wide">
               KHARITA  AI
             </h2>
 
@@ -151,29 +151,23 @@ async function resetChat() {
 
                 <div className="py-9">
                   <p className="mb-9 text-center text-base font-black uppercase tracking-wide">
-                    Suggested questions
+                    {t("title_sug")}
                   </p>
 
                   <div className="flex flex-col items-center gap-6">
-                    {[
-                      "What are the admission requirements?",
-                      "What is the difference between EST and FST?",
-                      "Can I study computer science after my BAC?",
-                      "What opportunities are available after graduation?",
-                      "What can I do if I don't get accepted?",
-                    ].map((question) => (
+                      {(t.raw("questions") as string[]).map((question) => (
                       <button
                         key={question}
                         onClick={() => setInput(question)}
-                        className="w-60 cursor-pointer border-[2px] border-black bg-[#0f7c82] px-3 py-2 text-xs font-bold text-white shadow-[3px_3px_0px_#000] transition hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none"
-                      >
+                        className="w-59.5 cursor-pointer border-[2px] border-black bg-[#0f7c82] px-3 py-2 text-xs font-bold text-white shadow-[3px_3px_0px_#000] transition hover:translate-x-[1px] hover:translate-y-[1px] hover:shadow-none"
+                        >
                         {question}
                       </button>
-                    ))}
-                  </div>
+                      ))}
+						      </div>
                 </div>
 
-                <div className={`flex-1 ${isArabic ? "border-black border-l-[3px]" : ""}`} />
+                <div className="flex-1" />
 
                 <div className="invisible border-black p-6">
                   <p className="mt-2 text-xs uppercase tracking-[0.25em] text-gray-500">
@@ -206,6 +200,7 @@ async function resetChat() {
               return (
                 <div
                   key={index}
+                  dir={isArabic ? "rtl" : "ltr"}
                   className={
                   message.role === "user"
                     ? `${isArabic ? 'mr-auto' : 'ml-auto'} w-fit max-w-[85%] sm:max-w-[70%] border-[2px] sm:border-[3px] border-black bg-[#0f7c82] p-3 sm:p-5 text-sm sm:text-base text-white shadow-[4px_4px_0px_#000] sm:shadow-[5px_5px_0px_#000]`
@@ -219,7 +214,7 @@ async function resetChat() {
                     <ReactMarkdown>{message.content}</ReactMarkdown>
                   )
                 ) : (
-                  <p>{message.content}</p>
+                  <ReactMarkdown>{message.content}</ReactMarkdown>
                 )}
                 </div>
               )

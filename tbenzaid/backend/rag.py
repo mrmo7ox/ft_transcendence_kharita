@@ -7,10 +7,11 @@ from chromadb.utils import embedding_functions
 from dotenv import load_dotenv
 load_dotenv()
 
-dev = os.getenv("DEV", True)
+dev = os.getenv("DEV", "true").lower() == "true"
 
 sessions = {}
 profiles = {}
+
 
 if dev:
     vectorstore_path = '../../storage/vectorstore'
@@ -296,11 +297,7 @@ Je peux uniquement vous aider concernant l'éducation et l'orientation professio
 """
 
 
-def call_llm(messages, config):
-    order = []
-
-    default = config["default_provider"]
-    order.append(default)
+def call_llm(messages):
 
     key = os.getenv("API_KEY", None)
     if key is None:
@@ -328,7 +325,8 @@ def call_llm(messages, config):
 
         return content
     except Exception as e:
-        print(e)
+        print("LLM ERROR:", repr(e))
+        return f"LLM_ERROR: {e}"
 
 
 def classify_question(question, profile_text):

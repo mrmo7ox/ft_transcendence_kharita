@@ -334,6 +334,14 @@
         "send": "Send",
         "thinking": "Thinking...",
         "cmdPrompt": "CMD_PROMPT",
-        "moroccanOrientation": "Moroccan Orientation"
+        "moroccanOrientation": "Moroccan Orientation",
+        "title_sug": "Suggested questions",
+        "questions": [
+        "What are the admission requirements?",
+        "What is the difference between EST and FST?",
+        "Can I study computer science after my BAC?",
+        "What opportunities are available after graduation?",
+        "What can I do if I don't get accepted?"
+        ]
   }
 }
