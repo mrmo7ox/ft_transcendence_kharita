@@ -1,118 +1,151 @@
-"use client";
+"use client"
 
-import { useState, useEffect, useRef } from "react";
-import { sendMessage } from "../lib/api";
-import ReactMarkdown from "react-markdown";
-import { useLocale,useTranslations } from "next-intl";
-import { useMediaQuery } from "@/app/(zguellou)/hooks/useMediaQuery";
+import { useState, useEffect, useRef } from "react"
+import { sendMessage } from "../lib/api"
+import ReactMarkdown from "react-markdown"
+import { useLocale,useTranslations } from "next-intl"
+import { useAuth } from "@/app/(zguellou)/providers/AuthProvider"
+import { useAuthFetch } from "@/app/(zguellou)/hooks/useAuthFetch"
+import { useMediaQuery } from "@/app/(zguellou)/hooks/useMediaQuery"
 
 const AnimatedMessage = ({ text }: { text: string }) => {
-  const [displayed, setDisplayed] = useState<string>("");
+  const [displayed, setDisplayed] = useState<string>("")
 
   useEffect(() => {
-    setDisplayed("");
+    setDisplayed("")
 
-    let i = 0;
+    let i = 0
 
     const interval = setInterval(() => {
       if (i < text.length) {
-        setDisplayed(text.slice(0, i + 1));
-        i++;
+        setDisplayed(text.slice(0, i + 1))
+        i++
       } else
-        clearInterval(interval);
-    }, 15);
+        clearInterval(interval)
+    }, 15)
 
-    return () => clearInterval(interval);
-  }, [text]);
+    return () => clearInterval(interval)
+  }, [text])
 
-  return <ReactMarkdown>{displayed}</ReactMarkdown>;
-};
+  return <ReactMarkdown>{displayed}</ReactMarkdown>
+}
 
 export default function ChatbotPage() {
 
-const locale = useLocale();
-const isArabic = locale === "ar";
-const userId = "hussam";
-// localStorage.removeItem("chat_messages")
+const locale = useLocale()
+const isArabic = locale === "ar"
+const { user, accessToken, isInitialized } = useAuth()
+const authFetch = useAuthFetch()
+
+const [user_Id, setUser_Id] = useState<string | null>(null)
+const [userName, setUserName] = useState<string | null>(null)
+
 const t = useTranslations("chatbot")
 
-const [messages, setMessages] = useState<{ role: string; content: string }[]>([
+const [messages, setMessages] = useState<{ role: string content: string }[]>([
   {
     role: "assistant",
-    content: t("greeting", { userId }),
+    content: t("greeting", { userId: user_Id ?? "" }),
   },
-]);
+])
 
-  const [input, setInput] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const chatRef = useRef<HTMLDivElement>(null);
+  const [input, setInput] = useState("")
+  const [isLoading, setIsLoading] = useState(false)
+  const chatRef = useRef<HTMLDivElement>(null)
+
+useEffect(() => {
+  if (chatRef.current)
+    chatRef.current.scrollTop = chatRef.current.scrollHeight
+  }, [messages, isLoading])
 
   useEffect(() => {
-    if (chatRef.current)
-        chatRef.current.scrollTop = chatRef.current.scrollHeight;
-  }, [messages, isLoading]);
+  if (!isInitialized)
+    return
+  if (!user || !accessToken)
+    return
+
+  const fetchProfile = async () => {
+    try {
+      const res = await authFetch(`${process.env.NEXT_PUBLIC_AUTH_API_URL}/api/auth/profile`, {
+        method: 'GET',
+      })
+
+      if (!res.ok)
+        throw new Error('Failed to fetch profile')
+
+      const data = await res.json()
+      setUser_Id(data.user.id)
+      setUserName(`${data.user.first_name} ${data.user.last_name}`)
+    } catch (error) {
+      console.error('Profile fetch error:', error)
+    }
+  }
+
+  fetchProfile()
+}, [isInitialized, user, accessToken])
+
 
 useEffect(() => {
-  const savedMessages = localStorage.getItem("chat_messages");
+  if (!user_Id) return
+
+  const savedMessages = localStorage.getItem(`chat_messages_${user_Id}`)
 
   if (savedMessages) {
-    setMessages(JSON.parse(savedMessages));
+    setMessages(JSON.parse(savedMessages))
+  } else {
+    setMessages([
+      { role: "assistant", content: t("greeting", { userId: user_Id ?? "" }),},
+    ])
   }
-}, []);
-
-useEffect(() => {
-  localStorage.setItem("chat_messages",JSON.stringify(messages));
-}, [messages]);
-
-
+}, [user_Id, userName])
 
 
 async function handleSend()
 {
-  if (!input.trim())
-    return;
+  if (!input.trim() || !user_Id)
+    return
   setMessages((prev) => [
     ...prev,
     {role: "user",content: input,},
-  ]);
-  setInput("");
-  setIsLoading(true);
+  ])
+  setInput("")
+  setIsLoading(true)
   try {
-    const data = await sendMessage(userId, input, locale);
+    const data = await sendMessage(user_Id,input, locale)
     setMessages((prev) => [
       ...prev,
       {role: "assistant",content: data.answer ?? "No answer received.",},
-    ]);
+    ])
   } catch (error) {
     setMessages((prev) => [
       ...prev,
       {role: "assistant",content: "Something went wrong.",},
-    ]);
+    ])
   } finally {
-    setIsLoading(false);
+    setIsLoading(false)
   }
 }
 
 async function resetChat() {
   try {
-    const res = await fetch(`http://localhost:8000/chat/${userId}`, {
+    const res = await fetch(`http://localhost:8000/chat/${user_Id}`, {
       method: "DELETE",
-    });
+    })
 
     if (!res.ok)
-      throw new Error("Failed to reset chat");
+      throw new Error("Failed to reset chat")
 
     setMessages([
       {
         role: "assistant",
-        content: t("greeting", { userId }),
+        content: t("greeting", { userId: user_Id ?? "" }),
       },
-    ]);
+    ])
 
-    setInput("");
-    setIsLoading(false);
+    setInput("")
+    setIsLoading(false)
   } catch (error) {
-    console.error("Failed to reset", error);
+    console.error("Failed to reset", error)
   }
 }
 
@@ -195,7 +228,7 @@ async function resetChat() {
             <section ref={chatRef} className="flex-1 overflow-y-auto bg-[#fafafa] p-8">
             <div className="space-y-6">
               {messages.map((message, index) => {
-              const isLastMessage = index === messages.length - 1;
+              const isLastMessage = index === messages.length - 1
 
               return (
                 <div
@@ -249,7 +282,7 @@ async function resetChat() {
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" && !isLoading) {
-                      handleSend();
+                      handleSend()
                     }
                   }}
                   placeholder={t("placeholder")}
@@ -269,5 +302,5 @@ async function resetChat() {
         </div>
       </div>
     </main>
-  );
+  )
 }
