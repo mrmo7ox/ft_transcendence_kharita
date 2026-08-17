@@ -42,7 +42,7 @@ const [userName, setUserName] = useState<string | null>(null)
 
 const t = useTranslations("chatbot")
 
-const [messages, setMessages] = useState<{ role: string content: string }[]>([
+const [messages, setMessages] = useState<{ role: string ,content: string }[]>([
   {
     role: "assistant",
     content: t("greeting", { userId: user_Id ?? "" }),
