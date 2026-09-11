@@ -150,12 +150,18 @@
         }
     },
     "profile": {
+        "changePicture": "Changer la photo",
+        "uploading": "Téléchargement...",
         "classOf": "Promotion",
         "title": "PROFIL",
         "role": "Rôle",
         "loading": "Chargement...",
         "redirecting": "Redirection...",
         "edit": "MODIFIER LE PROFIL",
+        "save": "Enregistrer",
+        "saving": "Enregistrement...",
+        "cancel": "Annuler",
+        "editError": "Échec de la mise à jour du profil.",
         "personalInfo": "Informations personnelles",
         "firstName": "Prénom",
         "lastName": "Nom",
@@ -187,6 +193,9 @@
         "diplomaYear": "Année",
         "diplomaFields": "Détails supplémentaires",
         "securitySettings": "Paramètres de sécurité",
+        "imageMimeTypeError": "Seules les images JPEG et PNG sont autorisées.",
+        "imageSizeError": "L’image doit faire moins de 10 Mo.",
+        "imageCorruptError": "Ce fichier ne semble pas être une image valide.",
         "2fa": {
             "remaining": "restant",
             "title": "Authentification à deux facteurs",
@@ -201,7 +210,8 @@
             "cancel": "Annuler",
             "enabled": "2FA a été activé avec succès.",
             "disabled": "2FA a été désactivé avec succès.",
-            "toggleError": "Échec de la mise à jour de 2FA. Vérifiez votre mot de passe et réessayez."
+            "toggleError": "Échec de la mise à jour de 2FA. Vérifiez votre mot de passe et réessayez.",
+            "adminRequired": "L'authentification à deux facteurs est obligatoire pour les comptes administrateur - ne peut pas être désactivée."
         },
         "logout": "Se déconnecter"
     },

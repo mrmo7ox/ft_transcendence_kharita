@@ -155,12 +155,18 @@
         }
     },
     "profile": {
+        "changePicture": "Change picture",
+        "uploading": "Uploading...",
         "classOf": "Class of",
         "title": "PROFILE",
         "role": "Role",
         "loading": "Loading...",
         "redirecting": "Redirecting...",
         "edit": "EDIT PROFILE",
+        "save": "Save",
+        "saving": "Saving...",
+        "cancel": "Cancel",
+        "editError": "Failed to update profile.",
         "personalInfo": "Personal Information",
         "firstName": "First Name",
         "lastName": "Last Name",
@@ -192,6 +198,9 @@
         "diplomaYear": "Year",
         "diplomaFields": "Additional Details",
         "securitySettings": "Security Settings",
+        "imageMimeTypeError": "Only JPEG and PNG images are allowed.",
+        "imageSizeError": "Image must be smaller than 10MB.",
+        "imageCorruptError": "This file doesn't look like a valid image.",
         "2fa": {
             "remaining": "remaining",
             "title": "Two-Factor Authentication",

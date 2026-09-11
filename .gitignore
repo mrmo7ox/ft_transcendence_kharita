@@ -7,3 +7,4 @@ logs/
 .next/
 out/
 __pycache__/
+dist/

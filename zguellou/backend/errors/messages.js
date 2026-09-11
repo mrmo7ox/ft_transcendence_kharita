@@ -261,9 +261,9 @@ const messages = {
     ar: 'يرجى إدخال سنة بكالوريا صالحة.',
   },
   'validation/invalid_grade': {
-    en: 'Grade must be between 0 and 100.',
-    fr: 'La note doit être comprise entre 0 et 100.',
-    ar: 'يجب أن تكون النقطة بين 0 و 100.',
+    en: 'Grade must be between 0 and 20.',
+    fr: 'La note doit être comprise entre 0 et 20.',
+    ar: 'يجب أن تكون النقطة بين 0 و 20.',
   },
   'validation/invalid_uuid_array': {
     en: 'Invalid format. Please provide an array of valid UUIDs.',
@@ -281,14 +281,29 @@ const messages = {
     ar: 'لا توجد حقول للتحديث.',
   },
   'validation/invalid_number': {
-    fr: 'Le nombre doit être compris entre 0 et 999.',
-    en: 'The number must be between 0 and 999.',
-    ar: 'يجب أن يكون الرقم بين 0 و 999.',
+    fr: 'Le nombre doit être compris entre 0 et 100.',
+    en: 'The number must be between 0 and 100.',
+    ar: 'يجب أن يكون الرقم بين 0 و 100.',
   },
   'validation/invalid_diploma_field': {
     fr: 'Le champ du diplôme est invalide.',
     en: 'Invalid diploma field.',
     ar: 'حقل الشهادة غير صالح.',
+  },
+  'validation/invalid_url': {
+    fr: 'URL invalide.',
+    en: 'Invalid URL.',
+    ar: 'رابط غير صالح.',
+  },
+  'validation/invalid_boolean': {
+    fr: 'Veuillez fournir une valeur booléenne (true/false).',
+    en: 'Please provide a boolean value (true/false).',
+    ar: 'يرجى تقديم قيمة منطقية (صحيح/خطأ).',
+  },
+  'validation/image_upload_failed': {
+    fr: "Échec de l'upload de l'image.",
+    en: "Image upload failed.",
+    ar: "فشل تحميل الصورة.",
   },
 
   'internal_error': { 

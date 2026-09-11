@@ -1,11 +1,15 @@
 const path = require('path');
-// let envPath;
-// if (process.env.NODE_ENV === 'test') {
-//   envPath = path.join(__dirname, '..', '.env.test');
-// } else {
-//   envPath = path.join(__dirname, '.env.global'); //'..', 
-// }
-require('dotenv');
+let envPath;
+if (process.env.NODE_ENV === 'test') {
+  envPath = path.join(__dirname, '..', '.env.test');
+} else {
+  envPath = path.join(__dirname, '.env'); //'..', 
+}
+require('dotenv')
+//.config({
+//   path: envPath,
+//   override: true,
+// });
 
 const express = require('express');
 const cors = require('cors');
@@ -39,7 +43,9 @@ app.use(cookieParser());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
+
 // app.use('/api/images', express.static(path.join(__dirname, 'public', 'images')));
+app.use(express.static('public'))
 
 morgan.token('body', (req) => {
   if (!req.body || req.method === 'GET') return '-';

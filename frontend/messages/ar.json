@@ -150,12 +150,18 @@
     }
   },
   "profile": {
+    "changePicture": "تغيير الصورة",
+    "uploading": "جارٍ الرفع...",
     "classOf": "دفعة",
     "title": "الملف الشخصي",
     "role": "الدور",
     "loading": "جار التحميل...",
     "redirecting": "جاري التوجيه...",
     "edit": "تعديل الملف الشخصي",
+    "save": "حفظ",
+    "saving": "جارٍ الحفظ...",
+    "cancel": "إلغاء",
+    "editError": "فشل تحديث الملف الشخصي.",
     "personalInfo": "المعلومات الشخصية",
     "firstName": "الاسم الأول",
     "lastName": "الاسم الأخير",
@@ -187,6 +193,9 @@
     "diplomaYear": "السنة",
     "diplomaFields": "تفاصيل إضافية",
     "securitySettings": "إعدادات الأمان",
+    "imageMimeTypeError": "يُسمح فقط بصور JPEG وPNG.",
+    "imageSizeError": "يجب أن يكون حجم الصورة أقل من 10 ميغابايت.",
+    "imageCorruptError": "هذا الملف لا يبدو كصورة صالحة.",
     "2fa": {
       "remaining": "متبقية",
       "title": "المصادقة ذات العاملين",
