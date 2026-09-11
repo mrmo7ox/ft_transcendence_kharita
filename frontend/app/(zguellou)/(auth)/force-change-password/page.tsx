@@ -20,7 +20,6 @@ export default function ForceChangePasswordPage() {
   const [success, setSuccess] = useState(false);
   const [loading, setLoading] = useState(false);
 
-  // ✅ Safely read sessionStorage after mount
   useEffect(() => {
     const urlToken = searchParams.get('token');
     const storedToken = typeof window !== 'undefined'
@@ -64,7 +63,7 @@ export default function ForceChangePasswordPage() {
 
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_AUTH_API_URL}/api/auth/change-password`,
+        `${process.env.NEXT_PUBLIC_AUTH_API_URL}/api/auth/change-force-password`,
         {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },

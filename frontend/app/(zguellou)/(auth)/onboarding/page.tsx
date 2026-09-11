@@ -321,12 +321,13 @@ const Step4Content = ({ formData, errors, updateField, t, categories, categoryIc
         <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-4">
           {categories.map((category: any) => {
             const IconComponent = categoryIconMap[category.name];
+
             return (
               <CategoryCard
                 key={category.id}
                 id={category.id}
                 label={category.translation_name}
-                icon={<IconComponent className="w-10 h-10" />}
+                icon={IconComponent ? <IconComponent className="w-10 h-10" /> : ''}
                 isSelected={formData.interested_category_ids.includes(category.id)}
                 onToggle={toggleCategory}
               />

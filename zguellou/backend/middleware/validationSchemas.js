@@ -176,11 +176,33 @@ const updateProfileSchema = checkSchema({
   }
 });
 
+const changeOwnPasswordSchema = checkSchema({
+  current_password: {
+    in: ['body'],
+    exists: { errorMessage: 'validation/required_field' },
+    notEmpty: { errorMessage: 'validation/required_field' },
+  },
+  new_password: {
+    in: ['body'],
+    exists: { errorMessage: 'validation/required_field' },
+    notEmpty: { errorMessage: 'validation/required_field' },
+    isLength: {
+      options: { min: 8, max: 128 },
+      errorMessage: 'validation/password_length_invalid',
+    },
+    matches: {
+      options: PASSWORD_REGEX,
+      errorMessage: 'validation/password_weak',
+    },
+  },
+});
+
 module.exports = {
   registerSchema,
   loginSchema,
   resetPasswordSchema,
   forgotPasswordSchema,
   changePasswordSchema,
-  updateProfileSchema
+  updateProfileSchema,
+  changeOwnPasswordSchema,
 };

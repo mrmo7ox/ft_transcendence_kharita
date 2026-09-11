@@ -218,6 +218,16 @@
             "toggleError": "Failed to toggle 2FA",
             "adminRequired": "2FA is mandatory for admin accounts - cannot be disabled."
         },
+        "changePassword": {
+            "title": "Change Password",
+            "currentPlaceholder": "Current password",
+            "newPlaceholder": "New password",
+            "confirmPlaceholder": "Confirm new password",
+            "currentRequired": "Current password is required.",
+            "confirm": "Update Password",
+            "saving": "Updating…",
+            "error": "Failed to change password."
+        },
         "logout": "LOGOUT"
     },
     "onboarding": {

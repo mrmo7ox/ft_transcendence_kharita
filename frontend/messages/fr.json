@@ -213,6 +213,16 @@
             "toggleError": "Échec de la mise à jour de 2FA. Vérifiez votre mot de passe et réessayez.",
             "adminRequired": "L'authentification à deux facteurs est obligatoire pour les comptes administrateur - ne peut pas être désactivée."
         },
+        "changePassword": {
+            "title": "Changer le mot de passe",
+            "currentPlaceholder": "Mot de passe actuel",
+            "newPlaceholder": "Nouveau mot de passe",
+            "confirmPlaceholder": "Confirmer le nouveau mot de passe",
+            "currentRequired": "Le mot de passe actuel est requis.",
+            "confirm": "Mettre à jour le mot de passe",
+            "saving": "Mise à jour…",
+            "error": "Échec du changement de mot de passe."
+        },
         "logout": "Se déconnecter"
     },
     "home": {

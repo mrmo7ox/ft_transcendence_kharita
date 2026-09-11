@@ -154,6 +154,11 @@ const messages = {
     fr: 'L\'authentification à deux facteurs est obligatoire pour les comptes administrateur et ne peut pas être désactivée.',
     ar: 'المصادقة ذات العاملين إلزامية لحسابات المدير ولا يمكن تعطيلها.',
   },
+  'auth/password_not_available_for_google': {
+    en: 'This account was created with Google. Password change is not available.',
+    fr: 'Ce compte a été créé avec Google. Le changement de mot de passe n\'est pas disponible.',
+    ar: 'تم إنشاء هذا الحساب باستخدام Google. تغيير كلمة المرور غير متاح.',
+  },
 
   'success/logged_out': {
     fr: 'Déconnecté avec succès.',
@@ -179,6 +184,11 @@ const messages = {
     en: 'Profile updated successfully.',
     fr: 'Profil mis à jour avec succès.',
     ar: 'تم تحديث الملف الشخصي بنجاح.',
+  },
+  'success/password_changed': {
+    en: 'Password changed successfully.',
+    fr: 'Mot de passe modifié avec succès.',
+    ar: 'تم تغيير كلمة المرور بنجاح.',
   },
 
   'validation/password_length_invalid': {

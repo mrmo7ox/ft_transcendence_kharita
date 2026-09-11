@@ -488,6 +488,18 @@ export default function ProfilePage() {
     setToggleError(null);
   };
 
+  const handleChangePassword = async (currentPassword: string, newPassword: string) => {
+    const res = await authFetch(`${process.env.NEXT_PUBLIC_AUTH_API_URL}/api/auth/change-own-password`, {
+      method: 'POST',
+      body: JSON.stringify({ current_password: currentPassword, new_password: newPassword }),
+    });
+
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error || data.message || t('profile.changePassword.error'));
+    }
+  };
+
   // ─── Guards ──────────────────────────────────────────────────
   if (!isInitialized || loadingProfile || !user) return (
     <ProfileSkeleton />
@@ -607,6 +619,7 @@ export default function ProfilePage() {
             t={t}
             onShowPasswordConfirm={() => setShowPasswordConfirm(true)}
             onClearToggleError={() => setToggleError(null)}
+            onChangePassword={handleChangePassword}
           />
         </div>
       </div>

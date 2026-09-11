@@ -81,7 +81,7 @@ export default function Navbar() {
   };
 
   return (
-    <div ref={menuRef} className="relative">
+    <div ref={menuRef} className="relative z-999">
       <header
         className={`border-2 border-x-0 border-t-0 border-(--color-text) bg-(--color-surface) ${mobileMenuOpen ? '' : 'shadow-[4px_4px_0_0_var(--color-text)]'
           }`}
@@ -213,7 +213,7 @@ export default function Navbar() {
             className="fixed inset-0 top-18 z-40 bg-black/30 backdrop-blur-sm"
             onClick={() => setMobileMenuOpen(false)}
           />
-          <div className="fixed left-0 right-0 top-18 z-50 border-b-2 border-(--color-text) bg-(--color-surface) shadow-[4px_4px_0_0_var(--color-text)]">
+          <div className="fixed left-0 right-0 z-50 border-b-2 border-(--color-text) bg-(--color-surface) shadow-[4px_4px_0_0_var(--color-text)]">
             <div className="flex flex-col gap-4 p-6">
               <IconButton
                 href="/map"

@@ -1671,6 +1671,45 @@ async function updateProfile(req, res, next) {
   }
 }
 
+async function changeOwnPassword(req, res, next) {
+  try {
+    const locale = getLocale(req);
+    const { current_password, new_password } = req.body;
+    const userId = req.user.id;
+
+    const userResult = await pool.query(
+      `SELECT id, password_hash, auth_provider FROM users WHERE id = $1`,
+      [userId]
+    );
+    if (userResult.rows.length === 0) {
+      return res.status(404).json({ error: getMessage('auth/user_not_found', locale) });
+    }
+    const user = userResult.rows[0];
+
+    if (user.auth_provider !== 'LOCAL') {
+      return res.status(400).json({ error: getMessage('auth/password_not_available_for_google', locale) });
+    }
+
+    const isValid = await bcrypt.compare(current_password, user.password_hash);
+    if (!isValid) {
+      return res.status(401).json({ error: getMessage('auth/invalid_password', locale) });
+    }
+
+    const saltRounds = parseInt(process.env.BCRYPT_ROUNDS) || 12;
+    const passwordHash = await bcrypt.hash(new_password, saltRounds);
+
+    await pool.query(`UPDATE users SET password_hash = $1 WHERE id = $2`, [passwordHash, userId]);
+
+      const rawRefreshToken = req.cookies?.refresh_token;
+    const currentRefreshTokenHash = rawRefreshToken ? hashRefreshToken(rawRefreshToken) : null;
+    await refreshTokenModel.revokeAllUserTokens(userId, currentRefreshTokenHash);
+
+    return res.json({ message: getMessage('success/password_changed', locale) });
+  } catch (error) {
+    next(error);
+  }
+}
+
 module.exports = {
   register,
   login,
@@ -1690,4 +1729,5 @@ module.exports = {
   googleRedirect,
   googleCallback,
   updateProfile,
+  changeOwnPassword,
 };
