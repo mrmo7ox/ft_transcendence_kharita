@@ -3,38 +3,40 @@
 import { useCallback } from 'react';
 import { useAuth } from '@/app/(zguellou)/providers/AuthProvider';
 
-const TOKEN_KEY = 'kharita_access_token';
-
 export function useAuthFetch() {
-  const { refreshToken, clearAuth } = useAuth();
+  const { accessToken, refreshToken, clearAuth } = useAuth();
 
   const authFetch = useCallback(
     async (input: string, init: RequestInit = {}, isRetry = false): Promise<Response> => {
-      const token = typeof window !== 'undefined' ? sessionStorage.getItem(TOKEN_KEY) : null;
+      const headers: Record<string, string> = {
+        ...(init.headers as Record<string, string> || {}),
+        ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+      };
+
+      // Don't set Content-Type for FormData
+      if (!(init.body instanceof FormData)) {
+        headers['Content-Type'] = 'application/json';
+      }
 
       const res = await fetch(input, {
         ...init,
         credentials: 'include',
-        headers: {
-          'Content-Type': 'application/json',
-          ...(init.headers || {}),
-          ...(token ? { Authorization: `Bearer ${token}` } : {}),
-        },
+        headers,
       });
 
       if (res.status === 401 && !isRetry) {
         try {
-          await refreshToken();
+          await refreshToken(); // gets a new access token
         } catch {
           await clearAuth();
           throw new Error('Session expired');
         }
-        return authFetch(input, init, true); // retry once with the fresh token
+        return authFetch(input, init, true); // retry once with fresh token
       }
 
       return res;
     },
-    [refreshToken, clearAuth]
+    [accessToken, refreshToken, clearAuth]
   );
 
   return authFetch;

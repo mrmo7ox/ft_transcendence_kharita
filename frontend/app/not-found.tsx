@@ -1,4 +1,4 @@
-import SimpleNavbar from '@/components/simpleNavbar';
+import Navbar from '@/components/navbar';
 import { getTranslations } from 'next-intl/server';
 import Link from 'next/link';
 
@@ -7,7 +7,6 @@ export default async function NotFound() {
 
   return (
     <div className="flex flex-col h-screen">
-      <SimpleNavbar />
       <main className="flex-1 flex items-center justify-center bg-(--color-bg) px-4 text-(--color-text)">
         <div className="text-center">
           <h1 className="text-7xl font-black tracking-tight sm:text-8xl">404</h1>
