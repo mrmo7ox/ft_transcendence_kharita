@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import ToggleSwitch from '@/components/toggle-switch';
 import Input from '@/components/input';
+import FullButton from '@/components/full-button';
 
 const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
 
@@ -29,7 +30,6 @@ export default function SecuritySettingsSection({
   t,
   onShowPasswordConfirm,
   onClearToggleError,
-  // ── new props for change password ──
   onChangePassword,
 }: any) {
   if (isGoogleUser) return null;
@@ -39,6 +39,7 @@ export default function SecuritySettingsSection({
   const [newPassword, setNewPassword] = useState('');
   const [confirmNewPassword, setConfirmNewPassword] = useState('');
   const [changePasswordError, setChangePasswordError] = useState<string | null>(null);
+  const [changePasswordSuccess, setChangePasswordSuccess] = useState<string | null>(null);
   const [changingPassword, setChangingPassword] = useState(false);
 
   const resetChangePasswordForm = () => {
@@ -51,6 +52,7 @@ export default function SecuritySettingsSection({
 
   const submitChangePassword = async () => {
     setChangePasswordError(null);
+    setChangePasswordSuccess(null);
 
     const trimmedNew = newPassword.trim();
     const trimmedConfirm = confirmNewPassword.trim();
@@ -70,8 +72,16 @@ export default function SecuritySettingsSection({
 
     setChangingPassword(true);
     try {
-      await onChangePassword(currentPassword, trimmedNew);
-      // parent handles success (logout) — nothing else to do here
+      const result = await onChangePassword(currentPassword, trimmedNew);
+
+      setChangePasswordSuccess(result?.message);
+      setShowChangePassword(false);
+      setCurrentPassword('');
+      setNewPassword('');
+      setConfirmNewPassword('');
+
+      // Auto-hide the success message after 5 seconds
+      setTimeout(() => setChangePasswordSuccess(null), 5000);
     } catch (err: any) {
       setChangePasswordError(err.message || t('profile.changePassword.error'));
     } finally {
@@ -85,149 +95,165 @@ export default function SecuritySettingsSection({
         {t('profile.securitySettings')}
       </h2>
 
-      <div className={`flex flex-col gap-4 ${inputStyle}`}>
-        <ToggleSwitch
-          label={isMdOrLarger ? truncateName(t('profile.2fa.title'), 30) : truncateName(t('profile.2fa.title'))}
-          checked={is2FAEnabled}
-          onChange={() => {
-            if (isLocked || isAdmin) return;
-            onShowPasswordConfirm();
-          }}
-          disabled={toggling2FA || isLocked || isAdmin}
-          statusLabel={t('profile.2fa.status')}
-          statusEnabled={t('profile.2fa.enabledStatus')}
-          statusDisabled={t('profile.2fa.disabledStatus')}
-          title={t('profile.2fa.title')}
-        />
-
-        {isAdmin && (
-          <p className="text-xs text-amber-600 font-semibold mt-1">
-            {t('profile.2fa.adminRequired')}
-          </p>
-        )}
-
-        {successMessage && (
-          <div className="border-2 border-green-600 bg-green-50 p-2 text-sm font-semibold text-green-700 shadow-[2px_2px_0_0_green]">
-            {successMessage}
-          </div>
-        )}
-      </div>
-
-      {showPasswordConfirm && (
-        <div className={`${inputStyle} border-t-0`}>
-          <p className="text-sm font-bold uppercase tracking-wide mb-2">
-            {t('profile.2fa.confirmPassword')}
-          </p>
-          <Input
-            type="password"
-            placeholder={t('profile.2fa.passwordPlaceholder')}
-            value={password}
-            dir="ltr"
-            onChange={(e) => {
-              setPassword(e.target.value);
-              onClearToggleError();
+      <div className="flex flex-col">
+        <div className={`flex flex-col ${inputStyle}`}>
+          <ToggleSwitch
+            label={isMdOrLarger ? truncateName(t('profile.2fa.title'), 30) : truncateName(t('profile.2fa.title'))}
+            checked={is2FAEnabled}
+            onChange={() => {
+              if (isLocked || isAdmin) return;
+              onShowPasswordConfirm();
             }}
-            error={toggleError}
-            disabled={isLocked || toggling2FA}
-            className="w-full"
-            containerClassName="w-full"
+            disabled={toggling2FA || isLocked || isAdmin}
+            statusLabel={t('profile.2fa.status')}
+            statusEnabled={t('profile.2fa.enabledStatus')}
+            statusDisabled={t('profile.2fa.disabledStatus')}
+            title={t('profile.2fa.title')}
           />
-          <div className="flex gap-2 mt-3">
-            <button
-              onClick={() => {
-                if (password && !isLocked) {
-                  onToggle2FA(!is2FAEnabled);
-                }
-              }}
-              disabled={!password || toggling2FA || isLocked}
-              className="cursor-pointer border-2 border-(--color-text) px-4 py-1 font-bold hover:bg-(--color-accent-soft) disabled:opacity-50 disabled:hover:bg-transparent disabled:cursor-not-allowed"
-            >
-              {t('profile.2fa.confirm')}
-            </button>
-            <button
-              onClick={onClosePasswordModal}
-              className="cursor-pointer border-2 border-(--color-text) px-4 py-1 font-bold hover:bg-(--color-grey)"
-            >
-              {t('profile.2fa.cancel')}
-            </button>
-          </div>
-        </div>
-      )}
 
-      {/* ── Change Password ── */}
-      <div className={`${inputStyle} border-t-0 mt-4`}>
-        {!showChangePassword ? (
-          <button
-            onClick={() => setShowChangePassword(true)}
-            className="cursor-pointer border-2 border-(--color-text) px-4 py-2 font-bold hover:bg-(--color-accent-soft)"
-          >
-            {t('profile.changePassword.title')}
-          </button>
-        ) : (
-          <div className="flex flex-col gap-3">
-            <p className="text-sm font-bold uppercase tracking-wide">
-              {t('profile.changePassword.title')}
+          {isAdmin && (
+            <p className="text-xs text-amber-600 font-semibold mt-1 whitespace-break-spaces">
+              {t('profile.2fa.adminRequired')}
             </p>
+          )}
 
-            <Input
-              type="password"
-              placeholder={t('profile.changePassword.currentPlaceholder')}
-              value={currentPassword}
-              dir="ltr"
-              onChange={(e) => {
-                setCurrentPassword(e.target.value);
-                setChangePasswordError(null);
-              }}
-              disabled={changingPassword}
-              className="w-full"
-              containerClassName="w-full"
-            />
-            <Input
-              type="password"
-              placeholder={t('profile.changePassword.newPlaceholder')}
-              value={newPassword}
-              dir="ltr"
-              onChange={(e) => {
-                setNewPassword(e.target.value);
-                setChangePasswordError(null);
-              }}
-              disabled={changingPassword}
-              className="w-full"
-              containerClassName="w-full"
-            />
-            <Input
-              type="password"
-              placeholder={t('profile.changePassword.confirmPlaceholder')}
-              value={confirmNewPassword}
-              dir="ltr"
-              onChange={(e) => {
-                setConfirmNewPassword(e.target.value);
-                setChangePasswordError(null);
-              }}
-              error={changePasswordError}
-              disabled={changingPassword}
-              className="w-full"
-              containerClassName="w-full"
-            />
+          {successMessage && (
+            <div className="border-2 border-green-600 bg-green-50 p-2 text-sm font-semibold text-green-700 shadow-[2px_2px_0_0_green]">
+              {successMessage}
+            </div>
+          )}
+        </div>
 
-            <div className="flex gap-2 mt-1">
-              <button
-                onClick={submitChangePassword}
-                disabled={changingPassword || !currentPassword || !newPassword || !confirmNewPassword}
-                className="cursor-pointer border-2 border-(--color-text) px-4 py-1 font-bold hover:bg-(--color-accent-soft) disabled:opacity-50 disabled:hover:bg-transparent disabled:cursor-not-allowed"
+        {showPasswordConfirm && (
+          <div className={`${inputStyle} border-t-0`}>
+            <p className="text-sm font-bold uppercase tracking-wide mb-2">
+              {t('profile.2fa.confirmPassword')}
+            </p>
+            <Input
+              type="password"
+              placeholder={t('profile.2fa.passwordPlaceholder')}
+              value={password}
+              onChange={(e) => {
+                setPassword(e.target.value);
+                onClearToggleError();
+              }}
+              error={toggleError}
+              disabled={isLocked || toggling2FA}
+              className="w-full"
+              containerClassName="w-full"
+            />
+            <div className="flex gap-2 mt-3">
+              <FullButton
+                onClick={() => {
+                  if (password && !isLocked) {
+                    onToggle2FA(!is2FAEnabled);
+                  }
+                }}
+                className="uppercase flex-1 text-center justify-center"
+                backgroundColor="var(--color-accent-soft)"
+                disabled={!password || toggling2FA || isLocked}
               >
-                {changingPassword ? t('profile.changePassword.saving') : t('profile.changePassword.confirm')}
-              </button>
-              <button
-                onClick={resetChangePasswordForm}
-                disabled={changingPassword}
-                className="cursor-pointer border-2 border-(--color-text) px-4 py-1 font-bold hover:bg-(--color-grey)"
+                {t('profile.2fa.confirm')}
+              </FullButton>
+              <FullButton
+                onClick={onClosePasswordModal}
+                className="uppercase"
               >
                 {t('profile.2fa.cancel')}
-              </button>
+              </FullButton>
             </div>
           </div>
         )}
+
+        {/* ── Change Password ── */}
+        <div className={`${inputStyle} mt-2`}>
+          {!showChangePassword ? (
+            <div className="flex justify-between items-center">
+              <span>{t('profile.changePassword.title')}</span>
+
+              <FullButton
+                onClick={() => {
+                  setShowChangePassword(true);
+                  setChangePasswordSuccess(null); // clear old success when reopening
+                }}
+                className="uppercase hover:bg-[var(--color-accent-soft)]"
+              >
+                {t('profile.updatePassword')}
+              </FullButton>
+            </div>
+          ) : (
+            <div className="flex flex-col gap-3">
+              <p className="pt-2">{t('profile.changePassword.title')}</p>
+
+              <Input
+                type="password"
+                placeholder={t('profile.changePassword.currentPlaceholder')}
+                value={currentPassword}
+                onChange={(e) => {
+                  setCurrentPassword(e.target.value);
+                  setChangePasswordError(null);
+                }}
+                disabled={changingPassword}
+                className="w-full"
+                containerClassName="w-full"
+              />
+              <Input
+                type="password"
+                placeholder={t('profile.changePassword.newPlaceholder')}
+                value={newPassword}
+                onChange={(e) => {
+                  setNewPassword(e.target.value);
+                  setChangePasswordError(null);
+                }}
+                disabled={changingPassword}
+                className="w-full"
+                containerClassName="w-full"
+              />
+              <Input
+                type="password"
+                placeholder={t('profile.changePassword.confirmPlaceholder')}
+                value={confirmNewPassword}
+                onChange={(e) => {
+                  setConfirmNewPassword(e.target.value);
+                  setChangePasswordError(null);
+                }}
+                disabled={changingPassword}
+                className="w-full"
+                containerClassName="w-full"
+              />
+
+              {changePasswordError && (
+                <div className="border-2 border-red-600 bg-red-50 p-3 text-sm font-semibold text-red-700 shadow-[2px_2px_0_0_red] whitespace-break-spaces">
+                  {changePasswordError}
+                </div>
+              )}
+
+              <div className="flex gap-2 mt-1">
+                <FullButton
+                  onClick={submitChangePassword}
+                  backgroundColor="var(--color-accent-soft)"
+                  disabled={changingPassword || !currentPassword || !newPassword || !confirmNewPassword}
+                  className="uppercase flex-1 justify-center"
+                >
+                  {changingPassword ? t('profile.changePassword.saving') : t('profile.changePassword.confirm')}
+                </FullButton>
+                <FullButton
+                  onClick={resetChangePasswordForm}
+                  disabled={changingPassword}
+                  className="uppercase"
+                >
+                  {t('profile.2fa.cancel')}
+                </FullButton>
+              </div>
+            </div>
+          )}
+
+          {changePasswordSuccess && (
+            <div className="border-2 border-green-600 bg-green-50 p-3 text-sm font-semibold text-green-700 shadow-[2px_2px_0_0_green] mt-2">
+              {changePasswordSuccess}
+            </div>
+          )}
+        </div>
       </div>
     </section>
   );

@@ -12,6 +12,7 @@
         },
         "getStarted": "Commencer",
         "profile": "Profil",
+        "dashboard": "Tableau de bord",
         "language": {
             "en": "EN",
             "fr": "FR",
@@ -150,6 +151,7 @@
         }
     },
     "profile": {
+        "updatePassword": "Mettre à jour",
         "changePicture": "Changer la photo",
         "uploading": "Téléchargement...",
         "classOf": "Promotion",

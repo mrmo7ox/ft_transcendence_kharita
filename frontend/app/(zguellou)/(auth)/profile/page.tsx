@@ -498,6 +498,8 @@ export default function ProfilePage() {
     if (!res.ok) {
       throw new Error(data.error || data.message || t('profile.changePassword.error'));
     }
+
+    return data;
   };
 
   // ─── Guards ──────────────────────────────────────────────────

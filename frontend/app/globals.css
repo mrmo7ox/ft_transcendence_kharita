@@ -58,8 +58,7 @@ body {
   pointer-events: none;
   z-index: -1;
 
-  /* animation */
-  animation: glow-pulse 4s ease-in-out infinite;
+  animation: glow-pulse 6s ease-in-out infinite;
   transform-origin: center center;
   will-change: transform, opacity;
 }
@@ -69,9 +68,9 @@ body {
   left: -80px;
   background: radial-gradient(
     circle at center,
-    var(--color-accent-soft) 0%,
-    var(--color-accent-soft) 20%,
-    transparent 70%
+    var(--color-highlight) 0%,
+    var(--color-highlight) 20%,
+    transparent 60%
   );
 }
 
@@ -80,12 +79,11 @@ body {
   right: -80px;
   background: radial-gradient(
     circle at center,
-    var(--color-highlight) 0%,
-    var(--color-highlight) 20%,
-    transparent 70%
+    var(--color-accent-soft) 0%,
+    var(--color-accent-soft) 20%,
+    transparent 60%
   );
 
-  /* offset the phase so the two glows pulse out of sync */
   animation-delay: -2s;
 }
 
@@ -101,17 +99,14 @@ body {
   }
 }
 
-/* floating shapes*/
-/* ─── Floating decorative shapes ─── */
 .float-shapes {
   position: absolute;
-  inset: 0;              /* cover the parent */
-  overflow: hidden;      /* keeps shapes from spilling outside */
-  pointer-events: none;  /* clicks pass through to the form */
+  inset: 0;          
+  overflow: hidden;    
+  pointer-events: none;
   z-index: 0;
 }
 
-/* Base style shared by both shapes */
 .float-shape {
   position: absolute;
   border: 3px solid var(--color-text);
@@ -119,7 +114,6 @@ body {
   will-change: transform;
 }
 
-/* ── Lime square (top-left) ── */
 .float-shape--square {
   width: 130px;
   height: 130px;
@@ -130,7 +124,6 @@ body {
   animation: float-square 6s ease-in-out infinite;
 }
 
-/* ── Cyan circle (bottom-right) ── */
 .float-shape--circle {
   width: 150px;
   height: 150px;
@@ -141,7 +134,6 @@ body {
   animation: float-circle 7s ease-in-out infinite;
 }
 
-/* ── Animations ── */
 @keyframes float-square {
   0%, 100% {
     transform: rotate(-12deg) translate(0, 0);
@@ -160,14 +152,12 @@ body {
   }
 }
 
-/* Respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
   .float-shape {
     animation: none !important;
   }
 }
 
-/* Responsive – shrink on small screens */
 @media (max-width: 640px) {
   .float-shape--square {
     width: 70px;

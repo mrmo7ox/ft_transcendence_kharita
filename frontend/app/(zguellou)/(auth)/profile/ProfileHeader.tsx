@@ -73,8 +73,8 @@ export default function ProfileHeader({
       <div className="w-full md:w-auto flex flex-row flex-wrap md:flex-col gap-2">
         {isEditing ? (
           <>
-            <FullButton text={saving ? t('profile.saving') : t('profile.save')} onClick={onSave} disabled={saving} className="flex-1 justify-center" backgroundColor="var(--color-highlight)" />
-            <FullButton text={t('profile.cancel')} onClick={onCancel} disabled={saving} className="flex-1 justify-center" backgroundColor="var(--color-grey)" />
+            <FullButton text={saving ? t('profile.saving') : t('profile.save')} onClick={onSave} disabled={saving} className="flex-1 justify-center uppercase" backgroundColor="var(--color-highlight)" />
+            <FullButton text={t('profile.cancel')} onClick={onCancel} disabled={saving} className="flex-1 justify-center uppercase" backgroundColor="var(--color-grey)" />
           </>
         ) : (
           <>

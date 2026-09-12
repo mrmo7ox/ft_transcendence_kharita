@@ -11,6 +11,7 @@
             "universities": "Universities"
         },
         "getStarted": "Get Started",
+        "dashboard": "Dashboard",
         "profile": "Profile",
         "language": {
             "en": "EN",
@@ -155,6 +156,7 @@
         }
     },
     "profile": {
+        "updatePassword": "Update",
         "changePicture": "Change picture",
         "uploading": "Uploading...",
         "classOf": "Class of",

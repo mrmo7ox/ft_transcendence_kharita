@@ -159,6 +159,16 @@ const messages = {
     fr: 'Ce compte a été créé avec Google. Le changement de mot de passe n\'est pas disponible.',
     ar: 'تم إنشاء هذا الحساب باستخدام Google. تغيير كلمة المرور غير متاح.',
   },
+  'auth/too_many_password_change_attempts': {
+    en: 'Too many failed password change attempts. Your account is temporarily locked for 15 minutes.',
+    fr: 'Trop de tentatives de changement de mot de passe échouées. Votre compte est temporairement verrouillé pendant 15 minutes.',
+    ar: 'محاولات كثيرة فاشلة لتغيير كلمة المرور. تم قفل حسابك مؤقتًا لمدة 15 دقيقة.',
+  },
+  'auth/enter_new_password': {
+    en: 'New password must be different from the current one.',
+    fr: 'Le nouveau mot de passe doit être différent du mot de passe actuel.',
+    ar: 'يجب أن تكون كلمة المرور الجديدة مختلفة عن كلمة المرور الحالية.',
+  },
 
   'success/logged_out': {
     fr: 'Déconnecté avec succès.',

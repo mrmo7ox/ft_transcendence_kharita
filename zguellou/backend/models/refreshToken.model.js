@@ -31,7 +31,7 @@ async function revokeRefreshToken(tokenId) {
 async function revokeAllUserTokens(userId, currentRefreshTokenHash = null) { //logout all devices
   await pool.query(
     `UPDATE refresh_tokens SET revoked_at = NOW()
-     WHERE user_id = $1 AND revoked_at IS NULL AND ($2 IS NULL OR token_hash != $2)`,
+     WHERE user_id = $1 AND revoked_at IS NULL AND ($2::text IS NULL OR token_hash != $2)`,
     [userId, currentRefreshTokenHash] //AND revoked_at IS NULL to skip already revoked tokens
   );
 }

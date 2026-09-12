@@ -12,6 +12,7 @@
     },
     "getStarted": "ابدأ",
     "profile": "الملف الشخصي",
+    "dashboard": "لوحة التحكم",
     "language": {
       "en": "EN",
       "fr": "FR",
@@ -150,6 +151,7 @@
     }
   },
   "profile": {
+    "updatePassword": "تحديث",
     "changePicture": "تغيير الصورة",
     "uploading": "جارٍ الرفع...",
     "classOf": "دفعة",

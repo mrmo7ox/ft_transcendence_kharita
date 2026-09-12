@@ -2,7 +2,7 @@ const express = require('express');
 const router = express.Router();
 const { authenticate, authorize } = require('../middleware/auth.middleware');
 const validate = require('../middleware/validate');
-const { registerSchema, loginSchema, changePasswordSchema, updateProfileSchema } = require('../middleware/validationSchemas');
+const { registerSchema, loginSchema, changePasswordSchema, updateProfileSchema, changeOwnPasswordSchema } = require('../middleware/validationSchemas');
 const authController = require('../controllers/auth.controller');
 const authLimiter = require('../middleware/authLimiter');
 const resetLimiter = require('../middleware/resetLimiter');
@@ -33,7 +33,7 @@ router.patch('/profile/2fa', authenticate, authController.toggle2FA);
 router.post('/2fa/revoke-all', authController.revokeAllOnSuspicion);
 router.post('/resend-2fa', authController.resend2FA);
 router.post('/change-force-password', changePasswordSchema, validate, authController.changePassword);
-router.post('/change-own-password', authenticate, authLimiter, changeOwnPasswordSchema, authController.changeOwnPassword);
+router.post('/change-own-password', authenticate, changeOwnPasswordSchema, authController.changeOwnPassword);
 
 router.get('/google', authController.googleRedirect);
 router.get('/google/callback', authLimiter, authController.googleCallback);

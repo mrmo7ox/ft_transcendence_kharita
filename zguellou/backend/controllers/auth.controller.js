@@ -1678,7 +1678,7 @@ async function changeOwnPassword(req, res, next) {
     const userId = req.user.id;
 
     const userResult = await pool.query(
-      `SELECT id, password_hash, auth_provider FROM users WHERE id = $1`,
+      `SELECT id, password_hash, auth_provider, change_password_attempts, change_password_locked_until FROM users WHERE id = $1`,
       [userId]
     );
     if (userResult.rows.length === 0) {
@@ -1690,13 +1690,33 @@ async function changeOwnPassword(req, res, next) {
       return res.status(400).json({ error: getMessage('auth/password_not_available_for_google', locale) });
     }
 
+    if (user.change_password_locked_until && new Date(user.change_password_locked_until) > new Date()) {
+      return res.status(429).json({ error: getMessage('auth/too_many_password_change_attempts', locale) });
+    }
+
     const isValid = await bcrypt.compare(current_password, user.password_hash);
     if (!isValid) {
-      return res.status(401).json({ error: getMessage('auth/invalid_password', locale) });
+      const attempts = (user.change_password_attempts || 0) + 1;
+      const lockedUntil = attempts >= 5 ? new Date(Date.now() + 15 * 60 * 1000) : null;
+
+      await pool.query(
+        `UPDATE users
+         SET change_password_attempts = $1,
+             change_password_locked_until = $2
+         WHERE id = $3`,
+        [attempts, lockedUntil, userId]
+      );
+
+      return res.status(400).json({ error: getMessage('auth/invalid_password', locale) });
     }
 
     const saltRounds = parseInt(process.env.BCRYPT_ROUNDS) || 12;
     const passwordHash = await bcrypt.hash(new_password, saltRounds);
+
+    const isSameAsOld = await bcrypt.compare(new_password, user.password_hash);
+    if (isSameAsOld) {
+      return res.status(400).json({ error: getMessage('auth/enter_new_password', locale)});
+    }
 
     await pool.query(`UPDATE users SET password_hash = $1 WHERE id = $2`, [passwordHash, userId]);
 
