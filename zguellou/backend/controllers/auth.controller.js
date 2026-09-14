@@ -321,21 +321,29 @@ async function login(req, res, next) {
        WHERE email = $1 AND auth_provider = 'LOCAL'`,
       [normalizedEmail]
     );
+    const DUMMY_HASH = '$2b$10$.QRIm9DAKvWI3iZVPRXZru3G.APkW8COQQbrOb/1DUNWGTI71MenG';
     if (userResult.rows.length === 0) {
-      return res.status(401).json({
-        error: getMessage('auth/invalid_credentials', locale),
-      });
+      await bcrypt.compare(password, DUMMY_HASH);
+      return res.status(401).json({ error: getMessage('auth/invalid_credentials', locale) });
     }
-
+    
     const user = userResult.rows[0];
 
     // check lock
     if (user.locked_until && new Date(user.locked_until) > new Date()) {
       return res.status(403).json({
         error: getMessage('auth/account_locked', locale),
+        locked_until: user.locked_until,
       });
+    } else if (user.locked_until) {
+      await pool.query(
+        `UPDATE users SET failed_login_attempts = 0, locked_until = NULL WHERE id = $1`,
+        [user.id]
+      );
+      user.failed_login_attempts = 0;
+      user.locked_until = null;
     }
-
+    
     const isValid = await bcrypt.compare(password, user.password_hash);
     if (!isValid) {
       const newAttempts = (user.failed_login_attempts || 0) + 1;
@@ -725,6 +733,20 @@ async function forgotPassword(req, res) {
 
     const user = userResult.rows[0];
 
+    // 60s cool down to prevent spamming the user inbox in case of slow email
+    const recent = await pool.query(
+      `SELECT 1 FROM password_reset_tokens
+       WHERE user_id = $1
+         AND used_at IS NULL
+         AND created_at > NOW() - INTERVAL '60 seconds'
+       LIMIT 1`,
+      [user.id]
+    );
+
+    if (recent.rows.length > 0) {
+      return res.json({ message: genericMessage });
+    }
+
     await pool.query(
       `UPDATE password_reset_tokens SET used_at = NOW()
        WHERE user_id = $1 AND used_at IS NULL`,
@@ -767,6 +789,23 @@ async function resetPassword(req, res, next) {
     if (!stored || !stored.user_id) {
       return res.status(400).json({
         error: getMessage('auth/invalid_token', locale),
+      });
+    }
+
+    const userResult = await pool.query(
+      `SELECT password_hash FROM users WHERE id = $1`,
+      [stored.user_id]
+    );
+    if (userResult.rows.length === 0) {
+      return res.status(400).json({
+        error: getMessage('auth/invalid_token', locale),
+      });
+    }
+
+    const isSameAsOld = await bcrypt.compare(password, userResult.rows[0].password_hash);
+    if (isSameAsOld) {
+      return res.status(400).json({
+        error: getMessage('auth/password_same_as_old', locale),
       });
     }
 

@@ -302,13 +302,18 @@ async function sendLockoutAlertEmail({ to, locale }) {
     return;
   }
 
+  const frontendBase = process.env.FRONTEND_URL;
+  const forgotPasswordUrl = `${frontendBase}/forgot-password`;
+
   const content = {
     en: {
       subject: 'Account locked due to failed login attempts',
       title: 'Account Locked',
       kicker: 'Security // Access Suspended',
       intro: 'Your account has been temporarily locked for 15 minutes due to too many failed login attempts.',
-      action: 'You can try again after 15 minutes, or reset your password if you have forgotten it.',
+      action: 'You have two options: wait 15 minutes and try again, or reset your password immediately to unlock your account.',
+      resetButton: 'Reset Password',
+      linkFallback: 'Button not working? Copy and paste this link:',
       footer: 'If this was not you, please contact support.',
       contact: 'Contact Support',
     },
@@ -317,7 +322,9 @@ async function sendLockoutAlertEmail({ to, locale }) {
       title: 'Compte verrouillé',
       kicker: 'Sécurité // Accès suspendu',
       intro: "Votre compte a été temporairement verrouillé pendant 15 minutes en raison d'un trop grand nombre de tentatives de connexion échouées.",
-      action: "Vous pourrez réessayer après 15 minutes ou réinitialiser votre mot de passe si vous l'avez oublié.",
+      action: "Deux options s'offrent à vous : patientez 15 minutes puis réessayez, ou réinitialisez immédiatement votre mot de passe pour déverrouiller votre compte.",
+      resetButton: 'Réinitialiser le mot de passe',
+      linkFallback: 'Le bouton ne fonctionne pas ? Copiez-collez ce lien :',
       footer: "Si vous n'êtes pas à l'origine de cette activité, veuillez contacter le support.",
       contact: 'Contacter le support',
     },
@@ -326,7 +333,9 @@ async function sendLockoutAlertEmail({ to, locale }) {
       title: 'تم قفل الحساب',
       kicker: 'الأمان // تم تعليق الوصول',
       intro: 'تم قفل حسابك مؤقتًا لمدة 15 دقيقة بسبب كثرة محاولات تسجيل الدخول الفاشلة.',
-      action: 'يمكنك المحاولة مرة أخرى بعد 15 دقيقة، أو إعادة تعيين كلمة المرور إذا كنت قد نسيتها.',
+      action: 'لديك خياران: انتظر 15 دقيقة ثم أعد المحاولة، أو أعد تعيين كلمة المرور فورًا لإلغاء قفل حسابك.',
+      resetButton: 'إعادة تعيين كلمة المرور',
+      linkFallback: 'الزر لا يعمل؟ انسخ والصق هذا الرابط:',
       footer: 'إذا لم تكن أنت من قام بهذه المحاولات، فيرجى التواصل مع فريق الدعم.',
       contact: 'تواصل مع الدعم',
     },
@@ -337,8 +346,17 @@ async function sendLockoutAlertEmail({ to, locale }) {
   const bodyHtml = `
     ${textBlock(c.intro)}
     ${textBlock(c.action, theme.muted)}
-    ${textBlock(c.footer, theme.muted)}
-    <div style="margin-top:24px;">${ctaButton({ href: '#', label: c.contact })}</div>
+    <div style="margin:24px auto;">${ctaButton({ href: forgotPasswordUrl, label: c.resetButton })}</div>
+    <hr style="border:none;border-top:1px solid ${theme.muted}40;margin:24px 0;">
+    <p style="font-family:${theme.fontBody};font-size:12px;color:${theme.muted};margin:0 0 4px;text-align:center;">
+      ${c.linkFallback}
+    </p>
+    <p style="font-family:${theme.fontBody};font-size:12px;color:${theme.muted};word-break:break-all;margin:0;text-align:center;">
+      ${forgotPasswordUrl}
+    </p>
+    <p style="font-family:${theme.fontBody};font-size:12px;color:${theme.muted};margin:16px 0 0;text-align:center;">
+      ${c.footer}
+    </p>
   `;
 
   const html = renderShell({
@@ -353,7 +371,7 @@ async function sendLockoutAlertEmail({ to, locale }) {
     from: process.env.MAIL_FROM,
     to,
     subject: c.subject,
-    text: `${c.intro}\n\n${c.action}\n\n${c.footer}`.trim(),
+    text: `${c.intro}\n\n${c.action}\n\n${c.resetButton}: ${forgotPasswordUrl}\n\n${c.footer}`.trim(),
     html,
   }, 'sendLockoutAlertEmail');
 }

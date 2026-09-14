@@ -9,7 +9,7 @@ import FullButton from '@/components/full-button';
 const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]).{8,}$/;
 
 export default function ForceChangePasswordPage() {
-  const t = useTranslations('resetPassword');
+  const t = useTranslations();
   const router = useRouter();
   const searchParams = useSearchParams();
 
@@ -22,24 +22,23 @@ export default function ForceChangePasswordPage() {
 
   useEffect(() => {
     const urlToken = searchParams.get('token');
-    const storedToken = typeof window !== 'undefined'
-      ? sessionStorage.getItem('force_change_token')
-      : null;
-    setToken(urlToken || storedToken);
-  }, [searchParams]);
+    const storedToken =
+      typeof window !== 'undefined'
+        ? sessionStorage.getItem('force_change_token')
+        : null;
 
-  useEffect(() => {
-    if (!token) {
-      setError(t('errors.missingToken'));
-    }
-  }, [token, t]);
+    const resolvedToken = urlToken || storedToken;
+    setToken(resolvedToken);
+
+    setError(resolvedToken ? null : t('resetPassword.errors.missingToken'));
+  }, [searchParams, t]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
 
     if (!token) {
-      setError(t('errors.missingToken'));
+      setError(t('resetPassword.errors.missingToken'));
       return;
     }
 
@@ -75,7 +74,7 @@ export default function ForceChangePasswordPage() {
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.error || data.message || t('errors.generic'));
+        throw new Error(data.error || data.message || t('resetPassword.errors.generic'));
       }
 
       setSuccess(true);
@@ -92,8 +91,8 @@ export default function ForceChangePasswordPage() {
     return (
       <div className="flex items-center justify-center min-h-screen dotted-bg">
         <div className="max-w-md p-6 border-2 border-(--color-text) bg-(--color-surface)">
-          <h1 className="text-2xl font-black mb-4">{t('title')}</h1>
-          <p className="text-red-600">{t('errors.missingToken')}</p>
+          <h1 className="text-2xl font-black mb-4">{t('resetPassword.title')}</h1>
+          <p className="text-red-600">{t('resetPassword.errors.missingToken')}</p>
         </div>
       </div>
     );
@@ -102,16 +101,16 @@ export default function ForceChangePasswordPage() {
   return (
     <div className="flex items-center justify-center min-h-screen dotted-bg">
       <div className="w-full max-w-md p-6 border-2 border-(--color-text) bg-(--color-surface) shadow-[4px_4px_0_0_var(--color-text)]">
-        <h1 className="text-2xl font-black uppercase mb-4">{t('title')}</h1>
-        <p className="text-sm text-(--color-muted) mb-6">{t('description')}</p>
+        <h1 className="text-2xl font-black uppercase mb-4">{t('resetPassword.title')}</h1>
+        <p className="text-sm text-(--color-muted) mb-6">{t('resetPassword.description')}</p>
 
         <form onSubmit={handleSubmit} className="flex flex-col gap-4">
           <Input
             type="password"
             dir="ltr"
-            label={t('passwordLabel')}
-            placeholder={t('passwordPlaceholder')}
-            helper={t('passwordHelper')}
+            label={t('resetPassword.passwordLabel')}
+            placeholder={t('resetPassword.passwordPlaceholder')}
+            helper={t('resetPassword.passwordHelper')}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             disabled={loading || success}
@@ -120,8 +119,8 @@ export default function ForceChangePasswordPage() {
           <Input
             type="password"
             dir="ltr"
-            label={t('confirmPasswordLabel')}
-            placeholder={t('confirmPasswordPlaceholder')}
+            label={t('resetPassword.confirmPasswordLabel')}
+            placeholder={t('resetPassword.confirmPasswordPlaceholder')}
             value={confirmPassword}
             onChange={(e) => setConfirmPassword(e.target.value)}
             disabled={loading || success}
@@ -135,7 +134,7 @@ export default function ForceChangePasswordPage() {
 
           {success && (
             <div className="border-2 border-green-600 bg-green-50 p-3 text-sm font-semibold text-green-700 shadow-[2px_2px_0_0_green]">
-              {t('success')}
+              {t('resetPassword.success')}
             </div>
           )}
 
@@ -145,7 +144,7 @@ export default function ForceChangePasswordPage() {
             backgroundColor="var(--color-accent-soft)"
             className="w-full justify-center h-12"
           >
-            {loading ? t('submitting') : t('submit')}
+            {loading ? t('resetPassword.submitting') : t('resetPassword.submit')}
           </FullButton>
         </form>
       </div>

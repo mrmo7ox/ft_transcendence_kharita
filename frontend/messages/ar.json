@@ -220,6 +220,8 @@
       "currentPlaceholder": "كلمة المرور الحالية",
       "newPlaceholder": "كلمة المرور الجديدة",
       "confirmPlaceholder": "تأكيد كلمة المرور الجديدة",
+      "passwordPlaceholder": "••••••••",
+      "newHelper": "8 أحرف على الأقل، مع حرف كبير وحرف صغير ورقم ورمز خاص.",
       "currentRequired": "كلمة المرور الحالية مطلوبة.",
       "confirm": "تحديث كلمة المرور",
       "saving": "جارٍ التحديث…",

@@ -220,6 +220,8 @@
             "currentPlaceholder": "Mot de passe actuel",
             "newPlaceholder": "Nouveau mot de passe",
             "confirmPlaceholder": "Confirmer le nouveau mot de passe",
+            "passwordPlaceholder": "••••••••",
+            "newHelper": "Au moins 8 caractères, avec majuscule, minuscule, chiffre et caractère spécial.",
             "currentRequired": "Le mot de passe actuel est requis.",
             "confirm": "Mettre à jour le mot de passe",
             "saving": "Mise à jour…",

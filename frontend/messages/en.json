@@ -225,6 +225,8 @@
             "currentPlaceholder": "Current password",
             "newPlaceholder": "New password",
             "confirmPlaceholder": "Confirm new password",
+            "passwordPlaceholder": "••••••••",
+            "newHelper": "At least 8 characters, with uppercase, lowercase, a digit and a special character.",
             "currentRequired": "Current password is required.",
             "confirm": "Update Password",
             "saving": "Updating…",

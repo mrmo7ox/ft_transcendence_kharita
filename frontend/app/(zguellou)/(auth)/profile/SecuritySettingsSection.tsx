@@ -170,11 +170,10 @@ export default function SecuritySettingsSection({
           {!showChangePassword ? (
             <div className="flex justify-between items-center">
               <span>{t('profile.changePassword.title')}</span>
-
               <FullButton
                 onClick={() => {
                   setShowChangePassword(true);
-                  setChangePasswordSuccess(null); // clear old success when reopening
+                  setChangePasswordSuccess(null);
                 }}
                 className="uppercase hover:bg-[var(--color-accent-soft)]"
               >
@@ -182,12 +181,22 @@ export default function SecuritySettingsSection({
               </FullButton>
             </div>
           ) : (
-            <div className="flex flex-col gap-3">
-              <p className="pt-2">{t('profile.changePassword.title')}</p>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                submitChangePassword();
+              }}
+              className="flex flex-col gap-4 pt-2"
+            >
+              <p className="text-sm font-bold uppercase tracking-wide">
+                {t('profile.changePassword.title')}
+              </p>
 
               <Input
+                label={t('profile.changePassword.currentPlaceholder')}
                 type="password"
-                placeholder={t('profile.changePassword.currentPlaceholder')}
+                dir="ltr"
+                placeholder={t('profile.changePassword.passwordPlaceholder')}
                 value={currentPassword}
                 onChange={(e) => {
                   setCurrentPassword(e.target.value);
@@ -196,10 +205,15 @@ export default function SecuritySettingsSection({
                 disabled={changingPassword}
                 className="w-full"
                 containerClassName="w-full"
+                autoComplete="current-password"
               />
+
               <Input
+                label={t('profile.changePassword.newPlaceholder')}
                 type="password"
-                placeholder={t('profile.changePassword.newPlaceholder')}
+                dir="ltr"
+                placeholder={t('profile.changePassword.passwordPlaceholder')}
+                helper={t('profile.changePassword.newHelper')}
                 value={newPassword}
                 onChange={(e) => {
                   setNewPassword(e.target.value);
@@ -208,10 +222,14 @@ export default function SecuritySettingsSection({
                 disabled={changingPassword}
                 className="w-full"
                 containerClassName="w-full"
+                autoComplete="new-password"
               />
+
               <Input
+                label={t('profile.changePassword.confirmPlaceholder')}
                 type="password"
-                placeholder={t('profile.changePassword.confirmPlaceholder')}
+                dir="ltr"
+                placeholder={t('profile.changePassword.passwordPlaceholder')}
                 value={confirmNewPassword}
                 onChange={(e) => {
                   setConfirmNewPassword(e.target.value);
@@ -220,6 +238,7 @@ export default function SecuritySettingsSection({
                 disabled={changingPassword}
                 className="w-full"
                 containerClassName="w-full"
+                autoComplete="new-password"
               />
 
               {changePasswordError && (
@@ -230,14 +249,22 @@ export default function SecuritySettingsSection({
 
               <div className="flex gap-2 mt-1">
                 <FullButton
-                  onClick={submitChangePassword}
+                  type="submit"
                   backgroundColor="var(--color-accent-soft)"
-                  disabled={changingPassword || !currentPassword || !newPassword || !confirmNewPassword}
+                  disabled={
+                    changingPassword ||
+                    !currentPassword ||
+                    !newPassword ||
+                    !confirmNewPassword
+                  }
                   className="uppercase flex-1 justify-center"
                 >
-                  {changingPassword ? t('profile.changePassword.saving') : t('profile.changePassword.confirm')}
+                  {changingPassword
+                    ? t('profile.changePassword.saving')
+                    : t('profile.changePassword.confirm')}
                 </FullButton>
                 <FullButton
+                  type="button"
                   onClick={resetChangePasswordForm}
                   disabled={changingPassword}
                   className="uppercase"
@@ -245,7 +272,7 @@ export default function SecuritySettingsSection({
                   {t('profile.2fa.cancel')}
                 </FullButton>
               </div>
-            </div>
+            </form>
           )}
 
           {changePasswordSuccess && (

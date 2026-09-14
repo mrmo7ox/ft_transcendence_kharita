@@ -85,9 +85,9 @@ const messages = {
     ar: 'محاولات كثيرة جدًا. يرجى طلب رابط جديد.',
   },
   'auth/account_locked': {
-    en: 'Your account is locked due to too many failed attempts. Please try again after 15 minutes.',
-    fr: 'Votre compte est verrouillé en raison de trop de tentatives échouées. Veuillez réessayer dans 15 minutes.',
-    ar: 'تم قفل حسابك بسبب كثرة المحاولات الفاشلة. يرجى المحاولة مرة أخرى بعد 15 دقيقة.',
+    en: 'Your account is temporarily locked due to too many failed attempts. Please try again in 15 minutes, or check your email to reset your password and unlock it immediately.',
+    fr: 'Votre compte est temporairement verrouillé en raison de trop de tentatives échouées. Réessayez dans 15 minutes, ou consultez votre boîte mail pour réinitialiser votre mot de passe et déverrouiller immédiatement votre compte.',
+    ar: 'تم قفل حسابك مؤقتًا بسبب كثرة المحاولات الفاشلة. يرجى المحاولة مرة أخرى خلال 15 دقيقة، أو تحقق من بريدك الإلكتروني لإعادة تعيين كلمة المرور وإلغاء القفل فورًا.',
   },
   'auth/2fa_required': {
     en: 'Two-factor authentication is required.',
@@ -168,6 +168,11 @@ const messages = {
     en: 'New password must be different from the current one.',
     fr: 'Le nouveau mot de passe doit être différent du mot de passe actuel.',
     ar: 'يجب أن تكون كلمة المرور الجديدة مختلفة عن كلمة المرور الحالية.',
+  },
+  'auth/password_same_as_old': {
+    en: 'Your new password must be different from your previous password.',
+    fr: 'Votre nouveau mot de passe doit être différent de votre ancien mot de passe.',
+    ar: 'يجب أن تكون كلمة المرور الجديدة مختلفة عن كلمة المرور السابقة.',
   },
 
   'success/logged_out': {
