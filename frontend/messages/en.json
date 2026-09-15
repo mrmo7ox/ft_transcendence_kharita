@@ -146,13 +146,18 @@
             "sessionExpired": "Your verification session has expired. Please log in again."
         },
         "revoke": {
-            "title": "Was this you?",
+            "title": "Secure Your Account",
+            "kicker": "Security // Suspicious Login",
+            "description": "If you did not initiate this login, revoke all active sessions now. You will be signed out everywhere and asked to set a new password.",
+            "confirm": "Revoke All Sessions",
+            "cancel": "No, This Was Me",
+            "revoking": "Revoking…",
             "successTitle": "Account Secured",
-            "description": "If you did not initiate this login, click confirm to revoke all active sessions and secure your account.",
             "success": "All active sessions have been revoked. You will be redirected to login.",
-            "confirm": "Confirm",
-            "revoking": "Revoking...",
-            "cancel": "Cancel"
+            "errors": {
+                "missingToken": "This link is missing or expired.",
+                "generic": "Something went wrong. Please try again."
+            }
         }
     },
     "profile": {

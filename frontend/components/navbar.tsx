@@ -36,6 +36,7 @@ export default function Navbar() {
     '/forgot-password',
     '/reset-password',
     '/verify-2fa',
+    '/2fa-revoke',
     '/force-change-password',
     '/dashboard',
   ].some((route) => pathname === route || pathname.startsWith(`${route}/`));

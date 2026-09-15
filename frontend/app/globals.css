@@ -9,7 +9,8 @@
 	--color-muted: #4b5563;
 	--color-accent: #0ea5e9;
 	--color-accent-soft: #38dbea;
-	--color-error: #e7000b;
+  --color-error: #e7000b;
+  --color-error-light: #ff4d57;
 	--color-highlight: #ccee00;
 }
 

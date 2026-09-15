@@ -141,14 +141,20 @@
             "sessionExpired": "Votre session de vérification a expiré. Veuillez vous reconnecter."
         },
         "revoke": {
-            "title": "Étiez-vous ?",
+            "title": "Sécurisez votre compte",
+            "kicker": "Sécurité // Connexion suspecte",
+            "description": "Si vous n’êtes pas à l’origine de cette connexion, révoquez toutes les sessions actives maintenant. Vous serez déconnecté de tous les appareils et invité à définir un nouveau mot de passe.",
+            "confirm": "Révoquer toutes les sessions",
+            "cancel": "Non, c’était bien moi",
+            "revoking": "Révocation…",
             "successTitle": "Compte sécurisé",
-            "description": "Si vous n'êtes pas à l'origine de cette connexion, cliquez sur confirmer pour révoquer toutes les sessions actives et sécuriser votre compte.",
-            "success": "Toutes les sessions actives ont été révoquées. Vous serez redirigé vers la page de connexion.",
-            "confirm": "Confirmer",
-            "revoking": "Révocation...",
-            "cancel": "Annuler"
+            "success": "Toutes les sessions actives ont été révoquées. Vous allez être redirigé vers la page de connexion.",
+            "errors": {
+                "missingToken": "Ce lien est manquant ou a expiré.",
+                "generic": "Une erreur s’est produite. Veuillez réessayer."
+            }
         }
+
     },
     "profile": {
         "updatePassword": "Mettre à jour",
