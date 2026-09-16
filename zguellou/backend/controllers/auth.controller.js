@@ -27,6 +27,10 @@ const { OAuth2Client } = require('google-auth-library');
 const REFRESH_TOKEN_EXPIRES_IN_SECONDS = parseInt(process.env.REFRESH_TOKEN_EXPIRES_IN) || 604800;
 const REFRESH_TOKEN_EXPIRES_IN_MS = REFRESH_TOKEN_EXPIRES_IN_SECONDS * 1000;
 
+const LOGIN_MAX_ATTEMPTS = parseInt(process.env.LOGIN_MAX_ATTEMPTS) || 5;
+const LOGIN_LOCKOUT_MINUTES = parseInt(process.env.LOGIN_LOCKOUT_MINUTES) || 15;
+
+
 const googleClient = new OAuth2Client(
   process.env.GOOGLE_CLIENT_ID,
   process.env.GOOGLE_CLIENT_SECRET,
@@ -326,7 +330,7 @@ async function login(req, res, next) {
       await bcrypt.compare(password, DUMMY_HASH);
       return res.status(401).json({ error: getMessage('auth/invalid_credentials', locale) });
     }
-    
+
     const user = userResult.rows[0];
 
     // check lock
@@ -335,7 +339,7 @@ async function login(req, res, next) {
         error: getMessage('auth/account_locked', locale),
         locked_until: user.locked_until,
       });
-    } else if (user.locked_until) {
+    } else if (user.locked_until && new Date(user.locked_until) <= new Date()) {
       await pool.query(
         `UPDATE users SET failed_login_attempts = 0, locked_until = NULL WHERE id = $1`,
         [user.id]
@@ -349,9 +353,10 @@ async function login(req, res, next) {
       const newAttempts = (user.failed_login_attempts || 0) + 1;
       let locked = null;
 
-      if (newAttempts >= 5) {
-        locked = new Date(Date.now() + 15 * 60 * 1000);
-        await sendLockoutAlertEmail({ to: user.email, locale });
+      if (newAttempts >= LOGIN_MAX_ATTEMPTS) {
+        locked = new Date(Date.now() + LOGIN_LOCKOUT_MINUTES * 60 * 1000);
+        if (newAttempts === LOGIN_MAX_ATTEMPTS)
+          await sendLockoutAlertEmail({ to: user.email, locale });
       }
 
       await pool.query(
@@ -383,7 +388,7 @@ async function login(req, res, next) {
     if (deviceCookie) {
       const deviceIdHash = hashDeviceIdentifier(deviceCookie);
       deviceResult = await pool.query(
-        `SELECT id, is_trusted, trusted_until
+        `SELECT id
          FROM user_devices
          WHERE user_id = $1 AND device_identifier_hash = $2`,
         [user.id, deviceIdHash]

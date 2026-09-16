@@ -10,11 +10,12 @@ const tokenAttemptLimiter = require('../middleware/tokenAttemptLimiter');
 const { forgotPasswordSchema, resetPasswordSchema } = require('../middleware/validationSchemas');
 
 const multer = require('multer');
+const { loginIpRateLimit } = require('../middleware/AuthRateLimit');
 const upload = multer({ storage: multer.memoryStorage() });
 
 
 router.post('/register', authLimiter, registerSchema, validate, authController.register);
-router.post('/login', authLimiter, loginSchema, validate, authController.login);
+router.post('/login', loginIpRateLimit, loginSchema, validate, authController.login);
 router.post('/refresh', authLimiter, authController.refreshToken);
 
 router.post('/logout', authController.logout);
