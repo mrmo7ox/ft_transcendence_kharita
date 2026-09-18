@@ -10,11 +10,11 @@ const tokenAttemptLimiter = require('../middleware/tokenAttemptLimiter');
 const { forgotPasswordSchema, resetPasswordSchema } = require('../middleware/validationSchemas');
 
 const multer = require('multer');
-const { loginIpRateLimit } = require('../middleware/AuthRateLimit');
+const { loginIpRateLimit, googleRedirectRateLimit, googleCallbackRateLimit, registerIpRateLimit } = require('../middleware/AuthRateLimit');
 const upload = multer({ storage: multer.memoryStorage() });
 
 
-router.post('/register', authLimiter, registerSchema, validate, authController.register);
+router.post('/register', registerIpRateLimit, registerSchema, validate, authController.register);
 router.post('/login', loginIpRateLimit, loginSchema, validate, authController.login);
 router.post('/refresh', authLimiter, authController.refreshToken);
 
@@ -36,8 +36,8 @@ router.post('/resend-2fa', authController.resend2FA);
 router.post('/change-force-password', changePasswordSchema, validate, authController.changePassword);
 router.post('/change-own-password', authenticate, changeOwnPasswordSchema, authController.changeOwnPassword);
 
-router.get('/google', authController.googleRedirect);
-router.get('/google/callback', authLimiter, authController.googleCallback);
+router.get('/google', googleRedirectRateLimit, authController.googleRedirect);
+router.get('/google/callback', googleCallbackRateLimit, authController.googleCallback);
 
 router.get('/admin-test', authenticate, authorize('ADMIN'), (req, res) => {
   res.json({ message: 'Admin access granted' });

@@ -158,6 +158,7 @@ export default function SecuritySettingsSection({
               <FullButton
                 onClick={onClosePasswordModal}
                 className="uppercase"
+                backgroundColor="var(--color-grey)"
               >
                 {t('profile.2fa.cancel')}
               </FullButton>
@@ -268,6 +269,7 @@ export default function SecuritySettingsSection({
                   onClick={resetChangePasswordForm}
                   disabled={changingPassword}
                   className="uppercase"
+                  backgroundColor="var(--color-grey)"
                 >
                   {t('profile.2fa.cancel')}
                 </FullButton>

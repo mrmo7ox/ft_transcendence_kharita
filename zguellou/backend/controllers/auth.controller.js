@@ -1370,7 +1370,6 @@ async function googleCallback(req, res, next) {
       }
 
       const uploadedPicUrl = await uploadProfilePictureFromGoogle(profilePic, locale);
-      console.log("uploadedPicUrl: ", uploadedPicUrl);
 
       const created = await pool.query(
         `INSERT INTO users (email, first_name, last_name, google_id, auth_provider, profile_pic)
@@ -1387,31 +1386,69 @@ async function googleCallback(req, res, next) {
     }
 
     // Device handling
-    const fingerprint = getDeviceFingerprint(req);
-    let deviceResult = await pool.query(
-      `SELECT id FROM user_devices WHERE user_id = $1 AND device_id = $2`,
-      [user.id, fingerprint]
-    );
+    let deviceId = null;
+    let isNewDevice = false;
+    let rawDeviceId = null;
+    let deviceIdHash = null;
 
-    let deviceId, isNewDevice = false;
-    const rawDeviceId = generateDeviceIdentifier();
-    const deviceIdHash = hashDeviceIdentifier(rawDeviceId);
-
-    if (deviceResult.rows.length > 0) {
-      deviceId = deviceResult.rows[0].id;
-      await pool.query(
-        `UPDATE user_devices
-        SET last_used_at = NOW(), device_identifier_hash = $2
-        WHERE id = $1`,
-        [deviceId, deviceIdHash]
+    const deviceCookie = req.cookies?.device_id;
+    if (deviceCookie) {
+      deviceIdHash = hashDeviceIdentifier(deviceCookie);
+      const found = await pool.query(
+        `SELECT id FROM user_devices
+        WHERE user_id = $1 AND device_identifier_hash = $2`,
+        [user.id, deviceIdHash]
       );
-    } else {
+      if (found.rows.length > 0) {
+        deviceId = found.rows[0].id;
+        rawDeviceId = deviceCookie;
+        await pool.query(
+          `UPDATE user_devices SET last_used_at = NOW() WHERE id = $1`,
+          [deviceId]
+        );
+      }
+    }
+
+    if (!deviceId) {
+      const fingerprint = getDeviceFingerprint(req);
+      const found = await pool.query(
+        `SELECT id FROM user_devices
+        WHERE user_id = $1 AND device_id = $2`,
+        [user.id, fingerprint]
+      );
+      if (found.rows.length > 0) {
+        deviceId = found.rows[0].id;
+
+        rawDeviceId = generateDeviceIdentifier();
+        deviceIdHash = hashDeviceIdentifier(rawDeviceId);
+
+        await pool.query(
+          `UPDATE user_devices
+          SET last_used_at = NOW(), device_identifier_hash = $1
+          WHERE id = $2`,
+          [deviceIdHash, deviceId]
+        );
+      }
+    }
+
+    if (!deviceId) {
+      const fingerprint = getDeviceFingerprint(req);
+      rawDeviceId = generateDeviceIdentifier();
+      deviceIdHash = hashDeviceIdentifier(rawDeviceId);
       isNewDevice = true;
+
       const newDevice = await pool.query(
         `INSERT INTO user_devices (user_id, device_id, device_identifier_hash, device_name, user_agent, ip_address)
         VALUES ($1, $2, $3, $4, $5, $6)
         RETURNING id`,
-        [user.id, fingerprint, deviceIdHash, req.body.deviceName || 'Unknown', req.headers['user-agent'], req.ip]
+        [
+          user.id,
+          fingerprint,
+          deviceIdHash,
+          req.body.deviceName || 'Unknown',
+          req.headers['user-agent'],
+          req.ip,
+        ]
       );
       deviceId = newDevice.rows[0].id;
     }

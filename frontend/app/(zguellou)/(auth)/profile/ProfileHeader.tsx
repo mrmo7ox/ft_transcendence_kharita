@@ -81,7 +81,7 @@ export default function ProfileHeader({
             <FullButton text={t('profile.edit')} onClick={onEdit} className="flex-1 justify-center whitespace-nowrap" backgroundColor="var(--color-highlight)">
               <EditIcon className="w-5 h-5 text-(--color-text)" />
             </FullButton>
-            <FullButton onClick={onClearAuth} text={t('profile.logout')} className="flex-1 justify-center whitespace-nowrap" backgroundColor="var(--color-error)">
+            <FullButton onClick={onClearAuth} text={t('profile.logout')} className="uppercase flex-1 justify-center whitespace-nowrap" backgroundColor="var(--color-error)">
               <LogoutIcon className="w-5 h-5 text-(--color-text)" />
             </FullButton>
           </>

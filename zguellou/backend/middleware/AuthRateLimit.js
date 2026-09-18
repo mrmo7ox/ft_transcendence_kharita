@@ -2,8 +2,9 @@ const rateLimit = require('express-rate-limit');
 const { getMessage } = require('../errors/messages');
 const getLocale = require('../utils/locale');
 
-const LOGIN_MAX_ATTEMPTS = parseInt(process.env.LOGIN_MAX_ATTEMPTS) || 5;
-const LOGIN_LOCKOUT_MINUTES = parseInt(process.env.LOGIN_LOCKOUT_MINUTES) || 15;
+const GOOGLE_REDIRECT_MAX_ATTEMPTS = parseInt(process.env.GOOGLE_REDIRECT_RATE_LIMIT_MAX) || 30;
+const GOOGLE_CALLBACK_MAX_ATTEMPTS = parseInt(process.env.GOOGLE_CALLBACK_RATE_LIMIT_MAX) || 15;
+
 
 function handler(req, res) {
   const locale = getLocale(req);
@@ -23,7 +24,7 @@ const loginIpRateLimit = rateLimit({
 
 const registerIpRateLimit = rateLimit({
   windowMs: 60 * 60 * 1000,
-  max: 5,
+  max: 15,
   standardHeaders: true,
   legacyHeaders: false,
   handler,
@@ -37,8 +38,26 @@ const forgotPasswordRateLimit = rateLimit({
   handler,
 });
 
+const googleRedirectRateLimit = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: GOOGLE_REDIRECT_MAX_ATTEMPTS,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler,
+});
+
+const googleCallbackRateLimit = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  max: GOOGLE_CALLBACK_MAX_ATTEMPTS,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler,
+});
+
 module.exports = {
   loginIpRateLimit,
   registerIpRateLimit,
   forgotPasswordRateLimit,
+  googleRedirectRateLimit,
+  googleCallbackRateLimit
 };

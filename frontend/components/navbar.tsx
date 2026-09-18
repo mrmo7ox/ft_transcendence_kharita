@@ -39,6 +39,7 @@ export default function Navbar() {
     '/2fa-revoke',
     '/force-change-password',
     '/dashboard',
+    '/onboarding'
   ].some((route) => pathname === route || pathname.startsWith(`${route}/`));
 
   useEffect(() => {
@@ -140,7 +141,7 @@ export default function Navbar() {
             }
 
             {!isAuthPage && (
-              <FullButton href={cta.href} text={cta.label} backgroundColor="var(--color-accent-soft)" className="justify-center" />
+              <FullButton href={cta.href} isActive={isActiveRoute(cta.href)} text={cta.label} backgroundColor="var(--color-accent-soft)" className="justify-center" />
             )}
 
             <div className="hidden md:block">

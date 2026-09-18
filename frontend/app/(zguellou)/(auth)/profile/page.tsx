@@ -82,7 +82,6 @@ export default function ProfilePage() {
       return;
     }
     if (user && !accessToken) {
-      console.log("here");
       refreshToken().catch(() => router.replace('/login'));
     }
   }, [isInitialized, user, accessToken, refreshToken, router]);
