@@ -779,7 +779,6 @@ async function forgotPassword(req, res) {
     logger.error('Forgot password error', {
       error: error,
       stack: error.stack,
-      requestId: req.requestId,
     });
     return res.json({ message: genericMessage });
   }
@@ -1022,7 +1021,7 @@ async function toggle2FA(req, res, next) {
       const newAttempts = (user.toggle_2fa_attempts || 0) + 1;
       let lockedUntil = null;
       if (newAttempts >= 5) {
-        lockedUntil = new Date(Date.now() + 15 * 60 * 1000);
+        lockedUntil = new Date(Date.now() + parseInt(process.env.TOGGLE_2FA_LOCKOUT_MINUTES) * 60 * 1000);
       }
       await pool.query(
         `UPDATE users
@@ -1521,7 +1520,6 @@ async function uploadFileToUploader(fileBuffer, mimetype, locale) {
   formData.append('upload_dir', 'auth/profile');
 
   const uploaderUrl = process.env.PRIVATE_UPLOADER_API_URL;
-  console.log("uploaderUrl: ", uploaderUrl)
   const response = await fetch(`${uploaderUrl}/uploader?lang=${locale}`, {
     method: 'POST',
     body: formData,
@@ -1629,7 +1627,6 @@ async function updateProfile(req, res, next) {
           req.file.mimetype,
           locale
         );
-        console.log("uploadedPicUrl: ", uploadedPicUrl);
       } catch (uploadErr) {
         logger.error(`Profile picture upload failed: ${uploadErr.message}`);
         return res.status(400).json({
@@ -1683,7 +1680,7 @@ async function updateProfile(req, res, next) {
       });
     }
 
-    // ─── Begin Transaction ──────────────────────────────────
+    // ─── Begin Transaction
     await client.query('BEGIN');
 
     // 1. Update user fields
@@ -1778,7 +1775,7 @@ async function changeOwnPassword(req, res, next) {
     const isValid = await bcrypt.compare(current_password, user.password_hash);
     if (!isValid) {
       const attempts = (user.change_password_attempts || 0) + 1;
-      const lockedUntil = attempts >= 5 ? new Date(Date.now() + 15 * 60 * 1000) : null;
+      const lockedUntil = attempts >= parseInt(process.env.CHANGE_OWN_PASSWORD_ATTEMPTS) ? new Date(Date.now() + parseInt(process.env.CHANGE_OWN_PASSWORD_LOCKOUT_MINUTES) * 60 * 1000) : null;
 
       await pool.query(
         `UPDATE users

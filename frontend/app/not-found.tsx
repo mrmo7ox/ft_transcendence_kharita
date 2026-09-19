@@ -6,9 +6,8 @@ export default async function NotFound() {
   const t = await getTranslations('notFound');
 
   return (
-    <div className="flex flex-col h-screen">
-
-              <div className="float-shapes hidden sm:block" aria-hidden="true">
+    <div className="flex-1 flex flex-col h-screen">
+        <div className="float-shapes hidden sm:block" aria-hidden="true">
           <div className="float-shape float-shape--square" />
           <div className="float-shape float-shape--circle" />
         </div>
