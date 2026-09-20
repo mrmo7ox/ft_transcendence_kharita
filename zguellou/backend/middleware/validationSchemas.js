@@ -1,7 +1,7 @@
 const { checkSchema } = require('express-validator');
 
 const PASSWORD_REGEX = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^a-zA-Z\d]).{8,}$/;
-const NAME_REGEX = /^[\p{L}\p{M}' -]+$/u;
+const NAME_REGEX = /^[\p{L}]+$/u;
 
 const registerSchema = checkSchema({
   email: {
@@ -131,7 +131,7 @@ const updateProfileSchema = checkSchema({
     trim: true,
     isLength: { options: { min: 2, max: 30 }, errorMessage: 'validation/first_name_length_invalid' },
     matches: {
-      options: /^[\p{L}]+$/u,
+      options: NAME_REGEX,
       errorMessage: 'validation/first_name_invalid_chars',
     },
   },
@@ -141,7 +141,7 @@ const updateProfileSchema = checkSchema({
     trim: true,
     isLength: { options: { min: 2, max: 30 }, errorMessage: 'validation/last_name_length_invalid' },
     matches: {
-      options: /^[\p{L}]+$/u,
+      options: NAME_REGEX,
       errorMessage: 'validation/last_name_invalid_chars',
     },
   },
