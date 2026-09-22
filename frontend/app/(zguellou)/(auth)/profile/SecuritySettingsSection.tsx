@@ -169,7 +169,7 @@ export default function SecuritySettingsSection({
         {/* ── Change Password ── */}
         <div className={`${inputStyle} mt-2`}>
           {!showChangePassword ? (
-            <div className="flex justify-between items-center">
+            <div className="flex justify-between items-center gap-2">
               <span>{t('profile.changePassword.title')}</span>
               <FullButton
                 onClick={() => {

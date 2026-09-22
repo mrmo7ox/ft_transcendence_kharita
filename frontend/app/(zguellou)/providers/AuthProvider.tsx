@@ -1,7 +1,8 @@
 'use client';
 
-import { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
+import { createContext, useContext, useRef, useState, useEffect, ReactNode, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
+import { jwtDecode } from 'jwt-decode';
 
 interface User {
   id: string;
@@ -12,14 +13,29 @@ interface AuthContextType {
   user: User | null;
   accessToken: string | null;
   isInitialized: boolean;
+  getAccessToken: () => string | null;
   setAuth: (token: string, user: User) => void;
-  clearAuth: () => void;
-  refreshToken: () => Promise<void>;
+  clearAuth: () => Promise<void>;
+  refreshToken: () => Promise<string>;
 }
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
-let refreshPromise: Promise<void> | null = null;
+let refreshPromise: Promise<string> | null = null;
+
+interface AccessTokenPayload {
+  id: string;
+  role: string;
+}
+
+function decodeAccessToken(token: string) {
+  try {
+    const { id, role } = jwtDecode<AccessTokenPayload>(token);
+    return { id, role };
+  } catch {
+    return null;
+  }
+}
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
@@ -27,64 +43,42 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isInitialized, setIsInitialized] = useState(false);
   const router = useRouter();
 
-  const refreshToken = useCallback(async (): Promise<void> => {
+  const accessTokenRef = useRef<string | null>(null);
+
+  const getAccessToken = useCallback(() => accessTokenRef.current, []);
+
+  const refreshToken = useCallback(async (): Promise<string> => {
     if (refreshPromise) return refreshPromise;
 
     refreshPromise = (async () => {
-      const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 8000);
-
       try {
+        const currentToken = accessTokenRef.current;
+        const headers: HeadersInit = { 'Content-Type': 'application/json' };
+        if (currentToken) headers['Authorization'] = `Bearer ${currentToken}`;
+
         const refreshRes = await fetch(
           `${process.env.NEXT_PUBLIC_AUTH_API_URL}/api/auth/refresh`,
-          {
-            method: 'POST',
-            credentials: 'include',
-            headers: {
-              'Authorization': `Bearer ${accessToken}`,
-              'Content-Type': 'application/json',
-            },
-            signal: controller.signal,
-          }
+          { method: 'POST', credentials: 'include', headers, signal: AbortSignal.timeout(8000) }
         );
 
-        clearTimeout(timeoutId);
-
-        if (!refreshRes.ok) {
-          throw new Error('Refresh failed');
-        }
-
+        if (!refreshRes.ok) throw new Error('Refresh failed');
         const refreshData = await refreshRes.json();
-        const newAccessToken = refreshData.accessToken;
+        const newAccessToken: string = refreshData.accessToken;
 
-        const validateRes = await fetch(
-          `${process.env.NEXT_PUBLIC_AUTH_API_URL}/api/auth/validate`,
-          {
-            method: 'GET',
-            credentials: 'include',
-            headers: {
-              'Authorization': `Bearer ${newAccessToken}`,
-              'Content-Type': 'application/json',
-            },
-            signal: controller.signal,
-          }
-        );
+        const decoded = decodeAccessToken(newAccessToken);
+        if (!decoded) throw new Error('Invalid token payload');
 
-        clearTimeout(timeoutId);
-
-        if (!validateRes.ok) {
-          throw new Error('Validation failed');
-        }
-
-        const validateData = await validateRes.json();
+        accessTokenRef.current = newAccessToken;
         setAccessToken(newAccessToken);
-        setUser(validateData.user);
+        setUser(decoded);
+
+        return newAccessToken;
       } catch (error) {
+        accessTokenRef.current = null;
         setAccessToken(null);
         setUser(null);
         throw error;
       } finally {
-        clearTimeout(timeoutId);
         refreshPromise = null;
       }
     })();
@@ -92,12 +86,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     return refreshPromise;
   }, []);
 
-  // Initialisation: on app load, try to refresh the token
   useEffect(() => {
     const initAuth = async () => {
       try {
         await refreshToken();
       } catch {
+        accessTokenRef.current = null;
         setAccessToken(null);
         setUser(null);
       } finally {
@@ -108,34 +102,35 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     initAuth();
   }, [refreshToken]);
 
-  const setAuth = (token: string, user: User) => {
+  const setAuth = useCallback((token: string, user: User) => {
+    accessTokenRef.current = token;
     setAccessToken(token);
     setUser(user);
-  };
+  }, []);
 
   const clearAuth = useCallback(async (): Promise<void> => {
     try {
+      const token = accessTokenRef.current;
       await fetch(`${process.env.NEXT_PUBLIC_AUTH_API_URL}/api/auth/logout`, {
         method: 'POST',
         credentials: 'include',
         headers: {
-          'Authorization': `Bearer ${accessToken}`,
+          ...(token ? { 'Authorization': `Bearer ${token}` } : {}),
           'Content-Type': 'application/json',
         },
       });
     } catch (error) {
       console.error('Logout API error:', error);
     } finally {
+      accessTokenRef.current = null;
       setAccessToken(null);
       setUser(null);
       router.replace('/login');
     }
-  }, [accessToken, router]);
+  }, [router]);
 
   return (
-    <AuthContext.Provider
-      value={{ user, accessToken, isInitialized, setAuth, clearAuth, refreshToken }}
-    >
+    <AuthContext.Provider value={{ user, accessToken, isInitialized, getAccessToken, setAuth, clearAuth, refreshToken }}>
       {children}
     </AuthContext.Provider>
   );

@@ -479,16 +479,21 @@ async function refreshToken(req, res, next) {
         error: getMessage('auth/invalid_token', locale),
       });
     }
-
+    
     // check reuse
     if (storedToken.revoked_at) {
-      await refreshTokenModel.revokeAllUserTokens(storedToken.user_id);
-      res.clearCookie('refresh_token');
-      res.clearCookie('device_id');
+      const graceMs = 8 * 1000;
+      const revokedAgo = Date.now() - new Date(storedToken.revoked_at).getTime();
 
-      return res.status(401).json({
-        error: getMessage('auth/refresh_token_revoked', locale),
-      });
+      if (revokedAgo > graceMs) {
+        await refreshTokenModel.revokeAllUserTokens(storedToken.user_id);
+        res.clearCookie('refresh_token');
+        res.clearCookie('device_id');
+
+        return res.status(401).json({
+          error: getMessage('auth/refresh_token_revoked', locale)
+        });
+      }
     }
 
     // check time
@@ -504,7 +509,8 @@ async function refreshToken(req, res, next) {
 
     // check device
     if (!deviceCookie) {
-      await refreshTokenModel.revokeAllUserTokens(storedToken.user_id);
+      // await refreshTokenModel.revokeAllUserTokens(storedToken.user_id);
+      await refreshTokenModel.revokeRefreshToken(storedToken.id);
       res.clearCookie('refresh_token');
       res.clearCookie('device_id');
 
@@ -597,12 +603,14 @@ async function refreshToken(req, res, next) {
     const newRefreshTokenHash = hashRefreshToken(newRefreshTokenRaw);
     const expiresAt = new Date(Date.now() + REFRESH_TOKEN_EXPIRES_IN_MS);
 
-    await refreshTokenModel.createRefreshToken({
+    const newToken = await refreshTokenModel.createRefreshToken({
       userId: user.rows[0].id,
       tokenHash: newRefreshTokenHash,
       deviceId: storedToken.device_id,
       expiresAt,
     });
+
+    await refreshTokenModel.revokeOtherDeviceTokens(storedToken.device_id, newToken.id);
 
     // keep cookie
     res.cookie('device_id', deviceCookie, {

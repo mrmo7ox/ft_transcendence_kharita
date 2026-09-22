@@ -4,16 +4,18 @@ import { useCallback } from 'react';
 import { useAuth } from '@/app/(zguellou)/providers/AuthProvider';
 
 export function useAuthFetch() {
-  const { accessToken, refreshToken, clearAuth } = useAuth();
+  const { getAccessToken, refreshToken, clearAuth } = useAuth();
 
   const authFetch = useCallback(
     async (input: string, init: RequestInit = {}, isRetry = false): Promise<Response> => {
+      // Read the token at call time so the retry after a refresh uses the new one
+      const token = getAccessToken();
+
       const headers: Record<string, string> = {
         ...(init.headers as Record<string, string> || {}),
-        ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
       };
 
-      // Don't set Content-Type for FormData
       if (!(init.body instanceof FormData)) {
         headers['Content-Type'] = 'application/json';
       }
@@ -26,17 +28,17 @@ export function useAuthFetch() {
 
       if (res.status === 401 && !isRetry) {
         try {
-          await refreshToken(); // gets a new access token
+          await refreshToken();
         } catch {
           await clearAuth();
           throw new Error('Session expired');
         }
-        return authFetch(input, init, true); // retry once with fresh token
+        return authFetch(input, init, true);
       }
 
       return res;
     },
-    [accessToken, refreshToken, clearAuth]
+    [getAccessToken, refreshToken, clearAuth]
   );
 
   return authFetch;

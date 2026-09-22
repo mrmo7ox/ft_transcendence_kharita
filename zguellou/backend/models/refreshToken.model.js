@@ -43,10 +43,20 @@ async function deleteExpiredTokens() {
   return result.rowCount;
 }
 
+async function revokeOtherDeviceTokens(deviceId, keepTokenId) {
+  await pool.query(
+    `UPDATE refresh_tokens
+     SET revoked_at = NOW()
+     WHERE device_id = $1 AND id != $2 AND revoked_at IS NULL`,
+    [deviceId, keepTokenId]
+  );
+}
+
 module.exports = {
   createRefreshToken,
   findRefreshTokenByHash,
   revokeRefreshToken,
   revokeAllUserTokens,
   deleteExpiredTokens,
+  revokeOtherDeviceTokens,
 };

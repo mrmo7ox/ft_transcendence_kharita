@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { useAuth } from '@/app/(zguellou)/providers/AuthProvider';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { useAuthFetch } from '@/app/(zguellou)/hooks/useAuthFetch';
 import { useMediaQuery } from '@/app/(zguellou)/hooks/useMediaQuery';
 
@@ -15,20 +15,16 @@ import SecuritySettingsSection from './SecuritySettingsSection';
 import { isValidImage } from '@/utils/validateImage';
 import ProfileSkeleton from './ProfileSkeleton';
 
-// Types (mirroring onboarding)
 type Diploma = { id: string; rank: number; name: string };
 type Field = { id: string; name: string };
 
 export default function ProfilePage() {
-  // ─── All hooks (unconditional) ─────────────────────────────
-  const locale = useLocale();
   const { user, accessToken, isInitialized, refreshToken, clearAuth } = useAuth();
   const authFetch = useAuthFetch();
   const router = useRouter();
   const t = useTranslations();
   const isMdOrLarger = useMediaQuery('768px');
 
-  // ─── State ──────────────────────────────────────────────────
   const [fullUser, setFullUser] = useState<any>(null);
   const [loadingProfile, setLoadingProfile] = useState(true);
 
@@ -57,12 +53,12 @@ export default function ProfilePage() {
   const [profilePicFile, setProfilePicFile] = useState<File | null>(null);
   const [profilePicPreview, setProfilePicPreview] = useState<string | null>(null);
 
-  // ─── Data fetching (categories, diplomas, fields) ─────────
+  // Data fetching (categories, diplomas, fields)
   const [allCategories, setAllCategories] = useState<any[]>([]);
   const [diplomas, setDiplomas] = useState<Diploma[]>([]);
   const [diplomaFieldsList, setDiplomaFieldsList] = useState<Field[]>([]);
 
-  // ─── 2FA state ─────────────────────────────────────────────
+  // 2FA state
   const [is2FAEnabled, setIs2FAEnabled] = useState(false);
   const [toggling2FA, setToggling2FA] = useState(false);
   const [showPasswordConfirm, setShowPasswordConfirm] = useState(false);
@@ -74,7 +70,7 @@ export default function ProfilePage() {
   const [lockRemainingSeconds, setLockRemainingSeconds] = useState<number | null>(null);
   const lockIntervalRef = useRef<NodeJS.Timeout | null>(null);
 
-  // ===== Auth & profile fetch =====
+  // Auth & profile fetch
   useEffect(() => {
     if (!isInitialized) return;
     if (!user) {
@@ -122,7 +118,7 @@ export default function ProfilePage() {
     }
   }, [fullUser]);
 
-  // ===== Fetch categories & diplomas =====
+  // Fetch categories & diplomas
   useEffect(() => {
     if (!isInitialized || !user) return;
     const fetchCategories = async () => {
@@ -173,7 +169,7 @@ export default function ProfilePage() {
     fetchFields();
   }, [draftDiplomaId, authFetch]);
 
-  // ===== Edit handlers =====
+  // Edit handlers
   const startEditing = () => {
     // Personal
     setDraft({
@@ -286,17 +282,17 @@ export default function ProfilePage() {
     try {
       const formData = new FormData();
 
-      // ─── Append file (if changed) ────────────────────────
+      // Append file (if changed)
       if (profilePicFile) {
         formData.append('profile_pic', profilePicFile);
       }
 
-      // ─── Personal info ───────────────────────────────
+      // Personal info
       if (draft.first_name.trim()) formData.append('first_name', draft.first_name.trim());
       if (draft.last_name.trim()) formData.append('last_name', draft.last_name.trim());
       if (draft.year_of_birth) formData.append('year_of_birth', draft.year_of_birth);
 
-      // ─── Categories ──────────────────────────────────
+      // Categories
       const currentCategoryIds = fullUser.interested_categories?.map((c: any) => c.category_id) || [];
       const hasCategoryChanges =
         draftCategories.length !== currentCategoryIds.length ||
@@ -305,7 +301,7 @@ export default function ProfilePage() {
         formData.append('interested_category_ids', JSON.stringify(draftCategories));
       }
 
-      // ─── Academic info ──────────────────────────────
+      // Academic info
       if (draftIsDropout !== fullUser.is_dropout) {
         formData.append('is_dropout', String(draftIsDropout));
       }
@@ -330,7 +326,7 @@ export default function ProfilePage() {
         }
       }
 
-      // ─── Send request ──────────────────────────────
+      // Send request ──────────────────────────────
       const res = await authFetch(`${process.env.NEXT_PUBLIC_AUTH_API_URL}/api/auth/profile`, {
         method: 'PATCH',
         body: formData,
@@ -350,7 +346,7 @@ export default function ProfilePage() {
       if (err?.errors?.length) {
         const fieldErrorsMap: Record<string, string> = {};
         err.errors.forEach((error: { field: string; message: string }) => {
-          // Map errors – you may need to adapt this mapping
+          // Map errors
           fieldErrorsMap[error.field] = error.message;
         });
         setFieldErrors(fieldErrorsMap);
@@ -362,25 +358,7 @@ export default function ProfilePage() {
     }
   };
 
-  // ===== Academic change handlers =====
-  const handleLevelChange = (level: string) => {
-    setDraftDiplomaLevel(level);
-    setDraftDiplomaId('');
-    setDraftDiplomaNote('');
-    setDraftDiplomaFields({});
-  };
-
-  const handleDiplomaChange = (diplomaId: string) => {
-    setDraftDiplomaId(diplomaId);
-    setDraftDiplomaNote('');
-    setDraftDiplomaFields({});
-  };
-
-  const updateDiplomaFieldValue = (fieldId: string, value: string) => {
-    setDraftDiplomaFields((prev) => ({ ...prev, [fieldId]: value }));
-  };
-
-  // ===== 2FA handlers =====
+  // 2FA handlers
   const formatTime = (seconds: number) => {
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
@@ -501,13 +479,13 @@ export default function ProfilePage() {
     return data;
   };
 
-  // ─── Guards ──────────────────────────────────────────────────
+  // Guards ──────────────────────────────────────────────────
   if (!isInitialized || loadingProfile || !user) return (
     <ProfileSkeleton />
   );
   if (!fullUser) return null;
 
-  // ─── Helpers ──────────────────────────────────────────────────
+  // Helpers ──────────────────────────────────────────────────
   const truncateName = (str: string | null | undefined, maxLength: number = 20): string => {
     if (!str) return '-';
     if (str.length <= maxLength) return str;
@@ -518,7 +496,7 @@ export default function ProfilePage() {
   const labelStyle = 'text-xs uppercase font-bold text-(--color-text) mb-1 whitespace-nowrap';
   const inputStyle = 'bg-(--color-surface) text-lg font-semibold border-2 px-3 py-2 whitespace-nowrap';
 
-  // ─── Render ──────────────────────────────────────────────────
+  // Render ──────────────────────────────────────────────────
   return (
     <main className="min-h-screen p-6 dotted-bg">
       <div className="max-w-7xl mx-auto">
