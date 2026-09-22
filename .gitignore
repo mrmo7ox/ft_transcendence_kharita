@@ -8,3 +8,28 @@ logs/
 out/
 __pycache__/
 dist/
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environment
+venv/
+env/
+.venv/
+
+
+# SQLite - ancien système
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploads
+storage/uploads/*
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
