@@ -110,7 +110,7 @@ export default function ProfilePage() {
     };
 
     fetchProfile();
-  }, [isInitialized, user, accessToken, router, clearAuth]);
+  }, [isInitialized, user, authFetch]);
 
   useEffect(() => {
     if (fullUser) {
@@ -131,7 +131,7 @@ export default function ProfilePage() {
       }
     };
     fetchCategories();
-  }, [authFetch]);
+  }, [isInitialized, user, authFetch]);
 
   useEffect(() => {
     if (!isInitialized || !user) return;
@@ -146,7 +146,7 @@ export default function ProfilePage() {
       }
     };
     fetchDiplomas();
-  }, [authFetch]);
+  }, [isInitialized, user, authFetch]);
 
   // Fetch fields when diploma changes in edit mode
   useEffect(() => {

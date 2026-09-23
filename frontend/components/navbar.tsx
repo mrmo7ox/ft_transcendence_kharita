@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
-import { useRouter, usePathname } from 'next/navigation';
+import { usePathname } from 'next/navigation';
 import { useLocale, useTranslations } from 'next-intl';
 import { useAuth } from '@/app/(zguellou)/providers/AuthProvider';
 import FullButton from './full-button';
@@ -23,7 +23,6 @@ export default function Navbar() {
   const [notificationsMenuOpen, setNotificationsMenuOpen] = useState(false);
 
   const menuRef = useRef<HTMLDivElement>(null);
-  const router = useRouter();
   const pathname = usePathname();
   const locale = useLocale();
   const t = useTranslations('navbar');
