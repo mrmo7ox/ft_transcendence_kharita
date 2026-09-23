@@ -29,7 +29,7 @@ export default function ContactForm({
     setStatus('sending');
 
     try {
-      const response = await fetch('http://localhost:8000/contact', {
+      const response = await fetch('http://localhost:5003/contact', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
