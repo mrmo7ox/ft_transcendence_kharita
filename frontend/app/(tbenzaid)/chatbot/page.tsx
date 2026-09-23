@@ -8,27 +8,6 @@ import { useAuth } from "@/app/(zguellou)/providers/AuthProvider"
 import { useAuthFetch } from "@/app/(zguellou)/hooks/useAuthFetch"
 import { useMediaQuery } from "@/app/(zguellou)/hooks/useMediaQuery"
 
-const AnimatedMessage = ({ text }: { text: string }) => {
-  const [displayed, setDisplayed] = useState<string>("")
-
-  useEffect(() => {
-    setDisplayed("")
-
-    let i = 0
-
-    const interval = setInterval(() => {
-      if (i < text.length) {
-        setDisplayed(text.slice(0, i + 1))
-        i++
-      } else
-        clearInterval(interval)
-    }, 15)
-
-    return () => clearInterval(interval)
-  }, [text])
-
-  return <ReactMarkdown>{displayed}</ReactMarkdown>
-}
 
 export default function ChatbotPage() {
 
@@ -108,11 +87,10 @@ async function handleSend() {
   if (!input.trim() || !user_Id)
     return
 
-  const question = input
 
   setMessages((prev) => [
     ...prev,
-    { role: "user", content: question },
+    { role: "user", content: input },
     { role: "assistant", content: "" },
   ])
 
@@ -122,7 +100,7 @@ async function handleSend() {
   try {
     let answer = ""
 
-    await sendMessage(user_Id, question, locale, (chunk) => {
+    await sendMessage(user_Id, input, locale, (chunk) => {
       answer += chunk
 
       setMessages((prev) => {
@@ -137,7 +115,6 @@ async function handleSend() {
       })
     })
   } catch (error) {
-    console.error("Chat error:", error)
 
     setMessages((prev) => {
       const updated = [...prev]
@@ -270,7 +247,6 @@ async function resetChat() {
                 >
                   {message.role === "assistant" ? (
                   isLastMessage ? (
-                    // <AnimatedMessage text={message.content} />
                     <ReactMarkdown>{message.content}</ReactMarkdown>
                   ) : (
                     <ReactMarkdown>{message.content}</ReactMarkdown>

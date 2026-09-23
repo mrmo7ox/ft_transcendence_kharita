@@ -147,9 +147,8 @@ def call_llm_stream(messages):
     key = os.getenv("API_KEY")
     serve = os.getenv("SERVER")
     model = os.getenv("MODEL")
-    if key is None:
-        yield "failed to fetch"
-        return
+    if not (key and serve and model):
+        raise RuntimeError("LLM is not configured")
     try:
        with httpx.stream(
             "POST",
@@ -232,6 +231,9 @@ OUT_OF_DOMAIN
 
     if "CAREER_PATH" in answer:
         return "CAREER_PATH"
+    
+    if "SMALL_TALK" in answer:
+        return "SMALL_TALK"
 
     if "PERSONNEL" in answer:
         return "PERSONNEL"

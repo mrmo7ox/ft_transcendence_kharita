@@ -184,3 +184,11 @@ def chat(req: ChatRequest):
     media_type="text/plain"
 )
 # What is Server-Sent Events (SSE)
+
+# data: {"choices":[{"delta":{"content":"Hello"}}]}
+
+# data: {"choices":[{"delta":{"content":" there"}}]}
+
+# data: {"choices":[{"delta":{"content":"!"}}]}
+
+# data: [DONE]
