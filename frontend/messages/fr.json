@@ -367,5 +367,53 @@
       "Quelles opportunités sont disponibles après l'obtention du diplôme ?",
       "Que puis-je faire si je ne suis pas accepté ?"
     ]
-  }
+  },
+    "addUniversity": {
+        "title": "Ajouter une nouvelle université",
+        "tabs": {
+            "EN": "Anglais",
+            "FR": "Français",
+            "AR": "Arabe"
+        },
+        "generalInfo": "Informations générales",
+        "name": "Nom",
+        "namePlaceholder": "Nom de l'université",
+        "abbreviation": "Abréviation",
+        "abbreviationPlaceholder": "ex. : ENSA",
+        "type": "Type",
+        "typePlaceholder": "Public, privé, etc.",
+        "typePublic": "Public",
+        "typeSemiPublic": "Semi-public",
+        "typePrivate": "Privé",
+        "description": "Description",
+        "descriptionPlaceholder": "Saisissez une description...",
+        "dormAvailable": "Internat disponible",
+        "scholarshipAvailable": "Bourse disponible",
+        "campuses": "Campus",
+        "campus": "Campus {number}",
+        "city": "Ville",
+        "selectCity": "Choisissez une ville",
+        "googleMaps": "Lien Google Maps",
+        "website": "Site web",
+        "campusImage": "Image du campus",
+        "chooseFile": "Choisir un fichier",
+        "noFileChosen": "Aucun fichier choisi",
+        "addCampus": "Ajouter un autre campus",
+        "cancel": "Annuler",
+        "save": "Enregistrer l'université",
+        "saving": "Enregistrement...",
+        "success": "Votre proposition a été envoyée.",
+        "errors": {
+            "nameRequired": "Le nom en {language} est obligatoire.",
+            "abbreviationInvalid": "L'abréviation doit contenir 2 à 20 lettres, chiffres ou tirets.",
+            "typeRequired": "Veuillez choisir un type.",
+            "cityRequired": "Veuillez choisir une ville pour chaque campus.",
+            "duplicateCity": "Deux campus ne peuvent pas être dans la même ville.",
+            "imageType": "Les images doivent être au format JPEG, PNG ou WEBP.",
+            "imageSize": "Les images doivent faire moins de 10 Mo.",
+            "citiesLoad": "La liste des villes n'a pas pu être chargée.",
+            "generic": "Une erreur est survenue. Veuillez réessayer.",
+            "network": "Le serveur est injoignable. Veuillez réessayer."
+        }
+    }
 }

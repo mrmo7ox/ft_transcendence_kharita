@@ -366,5 +366,53 @@
       "ما هي الفرص المتاحة بعد التخرج؟",
       "ماذا يمكنني أن أفعل إذا لم يتم قبولي؟"
     ]
-}
+  },
+    "addUniversity": {
+        "title": "إضافة جامعة جديدة",
+        "tabs": {
+            "EN": "الإنجليزية",
+            "FR": "الفرنسية",
+            "AR": "العربية"
+        },
+        "generalInfo": "معلومات عامة",
+        "name": "الاسم",
+        "namePlaceholder": "اسم الجامعة",
+        "abbreviation": "الاختصار",
+        "abbreviationPlaceholder": "مثال: ENSA",
+        "type": "النوع",
+        "typePlaceholder": "عمومية، خاصة، إلخ.",
+        "typePublic": "عمومية",
+        "typeSemiPublic": "شبه عمومية",
+        "typePrivate": "خاصة",
+        "description": "الوصف",
+        "descriptionPlaceholder": "أدخل وصفًا...",
+        "dormAvailable": "داخلية متوفرة",
+        "scholarshipAvailable": "منحة متوفرة",
+        "campuses": "الفروع",
+        "campus": "الفرع {number}",
+        "city": "المدينة",
+        "selectCity": "اختر مدينة",
+        "googleMaps": "رابط Google Maps",
+        "website": "الموقع الإلكتروني",
+        "campusImage": "صورة الفرع",
+        "chooseFile": "اختر ملفًا",
+        "noFileChosen": "لم يتم اختيار أي ملف",
+        "addCampus": "إضافة فرع آخر",
+        "cancel": "إلغاء",
+        "save": "حفظ الجامعة",
+        "saving": "جارٍ الحفظ...",
+        "success": "تم إرسال اقتراحك.",
+        "errors": {
+            "nameRequired": "الاسم باللغة {language} إلزامي.",
+            "abbreviationInvalid": "يجب أن يتكون الاختصار من 2 إلى 20 حرفًا أو رقمًا أو شرطة.",
+            "typeRequired": "يرجى اختيار النوع.",
+            "cityRequired": "يرجى اختيار مدينة لكل فرع.",
+            "duplicateCity": "لا يمكن أن يكون فرعان في نفس المدينة.",
+            "imageType": "يجب أن تكون الصور بصيغة JPEG أو PNG أو WEBP.",
+            "imageSize": "يجب أن يكون حجم الصورة أقل من 10 ميغابايت.",
+            "citiesLoad": "تعذر تحميل قائمة المدن.",
+            "generic": "حدث خطأ. يرجى المحاولة مرة أخرى.",
+            "network": "تعذر الاتصال بالخادم. يرجى المحاولة مرة أخرى."
+        }
+    }
 }

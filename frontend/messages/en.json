@@ -371,5 +371,53 @@
         "What opportunities are available after graduation?",
         "What can I do if I don't get accepted?"
         ]
-  }
+  },
+    "addUniversity": {
+        "title": "Add a new university",
+        "tabs": {
+            "EN": "English",
+            "FR": "French",
+            "AR": "Arabic"
+        },
+        "generalInfo": "General info",
+        "name": "Name",
+        "namePlaceholder": "University Name",
+        "abbreviation": "Abbreviation",
+        "abbreviationPlaceholder": "e.g., ENSA",
+        "type": "Type",
+        "typePlaceholder": "Public, Private, etc.",
+        "typePublic": "Public",
+        "typeSemiPublic": "Semi-public",
+        "typePrivate": "Private",
+        "description": "Description",
+        "descriptionPlaceholder": "Enter a description...",
+        "dormAvailable": "Dorm available",
+        "scholarshipAvailable": "Scholarship available",
+        "campuses": "Campuses",
+        "campus": "Campus {number}",
+        "city": "City",
+        "selectCity": "Select a City",
+        "googleMaps": "Google Maps link",
+        "website": "Website",
+        "campusImage": "Campus image",
+        "chooseFile": "Choose file",
+        "noFileChosen": "No file chosen",
+        "addCampus": "Add another campus",
+        "cancel": "Cancel",
+        "save": "Save university",
+        "saving": "Saving...",
+        "success": "Your proposal has been sent.",
+        "errors": {
+            "nameRequired": "The name in {language} is required.",
+            "abbreviationInvalid": "The abbreviation must be 2 to 20 letters, digits or dashes.",
+            "typeRequired": "Please choose a type.",
+            "cityRequired": "Please choose a city for every campus.",
+            "duplicateCity": "Two campuses cannot be in the same city.",
+            "imageType": "Campus images must be JPEG, PNG or WEBP.",
+            "imageSize": "Campus images must be smaller than 10 MB.",
+            "citiesLoad": "The list of cities could not be loaded.",
+            "generic": "Something went wrong. Please try again.",
+            "network": "The server cannot be reached. Please try again."
+        }
+    }
 }
