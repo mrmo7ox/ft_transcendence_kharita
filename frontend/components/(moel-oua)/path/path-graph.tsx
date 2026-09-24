@@ -6,12 +6,18 @@ import ProgramDetailsSidebar from "@/components/(moel-oua)/ProgramDetailsSidebar
 import { PathGraphProps, JobTitleItem } from "./types";
 import { nodeTypes } from "./graph-nodes";
 import { PATH_COLORS, AutoCenter } from "./graph-layout";
+import { useLocale } from "next-intl";
+
 
 export default function PathGraph({
   graphData, loading, error, categories, diplomas, jobTitles,
   categories_id, user_diploma_id, selectedJobId, selectedProgram,
   onCategoryChange, onDiplomaChange, onJobChange, onCloseSidebar,
 }: PathGraphProps) {
+
+  const locale = useLocale();
+  const isArabic = locale?.startsWith("ar");
+  const dir = isArabic ? "rtl" : "ltr";
   const [activePathIndices, setActivePathIndices] = useState<Set<number>>(new Set());
 
   useEffect(() => {
@@ -128,7 +134,7 @@ export default function PathGraph({
   const hasJobFilter = !loading && !error && graphData && jobTitles && jobTitles.length > 0;
 
   return (
-    <div className="w-full flex flex-col bg-white border-2 border-black rounded-3xl shadow-[6px_6px_0px_#000] overflow-hidden select-none">
+    <div dir={dir} className="w-full h-full flex-1 flex flex-col bg-white overflow-hidden select-none">
       {(hasFilters || hasJobFilter) && (
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 px-3 pt-3 pb-2 border-b-2 border-black bg-white/95 z-20 flex-shrink-0">
           <div className="flex flex-wrap items-center gap-2">
@@ -174,7 +180,7 @@ export default function PathGraph({
         </div>
       )}
 
-      <div className="squared-bg relative h-[65vh] sm:h-[80vh] min-h-[380px] overflow-hidden">
+      <div className="squared-bg relative flex-1 min-h-[380px] overflow-hidden">
         {activePathIndices.size > 0 && (
           <div className="absolute bottom-14 left-3 z-20 bg-black/90 backdrop-blur-md text-white text-xs font-mono px-3 py-1.5 rounded-2xl border-2 border-white/20 shadow-[3px_3px_0px_#000] animate-pop-in pointer-events-none">
             {activePathIndices.size} path{activePathIndices.size > 1 ? "s" : ""} highlighted

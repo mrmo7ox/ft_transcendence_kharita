@@ -89,7 +89,7 @@ export default function Path() {
   }
 
   return (
-    <div className="w-full min-h-screen bg-slate-100 p-3 sm:p-6 flex flex-col gap-6 font-sans">
+    <div className="w-full h-screen bg-slate-10 flex flex-col font-sans">
       {selectedCategory && selectedDiploma && (
         <PathFinder
           local_lang={auth.local}

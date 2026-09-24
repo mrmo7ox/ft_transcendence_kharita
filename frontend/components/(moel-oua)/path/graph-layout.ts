@@ -6,9 +6,9 @@ import { NODE_W, NODE_H } from "./graph-nodes";
 
 export const PATH_COLORS = ["#6366f1","#f59e0b","#10b981","#ef4444","#8b5cf6","#ec4899","#14b8a6","#f97316","#06b6d4","#84cc16"];
 
-export function applyDagreLayout(nodes: Node[], edges: Edge[]): Node[] {
+export function applyDagreLayout(nodes: Node[], edges: Edge[], direction: "LR" | "RL" = "LR"): Node[] {
   const g = new dagre.graphlib.Graph({ multigraph: false });
-  g.setGraph({ rankdir: "LR", nodesep: 65, ranksep: 180, marginx: 80, marginy: 80 });
+  g.setGraph({ rankdir: direction, nodesep: 65, ranksep: 180, marginx: 80, marginy: 80 });
   g.setDefaultEdgeLabel(() => ({}));
 
   nodes.forEach((n) => g.setNode(n.id, { width: n.data._w || NODE_W, height: n.data._h || NODE_H }));

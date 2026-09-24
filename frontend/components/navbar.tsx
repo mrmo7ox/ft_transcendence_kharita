@@ -99,13 +99,13 @@ export default function Navbar() {
           {!isAuthPage && (
             <nav className="hidden items-center gap-10 md:flex">
               <Link
-                href="/map"
+                href="/path"
                 className={`text-sm font-medium underline decoration-3 underline-offset-10 transition-all duration-150 ${isActiveRoute('/map')
                     ? '-translate-y-0.5 decoration-(--color-text) text-(--color-text)'
                     : 'decoration-transparent hover:-translate-y-0.5 hover:text-(--color-text) hover:decoration-(--color-text)'
                   }`}
               >
-                {t('links.map')}
+                {t('links.path')}
               </Link>
 
               <Link
@@ -217,15 +217,15 @@ export default function Navbar() {
           <div className="fixed left-0 right-0 z-50 border-b-2 border-(--color-text) bg-(--color-surface) shadow-[4px_4px_0_0_var(--color-text)]">
             <div className="flex flex-col gap-4 p-6">
               <IconButton
-                href="/map"
+                href="/path"
                 onClick={() => setMobileMenuOpen(false)}
-                backgroundColor={isActiveRoute('/map') ? 'var(--color-accent-soft)' : 'var(--color-surface)'}
+                backgroundColor={isActiveRoute('/path') ? 'var(--color-accent-soft)' : 'var(--color-surface)'}
                 hoverBackgroundColor="var(--color-accent-soft)"
                 active={true}
                 animated={false}
                 className="w-full justify-start px-4 text-lg font-semibold"
               >
-                {t('links.map')}
+                {t('links.path')}
               </IconButton>
 
               <IconButton

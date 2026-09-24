@@ -9,6 +9,11 @@ export const START_H = 56;
 export const nodeTypes = { programNode: ProgramNode, startNode: StartNode };
 
 export function ProgramNode({ data }: NodeProps) {
+  const isRTL = data.direction === "RL";
+  const sourcePos = isRTL ? Position.Left : Position.Right;
+  const targetPos = isRTL ? Position.Right : Position.Left;
+  const dir = isRTL ? "rtl" : "ltr";
+
   return (
     <div
       className={`transition-all duration-300 ${data.highlighted ? "scale-105 animate-pulse-border z-10" : ""}`}
@@ -20,7 +25,7 @@ export function ProgramNode({ data }: NodeProps) {
         boxShadow: data.highlighted ? `0 0 24px ${data.pathColor}66` : "none",
       }}
     >
-      <Handle type="target" position={Position.Left} style={{ opacity: 0, pointerEvents: "none" }} />
+      <Handle type="target" position={targetPos} style={{ opacity: 0, pointerEvents: "none" }} />
       <Card
         uni_name={data.uni_name}
         uni_abrv={data.uni_abrv}
@@ -30,13 +35,18 @@ export function ProgramNode({ data }: NodeProps) {
         years_of_study={data.years_of_study}
         job_titles={data.job_titles}
         onShowDetails={() => data.onShowDetails?.(data)}
+        dir={dir}
       />
-      <Handle type="source" position={Position.Right} style={{ opacity: 0, pointerEvents: "none" }} />
+      <Handle type="source" position={sourcePos} style={{ opacity: 0, pointerEvents: "none" }} />
     </div>
   );
 }
 
 export function StartNode({ data }: NodeProps) {
+  const isRTL = data.direction === "RL";
+  const sourcePos = isRTL ? Position.Left : Position.Right;
+  const dir = isRTL ? "rtl" : "ltr";
+
   return (
     <div
       className={`transition-all duration-300 ${data.highlighted ? "scale-105 animate-pulse-border z-10" : ""}`}
@@ -47,8 +57,8 @@ export function StartNode({ data }: NodeProps) {
         boxShadow: data.highlighted ? "0 0 24px #6366f166" : "none",
       }}
     >
-      <Handle type="source" position={Position.Right} style={{ opacity: 0, pointerEvents: "none" }} />
-      <div className="bg-gradient-to-r from-cyan-200 via-sky-200 to-indigo-200 text-black border-2 border-black rounded-2xl shadow-[4px_4px_0px_#000] px-4 py-2.5 flex items-center gap-2.5 select-none">
+      <Handle type="source" position={sourcePos} style={{ opacity: 0, pointerEvents: "none" }} />
+      <div dir={dir} className="bg-gradient-to-r from-cyan-200 via-sky-200 to-indigo-200 text-black border-2 border-black rounded-2xl shadow-[4px_4px_0px_#000] px-4 py-2.5 flex items-center gap-2.5 select-none">
         <div className="w-8 h-8 rounded-xl bg-black text-white flex items-center justify-center font-black text-xs shrink-0 shadow-[2px_2px_0px_rgba(255,255,255,0.4)]">
           BAC
         </div>

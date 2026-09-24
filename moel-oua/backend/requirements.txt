@@ -6,3 +6,4 @@ flask-admin[peewee]
 flask-admin
 python-dotenv
 flask-cors
+wtf-peewee

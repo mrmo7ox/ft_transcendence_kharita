@@ -18,3 +18,15 @@ destroy:
 
 psql:
 	docker compose exec db psql -U admin -d tawjih
+
+#---------------------moel-oua-----------------------
+SHELL := /bin/bash
+.PHONY: moel-oua-install moel-oua
+moel-oua-install:
+	python3 -m venv ~/goinfre/globalenv
+	source ~/goinfre/globalenv/bin/activate && npm install --prefix ./frontend/
+
+moel-oua:
+	~/goinfre/globalenv/bin/python3 moel-oua/backend/moel-oua & \
+	npm run dev --prefix ./frontend/ & \
+	wait

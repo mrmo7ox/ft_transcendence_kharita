@@ -6,6 +6,7 @@ import { PathFinderProps, GraphData, JobTitleItem } from "./types";
 import { NODE_W, NODE_H, START_W, START_H } from "./graph-nodes";
 import { applyDagreLayout } from "./graph-layout";
 import PathGraph from "./path-graph";
+import { useLocale } from "next-intl"; // 1. Add this import
 
 export default function PathFinder({
   local_lang, categories_id, user_diploma_id,
@@ -17,6 +18,9 @@ export default function PathFinder({
   const [jobTitles, setJobTitles] = useState<JobTitleItem[]>([]);
   const [selectedJobId, setSelectedJobId] = useState<string>("");
   const [selectedProgram, setSelectedProgram] = useState<ProgramDetails | null>(null);
+
+  // 2. Get the real locale from next-intl
+  const locale = useLocale();
 
   useEffect(() => {
     setSelectedJobId("");
@@ -30,6 +34,10 @@ export default function PathFinder({
     setGraphData(null);
 
     const fetchAndBuild = async () => {
+      // 3. Use the real locale instead of local_lang to determine direction
+      const isArabic = locale?.startsWith("ar");
+      const direction = isArabic ? "RL" : "LR";
+
       try {
         const res = await fetch("http://localhost:5001/api/find-paths", {
           method: "POST",
@@ -37,7 +45,7 @@ export default function PathFinder({
           body: JSON.stringify({
             starting_diploma_id: user_diploma_id,
             category_id: categories_id,
-            local: local_lang,
+            local: locale, // Pass the real locale to your API as well
           }),
         });
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -62,7 +70,7 @@ export default function PathFinder({
         nodeMap.set("start-root", {
           id: "start-root", type: "startNode",
           position: { x: 0, y: 0 },
-          data: { _w: START_W, _h: START_H },
+          data: { _w: START_W, _h: START_H, direction },
         });
 
         paths.forEach((path) => {
@@ -83,6 +91,7 @@ export default function PathFinder({
                   onShowDetails: (progData: ProgramDetails) => setSelectedProgram(progData),
                   _w: NODE_W,
                   _h: NODE_H,
+                  direction,
                 },
               });
             }
@@ -104,7 +113,7 @@ export default function PathFinder({
 
         const rawNodes = Array.from(nodeMap.values());
         const rawEdges = Array.from(edgeSet.values());
-        const layoutedNodes = applyDagreLayout(rawNodes, rawEdges);
+        const layoutedNodes = applyDagreLayout(rawNodes, rawEdges, direction);
         setGraphData({ baseNodes: layoutedNodes, baseEdges: rawEdges, paths: pathIds });
       } catch (err) {
         if (!cancelled) setError(err instanceof Error ? err.message : "Unknown error");
@@ -115,7 +124,7 @@ export default function PathFinder({
 
     fetchAndBuild();
     return () => { cancelled = true; };
-  }, [categories_id, user_diploma_id, local_lang]);
+  }, [categories_id, user_diploma_id, locale]); // 4. Depend on locale
 
   return (
     <ReactFlowProvider>

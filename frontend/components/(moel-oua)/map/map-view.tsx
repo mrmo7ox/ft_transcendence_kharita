@@ -1,17 +1,16 @@
 "use client";
 
 import { useState, useMemo, useEffect } from "react";
-import { MapContainer, TileLayer, GeoJSON, Marker, Popup } from "react-leaflet";
+import { MapContainer, TileLayer, Marker, Popup, ZoomControl, GeoJSON } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
-import { Card } from "@/components/(moel-oua)/ui/card";
-import { CityGroup, MapViewProps } from "./types";
-import { schools, MOROCCO_BOUNDS_LEAFLET, DEFAULT_CENTER } from "./data";
+import { CityGroup } from "./types";
+import { schools, DEFAULT_CENTER, MOROCCO_BOUNDS_LEAFLET } from "./data";
 import { createCityIcon, createSchoolIcon } from "./icons";
 import { ZoomHandler } from "./zoom-handler";
+import { useTranslations, useLocale } from 'next-intl';
 
-export function MapView({ className = "h-[600px] w-full" }: MapViewProps) {
+export default function MapView() {
   const [selectedCity, setSelectedCity] = useState<string | null>(null);
-  const [zoomLevel, setZoomLevel] = useState(5.2);
   const [maskData, setMaskData] = useState<unknown>(null);
   const [borderData, setBorderData] = useState<unknown>(null);
 
@@ -45,73 +44,60 @@ export function MapView({ className = "h-[600px] w-full" }: MapViewProps) {
     return Object.values(groups);
   }, []);
 
-  const handleCityClick = (city: CityGroup) => {
-    setSelectedCity(city.city);
-  };
-
-  const handleReset = () => {
-    setSelectedCity(null);
-  };
-
-  const isDetailedZoom = zoomLevel >= 9 || selectedCity !== null;
-
+  const t = useTranslations('map');
+  
+  const locale = useLocale();
+  const isArabic = locale?.startsWith('ar');
+  const dir = isArabic ? 'rtl' : 'ltr';
+  const desktopPosition = isArabic ? 'sm:right-4 sm:left-auto' : 'sm:left-4 sm:right-auto';
   return (
-    <Card className={`relative overflow-hidden border-2 border-black bg-[var(--color-bg)] shadow-[6px_6px_0px_#000] rounded-3xl flex flex-col ${className}`}>
-      <div className="flex flex-wrap items-center justify-between gap-2 p-3 border-b-2 border-black bg-[#faf7f2] z-[1000] relative">
-        <div className="flex items-center gap-2 flex-wrap">
+    <div className="relative w-full h-[calc(100vh-80px)] overflow-hidden">
+      
+      <div 
+        className={`boxeffect absolute bottom-10 left-0 z-[1000] flex w-full px-4 sm:bottom-auto sm:top-[50%] sm:-translate-y-1/2 sm:w-auto sm:px-0 ${desktopPosition} pointer-events-none`}
+      >
+        <div className="flex flex-row sm:flex-col flex-wrap justify-center sm:justify-start gap-2 bg-white/90 p-3 rounded-xl shadow-lg backdrop-blur-md w-full sm:w-auto pointer-events-auto">
+          
           <button
-            onClick={handleReset}
-            className={`px-3 py-1 rounded-xl border-2 border-black font-black text-xs uppercase shadow-[2px_2px_0px_#000] transition-all cursor-pointer ${!selectedCity ? "bg-[#ccee00] text-black" : "bg-white text-slate-700 hover:bg-slate-100"
-              }`}
+            onClick={() => setSelectedCity(null)}
+            className="px-3 py-1.5 rounded-lg bg-red-400 text-black font-bold text-xs uppercase cursor-pointer border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none transition-all"
           >
-            All Cities ({schools.length})
+            {t('reset-map')}
           </button>
-          {cityGroups.map((g) => (
+          
+          {cityGroups.map((group) => (
             <button
-              key={g.city}
-              onClick={() => handleCityClick(g)}
-              className={`px-2.5 py-1 rounded-xl border-2 border-black font-black text-xs uppercase shadow-[2px_2px_0px_#000] transition-all cursor-pointer flex items-center gap-1.5 ${selectedCity === g.city
-                ? `${g.color} text-black ring-2 ring-black`
-                : "bg-white text-black hover:bg-slate-50"
-                }`}
+              key={group.city}
+              onClick={() => setSelectedCity(group.city)}
+              className={`px-3 py-1.5 rounded-lg font-bold text-xs uppercase cursor-pointer border-2 border-black transition-all ${
+                selectedCity === group.city 
+                  ? "bg-black text-white shadow-none translate-x-[2px] translate-y-[2px]" 
+                  : "bg-white text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none"
+              }`}
             >
-              <span>{g.city}</span>
-              <span className="w-4 h-4 rounded-full bg-black text-white text-[9px] font-black flex items-center justify-center">
-                {g.count}
-              </span>
+              {group.city} ({group.count})
             </button>
           ))}
         </div>
-        {selectedCity && (
-          <button
-            onClick={handleReset}
-            className="px-2.5 py-0.5 rounded-lg border border-black bg-red-400 text-black font-black text-[10px] uppercase hover:bg-red-500 transition-colors cursor-pointer"
-          >
-            Reset
-          </button>
-        )}
       </div>
 
-      <div className="relative flex-1 w-full min-h-[450px] bg-[var(--color-bg)]">
+      <div className="absolute inset-0 z-0">
         <MapContainer
           center={DEFAULT_CENTER}
-          zoom={5.2}
-          minZoom={4.2}
-          maxZoom={16}
-          scrollWheelZoom={true}
-          className="w-full h-full bg-[var(--color-bg)]"
-          zoomControl={true}
+          zoom={7}
+          minZoom={7}
+          maxZoom={18}
+          zoomControl={false}
+          attributionControl={false}
           maxBounds={MOROCCO_BOUNDS_LEAFLET}
           maxBoundsViscosity={1.0}
+          className="w-full h-full bg-[#f4f1ea]"
         >
-          <ZoomHandler selectedCity={selectedCity} cityGroups={cityGroups} onMapMove={setZoomLevel} />
-
           <TileLayer
-            url="https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png"
-            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>'
-          />
+            url="https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}"
+          />  
 
-          {maskData ? (
+          {maskData && (
             <GeoJSON
               data={maskData as GeoJSON.GeoJsonObject}
               style={{
@@ -120,9 +106,9 @@ export function MapView({ className = "h-[600px] w-full" }: MapViewProps) {
                 stroke: false,
               }}
             />
-          ) : null}
+          )}
 
-          {borderData ? (
+          {borderData && (
             <GeoJSON
               data={borderData as GeoJSON.GeoJsonObject}
               style={{
@@ -135,70 +121,45 @@ export function MapView({ className = "h-[600px] w-full" }: MapViewProps) {
                 lineJoin: "round",
               }}
             />
-          ) : null}
+          )}
 
-          {!isDetailedZoom &&
+          <ZoomHandler 
+            selectedCity={selectedCity} 
+            cityGroups={cityGroups} 
+            onZoomOut={() => setSelectedCity(null)}
+          />
+          
+          <ZoomControl position="bottomright" />
+          
+          {!selectedCity ? (
             cityGroups.map((group) => (
               <Marker
                 key={group.city}
                 position={[group.coordinates[1], group.coordinates[0]]}
                 icon={createCityIcon(group)}
-                eventHandlers={{ click: () => handleCityClick(group) }}
-              >
-                <Popup className="neo-popup" offset={[0, -10]}>
-                  <div className="p-1 min-w-[150px] text-black bg-transparent">
-                    <div className="flex items-center justify-between gap-2 mb-1.5">
-                      <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-lg border border-black ${group.color}`}>
-                        {group.city}
-                      </span>
-                      <span className="text-[10px] font-black bg-black text-white px-1.5 py-0.5 rounded">
-                        {group.count} Schools
-                      </span>
-                    </div>
-                    <ul className="flex flex-col gap-0.5 m-0 p-0 list-none">
-                      {group.schools.map((s) => (
-                        <li key={s.id} className="text-[10px] font-bold text-slate-700 border-b border-slate-100 pb-0.5 m-0">
-                          {s.abrv} — {s.category}
-                        </li>
-                      ))}
-                    </ul>
-                    <p className="mt-1.5 mb-0 text-[9px] font-mono font-black text-indigo-600 uppercase">
-                      Click to zoom in
-                    </p>
-                  </div>
-                </Popup>
-              </Marker>
-            ))}
-
-          {isDetailedZoom &&
+                eventHandlers={{ click: () => setSelectedCity(group.city) }}
+              />
+            ))
+          ) : (
             schools
-              .filter((s) => !selectedCity || s.city === selectedCity)
+              .filter((school) => school.city === selectedCity)
               .map((school) => (
                 <Marker
                   key={school.id}
                   position={[school.coordinates[1], school.coordinates[0]]}
                   icon={createSchoolIcon(school)}
                 >
-                  <Popup className="neo-popup">
-                    <div className="p-1 min-w-[160px] text-black">
-                      <div className="flex items-center justify-between gap-1.5 mb-1">
-                        <span className={`text-[9px] font-black uppercase px-2 py-0.5 rounded-lg border border-black ${school.color}`}>
-                          {school.category}
-                        </span>
-                        <span className="text-[9px] font-bold bg-black text-white px-2 py-0.5 rounded-full">
-                          {school.years} Yrs
-                        </span>
-                      </div>
-                      <h4 className="text-xs font-black leading-tight mb-1 mt-0">{school.name}</h4>
-                      <p className="text-[10px] font-mono font-bold text-slate-600 m-0">{school.address}</p>
+                  <Popup>
+                    <div className="p-1 text-black">
+                      <h4 className="font-bold text-sm m-0">{school.name}</h4>
+                      <p className="text-xs text-gray-600 m-0">{school.category}</p>
                     </div>
                   </Popup>
                 </Marker>
-              ))}
+              ))
+          )}
         </MapContainer>
       </div>
-    </Card>
+    </div>
   );
 }
-
-export default MapView;

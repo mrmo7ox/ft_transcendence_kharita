@@ -7,7 +7,7 @@
     },
     "navbar": {
         "links": {
-            "map": "Carte",
+            "path": "Créateur de Parcours",
             "universities": "Universités"
         },
         "getStarted": "Commencer",
@@ -18,6 +18,10 @@
             "fr": "FR",
             "ar": "AR"
         }
+    },
+    "map": {
+        "loading" : "Chargement...",
+        "reset-map": "Réinitialiser"
     },
     "footer": {
         "phrase": "Par les étudiants marocains, pour les avenirs marocains.",

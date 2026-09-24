@@ -13,6 +13,7 @@ interface CardProps {
   job_titles?: JobTitle[];
   onClick?: () => void;
   onShowDetails?: () => void;
+  dir?: "ltr" | "rtl"; // 1. Add dir prop
 }
 
 function getContrastColor(hexColor: string): string {
@@ -35,6 +36,7 @@ export default function Card({
   job_titles,
   onClick,
   onShowDetails,
+  dir = "ltr", // 2. Default to ltr
 }: CardProps) {
   const cardTextColor = getContrastColor(color1);
   const badgeTextColor = getContrastColor(color2);
@@ -42,9 +44,11 @@ export default function Card({
   return (
     <div
       onClick={onClick}
+      dir={dir} // 3. Apply the dir attribute here
       style={{ backgroundColor: color1, color: cardTextColor }}
       className="group cursor-pointer w-[250px] sm:w-[270px] p-3 rounded-2xl border-2 border-black shadow-[3px_3px_0px_#000] hover:shadow-[5px_5px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 active:translate-x-0 active:translate-y-0 active:shadow-none transition-all duration-200 flex flex-col justify-between select-none relative overflow-hidden font-sans"
     >
+      {/* ... Rest of your Card content remains exactly the same ... */}
       <div>
         <div className="flex items-center justify-between gap-1.5 mb-1.5">
           <div className="flex items-center gap-1.5 overflow-hidden">
@@ -69,14 +73,12 @@ export default function Card({
             </span>
           ) : null}
         </div>
-
         <div
           style={{ color: cardTextColor }}
           className="text-[11px] sm:text-[12px] font-black leading-tight break-words tracking-tight mb-1.5"
         >
           {prog_name}
         </div>
-
         {job_titles && job_titles.length > 0 && (
           <div className="flex flex-wrap gap-1 mt-0.5">
             {job_titles.slice(0, 3).map((jt, i) => (
@@ -100,7 +102,6 @@ export default function Card({
           </div>
         )}
       </div>
-
       <button
         onClick={(e) => {
           e.stopPropagation();
