@@ -9,7 +9,7 @@ build:
 
 reset:
 	docker compose down -v
-	@make up
+	@make build
 	@until docker compose exec -T db pg_isready -U admin; do sleep 1; done
 
 destroy:

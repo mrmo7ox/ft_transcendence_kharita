@@ -32,23 +32,23 @@ services:
   #       condition: service_healthy
 
 #---------------zguellou-----------------------
-  # zguellou-backend:
-  #   build:
-  #     context: ./zguellou/backend
-  #   container_name: zguellou-backend
-  #   env_file:
-  #     - ./zguellou/.env
-  #     - .env
-  #   ports:
-  #     - "5000:5000"
-  #   volumes:
-  #     - ./zguellou/backend:/usr/src/app
-  #     - /usr/src/app/node_modules
-  #   depends_on:
-  #     db:
-  #       condition: service_healthy
-  #   networks:
-  #     - transcendence_network
+  zguellou-backend:
+    build:
+      context: ./zguellou/backend
+    container_name: zguellou-backend
+    env_file:
+      - ./zguellou/.env
+      - .env
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./zguellou/backend:/usr/src/app
+      - /usr/src/app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - transcendence_network
 
 #---------------moel-oua-----------------------
   # moel-oua-backend:
@@ -88,42 +88,59 @@ services:
   #     - transcendence_network
 
 #---------------yabounna-----------------------
-  yabounna-backend:
+  # yabounna-backend:
+  #   build:
+  #     context: ./yabounna/backend
+  #   container_name: yabounna-backend
+  #   restart: unless-stopped
+  #   env_file:
+  #     - ./yabounna/.env
+  #     - .env
+  #   ports:
+  #     - "5003:5003"
+  #   volumes:
+  #     - ./yabounna/backend:/usr/src/app
+  #     - ./storage/uploads:/usr/src/app/uploads
+  #   depends_on:
+  #     db:
+  #       condition: service_healthy
+  #   networks:
+  #     - transcendence_network
+
+#---------------ctoujana uploader-----------------------
+  ctoujana-uploader:
     build:
-      context: ./yabounna/backend
-    container_name: yabounna-backend
-    restart: unless-stopped
+      context: ./ctoujana/uploader
+    container_name: ctoujana-uploader
+    restart: always
     env_file:
-      - ./yabounna/.env
+      - ./ctoujana/uploader/.env
       - .env
     ports:
-      - "5003:5003"
+      - "3002:3002"
     volumes:
-      - ./yabounna/backend:/usr/src/app
-      - ./storage/uploads:/usr/src/app/uploads
-    depends_on:
-      db:
-        condition: service_healthy
+      - ./ctoujana/uploader:/usr/src/app
+      - /usr/src/app/node_modules
+      - ./ctoujana/uploader/public:/usr/src/app/public
     networks:
       - transcendence_network
 
-#---------------ctoujana uploader-----------------------
-  # ctoujana-uploader:
-  #   build:
-  #     context: ./ctoujana/uploader
-  #   container_name: ctoujana-uploader
-  #   restart: always
-  #   env_file:
-  #     - ./ctoujana/uploader/.env
-  #     - .env
-  #   ports:
-  #     - "3002:3002"
-  #   volumes:
-  #     - ./ctoujana/uploader:/usr/src/app
-  #     - /usr/src/app/node_modules
-  #     - ./ctoujana/uploader/public:/usr/src/app/public
-  #   networks:
-  #     - transcendence_network
+#---------------ctoujana backend-----------------------
+  ctoujana-backend:
+    build:
+      context: ./ctoujana/backend
+    container_name: ctoujana-backend
+    restart: always
+    env_file:
+      - ./ctoujana/backend/.env
+      - .env
+    ports:
+      - "3003:3000"
+    volumes:
+      - ./ctoujana/backend:/usr/src/app
+      - /usr/src/app/node_modules
+    networks:
+      - transcendence_network
 
 #---------------FRONTEND-----------------------
   frontend:
@@ -138,8 +155,8 @@ services:
       - ./frontend:/app
       - /app/node_modules
     depends_on:
-      # - zguellou-backend
-      - yabounna-backend
+      - zguellou-backend
+      # - yabounna-backend
       # - moel-oua-backend
       # - tbenzaid-backend
     networks:

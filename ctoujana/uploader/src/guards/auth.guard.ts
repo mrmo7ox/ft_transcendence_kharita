@@ -13,7 +13,7 @@ export class AuthGuard implements CanActivate {
         const token = req.headers.authorization?.split(' ')[1]
         if (!token)
             throw new UnauthorizedException('No token provided')
-        const auth_backend = this.env.get<string>('AUTH_API_URL')!
+        const auth_backend = this.env.get<string>('PRIVATE_AUTH_API_URL')!
         console.log(auth_backend)
         try
         {
