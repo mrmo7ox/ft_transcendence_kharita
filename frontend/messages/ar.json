@@ -200,7 +200,7 @@
     "diplomaYear": "السنة",
     "diplomaFields": "تفاصيل إضافية",
     "securitySettings": "إعدادات الأمان",
-    "imageMimeTypeError": "يُسمح فقط بصور JPEG وPNG.",
+    "imageMimeTypeError": "يُسمح فقط بصور JPEG ,PNG و WEBP.",
     "imageSizeError": "يجب أن يكون حجم الصورة أقل من 10 ميغابايت.",
     "imageCorruptError": "هذا الملف لا يبدو كصورة صالحة.",
     "2fa": {

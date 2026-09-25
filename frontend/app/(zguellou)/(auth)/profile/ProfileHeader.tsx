@@ -46,7 +46,7 @@ export default function ProfileHeader({
             </button>
             )}
 
-            <input ref={fileInputRef} type="file" accept="image/png,image/jpeg" capture="user" className="hidden" onChange={onFileChange} />
+            <input ref={fileInputRef} type="file" accept="image/png,image/jpeg,image/webp" capture="user" className="hidden" onChange={onFileChange} />
             {fieldErrors.profile_pic && <span className="text-xs whitespace-normal block text-red-700 font-semibold mt-1">{fieldErrors.profile_pic}</span>}
         </div>
         {/* Name & role */}

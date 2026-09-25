@@ -156,6 +156,7 @@ services:
       - /app/node_modules
     depends_on:
       - zguellou-backend
+      - ctoujana-backend
       # - yabounna-backend
       # - moel-oua-backend
       # - tbenzaid-backend

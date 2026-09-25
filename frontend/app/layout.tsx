@@ -5,7 +5,6 @@ import { Inter, Cairo } from "next/font/google";
 import "./globals.css";
 import Providers from "./(zguellou)/providers";
 import Navbar from "@/components/navbar";
-import Footer from "@/components/footer";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo" });
@@ -23,6 +22,7 @@ export async function generateMetadata(): Promise<Metadata> {
         en: `${baseUrl}?locale=en`,
         fr: `${baseUrl}?locale=fr`,
         ar: `${baseUrl}?locale=ar`,
+        'x-default': baseUrl,
       },
     },
     keywords: t('keywords')?.split(',') || [],

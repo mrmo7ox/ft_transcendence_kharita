@@ -201,7 +201,7 @@
         "diplomaYear": "Année",
         "diplomaFields": "Détails supplémentaires",
         "securitySettings": "Paramètres de sécurité",
-        "imageMimeTypeError": "Seules les images JPEG et PNG sont autorisées.",
+        "imageMimeTypeError": "Seules les images JPEG, PNG et WEBP sont autorisées.",
         "imageSizeError": "L’image doit faire moins de 10 Mo.",
         "imageCorruptError": "Ce fichier ne semble pas être une image valide.",
         "2fa": {
