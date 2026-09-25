@@ -1,5 +1,5 @@
 import { Type } from 'class-transformer'
-import { IsNotEmpty, IsNumber, IsString, ValidateNested, IsPositive } from 'class-validator'
+import { IsNotEmpty, IsInt, IsString, ValidateNested, IsPositive } from 'class-validator'
 
 class JobNameDto {
     @IsString()
@@ -17,7 +17,7 @@ class JobNameDto {
 
 export class AddJobDto {
 
-    @IsNumber()
+    @IsInt()
     @IsPositive()
     salary?: number
 

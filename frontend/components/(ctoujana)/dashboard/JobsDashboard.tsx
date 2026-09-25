@@ -25,6 +25,19 @@ interface Jobs
 type LocaleErrors = Record<Languages, string | null>
 const emptyLocaleErrors: LocaleErrors = { en: null, fr: null, ar: null }
 
+const formatJobPrice = (n: string) => {
+	let result = ''
+	for (let i = 0, len = n.length; i < n.length; i++, len--) 
+	{
+		if (i > 0 && len % 3 === 0) 
+		{
+			result += ','
+		}
+		result += n[i]
+	}
+	return result
+}
+
 const calculateAverageSalary = (jobs: Jobs[]) => {
 	let total = 0
 	if (!jobs.length)
@@ -32,7 +45,7 @@ const calculateAverageSalary = (jobs: Jobs[]) => {
 	jobs.forEach(job => {
 		total += job.salary
 	})
-	return Number((total / jobs.length).toFixed(0))
+	return formatJobPrice((total / jobs.length).toFixed(0))
 }
 
 const JobsDashboard = () => {
@@ -292,7 +305,7 @@ const JobsDashboard = () => {
 											</td>
 											<td className="p-4">
                                                 <div>
-                                                    <p className="font-semibold text-sm">{job.salary} {t('unit')}</p>
+                                                    <p className="font-semibold text-sm">{formatJobPrice(job.salary.toFixed(0))} {t('unit')}</p>
                                                 </div>
                                             </td>
 											<td className="p-4">
