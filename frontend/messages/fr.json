@@ -23,6 +23,9 @@
         "loading" : "Chargement...",
         "reset-map": "Réinitialiser"
     },
+    "path": {
+    "loading" : "Calcul des parcours..."
+    },
     "footer": {
         "phrase": "Par les étudiants marocains, pour les avenirs marocains.",
         "links": {

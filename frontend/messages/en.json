@@ -23,6 +23,9 @@
         "loading" : "Loading...",
         "reset-map" : "Reset"
     },
+    "path": {
+    "loading" : "Calculating Pathways..."
+    },
     "footer": {
         "phrase": "By Moroccan students, for Moroccan futures.",
         "links": {

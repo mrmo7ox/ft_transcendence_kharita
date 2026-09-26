@@ -6,8 +6,7 @@ import ProgramDetailsSidebar from "@/components/(moel-oua)/ProgramDetailsSidebar
 import { PathGraphProps, JobTitleItem } from "./types";
 import { nodeTypes } from "./graph-nodes";
 import { PATH_COLORS, AutoCenter } from "./graph-layout";
-import { useLocale } from "next-intl";
-
+import { useLocale, useTranslations } from "next-intl";
 
 export default function PathGraph({
   graphData, loading, error, categories, diplomas, jobTitles,
@@ -19,6 +18,8 @@ export default function PathGraph({
   const isArabic = locale?.startsWith("ar");
   const dir = isArabic ? "rtl" : "ltr";
   const [activePathIndices, setActivePathIndices] = useState<Set<number>>(new Set());
+  const t = useTranslations("path");
+
 
   useEffect(() => {
     if (!graphData || !selectedJobId) {
@@ -133,6 +134,7 @@ export default function PathGraph({
   const hasFilters = !!(diplomas?.length || categories?.length);
   const hasJobFilter = !loading && !error && graphData && jobTitles && jobTitles.length > 0;
 
+
   return (
     <div dir={dir} className="w-full h-full flex-1 flex flex-col bg-white overflow-hidden select-none">
       {(hasFilters || hasJobFilter) && (
@@ -191,7 +193,7 @@ export default function PathGraph({
           <div className="absolute inset-0 flex items-center justify-center bg-white/90 backdrop-blur-md z-30">
             <div className="border-2 border-black bg-amber-300 text-black px-6 py-4 rounded-3xl shadow-[6px_6px_0px_#000] animate-bounce flex items-center gap-3 font-black text-sm">
               <span className="w-3 h-3 rounded-full bg-black animate-ping" />
-              Calculating Pathways...
+              {t("loading")}
             </div>
           </div>
         )}
