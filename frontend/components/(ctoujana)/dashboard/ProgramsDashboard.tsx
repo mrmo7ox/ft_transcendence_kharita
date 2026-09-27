@@ -9,6 +9,7 @@ import AllPrograms from './AllPrograms'
 import { ProgramsSkeleton } from './ProgramsSkeleton'
 import PendingPrograms from './PendingPrograms'
 import { useAuthFetch } from '@/app/(zguellou)/hooks/useAuthFetch'
+import { Jobs } from './JobsDashboard'
 
 type LocalizedText = {en: string; fr: string; ar: string}
 export type DiplomaRecognitionStatus = 'RECOGNIZED' | 'EVALUATION_REQUIRED' | 'NOT_RECOGNIZED'
@@ -54,6 +55,7 @@ export interface Program
         description: LocalizedText
     }
     requirements: ProgramRequirement[]
+    jobTitles: Jobs[]
 }
 
 export interface UniversityForProgram
@@ -80,6 +82,7 @@ const ProgramsDashboard = () => {
     const [isLoading, setIsLoading] = useState<boolean>(true)
     const [viewMode, setViewMode] = useState<ViewMode>('ALL')
     const authFetch = useAuthFetch()
+    const [jobs, setJobs] = useState<Jobs[]>([])
 
     useEffect(() => {
         const fetchPrograms = async () => {
@@ -87,25 +90,28 @@ const ProgramsDashboard = () => {
             {
                 setIsLoading(true)
                 const url = process.env.NEXT_PUBLIC_DASHBOARD_API_URL
-                const [approvedProgramsResponse, pendingProgramsResponse, diplomasResponse, universitiesResponse, categoriesResponse] = await Promise.all([
+                const [approvedProgramsResponse, pendingProgramsResponse, diplomasResponse, universitiesResponse, categoriesResponse, jobsResponse] = await Promise.all([
                     authFetch(`${url}/programs/approved`),
                     authFetch(`${url}/programs/non-approved`),
                     authFetch(`${url}/diplomas`),
                     authFetch(`${url}/programs/universities-names`),
-                    authFetch(`${url}/programs/categories-names`)
+                    authFetch(`${url}/programs/categories-names`),
+                    authFetch(`${url}/jobs`)
                 ])
-                if (!approvedProgramsResponse.ok || !pendingProgramsResponse.ok || !diplomasResponse.ok || !universitiesResponse.ok || !categoriesResponse)
+                if (!approvedProgramsResponse.ok || !pendingProgramsResponse.ok || !diplomasResponse.ok || !universitiesResponse.ok || !categoriesResponse.ok || !jobsResponse.ok)
                     throw new Error()
                 const approvedProgramsData = await approvedProgramsResponse.json()
                 const pendingProgramsData = await pendingProgramsResponse.json()
                 const diplomasData = await diplomasResponse.json()
                 const universitiesData = await universitiesResponse.json()
                 const categoriesData = await categoriesResponse.json()
+                const jobsData = await jobsResponse.json()
                 setApprovedPrograms(approvedProgramsData.programs)
                 setPendingPrograms(pendingProgramsData.programs)
                 setDiplomas(diplomasData.diplomas)
                 setUniversities(universitiesData.universities)
                 setCategories(categoriesData.categories)
+                setJobs(jobsData.jobs)
             }
             catch (error)
             {
@@ -153,6 +159,7 @@ const ProgramsDashboard = () => {
                     diplomas={diplomas}
                     universities={universities}
                     categories={categories}
+                    jobs={jobs}
                 />
             ) : (
                 <PendingPrograms 
@@ -163,6 +170,7 @@ const ProgramsDashboard = () => {
                     diplomas={diplomas}
                     universities={universities}
                     categories={categories}
+                    jobs={jobs}
                 />
             )}
         </div>

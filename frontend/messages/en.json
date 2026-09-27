@@ -632,7 +632,11 @@
             "saving": "Saving...",
             "programCategoryError": "Please select a category",
             "programUniversityError": "Please select a university",
-            "programCreateGeneralError": "An error occurred while creating the program"
+            "programCreateGeneralError": "An error occurred while creating the program",
+            "jobTitle": "Job Title",
+            "jobTitlePlaceholder": "Select a job title",
+            "jobTitlesError": "Add at least one job title",
+            "jobTitles": "Job Titles"
         },
         "diplomasDashboardTab": {
             "fetchDiplomasError": "An error occured while trying to fetch diplomas",

@@ -34,7 +34,8 @@ export class ProgramsService {
             rejectProgramNotFound: "This program does not exist",
             rejectProgramSuccess: "This program has been rejected succesfully",
             createProgramGeneralError: "An error occured while trying to create this program",
-            createProgramSuccess: "This program has been created succesfully"
+            createProgramSuccess: "This program has been created succesfully",
+            jobTitleDuplicate: "Cannot update this program because you entered the same job title twice",
         },
         fr: {
             languageNotSupported: "La langue sélectionnée n'est pas prise en charge",
@@ -59,7 +60,8 @@ export class ProgramsService {
             rejectProgramSuccess: "Ce programme a été rejeté avec succès",
             programAlreadyApproved: "Ce programme est déjà approuvé",
             createProgramGeneralError: "Une erreur est survenue lors de la création de ce programme",
-            createProgramSuccess: "Ce programme a été créé avec succès"
+            createProgramSuccess: "Ce programme a été créé avec succès",
+            jobTitleDuplicate: "Impossible de mettre à jour ce programme car vous avez saisi le même métier deux fois",
         },
         ar: {
             languageNotSupported: 'اللغة المحددة غير مدعومة',
@@ -84,7 +86,8 @@ export class ProgramsService {
             rejectProgramSuccess: "تم رفض هذا البرنامج بنجاح",
             programAlreadyApproved: "تمت الموافقة على هذا البرنامج بالفعل",
             createProgramGeneralError: "حدث خطأ أثناء محاولة إنشاء هذا البرنامج",
-            createProgramSuccess: "تم إنشاء هذا البرنامج بنجاح"
+            createProgramSuccess: "تم إنشاء هذا البرنامج بنجاح",
+            jobTitleDuplicate: "لا يمكن تحديث هذا البرنامج لأنك أدخلت نفس المسمى الوظيفي مرتين"
         }
     }
 
@@ -160,6 +163,22 @@ export class ProgramsService {
                     }
                 }
             }
+        },
+        program_job_titles: {
+            select: {
+                job_titles: {
+                    select: {
+                        id: true,
+                        salary: true,
+                        job_titles_translations: {
+                            select: {
+                                locale: true,
+                                title: true
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 
@@ -224,6 +243,22 @@ export class ProgramsService {
                 } : null
             }
         })
+        const jobTitles = program.program_job_titles.map((pjt: any) => {
+            const titleNames: Record<string, string> = { en: "", fr: "", ar: "" }
+            if (pjt.job_titles?.job_titles_translations)
+            {
+                pjt.job_titles.job_titles_translations.forEach((trans: any) => {
+                    const l = trans.locale.toLowerCase()
+                    if (l === 'en' || l === 'fr' || l === 'ar')
+                        titleNames[l] = trans.title || ""
+                })
+            }
+            return {
+                id: pjt.job_titles.id,
+                salary: pjt.job_titles.salary,
+                title: titleNames
+            }
+        })
         return {
             id: program.id,
             name: names,
@@ -253,7 +288,8 @@ export class ProgramsService {
                 name: uniNames,
                 description: uniDescriptions
             } : null,
-            requirements: requirements
+            requirements: requirements,
+            jobTitles: jobTitles
         }
     }
 
@@ -304,6 +340,12 @@ export class ProgramsService {
                         }
                     })
                 }
+                await trans.program_job_titles.createMany({
+                    data: body.jobTitles.map(jobTitle => ({
+                        program_id: program.id,
+                        job_title_id: jobTitle.id
+                    }))
+                })
                 return program.id
             })
             const createdProgram = await this.prisma.programs.findUnique({
@@ -318,6 +360,8 @@ export class ProgramsService {
         {
             if (error.code === 'P2002' && error.meta?.modelName === 'program_requirements')
                 return res.status(400).json({success: false, message: this.getMessage(lang, 'diplomaRequirementDuplicate')})
+            if (error.code === 'P2002' && error.meta?.modelName === 'program_job_titles')
+                return res.status(400).json({success: false, message: this.getMessage(lang, 'jobTitleDuplicate')})
             return res.status(500).json({success: false, message: this.getMessage(lang, 'createProgramGeneralError')})
         }
     }
@@ -477,6 +521,9 @@ export class ProgramsService {
                         select: { 
                             id: true 
                         }
+                    },
+                    program_job_titles: {
+                        select: { job_title_id: true }
                     }
                 }
             })
@@ -487,6 +534,10 @@ export class ProgramsService {
             const existingRequirementIds = existingProgram.program_requirements.map(r => r.id)
             const submittedRequirementIds = body.requirements.map(r => r.id)
             const requirementIdsToDelete = existingRequirementIds.filter(reqId => !submittedRequirementIds.includes(reqId))
+            const existingJobTitleIds = existingProgram.program_job_titles.map(pjt => pjt.job_title_id)
+            const submittedJobTitleIds = body.jobTitles.map(jt => jt.id)
+            const jobTitleIdsToDelete = existingJobTitleIds.filter(jtId => !submittedJobTitleIds.includes(jtId))
+            const jobTitleIdsToAdd = submittedJobTitleIds.filter(jtId => !existingJobTitleIds.includes(jtId))
             await this.prisma.$transaction(async (trans) => {
                 await trans.programs.update({
                     where: { id },
@@ -557,6 +608,24 @@ export class ProgramsService {
                         })
                     }
                 }
+                if (jobTitleIdsToDelete.length > 0)
+                {
+                    await trans.program_job_titles.deleteMany({
+                        where: {
+                            program_id: id,
+                            job_title_id: { in: jobTitleIdsToDelete }
+                        }
+                    })
+                }
+                if (jobTitleIdsToAdd.length > 0)
+                {
+                    await trans.program_job_titles.createMany({
+                        data: jobTitleIdsToAdd.map(jobTitleId => ({
+                            program_id: id,
+                            job_title_id: jobTitleId
+                        }))
+                    })
+                }
             })
             return res.status(200).json({success: true, message: this.getMessage(lang, 'approveProgramSuccess')})
         }
@@ -564,6 +633,8 @@ export class ProgramsService {
         {
             if (error.code === 'P2002' && error.meta.modelName === 'program_requirements')
                 return res.status(400).json({success: false, message: this.getMessage(lang, 'diplomaRequirementDuplicate')})
+            if (error.code === 'P2002' && error.meta.modelName === 'program_job_titles')
+                return res.status(400).json({success: false, message: this.getMessage(lang, 'jobTitleDuplicate')})
             return res.status(500).json({success: false, message: this.getMessage(lang, 'approveProgramGeneralError')})
         }
     }
@@ -612,6 +683,9 @@ export class ProgramsService {
                     id: true,
                     program_requirements: {
                         select: { id: true }
+                    },
+                    program_job_titles: {
+                        select: { job_title_id: true }
                     }
                 }
             })
@@ -620,6 +694,10 @@ export class ProgramsService {
             const existingRequirementIds = existingProgram.program_requirements.map(r => r.id)
             const submittedRequirementIds = body.requirements.map(r => r.id)
             const requirementIdsToDelete = existingRequirementIds.filter(reqId => !submittedRequirementIds.includes(reqId))
+            const existingJobTitleIds = existingProgram.program_job_titles.map(pjt => pjt.job_title_id)
+            const submittedJobTitleIds = body.jobTitles.map(jt => jt.id)
+            const jobTitleIdsToDelete = existingJobTitleIds.filter(jtId => !submittedJobTitleIds.includes(jtId))
+            const jobTitleIdsToAdd = submittedJobTitleIds.filter(jtId => !existingJobTitleIds.includes(jtId))
             await this.prisma.$transaction(async (trans) => {
                 await trans.programs.update({
                     where: { id },
@@ -689,6 +767,24 @@ export class ProgramsService {
                         })
                     }
                 }
+                if (jobTitleIdsToDelete.length > 0)
+                {
+                    await trans.program_job_titles.deleteMany({
+                        where: {
+                            program_id: id,
+                            job_title_id: { in: jobTitleIdsToDelete }
+                        }
+                    })
+                }
+                if (jobTitleIdsToAdd.length > 0)
+                {
+                    await trans.program_job_titles.createMany({
+                        data: jobTitleIdsToAdd.map(jobTitleId => ({
+                            program_id: id,
+                            job_title_id: jobTitleId
+                        }))
+                    })
+                }
             })
             return res.status(200).json({success: true, message: this.getMessage(lang, 'updateProgramSuccess')})
         }
@@ -696,6 +792,8 @@ export class ProgramsService {
         {
             if (error.code === 'P2002' && error.meta.modelName === 'program_requirements')
                 return res.status(400).json({success: false, message: this.getMessage(lang, 'diplomaRequirementDuplicate')})
+            if (error.code === 'P2002' && error.meta.modelName === 'program_job_titles')
+                return res.status(400).json({success: false, message: this.getMessage(lang, 'jobTitleDuplicate')})
             return res.status(500).json({success: false, message: this.getMessage(lang, 'updateProgramGeneralError')})
         }
     }

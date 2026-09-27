@@ -19,6 +19,7 @@ import { mapLanguage, actionButtonStyle } from "./UniversityDashboard"
 import { DiplomasCategories, DiplomaRecognitionStatus, ProgramRequirement } from "./ProgramsDashboard"
 import { getCategory, getDiplomaCategories } from "./ViewProgram"
 import { useAuthFetch } from "@/app/(zguellou)/hooks/useAuthFetch"
+import { Jobs } from "./JobsDashboard"
 
 interface Props
 {
@@ -27,13 +28,14 @@ interface Props
     diplomas: Diploma[]
     universities: UniversityForProgram[]
     categories: Category[]
+    jobs: Jobs[]
 }
 
 type Languages = 'en' | 'fr' | 'ar'
 type NewRequirement = { id: string, requiredDiploma: Diploma | null, minGrade: string, maxYearsSinceGraduation: number | null }
 type NewRequirementErrors = { requiredDiploma: string | null, minGrade: string | null }
 
-export default function AllPrograms({ allPrograms, setAllPrograms, diplomas, universities, categories } : Props) {
+export default function AllPrograms({ allPrograms, setAllPrograms, diplomas, universities, categories, jobs } : Props) {
     const locale = useLocale()
     const t = useTranslations('dashboard.programsDashboardTab')
     const [viewProgramOpen, setViewProgramOpen] = useState<boolean>(false)
@@ -74,6 +76,10 @@ export default function AllPrograms({ allPrograms, setAllPrograms, diplomas, uni
     const [newRequirementFilters, setNewRequirementFilters] = useState<Record<string, DiplomasCategories | null>>({})
     const [newRequirementErrors, setNewRequirementErrors] = useState<Record<string, NewRequirementErrors>>({})
     const authFetch = useAuthFetch()
+    const [newProgramJobTitles, setNewProgramJobTitles] = useState<Jobs[]>([])
+    const [newProgramJobTitlesError, setNewProgramJobTitlesError] = useState<string | null>(null)
+
+    const eligibleJobTitles = jobs.filter(job => !newProgramJobTitles.some(jt => jt.id === job.id))
 
     useEffect(() => {
         if (lastAddedRequirementId && requirementRefs.current[lastAddedRequirementId])
@@ -191,6 +197,13 @@ export default function AllPrograms({ allPrograms, setAllPrograms, diplomas, uni
         }
         else
             setNewProgramMonthlySubscriptionError(null)
+        if (newProgramJobTitles.length === 0)
+        {
+            hasError = true
+            setNewProgramJobTitlesError(t('jobTitlesError'))
+        }
+        else
+            setNewProgramJobTitlesError(null)
         const newReqErrors: Record<string, NewRequirementErrors> = {}
         newProgramRequirements.forEach(req => {
             const errs: NewRequirementErrors = { requiredDiploma: null, minGrade: null }
@@ -239,6 +252,21 @@ export default function AllPrograms({ allPrograms, setAllPrograms, diplomas, uni
         setNewRequirementFilters({ [resetId]: null })
         setNewRequirementErrors({ [resetId]: { ...emptyNewRequirementErrors } })
         requirementRefs.current = {}
+        setNewProgramJobTitles([])
+        setNewProgramJobTitlesError(null)
+    }
+
+    const handleAddNewProgramJobTitle = (jobId: string) => {
+        const selected = jobs.find(job => job.id === jobId)
+        if (selected)
+        {
+            setNewProgramJobTitles(prev => [...prev, selected])
+            setNewProgramJobTitlesError(null)
+        }
+    }
+
+    const handleRemoveNewProgramJobTitle = (id: string) => {
+        setNewProgramJobTitles(prev => prev.filter(job => job.id !== id))
     }
 
     const handleAddNewProgram = async () => {
@@ -263,7 +291,8 @@ export default function AllPrograms({ allPrograms, setAllPrograms, diplomas, uni
                     minGrade: req.minGrade,
                     maxYearsSinceGraduation: req.maxYearsSinceGraduation,
                     requirementGroup: 1 // hadi tanswl wrdi chnahia
-                }))
+                })),
+                jobTitles: newProgramJobTitles
             }
             const res = await authFetch(`${process.env.NEXT_PUBLIC_DASHBOARD_API_URL}/programs?lang=${locale}`, {
                 method: 'POST',
@@ -385,6 +414,7 @@ export default function AllPrograms({ allPrograms, setAllPrograms, diplomas, uni
                 diplomas={diplomas}
                 universities={universities}
                 categories={categories}
+                jobs={jobs}
             />
             {removeProgramModalOpen && programToRemove && (
                 <div
@@ -563,6 +593,28 @@ export default function AllPrograms({ allPrograms, setAllPrograms, diplomas, uni
                                         {newProgramHasConcours && <LuCheck size={14} className="stroke-[3px]" />}
                                     </div>
                                     <p className="text-sm font-semibold uppercase">{t('hasConcours')}</p>
+                                </div>
+                            </div>
+                            <div className="flex flex-col gap-4">
+                                <h2 className="font-bold uppercase text-lg">{t('jobTitles')}</h2>
+                                <Dropdown
+                                    label={t('jobTitle')}
+                                    options={eligibleJobTitles.map(job => ({ value: job.id, label: job.title[locale as Languages] }))}
+                                    placeholder={t('jobTitlePlaceholder')}
+                                    value={''}
+                                    error={newProgramJobTitlesError}
+                                    onChange={(selectedId: string) => handleAddNewProgramJobTitle(selectedId)}
+                                />
+                                <div className="flex flex-wrap gap-3">
+                                    {newProgramJobTitles.map(job => (
+                                        <div key={job.id} className="flex items-center gap-2 border-2 border-(--color-text) px-3 py-2 bg-white">
+                                            <p className="text-sm font-semibold">{job.title[locale as Languages]}</p>
+                                            <button type="button" onClick={() => handleRemoveNewProgramJobTitle(job.id)}
+                                                className="text-(--color-text) hover:text-red-900 cursor-pointer">
+                                                <LuTrash2 size={14} className="stroke-[3px]" />
+                                            </button>
+                                        </div>
+                                    ))}
                                 </div>
                             </div>
                             <div className="flex flex-col gap-4">

@@ -628,7 +628,11 @@
 	  "saving": "جارٍ الحفظ...",
 	  "programCategoryError": "يرجى اختيار فئة",
 	  "programUniversityError": "يرجى اختيار جامعة",
-	  "programCreateGeneralError": "حدث خطأ أثناء إنشاء البرنامج"
+	  "programCreateGeneralError": "حدث خطأ أثناء إنشاء البرنامج",
+    "jobTitle": "المسمى الوظيفي",
+    "jobTitlePlaceholder": "اختر مسمى وظيفي",
+    "jobTitlesError": "أضف مسمى وظيفي واحد على الأقل",
+    "jobTitles": "المسميات الوظيفية"
   },
 	"diplomasDashboardTab": {
 	  "fetchDiplomasError": "حدث خطأ أثناء محاولة جلب الدبلومات",

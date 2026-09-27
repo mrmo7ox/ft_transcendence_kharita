@@ -1,6 +1,6 @@
 // dto/create-program.dto.ts
 import { Type } from 'class-transformer'
-import { ArrayMinSize, IsArray, IsBoolean, IsEnum, IsNotEmpty, IsNumber, IsOptional, IsString, Max, Min, ValidateNested } from 'class-validator'
+import { ArrayMinSize, IsArray, IsBoolean, IsEnum, IsInt, IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString, Max, Min, ValidateNested } from 'class-validator'
 
 enum DiplomaRecognitionStatus {
     RECOGNIZED = 'RECOGNIZED',
@@ -20,6 +20,20 @@ class ProgramNameDto {
     @IsString()
     @IsNotEmpty()
     ar!: string
+}
+
+class JobTitleDto {
+    @IsString()
+    @IsNotEmpty()
+    id!: string
+
+    @IsInt()
+    @IsPositive()
+    salary?: number
+
+    @ValidateNested()
+    @Type(() => ProgramNameDto)
+    title?: ProgramNameDto
 }
 
 class CreateProgramRequirementDto {
@@ -91,4 +105,10 @@ export class CreateProgramDto {
     @ValidateNested({ each: true })
     @Type(() => CreateProgramRequirementDto)
     requirements!: CreateProgramRequirementDto[]
+
+    @IsArray()
+    @ArrayMinSize(1)
+    @ValidateNested({ each: true })
+    @Type(() => JobTitleDto)
+    jobTitles!: JobTitleDto[]
 }

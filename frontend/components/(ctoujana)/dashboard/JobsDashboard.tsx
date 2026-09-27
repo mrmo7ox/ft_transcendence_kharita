@@ -11,7 +11,7 @@ import { actionButtonStyle } from './UniversityDashboard'
 import Input from '@/components/input'
 import { useAuthFetch } from '@/app/(zguellou)/hooks/useAuthFetch'
 
-interface Jobs
+export interface Jobs
 {
 	id: string,
 	salary: number,

@@ -12,6 +12,7 @@ import { Category } from "./ProgramsDashboard"
 import ViewProgram from "./ViewProgram"
 import { categoryIconMap } from "@/app/(zguellou)/constants"
 import { useAuthFetch } from "@/app/(zguellou)/hooks/useAuthFetch"
+import { Jobs } from "./JobsDashboard"
 
 interface Props
 {
@@ -22,11 +23,12 @@ interface Props
     diplomas: Diploma[]
     universities: UniversityForProgram[]
     categories: Category[]
+    jobs: Jobs[]
 }
 
 type Languages = 'en' | 'fr' | 'ar'
 
-export default function PendingPrograms({ pendingPrograms, setPendingPrograms, diplomas, universities, categories, allPrograms, setAllPrograms } : Props) {
+export default function PendingPrograms({ pendingPrograms, setPendingPrograms, diplomas, universities, categories, allPrograms, setAllPrograms, jobs } : Props) {
     const locale = useLocale()
     const t = useTranslations('dashboard.programsDashboardTab')
     const [viewProgramOpen, setViewProgramOpen] = useState<boolean>(false)
@@ -181,6 +183,7 @@ export default function PendingPrograms({ pendingPrograms, setPendingPrograms, d
                 diplomas={diplomas}
                 universities={universities}
                 categories={categories}
+                jobs={jobs}
             />
         </div>
     )

@@ -628,7 +628,11 @@
             "saving": "Enregistrement...",
             "programCategoryError": "Veuillez sélectionner une catégorie",
             "programUniversityError": "Veuillez sélectionner une université",
-            "programCreateGeneralError": "Une erreur est survenue lors de la création du programme"
+            "programCreateGeneralError": "Une erreur est survenue lors de la création du programme",
+            "jobTitle": "Métier",
+            "jobTitlePlaceholder": "Sélectionner un métier",
+            "jobTitlesError": "Ajoutez au moins un métier",
+            "jobTitles": "Métiers"
         },
         "diplomasDashboardTab": {
             "fetchDiplomasError": "Une erreur s'est produite lors de la tentative de récupération des diplômes",

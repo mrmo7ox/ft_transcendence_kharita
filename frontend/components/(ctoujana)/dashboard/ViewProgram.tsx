@@ -14,6 +14,7 @@ import { DiplomaRecognitionStatus } from "./ProgramsDashboard"
 import { Category } from "./ProgramsDashboard"
 import { ProgramRequirement } from "./ProgramsDashboard"
 import { useAuthFetch } from "@/app/(zguellou)/hooks/useAuthFetch"
+import { Jobs } from "./JobsDashboard"
 
 interface Props
 {
@@ -30,6 +31,7 @@ interface Props
     diplomas: Diploma[]
     universities: UniversityForProgram[]
     categories: Category[]
+    jobs: Jobs[]
 }
 
 type LocaleErrors = Record<Languages, string | null>
@@ -75,7 +77,7 @@ export const getDiplomaCategories = (locale: Languages) => {
     return diploma_categories.map(category => ({value: category, label: translations[locale][category]}))
 }
 
-export default function ViewProgram({ isOpen, mode, program, onClose, onApprove, onReject, onUpdate, isUpdating, isApproving, isRejecting, diplomas, universities, categories } : Props) {
+export default function ViewProgram({ isOpen, mode, program, onClose, onApprove, onReject, onUpdate, isUpdating, isApproving, isRejecting, diplomas, universities, categories, jobs } : Props) {
     const t = useTranslations('dashboard.programsDashboardTab')
     const locale = useLocale()
     const [localProgram, setLocalProgram] = useState<Program | null>(null)
@@ -92,6 +94,7 @@ export default function ViewProgram({ isOpen, mode, program, onClose, onApprove,
     const [monthlySubscriptionError, setMonthlySubscriptionError] = useState<string | null>(null)
     const emptyRequirementErrors: RequirementErrors = { requiredDiploma: null, minGrade: null }
     const [requirementErrors, setRequirementErrors] = useState<Record<string, RequirementErrors>>({})
+    const [jobTitlesError, setJobTitlesError] = useState<string | null>(null)
     const authFetch = useAuthFetch
 
     const eligibleOutputDiplomas = categoryFilter ? diplomas.filter(dip => getCategory(dip.rank) === categoryFilter) : diplomas
@@ -136,6 +139,26 @@ export default function ViewProgram({ isOpen, mode, program, onClose, onApprove,
         return null
 
     const isUnchanged = JSON.stringify(localProgram) === JSON.stringify(program)
+    const eligibleJobTitles = jobs.filter(job => !localProgram.jobTitles.some(jt => jt.id === job.id))
+
+    const handleAddJobTitle = (jobId: string) => {
+        const selected = jobs.find(job => job.id === jobId)
+        if (selected)
+        {
+            setLocalProgram(prev => prev ? {
+                ...prev,
+                jobTitles: [...prev.jobTitles, selected]
+            } : prev)
+            setJobTitlesError(null)
+        }
+    }
+
+    const handleRemoveJobTitle = (id: string) => {
+        setLocalProgram(prev => prev ? {
+            ...prev,
+            jobTitles: prev.jobTitles.filter(job => job.id !== id)
+        } : prev)
+    }
 
     const handleAddRequirement = () => {
         const newId = crypto.randomUUID()
@@ -210,6 +233,11 @@ export default function ViewProgram({ isOpen, mode, program, onClose, onApprove,
         {
             hasError = true
             setMonthlySubscriptionError(t('monthlySubscriptionError'))
+        }
+        if (localProgram.jobTitles.length === 0)
+        {
+            hasError = true
+            setJobTitlesError(t('jobTitlesError'))
         }
         const newRequirementErrors: Record<string, RequirementErrors> = {}
         localProgram.requirements.forEach(req => {
@@ -488,6 +516,27 @@ export default function ViewProgram({ isOpen, mode, program, onClose, onApprove,
                             <LuPlus size={14} className="stroke-[3px]" />
                             {t('addRequirement')}
                         </button>
+                    </div>
+                    <div className="flex flex-col gap-4 border-2 p-4">
+                        <Dropdown
+                            label={t('jobTitle')}
+                            options={eligibleJobTitles.map(job => ({ value: job.id, label: job.title[locale as Languages] }))}
+                            placeholder={t('jobTitlePlaceholder')}
+                            value={''}
+                            error={jobTitlesError}
+                            onChange={(selectedId: string) => handleAddJobTitle(selectedId)}
+                        />
+                        <div className="flex flex-wrap gap-3">
+                            {localProgram.jobTitles.map(job => (
+                                <div key={job.id} className="flex items-center gap-2 border-2 border-(--color-text) px-3 py-2 bg-white">
+                                    <p className="text-sm font-semibold">{job.title[locale as Languages]}</p>
+                                    <button onClick={() => handleRemoveJobTitle(job.id)}
+                                        className="text-(--color-text) hover:text-red-900 cursor-pointer">
+                                        <LuTrash2 size={14} className="stroke-[3px]" />
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
                     </div>
                 </div>
                 <div className="p-4 md:p-6 border-t-2 border-(--color-text) bg-white flex justify-end gap-4 z-10">
