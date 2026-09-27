@@ -11,7 +11,7 @@ export class UploaderService {
         return this.env.get<string>('PRIVATE_UPLOADER_API_URL')!
     }
 
-    async uploadImage(file: Express.Multer.File, uploadDir: string, locale: string, token: string) {
+    async uploadImage(file: Express.Multer.File, uploadDir: string, locale: string) {
         if (!file)
             return {error: true}
         try
@@ -20,10 +20,11 @@ export class UploaderService {
             const blob = new Blob([file.buffer as BlobPart], {type: file.mimetype}) // hna kandiro Blob(file.buffer) hitach multipart/form-data makat3rfch kifach tparsi raw bytes, dakchi lach kanrdoh Blop so kaytparsa as multipart/form-data li kayexpecti service dyali.
             formData.append('image', blob, file.originalname)
             formData.append('upload_dir', uploadDir)
+            const uploader_key = this.env.get<string>('PRIVATE_UPLOADER_KEY')
             const response = await fetch(`${this.getUploaderServiceUrl()}/uploader?lang=${locale}`, {
                 method: 'POST',
                 headers: {
-                    "Authorization": `Bearer ${token}`
+                    "x-uploader-key": `${uploader_key}`
                 },
                 body: formData
             })
@@ -38,15 +39,16 @@ export class UploaderService {
         }
     }
 
-    async deleteImage(imageUrl: string, locale: string, token: string) {
+    async deleteImage(imageUrl: string, locale: string) {
         if (!imageUrl)
             return
         try
         {
+            const uploader_key = this.env.get<string>('PRIVATE_UPLOADER_KEY')
             await fetch(`${this.getUploaderServiceUrl()}/uploader?lang=${locale}`, {
                 method: 'DELETE',
                   headers: {
-                    "Authorization": `Bearer ${token}`,
+                    "x-uploader-key": `${uploader_key}`,
                     "Content-Type": "application/json"
                 },
                 body: JSON.stringify({image_url: imageUrl})

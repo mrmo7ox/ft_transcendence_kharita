@@ -139,6 +139,9 @@ services:
     volumes:
       - ./ctoujana/backend:/usr/src/app
       - /usr/src/app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
     networks:
       - transcendence_network
 

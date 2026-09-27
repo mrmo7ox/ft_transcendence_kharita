@@ -185,7 +185,7 @@ export class UniversitiesService {
             let image_url = ''
             if (image)
             {
-                const uploadResult = await this.uploaderService.uploadImage(image, 'universities', lang, req.token!)
+                const uploadResult = await this.uploaderService.uploadImage(image, 'universities', lang)
                 if ('error' in uploadResult)
                     return res.status(uploadResult.status_code === 401 ? 401 : 500).json({success: false, message: this.getMessage(lang, 'imageUploadError')})
                 image_url = uploadResult.path
@@ -431,7 +431,7 @@ export class UniversitiesService {
             for (const location of uni.university_locations) 
             {
                 if (location.image_url)
-                    await this.uploaderService.deleteImage(location.image_url, lang, req.token!)
+                    await this.uploaderService.deleteImage(location.image_url, lang)
             }
             await this.prisma.universities.delete({
                 where: {
@@ -554,7 +554,7 @@ export class UniversitiesService {
                 locTableUpdate.latitude = latitude
             if (image)
             {
-                const uploadResult = await this.uploaderService.uploadImage(image, 'universities', lang, req.token!)
+                const uploadResult = await this.uploaderService.uploadImage(image, 'universities', lang)
                 if ('error' in uploadResult)
                     return res.status(uploadResult.status_code === 401 ? 401 : 500).json({success: false, message: this.getMessage(lang, 'imageUploadError')})
                 locTableUpdate.image_url = uploadResult.path
@@ -578,7 +578,7 @@ export class UniversitiesService {
                 data: locTableUpdate
             })
             if (image && location.image_url)
-                await this.uploaderService.deleteImage(location.image_url, lang, req.token!)
+                await this.uploaderService.deleteImage(location.image_url, lang)
             return res.status(200).json({success: true, message: this.getMessage(lang, 'updateLocationSuccess')})
         }
         catch (error)
@@ -616,7 +616,7 @@ export class UniversitiesService {
                 } 
             })
             if (location.image_url)
-                await this.uploaderService.deleteImage(location.image_url, lang, req.token!)
+                await this.uploaderService.deleteImage(location.image_url, lang)
             return res.status(200).json({success: true, message: this.getMessage(lang, 'updateLocationSuccess')})
         }
         catch (error)

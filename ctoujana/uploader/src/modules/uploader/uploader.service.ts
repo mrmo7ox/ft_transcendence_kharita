@@ -104,6 +104,7 @@ export class UploaderService {
             return res.status(400).json({success: false, message: this.getMessage('en', 'languageNotSupported')})
         try
         {
+            console.log('ana hna')
             if (!file)
                 return res.status(400).json({success: false, message: this.getMessage(lang, 'imageNotFoundError')})
             if (!this.checkExtension(file.originalname))
