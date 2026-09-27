@@ -595,7 +595,7 @@ export default function AllPrograms({ allPrograms, setAllPrograms, diplomas, uni
                                     <p className="text-sm font-semibold uppercase">{t('hasConcours')}</p>
                                 </div>
                             </div>
-                            <div className="flex flex-col gap-4">
+                            <div className="flex flex-col gap-4 border-2 border-(--color-text) p-4">
                                 <h2 className="font-bold uppercase text-lg">{t('jobTitles')}</h2>
                                 <Dropdown
                                     label={t('jobTitle')}
