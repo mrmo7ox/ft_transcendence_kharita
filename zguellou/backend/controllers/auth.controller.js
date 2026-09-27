@@ -119,19 +119,12 @@ async function sendOTPChallenge({ user, deviceId, locale, res, redirectBase }) {
 
   const pendingToken = generatePendingToken(user.id, deviceId);
 
-  try
-  {
-    await sendOTPEmail({
-      to: user.email,
-      otp,
-      locale,
-      pendingToken,
-    });
-  }
-  catch (error)
-  {
-    console.error('error:', error)
-  }
+  await sendOTPEmail({
+    to: user.email,
+    otp,
+    locale,
+    pendingToken,
+  });
 
   // For OAuth (redirect flow) vs LOCAL (JSON flow)
   if (redirectBase) {

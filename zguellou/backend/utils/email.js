@@ -124,7 +124,6 @@ async function sendViaResend(payload, context) {
   const { data, error } = await resend.emails.send(payload);
   if (error) {
     console.error(`Resend error (${context}):`, error);
-    throw new Error(`Failed to send ${context}: ${error.message}`);
   }
   return data;
 }
