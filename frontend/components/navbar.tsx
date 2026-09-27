@@ -30,15 +30,9 @@ export default function Navbar() {
   const isActiveRoute = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
   
   const isAuthPage = [
-    '/login',
-    '/register',
-    '/forgot-password',
     '/reset-password',
-    '/verify-2fa',
     '/2fa-revoke',
     '/force-change-password',
-    '/dashboard',
-    '/onboarding'
   ].some((route) => pathname === route || pathname.startsWith(`${route}/`));
 
   useEffect(() => {

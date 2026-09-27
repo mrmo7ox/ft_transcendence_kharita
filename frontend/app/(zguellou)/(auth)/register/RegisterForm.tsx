@@ -145,6 +145,7 @@ export default function RegisterForm() {
         label={t('register.email.label')}
         placeholder={t('register.email.placeholder')}
         dir="ltr"
+        type="email"
         value={email}
         onChange={handleEmailChange}
         error={fieldErrors.email}

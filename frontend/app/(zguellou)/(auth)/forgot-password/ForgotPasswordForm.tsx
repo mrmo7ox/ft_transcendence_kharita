@@ -116,6 +116,7 @@ export default function ForgotPasswordForm() {
         label={t('forgotPassword.emailLabel')}
         placeholder={t('forgotPassword.emailPlaceholder')}
         dir="ltr"
+        type='email'
         value={email}
         onChange={handleEmailChange}
         error={fieldError}

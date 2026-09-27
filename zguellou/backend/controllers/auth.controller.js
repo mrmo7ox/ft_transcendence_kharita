@@ -1305,10 +1305,15 @@ async function uploadProfilePictureFromGoogle(googlePicUrl, locale) {
     formData.append('upload_dir', 'auth/profile');
 
     const uploaderUrl = process.env.PRIVATE_UPLOADER_API_URL;
+    const uploaderKey = process.env.PRIVATE_UPLOADER_KEY;
     const uploadRes = await fetch(`${uploaderUrl}/uploader?lang=${locale}`, {
       method: 'POST',
+      headers: {
+        'x-uploader-key': `${uploaderKey}`,
+      },
       body: formData
     });
+
 
     if (!uploadRes.ok) {
       const errData = await uploadRes.json().catch(() => ({}));
@@ -1328,6 +1333,7 @@ async function googleCallback(req, res, next) {
     const { code, state } = req.query;
     const expectedState = req.cookies?.google_oauth_state;
     res.clearCookie('google_oauth_state');
+    console.log("req: ", req.headers);
 
     // CSRF validation kayna fl RFC 
     if (!code || !state || !expectedState || state !== expectedState) {
@@ -1528,8 +1534,12 @@ async function uploadFileToUploader(fileBuffer, mimetype, locale) {
   formData.append('upload_dir', 'auth/profile');
 
   const uploaderUrl = process.env.PRIVATE_UPLOADER_API_URL;
+  const uploaderKey = process.env.PRIVATE_UPLOADER_KEY;
   const response = await fetch(`${uploaderUrl}/uploader?lang=${locale}`, {
     method: 'POST',
+    headers: {
+      'x-uploader-key': `${uploaderKey}`,
+    },
     body: formData,
   });
 

@@ -174,6 +174,7 @@ export default function LoginForm() {
         label={t('login.email.label')}
         placeholder={t('login.email.placeholder')}
         dir="ltr"
+        type='email'
         value={email}
         onChange={handleEmailChange}
         error={fieldErrors.email}

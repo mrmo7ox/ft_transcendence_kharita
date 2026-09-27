@@ -36,7 +36,6 @@ const Input = forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProps>(({
   const t = useTranslations();
   const [showPassword, setShowPassword] = useState(false);
   const [internalError, setInternalError] = useState<string | null>(null);
-  const [touched, setTouched] = useState(false);
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
 
   const isPassword = type === 'password';
@@ -61,7 +60,6 @@ const Input = forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProps>(({
   }, [value, multiline]);
 
   const handleBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
-    setTouched(true);
     const val = e.target.value as string;
 
     if (isEmail && val && !EMAIL_REGEX.test(val)) {
