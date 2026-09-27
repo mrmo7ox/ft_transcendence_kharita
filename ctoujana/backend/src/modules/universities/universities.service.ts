@@ -224,6 +224,10 @@ export class UniversitiesService {
                 where: { 
                     is_approved: true 
                 },
+                orderBy: [
+                    { created_at: 'desc' },
+                    { id: 'desc' }
+                ],
                 select: {
                     id: true,
                     type: true,
@@ -324,6 +328,10 @@ export class UniversitiesService {
                 where: {
                     is_approved: false
                 },
+                orderBy: [
+                    { created_at: 'desc' },
+                    { id: 'desc' }
+                ],
                 select: {
                     id: true,
                     type: true,

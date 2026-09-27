@@ -71,7 +71,11 @@ export class JobsService {
                             title: true
                         }
                     }
-                }
+                },
+                orderBy: [
+                    { created_at: 'desc' },
+                    { id: 'desc' }
+                ],
             })
             const data = jobs.map(job => {
                 const nameObject: { [key: string]: string } = {}

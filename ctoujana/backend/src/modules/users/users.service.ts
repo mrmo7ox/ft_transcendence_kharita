@@ -78,12 +78,17 @@ export class UsersService {
                         role: true,
                         created_at: true,
                         profile_pic: true,
-                    }
+                    },
+                    orderBy: [
+                        { created_at: 'desc' },
+                        { id: 'desc' }
+                    ],
                 })
-                const formattedUsers = users.map(({ created_at, ...user }) => ({
+                let formattedUsers = users.map(({ created_at, ...user }) => ({
                     ...user,
                     joined_at: created_at
                 }))
+                formattedUsers = formattedUsers.filter(u => u.id !== req.user.id)
                 return res.status(200).json({success: true, users: formattedUsers})
             }
             else if (role === 'ADMIN')
@@ -102,12 +107,17 @@ export class UsersService {
                         role: true,
                         created_at: true,
                         profile_pic: true,
-                    }
+                    },
+                    orderBy: [
+                        { created_at: 'desc' },
+                        { id: 'desc' }
+                    ],
                 })
-                const formattedUsers = users.map(({ created_at, ...user }) => ({
+                let formattedUsers = users.map(({ created_at, ...user }) => ({
                     ...user,
                     joined_at: created_at
                 }))
+                formattedUsers = formattedUsers.filter(u => u.id !== req.user.id)
                 return res.status(200).json({success: true, users: formattedUsers})
             }
         }
@@ -163,6 +173,8 @@ export class UsersService {
             return res.status(401).json({success: false, message: this.getMessage(lang, 'notAuthorizedAdmin')})
         try
         {
+            if (req.user.id === id)
+                throw new Error()
             const role = req.user.role
             if (role === 'SUPERADMIN')
             {

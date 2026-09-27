@@ -379,7 +379,11 @@ export class ProgramsService {
                 where: { 
                     is_approved: true 
                 },
-                include: this.programInclude
+                include: this.programInclude,
+                orderBy: [
+                    { created_at: 'desc' },
+                    { id: 'desc' }
+                ],
             })
             return res.status(200).json({success: true, programs: programs.map(p => this.formatProgram(p))})
         }
@@ -402,7 +406,11 @@ export class ProgramsService {
                 where: { 
                     is_approved: false 
                 },
-                include: this.programInclude
+                include: this.programInclude,
+                orderBy: [
+                    { created_at: 'desc' },
+                    { id: 'desc' }
+                ],
             })
             return res.status(200).json({success: true, programs: programs.map(p => this.formatProgram(p))})
         }

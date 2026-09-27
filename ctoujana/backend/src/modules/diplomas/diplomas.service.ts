@@ -82,7 +82,11 @@ export class DiplomasService {
                             name: true
                         }
                     }
-                }
+                },
+                orderBy: [
+                    { created_at: 'desc' },
+                    { id: 'desc' }
+                ],
             })
             const data = diplomas.map(diploma => {
                 const nameObject: { [key: string]: string } = {}
