@@ -5,11 +5,12 @@ import { CreateAdminDto } from './dto/create_admin.dto'
 import * as bcrypt from 'bcryptjs'
 import { ConfigService } from '@nestjs/config'
 import { UpdateRoleDto } from './dto/update_role.dto'
+import { UploaderService } from '../universities/uploader.service'
 
 @Injectable()
 export class UsersService {
 
-    constructor(private prisma: PrismaService, private env: ConfigService) {}
+    constructor(private prisma: PrismaService, private env: ConfigService, private uploader: UploaderService) {}
 
     private messages = {
         en: {
@@ -23,7 +24,8 @@ export class UsersService {
             deleteUserDoesntExist: "This user does not exist",
             deleteUserSuccesfully: "This user has been deleted succesfully",
             updateUserRoleGeneralError: "An error occured while trying to update this user's role",
-            updateUserRoleSuccess: 'This user role has been updated succesfully'
+            updateUserRoleSuccess: 'This user role has been updated succesfully',
+            changeRoleNotExist: "You can't make users registered with google account admins or superadmins"
         },
         fr: {
             languageNotSupported: "La langue sélectionnée n'est pas prise en charge",
@@ -36,7 +38,8 @@ export class UsersService {
             deleteUserDoesntExist: "Cet utilisateur n'existe pas",
             deleteUserSuccesfully: "Cet utilisateur a été supprimé avec succès",
             updateUserRoleGeneralError: "Une erreur s'est produite lors de la mise à jour du rôle de cet utilisateur",
-            updateUserRoleSuccess: "Le rôle de cet utilisateur a été mis à jour avec succès"
+            updateUserRoleSuccess: "Le rôle de cet utilisateur a été mis à jour avec succès",
+            changeRoleNotExist: "Vous ne pouvez pas nommer administrateurs ou super-administrateurs les utilisateurs inscrits avec un compte Google"
         },
         ar: {
             languageNotSupported: 'اللغة المحددة غير مدعومة',
@@ -49,7 +52,8 @@ export class UsersService {
             deleteUserDoesntExist: "هذا المستخدم غير موجود",
             deleteUserSuccesfully: "تم حذف هذا المستخدم بنجاح",
             updateUserRoleGeneralError: "حدث خطأ أثناء محاولة تحديث دور هذا المستخدم",
-            updateUserRoleSuccess: "تم تحديث دور هذا المستخدم بنجاح"
+            updateUserRoleSuccess: "تم تحديث دور هذا المستخدم بنجاح",
+            changeRoleNotExist: "لا يمكنك جعل المستخدمين المسجلين بحساب جوجل مسؤولين أو كبار مسؤولين"
         }
     }
 
@@ -185,6 +189,8 @@ export class UsersService {
                 })
                 if (!user)
                     return res.status(404).json({success: false, message: this.getMessage(lang, 'deleteUserDoesntExist')})
+                if (user.profile_pic)
+                    await this.uploader.deleteImage(user.profile_pic, lang)
                 await this.prisma.users.delete({
                     where: {
                         id
@@ -202,6 +208,8 @@ export class UsersService {
                 })
                 if (!user)
                     return res.status(404).json({success: false, message: this.getMessage(lang, 'deleteUserDoesntExist')})
+                if (user.profile_pic)
+                    await this.uploader.deleteImage(user.profile_pic, lang)
                 await this.prisma.users.delete({
                     where: {
                         id
@@ -233,18 +241,22 @@ export class UsersService {
             })
             if (!user)
                 return res.status(404).json({success: false, message: this.getMessage(lang, 'deleteUserDoesntExist')})
+            if (user.auth_provider !== 'LOCAL')
+                return res.status(400).json({success: false, message: this.getMessage(lang, 'changeRoleNotExist')})
             await this.prisma.users.update({
                 where: {
                     id
                 },
                 data: {
-                    role: newRole
+                    role: newRole,
+                    is_2fa_enabled: true,
                 }
             })
             return res.status(200).json({success: true, message: this.getMessage(lang, 'updateUserRoleSuccess')})
         }
         catch (error)
         {
+            console.log(error)
             return res.status(500).json({success: false, message: this.getMessage(lang, 'updateUserRoleGeneralError')})
         }
     }

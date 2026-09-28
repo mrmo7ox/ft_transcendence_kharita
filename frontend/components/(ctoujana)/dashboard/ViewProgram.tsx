@@ -437,6 +437,27 @@ export default function ViewProgram({ isOpen, mode, program, onClose, onApprove,
                         </div>
                     </div>
                     <div className="flex flex-col gap-4 border-2 p-4">
+                        <Dropdown
+                            label={t('jobTitle')}
+                            options={eligibleJobTitles.map(job => ({ value: job.id, label: job.title[locale as Languages] }))}
+                            placeholder={t('jobTitlePlaceholder')}
+                            value={''}
+                            error={jobTitlesError}
+                            onChange={(selectedId: string) => handleAddJobTitle(selectedId)}
+                        />
+                        <div className="flex flex-wrap gap-3">
+                            {localProgram.jobTitles.map(job => (
+                                <div key={job.id} className="flex items-center gap-2 border-2 border-(--color-text) px-3 py-2 bg-white">
+                                    <p className="text-sm font-semibold">{job.title[locale as Languages]}</p>
+                                    <button onClick={() => handleRemoveJobTitle(job.id)}
+                                        className="text-(--color-text) hover:text-red-900 cursor-pointer">
+                                        <LuTrash2 size={14} className="stroke-[3px]" />
+                                    </button>
+                                </div>
+                            ))}
+                        </div>
+                    </div>
+                    <div className="flex flex-col gap-4 border-2 p-4">
                         <div className="flex items-center justify-between">
                         </div>
                         {localProgram.requirements.map((req, index) => {
@@ -516,27 +537,6 @@ export default function ViewProgram({ isOpen, mode, program, onClose, onApprove,
                             <LuPlus size={14} className="stroke-[3px]" />
                             {t('addRequirement')}
                         </button>
-                    </div>
-                    <div className="flex flex-col gap-4 border-2 p-4">
-                        <Dropdown
-                            label={t('jobTitle')}
-                            options={eligibleJobTitles.map(job => ({ value: job.id, label: job.title[locale as Languages] }))}
-                            placeholder={t('jobTitlePlaceholder')}
-                            value={''}
-                            error={jobTitlesError}
-                            onChange={(selectedId: string) => handleAddJobTitle(selectedId)}
-                        />
-                        <div className="flex flex-wrap gap-3">
-                            {localProgram.jobTitles.map(job => (
-                                <div key={job.id} className="flex items-center gap-2 border-2 border-(--color-text) px-3 py-2 bg-white">
-                                    <p className="text-sm font-semibold">{job.title[locale as Languages]}</p>
-                                    <button onClick={() => handleRemoveJobTitle(job.id)}
-                                        className="text-(--color-text) hover:text-red-900 cursor-pointer">
-                                        <LuTrash2 size={14} className="stroke-[3px]" />
-                                    </button>
-                                </div>
-                            ))}
-                        </div>
                     </div>
                 </div>
                 <div className="p-4 md:p-6 border-t-2 border-(--color-text) bg-white flex justify-end gap-4 z-10">
