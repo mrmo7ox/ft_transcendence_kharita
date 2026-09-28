@@ -91,7 +91,7 @@ export class UploaderService {
     private checkExtension(filename: string) {
         if (!filename)
             return false
-        const extension = extname(filename)
+        const extension = extname(filename).toLowerCase()
         if (!extension || !['.png', '.jpeg', '.jpg', '.webp'].includes(extension))
             return false
         return true
@@ -104,7 +104,6 @@ export class UploaderService {
             return res.status(400).json({success: false, message: this.getMessage('en', 'languageNotSupported')})
         try
         {
-            console.log('ana hna')
             if (!file)
                 return res.status(400).json({success: false, message: this.getMessage(lang, 'imageNotFoundError')})
             if (!this.checkExtension(file.originalname))
