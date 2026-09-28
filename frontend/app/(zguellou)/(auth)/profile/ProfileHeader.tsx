@@ -3,6 +3,8 @@
 import FullButton from '@/components/full-button';
 import EditIcon from '@/public/icons/auth/EditIcon';
 import LogoutIcon from '@/public/icons/auth/LogoutIcon';
+import { FaTrash } from 'react-icons/fa';
+import { LuTrash } from 'react-icons/lu';
 
 export default function ProfileHeader({
   fullUser,
@@ -16,6 +18,7 @@ export default function ProfileHeader({
   onSave,
   onCancel,
   onClearAuth,
+  onDeleteAccount,
   onFileChange,
   fileInputRef,
   sharedStyles,
@@ -81,9 +84,10 @@ export default function ProfileHeader({
             <FullButton text={t('profile.edit')} onClick={onEdit} className="flex-1 justify-center whitespace-nowrap" backgroundColor="var(--color-highlight)">
               <EditIcon className="w-5 h-5 text-(--color-text)" />
             </FullButton>
-            <FullButton onClick={onClearAuth} text={t('profile.logout')} className="uppercase flex-1 justify-center whitespace-nowrap" backgroundColor="var(--color-error)">
-              <LogoutIcon className="w-5 h-5 text-(--color-text)" />
+            <FullButton onClick={onDeleteAccount} text={t('profile.deleteAccount.button')} className="uppercase flex-1 justify-center whitespace-nowrap" backgroundColor="var(--color-error-light)">
+              <LuTrash className='w-5 h-5' />
             </FullButton>
+
           </>
         )}
       </div>

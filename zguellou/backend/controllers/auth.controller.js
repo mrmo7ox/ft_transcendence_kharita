@@ -1751,7 +1751,7 @@ async function updateProfile(req, res, next) {
 
     await client.query('COMMIT');
 
-    // ─── Fire‑and‑forget old image deletion ──────────────────
+    // Fire‑and‑forget old image deletion
     if (uploadedPicUrl && oldProfilePic && oldProfilePic !== uploadedPicUrl) {
       deleteOldProfileImage(oldProfilePic, locale);
     }
@@ -1826,6 +1826,71 @@ async function changeOwnPassword(req, res, next) {
   }
 }
 
+async function deleteAccount(req, res, next) {
+  const client = await pool.connect();
+  try {
+    const locale = getLocale(req);
+    const userId = req.user.id;
+    const { password, confirmationEmail } = req.body;
+
+    const userResult = await client.query(
+      `SELECT id, email, role, password_hash, auth_provider, profile_pic FROM users WHERE id = $1`,
+      [userId]
+    );
+
+    if (userResult.rows.length === 0) {
+      return res.status(404).json({ error: getMessage('auth/user_not_found', locale) });
+    }
+
+    const user = userResult.rows[0];
+
+    if (user.role === 'ADMIN' || user.role === 'SUPERADMIN') {
+      return res.status(403).json({ error: getMessage('auth/admin_cannot_delete', locale) });
+    }
+
+    if (user.auth_provider === 'LOCAL') {
+      const isValid = await bcrypt.compare(password, user.password_hash);
+      if (!isValid) {
+        return res.status(400).json({ error: getMessage('auth/invalid_password', locale) });
+      }
+    } else {
+      const provided = typeof confirmationEmail === 'string'
+        ? confirmationEmail.toLowerCase().trim()
+        : '';
+      if (provided !== user.email.toLowerCase().trim()) {
+        return res.status(400).json({ error: getMessage('validation/email_confirmation_mismatch', locale) });
+      }
+    }
+
+    // Blacklist BEFORE delete (blacklisted_tokens FKs to users)
+    const accessToken = req.headers.authorization?.split(' ')[1];
+    if (accessToken) {
+      await blacklistAccessToken(accessToken).catch((e) =>
+        logger.error(`Failed to blacklist token on account deletion: ${e.message}`)
+      );
+    }
+
+    // Delete relies on ON DELETE CASCADE for children
+    await client.query('BEGIN');
+    await client.query('DELETE FROM users WHERE id = $1', [userId]);
+    await client.query('COMMIT');
+
+    if (user.profile_pic) {
+      deleteOldProfileImage(user.profile_pic, locale);
+    }
+
+    res.clearCookie('refresh_token');
+    res.clearCookie('device_id');
+
+    return res.json({ message: getMessage('success/account_deleted', locale) });
+  } catch (error) {
+    await client.query('ROLLBACK').catch(() => {});
+    next(error);
+  } finally {
+    client.release();
+  }
+}
+
 module.exports = {
   register,
   login,
@@ -1846,4 +1911,5 @@ module.exports = {
   googleCallback,
   updateProfile,
   changeOwnPassword,
+  deleteAccount,
 };

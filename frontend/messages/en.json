@@ -17,7 +17,8 @@
             "en": "EN",
             "fr": "FR",
             "ar": "AR"
-        }
+        },
+        "logout": "Logout"
     },
     "map": {
         "loading" : "Loading...",
@@ -244,7 +245,17 @@
             "saving": "Updating…",
             "error": "Failed to change password."
         },
-        "logout": "LOGOUT"
+        "deleteAccount": {
+            "button": "DELETE ACCOUNT",
+            "title": "Delete Account",
+            "warning": "This permanently deletes your account and data. It cannot be undone.",
+            "passwordLabel": "Password",
+            "emailLabel": "Email",
+            "confirm": "Delete Account",
+            "deleting": "Deleting...",
+            "kicker": "Danger Zone // Account Deletion",
+            "error": "Failed to delete account."
+        }
     },
     "onboarding": {
         "stepOf": "Step {step} of {total}",

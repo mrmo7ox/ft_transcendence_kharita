@@ -165,6 +165,7 @@ const Step2Content = ({ formData, errors, updateField, t }: any) => {
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
         <Input
           label={t('step2.firstName')}
+          type="text"
           icon={<FirstNameIcon className="w-4 h-4" />}
           placeholder={t('step2.firstNamePlaceholder')}
           value={formData.first_name}
@@ -174,6 +175,7 @@ const Step2Content = ({ formData, errors, updateField, t }: any) => {
 
         <Input
           label={t('step2.lastName')}
+          type="text"
           icon={<LastNameIcon className="w-4 h-4" />}
           placeholder={t('step2.lastNamePlaceholder')}
           value={formData.last_name}

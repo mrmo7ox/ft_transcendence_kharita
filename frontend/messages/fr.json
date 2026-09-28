@@ -17,7 +17,8 @@
             "en": "EN",
             "fr": "FR",
             "ar": "AR"
-        }
+        },
+        "logout": "Se déconnecter"
     },
     "map": {
         "loading" : "Chargement...",
@@ -240,7 +241,17 @@
             "saving": "Mise à jour…",
             "error": "Échec du changement de mot de passe."
         },
-        "logout": "Se déconnecter"
+        "deleteAccount": {
+            "button": "Supprimer le compte",
+            "title": "Supprimer le compte",
+            "warning": "Cela supprime définitivement votre compte et vos données. Cette action est irréversible.",
+            "passwordLabel": "Mot de passe",
+            "emailLabel": "Email",
+            "confirm": "Supprimer le compte",
+            "deleting": "Suppression...",
+            "kicker": "Zone de danger // Suppression du compte",
+            "error": "Échec de la suppression du compte."
+        }
     },
     "home": {
         "hero": {
