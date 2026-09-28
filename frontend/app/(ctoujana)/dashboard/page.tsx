@@ -87,8 +87,8 @@ const Page = () => {
         return null
 
 	return (
-		<div className="squared-bg min-h-screen flex">
-			<div className="hidden w-[15%] min-w-55 h-screen sticky top-0 border-r-2 border-(--color-text) bg-(--color-surface) md:flex flex-col">
+		<div className="squared-bg flex-1 flex">
+			<div className="hidden w-[15%] min-w-55 sticky top-0 border-r-2 border-(--color-text) bg-(--color-surface) md:flex flex-col">
 				<nav className="flex-1 p-3 flex flex-col gap-2 rtl:border-l-2">
 					{sidebar_tabs.map(({key, icon: Icon}) => {
 						const isActive = selectedTab === key
@@ -103,7 +103,7 @@ const Page = () => {
 					})}
 				</nav>
 			</div>
-			<div className="w-full md:w-[85%] min-h-screen">
+			<div className="w-full md:w-[85%]">
 				<div className="p-6 pb-24 md:pb-6">
 					{mountedTabs.includes('universities') && (
                         <div className={selectedTab === 'universities' ? 'block' : 'hidden'}>
