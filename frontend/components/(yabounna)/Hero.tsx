@@ -15,6 +15,14 @@ export default async function Hero()
                 Traditional pathways are broken. Kharita is the brutalist compass for the next
                 generation of students. Decode the system, share intel, and forge your own trajectory.
             </p>
+            <div className="mt-8 flex gap-4">
+                <Link href="#" className="border-2 border-black bg-lime-300 px6 py-3 font-bold uppercase">
+                Enter the Grid →
+                </Link>
+                <a href="#contact" className="border-2 border-black bg-white px-6 py-3 font-bold uppercase">
+                    Contact Us
+                </a>
+            </div>
         </section>
     )
 }
