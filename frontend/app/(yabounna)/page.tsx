@@ -1,9 +1,8 @@
-import Navbar from "@/components/navbar";
 import Hero from "@/components/(yabounna)/Hero";
 
 export default function Page() {
   return (
-    <main className="squared-bg">
+    <main className="min-h-screen text-(--color-text) squared-bg">
         
         <Hero />
     </main>

@@ -1,10 +1,10 @@
+import {getTranslations} from 'next-intl/server'
 
-
-export default function Hero()
+export default async function Hero()
 {
     return(
-        <section className="border-b-4 border-black py-24 px-6 squred-bg">
-            Hero section ici 
+        <section>
+            
         </section>
     )
 }
