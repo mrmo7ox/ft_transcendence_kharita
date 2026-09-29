@@ -61,7 +61,7 @@ def reset_chat(user_id: str):
 
 
 @app.post("/chat")
-@limiter.limit("5/minute")
+@limiter.limit("10/minute")
 def chat(request: Request, req: ChatRequest):
     language_map = {
         "en": "English",
@@ -191,12 +191,3 @@ def chat(request: Request, req: ChatRequest):
     generate(),
     media_type="text/plain"
 )
-# What is Server-Sent Events (SSE)
-
-# data: {"choices":[{"delta":{"content":"Hello"}}]}
-
-# data: {"choices":[{"delta":{"content":" there"}}]}
-
-# data: {"choices":[{"delta":{"content":"!"}}]}
-
-# data: [DONE]
