@@ -10,7 +10,7 @@ export default async function Hero() {
   const t = await getTranslations("home.hero");
 
   return (
-    <section className="relative px-6 py-24">
+    <section className="relative container mx-auto px-6 py-24">
 
       <div aria-hidden="true" className="absolute top-4 start-4 h-16 w-16 rotate-3 border-2 border-(--color-text) bg-orange-400" />
       <div aria-hidden="true" className="absolute bottom-4 end-8 hidden sm:block h-24 w-24 rounded-full border-2 border-(--color-text)" />
