@@ -1,4 +1,5 @@
 import {getTranslations} from 'next-intl/server'
+import Link from "next/link";
 
 export default async function Hero()
 {
@@ -8,8 +9,12 @@ export default async function Hero()
                 The future is loading...
             </p>
             <h1 className="text-5x1 font uppercase">
-                Plan for your success.
+                Plan For Your Success.
             </h1>
+            <p className="mt-8 max-w-2x1 border-2 border-black p-6 text-lg">
+                Traditional pathways are broken. Kharita is the brutalist compass for the next
+                generation of students. Decode the system, share intel, and forge your own trajectory.
+            </p>
         </section>
     )
 }
