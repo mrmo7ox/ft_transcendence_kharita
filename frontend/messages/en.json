@@ -322,12 +322,12 @@
     },
     "home": {
         "hero": {
-          "badge": "The Future is loading...",
-          "titleLine1": "Plan for your",
-          "titleLine2": "Success.",
-          "description": "Traditional pathways are broken. Kharita is the brutalist compass for the next generation of students. Decode the system, share intel, and forge your own trajectory.",
-          "enterGrid": "Enter the Grid",
-          "viewDossier": "View Dossier"
+            "badge": "The future is loading...",
+            "titleLine1": "Plan For Your",
+            "titleLine2": "Success.",
+            "description": "Traditional pathways are broken. Kharita is the brutalist compass for the next generation of students. Decode the system, share intel, and forge your own trajectory.",
+            "enterGrid": "Enter the Grid",
+            "contactUs": "Contact Us"
         },
         "trajet": {
           "title": "Our Trajectories"

@@ -255,12 +255,12 @@
     },
     "home": {
         "hero": {
-          "badge": "L'avenir est en cours de chargement...",
-          "titleLine1": "Planifiez votre ",
-          "titleLine2": "Réussite.",
-          "description": "Les parcours classiques sont dépassés. Kharita est la boussole brute pour la nouvelle génération d'étudiants. Décode le système, partage l'info, trace ta propre trajectoire.",
-          "enterGrid": "Entrer dans le réseau",
-          "viewDossier": "Voir le dossier"
+            "badge": "L'avenir est en chargement...",
+            "titleLine1": "Planifie ta",
+            "titleLine2": "réussite.",
+            "description": "Les parcours traditionnels sont dépassés. Kharita est la boussole brutaliste de la nouvelle génération d'étudiants. Décode le système, partage l'info et trace ta propre trajectoire.",
+            "enterGrid": "Entrer dans la grille",
+            "contactUs": "Contactez-nous"
         },
         "trajet": {
           "title": "Nos Trajets"
