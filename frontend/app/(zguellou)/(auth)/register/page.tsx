@@ -55,7 +55,7 @@ export default function RegisterPage() {
                   <span className="text-(--color-muted)">{t('login.text')} </span>
                   <Link
                     href="/login"
-                    className="font-bold text-(--color-text) underline decoration-2 underline-offset-4 hover:text-(--color-accent)"
+                    className="uppercase font-bold text-(--color-text) underline decoration-2 underline-offset-4 hover:text-(--color-accent)"
                     >
                     {t('login.link')}
                   </Link>

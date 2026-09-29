@@ -84,9 +84,11 @@ export default function ProfileHeader({
             <FullButton text={t('profile.edit')} onClick={onEdit} className="flex-1 justify-center whitespace-nowrap" backgroundColor="var(--color-highlight)">
               <EditIcon className="w-5 h-5 text-(--color-text)" />
             </FullButton>
-            <FullButton onClick={onDeleteAccount} text={t('profile.deleteAccount.button')} className="uppercase flex-1 justify-center whitespace-nowrap" backgroundColor="var(--color-error-light)">
-              <LuTrash className='w-5 h-5' />
-            </FullButton>
+            {fullUser.role !== "ADMIN" && fullUser.role !== "SUPERADMIN" && 
+              <FullButton onClick={onDeleteAccount} text={t('profile.deleteAccount.button')} className="uppercase flex-1 justify-center whitespace-nowrap" backgroundColor="var(--color-error-light)">
+                <LuTrash className='w-5 h-5' />
+              </FullButton>
+            }
 
           </>
         )}

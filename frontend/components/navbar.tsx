@@ -263,7 +263,7 @@ export default function Navbar() {
       {mobileMenuOpen && (
         <>
           <div
-            className="fixed inset-0 top-18 z-40 bg-black/30 backdrop-blur-sm"
+            className="fixed inset-0 top-18 z-40 bg-black/60"
             onClick={closeMobileMenu}
           />
           <div className="fixed left-0 right-0 z-50 border-b-2 border-(--color-text) bg-(--color-surface) shadow-[4px_4px_0_0_var(--color-text)]">

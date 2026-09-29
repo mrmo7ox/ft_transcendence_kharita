@@ -14,12 +14,7 @@ interface DeleteAccountModalProps {
   t: any;
 }
 
-export default function DeleteAccountModal({
-  isGoogleUser,
-  onConfirm,
-  onClose,
-  t,
-}: DeleteAccountModalProps) {
+export default function DeleteAccountModal({ isGoogleUser, onConfirm, onClose, t }: DeleteAccountModalProps) {
   const locale = useLocale();
   const isArabic = locale === 'ar';
 
@@ -32,15 +27,6 @@ export default function DeleteAccountModal({
   useEffect(() => {
     setMounted(true);
   }, []);
-
-  // Escape to close
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && !loading) onClose();
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
-  }, [loading, onClose]);
 
   // Lock body scroll while open
   useEffect(() => {
@@ -67,7 +53,7 @@ export default function DeleteAccountModal({
 
   return createPortal(
     <div
-      className="fixed inset-0 z-50 bg-black/30 backdrop-blur-sm p-4 overflow-y-auto"
+      className="fixed inset-0 z-999 bg-black/60 p-4 overflow-y-auto"
       onClick={() => !loading && onClose()}
     >
       <div className="flex min-h-full items-center justify-center">

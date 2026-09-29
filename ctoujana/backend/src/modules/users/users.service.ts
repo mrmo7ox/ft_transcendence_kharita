@@ -243,6 +243,15 @@ export class UsersService {
                 return res.status(404).json({success: false, message: this.getMessage(lang, 'deleteUserDoesntExist')})
             if (user.auth_provider !== 'LOCAL')
                 return res.status(400).json({success: false, message: this.getMessage(lang, 'changeRoleNotExist')})
+            await this.prisma.refresh_tokens.updateMany({
+                where: {
+                    user_id: user.id,
+                    revoked_at: null,
+                },
+                data: {
+                    revoked_at: new Date(),
+                },
+            })
             await this.prisma.users.update({
                 where: {
                     id

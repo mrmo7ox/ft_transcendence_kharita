@@ -1489,32 +1489,18 @@ async function googleCallback(req, res, next) {
 }
 
 ///////////////////////// UPDATE PROFILE
-async function replaceUserInterests(userId, ids, tableName, idColumn) {
-  if (!Array.isArray(ids)) 
-    return;
-  await pool.query('BEGIN');
-  try {
-    await pool.query(`DELETE FROM ${tableName} WHERE user_id = $1`, [userId]);
-    if (ids.length > 0) {
-      const placeholders = ids.map((_, i) => `($1, $${i + 2})`).join(', ');
-      await pool.query(
-        `INSERT INTO ${tableName} (user_id, ${idColumn}) VALUES ${placeholders}`,
-        [userId, ...ids]
-      );
-    }
-    await pool.query('COMMIT');
-  } catch (err) {
-    await pool.query('ROLLBACK');
-    throw err;
-  }
-}
 
 async function deleteOldProfileImage(imageUrl, locale = 'en') {
   if (!imageUrl) return;
   try {
-    const response = await fetch(`${process.env.PRIVATE_UPLOADER_API_URL}/uploader?lang=${locale}`, {
+    const uploaderUrl = process.env.PRIVATE_UPLOADER_API_URL;
+    const uploaderKey = process.env.PRIVATE_UPLOADER_KEY;
+    const response = await fetch(`${uploaderUrl}/uploader?lang=${locale}`, {
       method: 'DELETE',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 
+        'x-uploader-key': `${uploaderKey}`,
+        'Content-Type': 'application/json'
+      },
       body: JSON.stringify({ image_url: imageUrl }),
     });
     if (!response.ok) {

@@ -1,12 +1,13 @@
 'use client';
 
-import { forwardRef, useState, useRef, useEffect, InputHTMLAttributes, ReactNode, ChangeEvent } from 'react';
+import { forwardRef, useState, useId, useRef, useEffect, InputHTMLAttributes, ReactNode, ChangeEvent } from 'react';
 import { FiEye, FiEyeOff } from 'react-icons/fi';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 
 interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
   label?: string;
+  icon?: ReactNode; 
   forgotPasswordHref?: string;
   helper?: ReactNode;
   error?: string | null;
@@ -19,6 +20,7 @@ const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
 const Input = forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProps>(({
   label,
+  icon,
   helper,
   error: externalError,
   type,
@@ -42,6 +44,8 @@ const Input = forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProps>(({
   const isEmail = type === 'email';
   const inputType = isPassword ? (showPassword ? 'text' : 'password') : type;
   const dir = inputDir || (type === 'email' || type === 'password' ? 'ltr' : undefined);
+
+  const inputId = useId();
 
   const error = externalError || internalError;
 
@@ -104,7 +108,8 @@ const Input = forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProps>(({
     <div className={`flex flex-col gap-1 ${containerClassName ?? ''}`}>
       <div className="flex items-center justify-between">
         {label && (
-          <label className="text-sm font-bold uppercase tracking-wide text-(--color-text)">
+          <label htmlFor={inputId} className="text-sm font-bold uppercase tracking-wide text-(--color-text) flex items-center gap-2">
+            {icon && icon}
             {label}
           </label>
         )}
@@ -129,6 +134,7 @@ const Input = forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProps>(({
                 (ref as React.MutableRefObject<HTMLTextAreaElement | null>).current = el;
               }
             }}
+            id={inputId}
             value={value}
             onChange={handleChange}
             onBlur={handleBlur}
@@ -144,6 +150,7 @@ const Input = forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProps>(({
             ref={ref as React.Ref<HTMLInputElement>}
             type={inputType}
             value={value}
+            id={inputId}
             onChange={handleChange}
             onBlur={handleBlur}
             className={sharedClassName}
