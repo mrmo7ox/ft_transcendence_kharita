@@ -23,10 +23,10 @@ export default async function About() {
                     </p>
 
                     <div className="mt-8 flex flex-wrap gap-4">
-                        <div className="border-2 border-(--color-text) px-4 py-2">
+                        <div className="border-2 border-(--color-text) bg-(--color-accent-soft)/10 px-4 py-2">
                             <span className="font-mono text-sm">{t("members")}</span>
                         </div>
-                        <div className="border-2 border-(--color-text) px-4 py-2">
+                        <div className="border-2 border-(--color-text) bg-(--color-accent-soft)/10  px-4 py-2">
                             <span className="font-mono text-sm">{t("institutions")}</span>
                         </div>
                     </div>

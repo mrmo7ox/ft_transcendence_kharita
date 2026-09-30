@@ -26,7 +26,7 @@ export default async function Hero() {
         <span className="bg-(--color-text) text-(--color-bg) px-2">{t("titleLine2")}</span>
       </h1>
 
-      <p className="mt-8 max-w-2xl border-2 border-(--color-text) p-6 text-lg shadow-[4px_4px_0_0_var(--color-text)]">
+      <p className="mt-8 max-w-2xl border-2 border-(--color-text) bg-(--color-accent-soft)/10 p-6 text-lg shadow-[4px_4px_0_0_var(--color-text)]">
         {t("description")}
       </p>
 
