@@ -351,7 +351,10 @@
           "emailPlaceholder": "username@domain.com",
           "messageLabel": "Transmission Payload",
           "messagePlaceholder": "Type your message here...",
-          "send": "Send Message"
+          "send": "Send Message" ,
+          "sending": "Transmitting...",
+          "success": "✓ Message sent successfully!",
+            "error": "✗ Something went wrong. Try again."
         }
       },
     "chatbot": {

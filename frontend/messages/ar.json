@@ -347,7 +347,10 @@
       "emailPlaceholder": "الايميل ديالك",
       "messageLabel": "الرسالة",
       "messagePlaceholder": "كتب رسالتك هنا...",
-      "send": "صيفط الرسالة"
+      "send": "صيفط الرسالة",
+      "sending": "جارٍ الإرسال...",
+      "success": "✓ تم إرسال رسالتك بنجاح!",
+      "error": "✗ حدث خطأ. حاول مرة أخرى."
     }
   },
     "chatbot": {

@@ -4,16 +4,38 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Input from '../input';
 
+const API_URL = 'http://localhost:5003';
+
 export default function Contact() {
   const t = useTranslations('home.contact');
 
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
 
-  function handleSubmit(e: React.FormEvent) {
+  async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
-    console.log({ name, email, message });
+    setStatus('sending');
+
+    try {
+      const response = await fetch(`${API_URL}/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message }),
+      });
+
+      if (response.ok) {
+        setStatus('success');
+        setName('');
+        setEmail('');
+        setMessage('');
+      } else {
+        setStatus('error');
+      }
+    } catch {
+      setStatus('error');
+    }
   }
 
   return (
@@ -76,10 +98,20 @@ export default function Contact() {
 
           <button
             type="submit"
-            className="w-full border-2 border-(--color-text) bg-(--color-accent-soft) py-4 font-bold uppercase shadow-[4px_4px_0_0_var(--color-text)] transition-all duration-100 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_0_var(--color-text)]"
+            disabled={status === 'sending'}
+            className="w-full border-2 border-(--color-text) bg-(--color-accent-soft) py-4 font-bold uppercase shadow-[4px_4px_0_0_var(--color-text)] transition-all duration-100 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_0_var(--color-text)] disabled:opacity-50 disabled:cursor-not-allowed"
           >
-            {t('send')} →
+            {status === 'sending' ? t('sending') : `${t('send')} →`}
           </button>
+
+          <div role="status" aria-live="polite">
+            {status === 'success' && (
+              <p className="mt-4 font-bold text-green-600">{t('success')}</p>
+            )}
+            {status === 'error' && (
+              <p className="mt-4 font-bold text-red-600">{t('error')}</p>
+            )}
+          </div>
         </form>
       </div>
     </section>

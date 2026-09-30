@@ -1,3 +1,5 @@
 fastapi
 uvicorn[standard]
-
+SQLAlchemy
+psycopg2-binary
+email-validator
