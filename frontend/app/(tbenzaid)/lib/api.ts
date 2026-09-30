@@ -4,8 +4,8 @@ export async function sendMessage(
   locale: string,
   onChunk: (chunk: string) => void
 ) {
-  const res = await fetch(
-    "http://localhost:8000/chat",
+    const res = await fetch(
+    `${process.env.NEXT_PUBLIC_API_URL}/chat`,
     {
       method: "POST",
       headers: {
