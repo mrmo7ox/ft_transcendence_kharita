@@ -15,6 +15,10 @@ export default async function About() {
             <p className="text-x1 font-bold">{t("quote")}</p>
         </blockquote>
 
+        <p className="max-w-2x1 text-base text-(--color-muted)">
+            {t("description")}
+        </p>
+
       </div>
     </section>
   );
