@@ -63,7 +63,7 @@ const Page = () => {
         }
         if (user.role !== 'ADMIN' && user.role !== 'SUPERADMIN')
         {
-            router.replace('/login')
+            router.replace('/profile')
             return
         }
     }, [isInitialized, user, accessToken, refreshToken, router])
