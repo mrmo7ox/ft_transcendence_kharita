@@ -53,20 +53,20 @@ const Page = () => {
     const [selectedTab, setSelectedTab] = useState<sidebar_keys>(initialTab)
     const [mountedTabs, setMountedTabs] = useState<sidebar_keys[]>([initialTab])
 
-    // useEffect(() => {
-    //     if (!isInitialized) 
-    //         return
-    //     if (!user) 
-    //     {
-    //         router.replace('/login')
-    //         return
-    //     }
-    //     if (user.role !== 'ADMIN' && user.role !== 'SUPERADMIN')
-    //     {
-    //         router.replace('/profile')
-    //         return
-    //     }
-    // }, [isInitialized, user, accessToken, refreshToken, router])
+    useEffect(() => {
+        if (!isInitialized) 
+            return
+        if (!user) 
+        {
+            router.replace('/login')
+            return
+        }
+        if (user.role !== 'ADMIN' && user.role !== 'SUPERADMIN')
+        {
+            router.replace('/profile')
+            return
+        }
+    }, [isInitialized, user, accessToken, refreshToken, router])
 
     useEffect(() => {
         const current = searchParams.get('tab')
@@ -83,8 +83,8 @@ const Page = () => {
         })
     }, [selectedTab, pathname, router, searchParams])
 
-    // if (!isInitialized || !user || (user.role !== 'ADMIN' && user.role !== 'SUPERADMIN'))
-    //     return null
+    if (!isInitialized || !user || (user.role !== 'ADMIN' && user.role !== 'SUPERADMIN'))
+        return null
 
 	return (
 		<div className="squared-bg flex-1 flex">
