@@ -11,6 +11,7 @@
       "universities": "الجامعات"
     },
     "getStarted": "ابدأ",
+    "login": "تسجيل الدخول",
     "profile": "الملف الشخصي",
     "dashboard": "لوحة التحكم",
     "language": {
@@ -49,7 +50,7 @@
     "orEnterManually": "أو أدخل البيانات يدويًا",
     "email": {
       "label": "البريد الإلكتروني",
-      "placeholder": "nomad@kharita.io"
+      "placeholder": "nomad@kharita.ma"
     },
     "password": {
       "label": "كلمة المرور",

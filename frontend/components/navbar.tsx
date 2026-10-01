@@ -112,13 +112,22 @@ export default function Navbar() {
           <div className="flex items-center gap-3">
             {/* ── Guest: Get Started (all screens) ── */}
             {!isAuthPage && !user && (
+              <>
+              <FullButton
+                href="/login"
+                isActive={isActiveRoute('/login')}
+                text={t('login')}
+                backgroundColor="var(--color-accent-soft)"
+                className="justify-center"
+              />
               <FullButton
                 href="/register"
                 isActive={isActiveRoute('/register')}
                 text={t('getStarted')}
-                backgroundColor="var(--color-accent-soft)"
+                backgroundColor="var(--color-highlight)"
                 className="justify-center"
               />
+              </>
             )}
 
             {/* ── Admin: Dashboard FullButton (desktop only) ── */}

@@ -191,7 +191,7 @@ async function completeAuthentication({ user, deviceId, isNewDevice, req, res, r
   // No 2FA required, send new device alert
   if (isNewDevice) {
     const revokeToken = generateRevokeToken(user.id, deviceId);
-    const location = await getLocationFromIP(req.ip);
+    const location = await getLocationFromIP(req.ip, locale);
     const ipAddress = req.ip || req.headers['x-forwarded-for'] || 'Unknown IP';
 
     await sendNewDeviceAlertEmail({

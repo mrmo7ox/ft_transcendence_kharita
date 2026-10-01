@@ -674,23 +674,26 @@ export default function OnboardingPage() {
               )}
 
               <div className='flex gap-2'>
-                <FullButton
-                  text={t('skipStep')}
-                  onClick={handleSkipStep}
-                  backgroundColor="var(--color-surface)"
-                >
-                  <SkipIcon className="w-4 h-4 rtl:rotate-180" />
-                </FullButton>
-
-                {step < 4 && (
+              {step < 4 && (
+                <>
                   <FullButton
-                    text={t('next')}
-                    onClick={handleNext}
-                    className='flex-row-reverse'
-                    backgroundColor="var(--color-highlight)"
+                    text={t('skipStep')}
+                    onClick={handleSkipStep}
+                    backgroundColor="var(--color-surface)"
                   >
-                    <ArrowRightIcon className="w-4 h-4 rtl:rotate-180" />
+                    <SkipIcon className="w-4 h-4 rtl:rotate-180" />
                   </FullButton>
+
+                  
+                    <FullButton
+                      text={t('next')}
+                      onClick={handleNext}
+                      className='flex-row-reverse'
+                      backgroundColor="var(--color-highlight)"
+                    >
+                      <ArrowRightIcon className="w-4 h-4 rtl:rotate-180" />
+                    </FullButton>
+                </>
                 )}
 
                 {step === 4 && (

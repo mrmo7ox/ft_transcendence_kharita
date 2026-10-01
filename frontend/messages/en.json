@@ -11,6 +11,7 @@
             "universities": "Universities"
         },
         "getStarted": "Get Started",
+        "login": "Log in",
         "dashboard": "Dashboard",
         "profile": "Profile",
         "language": {
@@ -48,7 +49,7 @@
         "orEnterManually": "Or enter manually",
         "email": {
             "label": "Email address",
-            "placeholder": "nomad@kharita.io"
+            "placeholder": "nomad@kharita.ma"
         },
         "password": {
             "label": "Password",
