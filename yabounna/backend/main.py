@@ -4,14 +4,14 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from database import ContactMessage, SessionLocal, engine
-from schemas import ContactForm
+from schemas import ContactForm, ContactMessageOut
 
 app = FastAPI(title="Kharita - yabounna backend")
 
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["http://localhost:3000"],
-    allow_methods=["POST"],
+    allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )
 
@@ -47,3 +47,8 @@ def create_contact(form: ContactForm, db: Session = Depends(get_db)):
     db.commit()
     db.refresh(new_message)
     return {"id": new_message.id, "status": "received"}
+
+
+@app.get("/contact", response_model=list[ContactMessageOut])
+def list_contacts(db: Session = Depends(get_db)):
+    return db.query(ContactMessage).order_by(ContactMessage.created_at.desc()).all()
