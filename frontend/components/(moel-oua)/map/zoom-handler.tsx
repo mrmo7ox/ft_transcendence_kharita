@@ -2,49 +2,40 @@
 
 import { useEffect } from "react";
 import { useMap } from "react-leaflet";
-import { CityGroup } from "./types";
-import { DEFAULT_CENTER } from "./data";
+import { MOROCCO_BOUNDS, FIT_PADDING, CITY_ZOOM, RESET_ZOOM } from "./data";
 
 interface ZoomHandlerProps {
-  selectedCity: string | null;
-  cityGroups: CityGroup[];
+  focus: [number, number] | null;
   onZoomOut: () => void;
 }
 
-export function ZoomHandler({ selectedCity, cityGroups, onZoomOut }: ZoomHandlerProps) {
+export function ZoomHandler({ focus, onZoomOut }: ZoomHandlerProps) {
   const map = useMap();
 
   useEffect(() => {
-    if (!map) return;
+    const fitCountry = () => {
+      map.setMinZoom(map.getBoundsZoom(MOROCCO_BOUNDS, false, FIT_PADDING.multiplyBy(2)));
+      if (!focus) map.fitBounds(MOROCCO_BOUNDS, { padding: FIT_PADDING });
+    };
 
-    map.whenReady(() => {
-      if (selectedCity) {
-        const city = cityGroups.find((c) => c.city === selectedCity);
-        if (city) {
-          map.setView([city.coordinates[1], city.coordinates[0]], 12, { animate: true });
-        }
-      } else {
-        map.setView(DEFAULT_CENTER, 7, { animate: true });
-      }
-    });
-  }, [selectedCity, map, cityGroups]);
-  useEffect(()=>{
-    if(!map)
-        return;
-      const handleZoomEnd = ()=>{
-         if (map.getZoom() < 9)
-          {
-            onZoomOut();
-          };
-      };
-      map.on("zoomend", handleZoomEnd);
+    fitCountry();
+    if (focus) map.setView(focus, CITY_ZOOM, { animate: true });
 
-      return () =>
-      {
-        map.off("zoomed", handleZoomEnd);
-      };
-    
+    map.on("resize", fitCountry);
+    return () => {
+      map.off("resize", fitCountry);
+    };
+  }, [map, focus]);
+
+  useEffect(() => {
+    const handleZoomEnd = () => {
+      if (map.getZoom() < RESET_ZOOM) onZoomOut();
+    };
+    map.on("zoomend", handleZoomEnd);
+    return () => {
+      map.off("zoomend", handleZoomEnd);
+    };
   }, [map, onZoomOut]);
-  
+
   return null;
 }

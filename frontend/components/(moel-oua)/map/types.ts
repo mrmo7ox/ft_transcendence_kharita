@@ -2,22 +2,15 @@ export interface School {
   id: string;
   name: string;
   abrv: string;
+  type: string;
   city: string;
-  category: string;
-  coordinates: [number, number];
-  color: string;
-  address: string;
-  years: number;
+  address: string | null;
+  latitude: number;
+  longitude: number;
 }
 
 export interface CityGroup {
   city: string;
-  count: number;
-  coordinates: [number, number];
-  color: string;
+  center: [number, number];
   schools: School[];
-}
-
-export interface MapViewProps {
-  className?: string;
 }

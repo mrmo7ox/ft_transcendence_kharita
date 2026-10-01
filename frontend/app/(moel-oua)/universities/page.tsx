@@ -1,10 +1,8 @@
-"use client";
+import MyMap from "@/components/(moel-oua)/map";
 
-import MyMap from "@/components/(moel-oua)/map"; 
-
-export default function MapPage() {
+export default function UniversitiesPage() {
   return (
-    <div dir="ltr" className="w-full min-h-screen bg-[var(--color-bg)] flex flex-col font-sans">
+    <div dir="ltr" className="w-full flex-1 flex flex-col bg-[var(--color-bg)] font-sans">
       <MyMap />
     </div>
   );
