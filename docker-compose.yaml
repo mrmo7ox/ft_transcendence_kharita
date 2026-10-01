@@ -32,23 +32,22 @@ services:
         condition: service_healthy
 
 #---------------zguellou-----------------------
-  # zguellou-backend:
-  #   build:
-  #     context: ./zguellou/backend
-  #   container_name: zguellou-backend
-  #   env_file:
-  #     - ./zguellou/.env
-  #     - .env
-  #   ports:
-  #     - "5000:5000"
-  #   volumes:
-  #     - ./zguellou/backend:/usr/src/app
-  #     - /usr/src/app/node_modules
-  #   depends_on:
-  #     db:
-  #       condition: service_healthy
-  #   networks:
-  #     - transcendence_network
+  zguellou-backend:
+    build:
+      context: ./zguellou/backend
+    container_name: zguellou-backend
+    env_file:
+      - .env
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./zguellou/backend:/usr/src/app
+      - /usr/src/app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - transcendence_network
 
 #---------------moel-oua-----------------------
   # moel-oua-backend:
@@ -69,43 +68,43 @@ services:
   #     - transcendence_network
 
 #---------------tbenzaid-----------------------
-  # tbenzaid-backend:
-  #   build:
-  #     context: ./tbenzaid
-  #   container_name: tbenzaid-backend
-  #   env_file:
-  #     - ./tbenzaid/.env
-  #   ports:
-  #     - "5002:5002"
-  #   volumes:
-  #     - ./tbenzaid/backend:/usr/src/app
-  #     - ./storage/pdfs:/usr/src/app/pdfs
-  #     - ./storage/vectorstore:/usr/src/app/vectorstore
-  #   depends_on:
-  #     db:
-  #       condition: service_healthy
-  #   networks:
-  #     - transcendence_network
-
-#---------------yabounna-----------------------
-  yabounna-backend:
+  tbenzaid-backend:
     build:
-      context: ./yabounna/backend
-    container_name: yabounna-backend
-    restart: unless-stopped
+      context: ./tbenzaid
+    container_name: tbenzaid-backend
     env_file:
-      - ./yabounna/.env
-      - .env
+      - ./tbenzaid/.env
     ports:
-      - "5003:5003"
+      - "5002:5002"
     volumes:
-      - ./yabounna/backend:/usr/src/app
-      - ./storage/uploads:/usr/src/app/uploads
+      - ./tbenzaid/backend:/usr/src/app
+      - ./storage/pdfs:/usr/src/app/pdfs
+      - ./storage/vectorstore:/usr/src/app/vectorstore
     depends_on:
       db:
         condition: service_healthy
     networks:
       - transcendence_network
+
+#---------------yabounna-----------------------
+  # yabounna-backend:
+  #   build:
+  #     context: ./yabounna/backend
+  #   container_name: yabounna-backend
+  #   restart: unless-stopped
+  #   env_file:
+  #     - ./yabounna/.env
+  #     - .env
+  #   ports:
+  #     - "5003:5003"
+  #   volumes:
+  #     - ./yabounna/backend:/usr/src/app
+  #     - ./storage/uploads:/usr/src/app/uploads
+  #   depends_on:
+  #     db:
+  #       condition: service_healthy
+  #   networks:
+  #     - transcendence_network
 
 #---------------ctoujana uploader-----------------------
   # ctoujana-uploader:
@@ -158,11 +157,11 @@ services:
       - ./frontend:/app
       - /app/node_modules
     depends_on:
-      # - zguellou-backend
+      - zguellou-backend
       # - ctoujana-backend
-      - yabounna-backend
+      # - yabounna-backend
       # - moel-oua-backend
-      # - tbenzaid-backend
+      - tbenzaid-backend
     networks:
       - transcendence_network
 
