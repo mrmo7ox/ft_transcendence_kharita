@@ -17,7 +17,8 @@ export function proxy(request: NextRequest) {
   }
 
   const hasRefreshToken = request.cookies.has('refresh_token');
-  const isProtectedRoute = pathname.startsWith('/profile');
+  const isProtectedRoute = pathname.startsWith('/profile') || pathname.startsWith('/dashboard');
+
   const isAuthRoute = pathname === '/login' || pathname === '/register' || pathname === '/forgot-password';
 
   if (isAuthRoute && hasRefreshToken) {
