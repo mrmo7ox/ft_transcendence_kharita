@@ -8,7 +8,8 @@
   "navbar": {
     "links": {
       "path": "مساري",
-      "universities": "الجامعات"
+      "universities": "الجامعات",
+      "chatbot": "المساعد الآلي"
     },
     "getStarted": "ابدأ",
     "login": "تسجيل الدخول",

@@ -8,7 +8,8 @@
     "navbar": {
         "links": {
             "path": "Path Generator",
-            "universities": "Universities"
+            "universities": "Universities",
+            "chatbot": "Chatbot"
         },
         "getStarted": "Get Started",
         "login": "Log in",

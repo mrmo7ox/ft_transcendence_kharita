@@ -107,6 +107,16 @@ export default function Navbar() {
               >
                 {t('links.universities')}
               </Link>
+              <Link
+                href="/chatbot"
+                className={`text-sm font-medium underline decoration-3 underline-offset-10 transition-all duration-150 ${
+                  isActiveRoute('/chatbot')
+                    ? '-translate-y-0.5 decoration-(--color-text) text-(--color-text)'
+                    : 'decoration-transparent hover:-translate-y-0.5 hover:text-(--color-text) hover:decoration-(--color-text)'
+                }`}
+              >
+                {t('links.chatbot')}
+            </Link>
             </nav>
           )}
 
@@ -306,6 +316,22 @@ export default function Navbar() {
                 className="w-full justify-start px-4 text-lg font-semibold"
               >
                 {t('links.universities')}
+              </IconButton>
+
+              <IconButton
+                  href="/chatbot"
+                  onClick={closeMobileMenu}
+                  backgroundColor={
+                    isActiveRoute('/chatbot')
+                      ? 'var(--color-accent-soft)'
+                      : 'var(--color-surface)'
+                  }
+                  hoverBackgroundColor="var(--color-accent-soft)"
+                  active={true}
+                  animated={false}
+                  className="w-full justify-start px-4 text-lg font-semibold"
+                >
+                  {t('links.chatbot')}
               </IconButton>
 
               {/* ── Logged-in: Profile + Logout + Dashboard IconButtons (mobile) ── */}

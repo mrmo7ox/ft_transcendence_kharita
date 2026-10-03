@@ -41,10 +41,10 @@ export default function ChatbotPage() {
     }
 
     localStorage.setItem(
-      `chat_messages_${user_Id}`,
+      `chat_messages_${user_Id}_${locale}`,
       JSON.stringify(messages)
     )
-  }, [messages, user_Id])
+  }, [user_Id, userName, locale])
 
   useEffect(() => {
     if (!isInitialized) {
