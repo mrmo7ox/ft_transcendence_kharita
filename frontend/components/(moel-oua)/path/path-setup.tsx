@@ -1,6 +1,7 @@
 "use client";
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { useTranslations } from "next-intl";
+import Dropdown from "@/components/dropdown";
 import { Option } from "./types";
 
 interface PathSetupProps {
@@ -10,8 +11,6 @@ interface PathSetupProps {
   diplomaId: string;
   onStart: (categoryId: string, diplomaId: string) => void;
 }
-
-const selectClass = "w-full border-2 border-black bg-white text-black font-bold text-sm px-3 py-2 rounded-xl outline-none cursor-pointer";
 
 export default function PathSetup({ categories, diplomas, categoryId, diplomaId, onStart }: PathSetupProps) {
   const t = useTranslations("path");
@@ -47,22 +46,13 @@ export default function PathSetup({ categories, diplomas, categoryId, diplomaId,
   );
 }
 
-interface SetupSelectProps {
+function SetupSelect({ label, value, onChange, options, placeholder }: {
   label: string;
   value: string;
   onChange: (value: string) => void;
   options: Option[];
   placeholder: string;
-}
-
-function SetupSelect({ label, value, onChange, options, placeholder }: SetupSelectProps) {
-  return (
-    <label className="flex flex-col gap-1">
-      <span className="text-xs font-black uppercase text-slate-700">{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)} className={selectClass}>
-        <option value="" disabled>{placeholder}</option>
-        {options.map((option) => <option key={option.id} value={option.id}>{option.name}</option>)}
-      </select>
-    </label>
-  );
+}) {
+  const items = useMemo(() => options.map((option) => ({ label: option.name, value: option.id })), [options]);
+  return <Dropdown label={label} value={value} onChange={onChange} options={items} placeholder={placeholder} />;
 }

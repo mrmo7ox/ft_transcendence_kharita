@@ -5,6 +5,7 @@ import { Inter, Cairo } from "next/font/google";
 import "./globals.css";
 import Providers from "./(zguellou)/providers";
 import Navbar from "@/components/navbar";
+import { brandDir } from "@/components/logo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
 const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo" });
@@ -13,6 +14,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const t = await getTranslations({ locale, namespace: 'metadata' });
   const baseUrl = 'https://kharita.ma';
+  const brand = `/brand/${brandDir(locale)}`;
   return {
     title: t('title'),
     description: t('description'),
@@ -26,12 +28,22 @@ export async function generateMetadata(): Promise<Metadata> {
       },
     },
     keywords: t('keywords')?.split(',') || [],
+    icons: {
+      icon: [
+        { url: `${brand}/favicon.ico`, sizes: '16x16 32x32 48x48' },
+        { url: `${brand}/icon-32.png`, type: 'image/png', sizes: '32x32' },
+        { url: `${brand}/icon-192.png`, type: 'image/png', sizes: '192x192' },
+        { url: `${brand}/icon-512.png`, type: 'image/png', sizes: '512x512' },
+      ],
+      apple: { url: `${brand}/apple-icon.png`, sizes: '180x180' },
+    },
     openGraph: {
       title: t('title'),
       description: t('description'),
       url: baseUrl,
       siteName: 'Kharita',
       locale,
+      images: [{ url: `${brand}/icon-512.png`, width: 512, height: 512 }],
       type: 'website',
     },
   };

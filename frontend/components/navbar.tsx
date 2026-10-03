@@ -11,6 +11,7 @@ import LanguageIcon from '@/public/icons/navbar/LanguageIcon';
 import BellIcon from '@/public/icons/navbar/BellIcon';
 import FirstNameIcon from '@/public/icons/auth/label/FirstNameIcon';
 import LogoutIcon from '@/public/icons/auth/LogoutIcon';
+import Logo from './logo';
 
 const LANGUAGES = [
   { code: 'en', label: 'EN' },
@@ -78,9 +79,9 @@ export default function Navbar() {
           <Link
             href="/"
             onClick={closeMobileMenu}
-            className="text-2xl font-extrabold tracking-tight sm:text-3xl"
+            className="shrink-0"
           >
-            KHARITA
+            <Logo priority className="h-9 w-auto sm:h-11" />
           </Link>
 
           {!isAuthPage && (

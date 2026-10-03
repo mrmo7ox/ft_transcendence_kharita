@@ -3,6 +3,7 @@ import { useState, useMemo } from "react";
 import ReactFlow, { Controls, MarkerType } from "reactflow";
 import "reactflow/dist/style.css";
 import { useLocale, useTranslations } from "next-intl";
+import Dropdown, { DropdownOption } from "@/components/dropdown";
 import ProgramDetailsSidebar from "@/components/(moel-oua)/ProgramDetailsSidebar";
 import { Direction, JobTitle, Option, Program } from "./types";
 import { nodeTypes } from "./graph-nodes";
@@ -27,7 +28,6 @@ interface PathGraphProps {
   onReset: () => void;
 }
 
-const selectClass = "border-2 border-black text-black font-bold text-xs px-2 py-1 rounded-lg outline-none cursor-pointer w-full truncate transition-colors";
 const overlayClass = "absolute inset-0 flex items-center justify-center bg-white/90 backdrop-blur-md z-30 p-4";
 const messageClass = "border-2 border-black text-black font-bold px-6 py-4 rounded-3xl shadow-[6px_6px_0px_#000] text-sm text-center";
 
@@ -50,6 +50,14 @@ export default function PathGraph({
     allPaths.forEach((path) => lastProgram(path).job_titles.forEach((job) => byId.set(job.id, job)));
     return [...byId.values()];
   }, [allPaths]);
+
+  const toOptions = (options: Option[]) => options.map((option) => ({ label: option.name, value: option.id }));
+  const diplomaOptions = useMemo(() => toOptions(diplomas), [diplomas]);
+  const categoryOptions = useMemo(() => toOptions(categories), [categories]);
+  const jobOptions = useMemo(
+    () => [{ label: t("allJobs", { count: jobs.length }), value: "" }, ...jobs.map((job) => ({ label: job.title, value: job.id }))],
+    [jobs, t]
+  );
 
   const graph = useMemo(() => {
     const visiblePaths = jobId ? allPaths.filter((path) => lastProgram(path).job_titles.some((job) => job.id === jobId)) : allPaths;
@@ -114,18 +122,11 @@ export default function PathGraph({
       <div className="squared-bg relative flex-1 min-h-[380px] overflow-hidden">
         <div className="absolute top-3 inset-x-3 z-20 flex flex-row items-start gap-2 pointer-events-none">
           {canChangeDiploma && (
-            <Filter label={t("currentDiploma")} value={diplomaId} onChange={onDiplomaChange} className="bg-amber-200 hover:bg-amber-300">
-              {diplomas.map((diploma) => <option key={diploma.id} value={diploma.id}>{diploma.name}</option>)}
-            </Filter>
+            <Filter label={t("currentDiploma")} value={diplomaId} onChange={onDiplomaChange} options={diplomaOptions} />
           )}
-          <Filter label={t("category")} value={categoryId} onChange={onCategoryChange} className="bg-[#9bf6ff] hover:bg-cyan-200">
-            {categories.map((category) => <option key={category.id} value={category.id}>{category.name}</option>)}
-          </Filter>
+          <Filter label={t("category")} value={categoryId} onChange={onCategoryChange} options={categoryOptions} />
           {jobs.length > 0 && (
-            <Filter label={t("targetJob")} value={jobId} onChange={selectJob} className="bg-emerald-200 hover:bg-emerald-300">
-              <option value="">{t("allJobs", { count: jobs.length })}</option>
-              {jobs.map((job) => <option key={job.id} value={job.id}>{job.title}</option>)}
-            </Filter>
+            <Filter label={t("targetJob")} value={jobId} onChange={selectJob} options={jobOptions} />
           )}
         </div>
 
@@ -185,17 +186,13 @@ interface FilterProps {
   label: string;
   value: string;
   onChange: (value: string) => void;
-  className: string;
-  children: React.ReactNode;
+  options: DropdownOption[];
 }
 
-function Filter({ label, value, onChange, className, children }: FilterProps) {
+function Filter({ label, value, onChange, options }: FilterProps) {
   return (
-    <label className="pointer-events-auto flex flex-col gap-1 flex-1 min-w-0 sm:flex-none sm:w-56 bg-white border-2 border-black rounded-xl shadow-[3px_3px_0px_#000] px-2 py-1.5">
-      <span className="text-[9px] font-mono uppercase font-black text-slate-700 truncate">{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)} className={`${selectClass} ${className}`}>
-        {children}
-      </select>
-    </label>
+    <div className="pointer-events-auto flex-1 min-w-0 sm:flex-none sm:w-56 bg-white border-2 border-black rounded-xl shadow-[3px_3px_0px_#000] px-2 py-1.5">
+      <Dropdown label={label} value={value} onChange={onChange} options={options} placeholder={label} />
+    </div>
   );
 }
