@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl';
 export const brandDir = (locale: string) => (locale === 'ar' ? 'ar' : 'en');
 
 const WORDMARK_SIZE = {
-  en: { width: 859, height: 240 },
+  en: { width: 718, height: 240 },
   ar: { width: 598, height: 240 },
 };
 
