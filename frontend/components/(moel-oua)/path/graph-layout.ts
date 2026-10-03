@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { Node, Edge, useReactFlow, useStore } from "reactflow";
 import dagre from "dagre";
-import { Direction, GraphData, Program } from "./types";
+import { Check, Direction, GraphData, PathResult } from "./types";
 
 export const START_ID = "start";
 const OTHER_SIDE_SUFFIX = ":other";
@@ -53,9 +53,11 @@ function applyLayout(nodes: Node[], edges: Edge[], direction: Direction): Node[]
 
 const opposite = (direction: Direction): Direction => (direction === "LR" ? "RL" : "LR");
 
-function pickOtherSideStarts(programPaths: Program[][]): Set<string> {
+const failures = (checks: Check[]) => checks.filter((check) => check.ok === false).length;
+
+function pickOtherSideStarts(results: PathResult[]): Set<string> {
   const pathCounts = new Map<string, number>();
-  programPaths.forEach((path) => pathCounts.set(path[0].id, (pathCounts.get(path[0].id) ?? 0) + 1));
+  results.forEach(({ programs }) => pathCounts.set(programs[0].id, (pathCounts.get(programs[0].id) ?? 0) + 1));
 
   const otherSide = new Set<string>();
   let mainTotal = 0;
@@ -71,17 +73,17 @@ function pickOtherSideStarts(programPaths: Program[][]): Set<string> {
   return otherSide;
 }
 
-export function buildGraph(programPaths: Program[][], direction: Direction, startLabel: string): GraphData {
+export function buildGraph(results: PathResult[], direction: Direction, startLabel: string): GraphData {
   const position = { x: 0, y: 0 };
   const dir = direction === "RL" ? "rtl" : "ltr";
-  const otherSideStarts = pickOtherSideStarts(programPaths);
+  const otherSideStarts = pickOtherSideStarts(results);
   const start: Node = { id: START_ID, type: "startNode", position, data: { label: startLabel, direction, dir } };
   const colors = new Map<string, (typeof CARD_COLORS)[number]>();
   const mainNodes = new Map<string, Node>();
   const otherNodes = new Map<string, Node>();
   const edges = new Map<string, Edge>();
 
-  const paths = programPaths.map((path) => {
+  const paths = results.map(({ programs: path, checks }) => {
     const isOtherSide = otherSideStarts.has(path[0].id);
     const sideNodes = isOtherSide ? otherNodes : mainNodes;
     const ids = path.map((program) => (isOtherSide ? `${program.id}${OTHER_SIDE_SUFFIX}` : program.id));
@@ -89,7 +91,10 @@ export function buildGraph(programPaths: Program[][], direction: Direction, star
 
     path.forEach((program, i) => {
       if (!colors.has(program.id)) colors.set(program.id, CARD_COLORS[colors.size % CARD_COLORS.length]);
-      const data = { program, dir, direction: isOtherSide ? opposite(direction) : direction, ...colors.get(program.id) };
+      // A program shared by several paths keeps the checks of the path where it fares best.
+      const previous = sideNodes.get(ids[i])?.data.checks;
+      const stepChecks = previous && failures(previous) <= failures(checks[i]) ? previous : checks[i];
+      const data = { program, checks: stepChecks, dir, direction: isOtherSide ? opposite(direction) : direction, ...colors.get(program.id) };
       sideNodes.set(ids[i], { id: ids[i], type: "programNode", position, data });
       edges.set(edgeIds[i], {
         id: edgeIds[i],

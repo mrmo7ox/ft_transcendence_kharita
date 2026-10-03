@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import { ReactFlowProvider } from "reactflow";
 import { useLocale } from "next-intl";
 import { fetchPaths } from "@/components/(moel-oua)/api";
-import { Option, Program } from "./types";
+import { Option, PathResult, Student } from "./types";
 import PathGraph from "./path-graph";
 
 interface PathFinderProps {
@@ -11,6 +11,7 @@ interface PathFinderProps {
   diplomas: Option[];
   categoryId: string;
   diplomaId: string;
+  student: Student;
   canChangeDiploma: boolean;
   onCategoryChange: (id: string) => void;
   onDiplomaChange: (id: string) => void;
@@ -18,9 +19,9 @@ interface PathFinderProps {
 }
 
 export default function PathFinder(props: PathFinderProps) {
-  const { diplomas, categoryId, diplomaId } = props;
+  const { diplomas, categoryId, diplomaId, student } = props;
   const locale = useLocale();
-  const [paths, setPaths] = useState<Program[][] | null>(null);
+  const [paths, setPaths] = useState<PathResult[] | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   const direction = locale === "ar" ? "RL" : "LR";
@@ -28,7 +29,7 @@ export default function PathFinder(props: PathFinderProps) {
 
   useEffect(() => {
     let cancelled = false;
-    fetchPaths(categoryId, diplomaId, locale)
+    fetchPaths(categoryId, diplomaId, locale, student)
       .then((found) => {
         if (cancelled) return;
         if (found.length === 0) setError("noPaths");
@@ -41,7 +42,7 @@ export default function PathFinder(props: PathFinderProps) {
     return () => {
       cancelled = true;
     };
-  }, [categoryId, diplomaId, locale]);
+  }, [categoryId, diplomaId, locale, student]);
 
   return (
     <ReactFlowProvider>

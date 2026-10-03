@@ -1,4 +1,5 @@
 import os
+from datetime import date
 from uuid import UUID
 from flask import Flask, request, jsonify
 from flask_cors import CORS
@@ -39,6 +40,26 @@ def get_uuid(name):
         return UUID(request.args.get(name, ""))
     except ValueError:
         return None
+
+
+def get_number(name, low, high, cast=float):
+    """Optional numeric query param: None when absent, ValueError when out of range."""
+    raw = request.args.get(name, "").strip()
+    if not raw:
+        return None
+    value = cast(raw)
+    if not low <= value <= high:
+        raise ValueError(name)
+    return value
+
+
+def get_student():
+    year = date.today().year
+    return {
+        "grade": get_number("grade", 0, 20),
+        "birth_year": get_number("birth_year", 1900, year, int),
+        "graduation_year": get_number("graduation_year", 1950, year, int),
+    }
 
 
 def number(value):
@@ -82,6 +103,8 @@ def program_to_dict(program, locale, diploma_names):
         "monthly_subscription": number(program.monthly_subscription),
         "max_age": program.max_age,
         "has_concours": program.has_concours,
+        "recognition_morocco": program.diploma_recognition_morocco_status,
+        "recognition_abroad": program.diploma_recognition_abroad_status,
         "output_diploma": diploma_names.get(program.output_diploma_id),
         "uni_name": translation.name if translation else university.abreviation,
         "uni_desc": translation.description if translation else None,
@@ -120,9 +143,14 @@ def get_paths():
     if category_id is None or diploma_id is None:
         return jsonify({"error": "category_id and diploma_id must be valid ids"}), 400
 
+    try:
+        student = get_student()
+    except ValueError:
+        return jsonify({"error": "grade, birth_year and graduation_year must be valid numbers"}), 400
+
     locale = get_locale()
-    paths = find_paths(category_id, diploma_id)
-    program_ids = {program.id for path in paths for program in path}
+    paths = find_paths(category_id, diploma_id, student)
+    program_ids = {program.id for path in paths for program in path["programs"]}
     programs = prefetch(
         Program.select().where(Program.id.in_(program_ids)),
         ProgramTranslation, ProgramRequirement, ProgramJobTitle, JobTitle, JobTitleTranslation,
@@ -130,7 +158,9 @@ def get_paths():
     )
     diploma_names = get_diploma_names(locale)
     details = {program.id: program_to_dict(program, locale, diploma_names) for program in programs}
-    return jsonify({"paths": [[details[program.id] for program in path] for path in paths]})
+    return jsonify({"paths": [
+        {**path, "programs": [details[program.id] for program in path["programs"]]} for path in paths
+    ]})
 
 
 @app.route("/api/universities")

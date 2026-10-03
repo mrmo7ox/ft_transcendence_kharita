@@ -76,7 +76,41 @@
     "setupText": "اختر المجال الذي يهمك وشهادتك الحالية.",
     "choose": "اختر...",
     "startOver": "البدء من جديد",
-    "start": "عرض المسارات"
+    "start": "عرض المسارات",
+    "eligible": "مؤهل",
+    "notEligible": "غير مؤهل",
+    "onlyEligible": "المسارات المؤهل لها فقط ({count})",
+    "pathSummary": "{years, plural, other {# سنوات}} · {steps, plural, other {# مراحل}} · {concours, plural, =0 {بدون مباراة} other {عدد المباريات: #}}",
+    "yourEligibility": "أهليتك",
+    "recognition": "الاعتراف بالشهادة",
+    "recognitionMorocco": "في المغرب",
+    "recognitionAbroad": "في الخارج",
+    "recognitionStatus": {
+      "RECOGNIZED": "معترف بها",
+      "EVALUATION_REQUIRED": "تتطلب تقييما",
+      "NOT_RECOGNIZED": "غير معترف بها"
+    },
+    "checks": {
+      "grade": {
+        "passed": "المعدل الأدنى {required}/20. معدلك {actual}/20.",
+        "failed": "المعدل الأدنى {required}/20. معدلك {actual}/20.",
+        "unknown": "المعدل الأدنى {required}/20. أضف معدلك للتحقق."
+      },
+      "future_grade": "ستحتاج إلى {required}/20 على الأقل في المرحلة السابقة.",
+      "age": {
+        "passed": "حد السن {max} سنة. سيكون عمرك حوالي {actual} سنة عند البدء.",
+        "failed": "حد السن {max} سنة. سيكون عمرك حوالي {actual} سنة عند البدء."
+      },
+      "graduation": {
+        "passed": "يجب ألا يتجاوز عمر الشهادة {max} سنوات. عمر شهادتك {actual} سنوات.",
+        "failed": "يجب ألا يتجاوز عمر الشهادة {max} سنوات. عمر شهادتك {actual} سنوات.",
+        "unknown": "يجب ألا يتجاوز عمر الشهادة {max} سنوات. أضف سنة الحصول عليها للتحقق."
+      }
+    },
+    "optionalInfo": "اختياري: للتحقق من البرامج التي يمكنك ولوجها",
+    "yourGrade": "معدلك (من 20)",
+    "birthYear": "سنة الميلاد",
+    "graduationYear": "سنة الحصول على الشهادة"
   },
   "footer": {
     "phrase": "من الطلبة المغاربة، من أجل مستقبل المغاربة.",

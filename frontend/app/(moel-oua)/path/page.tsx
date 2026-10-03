@@ -5,8 +5,12 @@ import { useLocale, useTranslations } from "next-intl";
 import { useAuth } from "@/app/(zguellou)/providers/AuthProvider";
 import { useAuthFetch } from "@/app/(zguellou)/hooks/useAuthFetch";
 import { fetchCategories, fetchDiplomas, PROFILE_URL } from "@/components/(moel-oua)/api";
-import { Option } from "@/components/(moel-oua)/path/types";
+import { Option, Student } from "@/components/(moel-oua)/path/types";
 import PathSetup from "@/components/(moel-oua)/path/path-setup";
+
+const EMPTY_STUDENT: Student = { grade: null, birthYear: null, graduationYear: null };
+
+const toNumber = (value: unknown) => (value === null || value === undefined || value === "" ? null : Number(value));
 
 const PathFinder = dynamic(() => import("@/components/(moel-oua)/path"), { ssr: false });
 
@@ -22,6 +26,8 @@ export default function PathPage() {
   const [categoryId, setCategoryId] = useState("");
   const [diplomaId, setDiplomaId] = useState("");
   const [hasProfileDiploma, setHasProfileDiploma] = useState(false);
+  const [profileStudent, setProfileStudent] = useState<Student>(EMPTY_STUDENT);
+  const [student, setStudent] = useState<Student>(EMPTY_STUDENT);
   const [status, setStatus] = useState<"loading" | "error" | "ready">("loading");
 
   useEffect(() => {
@@ -43,6 +49,13 @@ export default function PathPage() {
       setCategories(categoryList);
       setDiplomas(diplomaList);
       setHasProfileDiploma(!!profileDiplomaId);
+      const fromProfile = {
+        grade: toNumber(profile?.diploma?.general_grade),
+        birthYear: toNumber(profile?.year_of_birth),
+        graduationYear: toNumber(profile?.diploma?.obtained_year),
+      };
+      setProfileStudent(fromProfile);
+      setStudent(fromProfile);
       setCategoryId((current) => current || profile?.interested_categories[0]?.category_id || "");
       setDiplomaId((current) => current || profileDiplomaId);
       setStatus("ready");
@@ -65,11 +78,12 @@ export default function PathPage() {
     <div className="w-full flex-1 flex flex-col font-sans">
       {categoryId && diplomaId ? (
         <PathFinder
-          key={`${categoryId}-${diplomaId}-${locale}`}
+          key={`${categoryId}-${diplomaId}-${locale}-${Object.values(student).join("-")}`}
           categories={categories}
           diplomas={diplomas}
           categoryId={categoryId}
           diplomaId={diplomaId}
+          student={student}
           canChangeDiploma={!hasProfileDiploma}
           onCategoryChange={setCategoryId}
           onDiplomaChange={setDiplomaId}
@@ -81,9 +95,12 @@ export default function PathPage() {
           diplomas={diplomas}
           categoryId={categoryId}
           diplomaId={diplomaId}
-          onStart={(category, diploma) => {
+          student={student}
+          profileStudent={profileStudent}
+          onStart={(category, diploma, entered) => {
             setCategoryId(category);
             setDiplomaId(diploma);
+            setStudent(entered);
           }}
         />
       )}

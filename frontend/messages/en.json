@@ -76,7 +76,41 @@
         "setupText": "Choose the field you are interested in and your current diploma.",
         "choose": "Choose...",
         "startOver": "Start over",
-        "start": "Show pathways"
+        "start": "Show pathways",
+        "eligible": "You qualify",
+        "notEligible": "Not eligible",
+        "onlyEligible": "Only paths I qualify for ({count})",
+        "pathSummary": "{years, plural, one {# year} other {# years}} · {steps, plural, one {# step} other {# steps}} · {concours, plural, =0 {no entrance exam} one {# entrance exam} other {# entrance exams}}",
+        "yourEligibility": "Your eligibility",
+        "recognition": "Diploma recognition",
+        "recognitionMorocco": "In Morocco",
+        "recognitionAbroad": "Abroad",
+        "recognitionStatus": {
+          "RECOGNIZED": "Recognized",
+          "EVALUATION_REQUIRED": "Evaluation required",
+          "NOT_RECOGNIZED": "Not recognized"
+        },
+        "checks": {
+          "grade": {
+            "passed": "Minimum grade {required}/20. You have {actual}/20.",
+            "failed": "Minimum grade {required}/20. You have {actual}/20.",
+            "unknown": "Minimum grade {required}/20. Add your grade to check."
+          },
+          "future_grade": "You will need at least {required}/20 in the previous step.",
+          "age": {
+            "passed": "Age limit {max}. You will be about {actual} when you start.",
+            "failed": "Age limit {max}. You will be about {actual} when you start."
+          },
+          "graduation": {
+            "passed": "Diploma must be at most {max} years old. Yours is {actual}.",
+            "failed": "Diploma must be at most {max} years old. Yours is {actual}.",
+            "unknown": "Diploma must be at most {max} years old. Add your graduation year to check."
+          }
+        },
+        "optionalInfo": "Optional: to check which programs you qualify for",
+        "yourGrade": "Your grade (out of 20)",
+        "birthYear": "Year of birth",
+        "graduationYear": "Year you got this diploma"
     },
     "footer": {
         "phrase": "By Moroccan students, for Moroccan futures.",

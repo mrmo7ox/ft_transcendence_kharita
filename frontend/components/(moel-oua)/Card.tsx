@@ -5,13 +5,14 @@ const MAX_VISIBLE_JOBS = 2;
 
 interface CardProps {
   program: Program;
+  blocked: boolean;
   color1: string;
   color2: string;
   dir: "ltr" | "rtl";
   onShowDetails: () => void;
 }
 
-export default function Card({ program, color1, color2, dir, onShowDetails }: CardProps) {
+export default function Card({ program, blocked, color1, color2, dir, onShowDetails }: CardProps) {
   const t = useTranslations("path");
   const visibleJobs = program.job_titles.slice(0, MAX_VISIBLE_JOBS);
   const hiddenJobs = program.job_titles.length - visibleJobs.length;
@@ -35,9 +36,16 @@ export default function Card({ program, color1, color2, dir, onShowDetails }: Ca
               {program.uni_name}
             </span>
           </div>
-          <span className="text-[9px] font-mono font-bold bg-black text-white px-2 py-0.5 rounded-full shrink-0">
-            {t("yearsShort", { count: program.years_of_study })}
-          </span>
+          <div className="flex items-center gap-1 shrink-0">
+            {blocked && (
+              <span className="text-[9px] font-black uppercase bg-red-500 text-white px-1.5 py-0.5 rounded-full border border-black">
+                {t("notEligible")}
+              </span>
+            )}
+            <span className="text-[9px] font-mono font-bold bg-black text-white px-2 py-0.5 rounded-full">
+              {t("yearsShort", { count: program.years_of_study })}
+            </span>
+          </div>
         </div>
         <div className="text-[12px] font-black leading-tight tracking-tight mb-1.5 line-clamp-2">
           {program.prog_name}

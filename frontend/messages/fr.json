@@ -76,7 +76,41 @@
         "setupText": "Choisissez le domaine qui vous intéresse et votre diplôme actuel.",
         "choose": "Choisir...",
         "startOver": "Recommencer",
-        "start": "Afficher les parcours"
+        "start": "Afficher les parcours",
+        "eligible": "Vous êtes éligible",
+        "notEligible": "Non éligible",
+        "onlyEligible": "Seulement mes parcours éligibles ({count})",
+        "pathSummary": "{years, plural, one {# an} other {# ans}} · {steps, plural, one {# étape} other {# étapes}} · {concours, plural, =0 {aucun concours} one {# concours} other {# concours}}",
+        "yourEligibility": "Votre éligibilité",
+        "recognition": "Reconnaissance du diplôme",
+        "recognitionMorocco": "Au Maroc",
+        "recognitionAbroad": "À l'étranger",
+        "recognitionStatus": {
+          "RECOGNIZED": "Reconnu",
+          "EVALUATION_REQUIRED": "Évaluation requise",
+          "NOT_RECOGNIZED": "Non reconnu"
+        },
+        "checks": {
+          "grade": {
+            "passed": "Note minimale {required}/20. Vous avez {actual}/20.",
+            "failed": "Note minimale {required}/20. Vous avez {actual}/20.",
+            "unknown": "Note minimale {required}/20. Ajoutez votre note pour vérifier."
+          },
+          "future_grade": "Il vous faudra au moins {required}/20 à l'étape précédente.",
+          "age": {
+            "passed": "Âge limite {max} ans. Vous aurez environ {actual} ans au début.",
+            "failed": "Âge limite {max} ans. Vous aurez environ {actual} ans au début."
+          },
+          "graduation": {
+            "passed": "Le diplôme doit dater de {max} ans maximum. Le vôtre date de {actual} ans.",
+            "failed": "Le diplôme doit dater de {max} ans maximum. Le vôtre date de {actual} ans.",
+            "unknown": "Le diplôme doit dater de {max} ans maximum. Ajoutez l'année d'obtention pour vérifier."
+          }
+        },
+        "optionalInfo": "Facultatif : pour vérifier les programmes accessibles",
+        "yourGrade": "Votre note (sur 20)",
+        "birthYear": "Année de naissance",
+        "graduationYear": "Année d'obtention du diplôme"
     },
     "footer": {
         "phrase": "Par les étudiants marocains, pour les avenirs marocains.",

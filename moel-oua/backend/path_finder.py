@@ -1,2 +1,2 @@
-def find_paths(category_id, diploma_id):
+def find_paths(category_id, diploma_id, student):
     return []

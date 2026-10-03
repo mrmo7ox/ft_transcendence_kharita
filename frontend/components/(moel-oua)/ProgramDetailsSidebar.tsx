@@ -1,17 +1,18 @@
 "use client";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { Program } from "./path/types";
+import { Check, Program } from "./path/types";
 import { Section, boxClass, isWebLink } from "./details";
 
 interface Props {
   program: Program | null;
+  checks: Check[];
   color1: string;
   color2: string;
   onClose: () => void;
 }
 
-export default function ProgramDetailsSidebar({ program, color1, color2, onClose }: Props) {
+export default function ProgramDetailsSidebar({ program, checks, color1, color2, onClose }: Props) {
   const t = useTranslations("path");
   const tMap = useTranslations("map");
 
@@ -23,6 +24,11 @@ export default function ProgramDetailsSidebar({ program, color1, color2, onClose
     { label: t("entrance"), value: program.has_concours ? t("concours") : t("direct"), bg: "bg-[#ffd6a5]" },
     { label: t("ageLimit"), value: program.max_age ? t("maxAge", { age: program.max_age }) : t("none"), bg: "bg-[#ffb3c6]" },
   ];
+
+  const recognition = [
+    { label: t("recognitionMorocco"), status: program.recognition_morocco },
+    { label: t("recognitionAbroad"), status: program.recognition_abroad },
+  ].filter((item) => item.status !== null);
 
   const facilities = [
     { label: t("dormitory"), available: program.internat_available },
@@ -67,9 +73,37 @@ export default function ProgramDetailsSidebar({ program, color1, color2, onClose
             </div>
           </Section>
 
+          {checks.length > 0 && (
+            <Section title={t("yourEligibility")}>
+              <div className="flex flex-col gap-1.5">
+                {checks.map((check) => (
+                  <div key={check.type} className={`flex items-start gap-2 ${boxClass} px-3 py-2 text-xs font-bold text-black ${CHECK_STYLES[String(check.ok)]}`}>
+                    <span className="font-black" aria-hidden="true">{CHECK_ICONS[String(check.ok)]}</span>
+                    <span>{t(checkMessage(check), checkValues(check))}</span>
+                  </div>
+                ))}
+              </div>
+            </Section>
+          )}
+
           {program.output_diploma && (
             <Section title={t("awardedDiploma")}>
               <div className={`bg-white ${boxClass} p-3 text-xs font-black text-black`}>{program.output_diploma}</div>
+            </Section>
+          )}
+
+          {recognition.length > 0 && (
+            <Section title={t("recognition")}>
+              <div className="flex flex-col gap-1.5">
+                {recognition.map((item) => (
+                  <div key={item.label} className={`flex items-center justify-between gap-2 bg-white ${boxClass} px-3 py-2`}>
+                    <span className="text-xs font-bold text-black">{item.label}</span>
+                    <span className={`text-[10px] font-black border border-black rounded px-1.5 py-0.5 text-black ${RECOGNITION_STYLES[item.status!]}`}>
+                      {t(`recognitionStatus.${item.status}`)}
+                    </span>
+                  </div>
+                ))}
+              </div>
             </Section>
           )}
 
@@ -154,4 +188,25 @@ export default function ProgramDetailsSidebar({ program, color1, color2, onClose
       </div>
     </div>
   );
+}
+
+const CHECK_STYLES: Record<string, string> = { true: "bg-[#b7f7b5]", false: "bg-[#ffb3b3]", null: "bg-white" };
+const CHECK_ICONS: Record<string, string> = { true: "✓", false: "✕", null: "?" };
+const RECOGNITION_STYLES: Record<string, string> = {
+  RECOGNIZED: "bg-[#b7f7b5]",
+  EVALUATION_REQUIRED: "bg-[#ffd6a5]",
+  NOT_RECOGNIZED: "bg-[#ffb3b3]",
+};
+
+// Message keys live under path.checks.<type>.<passed|failed|unknown>.
+function checkMessage(check: Check) {
+  if (check.type === "future_grade") return "checks.future_grade";
+  const outcome = check.ok === null ? "unknown" : check.ok ? "passed" : "failed";
+  return `checks.${check.type}.${outcome}`;
+}
+
+function checkValues(check: Check): Record<string, number> {
+  if (check.type === "future_grade") return { required: check.required };
+  if (check.type === "grade") return { required: check.required, actual: check.actual ?? 0 };
+  return { max: check.max, actual: check.actual ?? 0 };
 }

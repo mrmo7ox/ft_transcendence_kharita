@@ -119,6 +119,8 @@ class Program(BaseModel):
     monthly_subscription = DecimalField(null=True)
     max_age = SmallIntegerField(null=True)
     has_concours = BooleanField()
+    diploma_recognition_morocco_status = CharField(null=True)
+    diploma_recognition_abroad_status = CharField(null=True)
     is_approved = BooleanField()
 
     class Meta:
@@ -138,6 +140,7 @@ class ProgramRequirement(BaseModel):
     program = ForeignKeyField(Program, backref="requirements")
     required_diploma = ForeignKeyField(Diploma, backref="required_by", null=True)
     min_grade = DecimalField(null=True)
+    max_years_since_graduation = SmallIntegerField(null=True)
 
     class Meta:
         table_name = "program_requirements"

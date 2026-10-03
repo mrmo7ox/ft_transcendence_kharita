@@ -5,7 +5,7 @@ import "reactflow/dist/style.css";
 import { useLocale, useTranslations } from "next-intl";
 import Dropdown, { DropdownOption } from "@/components/dropdown";
 import ProgramDetailsSidebar from "@/components/(moel-oua)/ProgramDetailsSidebar";
-import { Direction, JobTitle, Option, Program } from "./types";
+import { Direction, JobTitle, Option, PathResult } from "./types";
 import { nodeTypes } from "./graph-nodes";
 import { PATH_COLORS, START_ID, AutoCenter, buildGraph, pathEdgeIds } from "./graph-layout";
 
@@ -13,7 +13,7 @@ const EDGE_COLOR = "#94a3b8";
 const DIMMED_EDGE_COLOR = "#e2e8f0";
 
 interface PathGraphProps {
-  paths: Program[][];
+  paths: PathResult[];
   direction: Direction;
   startLabel: string;
   loading: boolean;
@@ -42,8 +42,11 @@ export default function PathGraph({
   const [activePaths, setActivePaths] = useState<number[]>([]);
   const [jobId, setJobId] = useState("");
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [onlyEligible, setOnlyEligible] = useState(false);
 
-  const lastProgram = (path: Program[]) => path[path.length - 1];
+  const lastProgram = ({ programs }: PathResult) => programs[programs.length - 1];
+  const eligibleCount = allPaths.filter((path) => path.eligible).length;
+  const canFilterEligible = eligibleCount > 0 && eligibleCount < allPaths.length;
 
   const jobs = useMemo(() => {
     const byId = new Map<string, JobTitle>();
@@ -59,10 +62,21 @@ export default function PathGraph({
     [jobs, t]
   );
 
-  const graph = useMemo(() => {
-    const visiblePaths = jobId ? allPaths.filter((path) => lastProgram(path).job_titles.some((job) => job.id === jobId)) : allPaths;
-    return visiblePaths.length > 0 ? buildGraph(visiblePaths, direction, startLabel) : null;
-  }, [allPaths, jobId, direction, startLabel]);
+  const visiblePaths = useMemo(
+    () =>
+      allPaths.filter(
+        (path) =>
+          (!jobId || lastProgram(path).job_titles.some((job) => job.id === jobId)) &&
+          (!onlyEligible || !canFilterEligible || path.eligible)
+      ),
+    [allPaths, jobId, onlyEligible, canFilterEligible]
+  );
+
+  const graph = useMemo(
+    () => (visiblePaths.length > 0 ? buildGraph(visiblePaths, direction, startLabel) : null),
+    [visiblePaths, direction, startLabel]
+  );
+  const summary = activePaths.length === 1 ? visiblePaths[activePaths[0]] : null;
 
   const paths = graph?.paths ?? [];
   const selected = graph?.nodes.find((node) => node.id === selectedId)?.data;
@@ -75,6 +89,11 @@ export default function PathGraph({
 
   const selectJob = (id: string) => {
     setJobId(id);
+    setActivePaths([]);
+  };
+
+  const toggleEligible = () => {
+    setOnlyEligible((current) => !current);
     setActivePaths([]);
   };
 
@@ -128,11 +147,33 @@ export default function PathGraph({
           {jobs.length > 0 && (
             <Filter label={t("targetJob")} value={jobId} onChange={selectJob} options={jobOptions} />
           )}
+          {canFilterEligible && (
+            <button
+              type="button"
+              aria-pressed={onlyEligible}
+              onClick={toggleEligible}
+              className={`pointer-events-auto shrink-0 self-stretch px-3 rounded-xl border-2 border-black shadow-[3px_3px_0px_#000] text-[11px] font-black uppercase cursor-pointer active:translate-y-0.5 active:shadow-none transition-all ${
+                onlyEligible ? "bg-[#ccee00] text-black" : "bg-white text-black"
+              }`}
+            >
+              {onlyEligible ? "✓ " : ""}
+              {t("onlyEligible", { count: eligibleCount })}
+            </button>
+          )}
         </div>
 
         {activePaths.length > 0 && (
           <div className="absolute bottom-14 start-3 z-20 bg-black/90 text-white text-xs font-mono px-3 py-1.5 rounded-2xl border-2 border-white/20 pointer-events-none">
-            {t("highlighted", { count: activePaths.length })}
+            {summary ? (
+              <>
+                {t("pathSummary", { years: summary.total_years, steps: summary.programs.length, concours: summary.concours_count })}
+                <span className={`ms-2 font-black ${summary.eligible ? "text-[#ccee00]" : "text-red-400"}`}>
+                  {summary.eligible ? t("eligible") : t("notEligible")}
+                </span>
+              </>
+            ) : (
+              t("highlighted", { count: activePaths.length })
+            )}
           </div>
         )}
         {loading && (
@@ -173,6 +214,7 @@ export default function PathGraph({
 
         <ProgramDetailsSidebar
           program={selected?.program ?? null}
+          checks={selected?.checks ?? []}
           color1={selected?.color1}
           color2={selected?.color2}
           onClose={() => setSelectedId(null)}

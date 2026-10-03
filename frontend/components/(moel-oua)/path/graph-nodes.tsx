@@ -2,6 +2,7 @@ import { Handle, Position, NodeProps } from "reactflow";
 import { useTranslations } from "next-intl";
 import Card from "@/components/(moel-oua)/Card";
 import { PATH_COLORS } from "./graph-layout";
+import { Check } from "./types";
 
 export const nodeTypes = { programNode: ProgramNode, startNode: StartNode };
 
@@ -27,6 +28,7 @@ export function ProgramNode({ id, data }: NodeProps) {
       <Handle type="target" position={isRTL ? Position.Right : Position.Left} style={hiddenHandle} />
       <Card
         program={data.program}
+        blocked={data.checks.some((check: Check) => check.ok === false)}
         color1={data.color1}
         color2={data.color2}
         dir={data.dir}
