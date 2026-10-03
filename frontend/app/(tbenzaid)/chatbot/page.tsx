@@ -35,16 +35,46 @@ export default function ChatbotPage() {
     }
   }, [messages, isLoading])
 
-  useEffect(() => {
-    if (!user_Id || messages.length === 0) {
-      return
+useEffect(() => {
+  if (!user_Id) {
+    return
+  }
+
+  const savedMessages = localStorage.getItem(
+    `chat_messages_${user_Id}`
+  )
+
+  if (savedMessages) {
+    const parsedMessages = JSON.parse(savedMessages)
+
+    if (
+      parsedMessages.length <= 1 &&
+      (parsedMessages.length === 0 || parsedMessages[0].role === "assistant")
+    ) {
+      setMessages([
+        {
+          role: "assistant",
+          content: t("greeting", {
+            userId: userName ?? "",
+          }),
+        },
+      ])
+    } else {
+      setMessages(parsedMessages)
     }
 
-    localStorage.setItem(
-      `chat_messages_${user_Id}_${locale}`,
-      JSON.stringify(messages)
-    )
-  }, [user_Id, userName, locale])
+    return
+  }
+
+  setMessages([
+    {
+      role: "assistant",
+      content: t("greeting", {
+        userId: userName ?? "",
+      }),
+    },
+  ])
+}, [user_Id, userName, locale])
 
   useEffect(() => {
     if (!isInitialized) {
@@ -92,28 +122,15 @@ export default function ChatbotPage() {
   }, [isInitialized, user, accessToken])
 
   useEffect(() => {
-    if (!user_Id) {
+    if (!user_Id || messages.length === 0) {
       return
     }
 
-    const savedMessages = localStorage.getItem(
-      `chat_messages_${user_Id}`
+    localStorage.setItem(
+      `chat_messages_${user_Id}`,
+      JSON.stringify(messages)
     )
-
-    if (savedMessages) {
-      setMessages(JSON.parse(savedMessages))
-      return
-    }
-
-    setMessages([
-      {
-        role: "assistant",
-        content: t("greeting", {
-          userId: userName ?? "",
-        }),
-      },
-    ])
-  }, [user_Id, userName])
+  }, [messages, user_Id])
 
   async function handleSend() {
     if (!input.trim() || !user_Id) {
@@ -161,6 +178,7 @@ export default function ChatbotPage() {
         return updated
       })
     } finally {
+      setIsThinking(false)
       setIsLoading(false)
     }
   }
