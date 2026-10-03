@@ -25,6 +25,10 @@
         "loading": "Loading...",
         "reset-map": "Reset",
         "error": "Could not load universities.",
+        "campuses": "Campuses",
+        "programs": "Programs",
+        "noPrograms": "No programs listed yet.",
+        "about": "About",
         "type": {
             "PUBLIC": "Public",
             "SEMI_PUBLIC": "Semi-public",

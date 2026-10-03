@@ -1,5 +1,5 @@
 import { Option, Program } from "./path/types";
-import { School } from "./map/types";
+import { School, University } from "./map/types";
 
 const PATH_API = process.env.NEXT_PUBLIC_PATH_API_URL;
 const AUTH_API = process.env.NEXT_PUBLIC_AUTH_API_URL;
@@ -34,4 +34,9 @@ export async function fetchPaths(categoryId: string, diplomaId: string, locale: 
 export async function fetchSchools(locale: string): Promise<School[]> {
   const { universities } = await getJson(`${PATH_API}/api/universities?locale=${locale}`);
   return universities;
+}
+
+export async function fetchUniversity(id: string, locale: string): Promise<University> {
+  const { university } = await getJson(`${PATH_API}/api/universities/${id}?locale=${locale}`);
+  return university;
 }

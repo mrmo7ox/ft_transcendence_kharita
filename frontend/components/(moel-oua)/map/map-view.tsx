@@ -9,6 +9,7 @@ import { CityGroup, School } from "./types";
 import { MOROCCO_BOUNDS, MAX_BOUNDS, FIT_PADDING, MAX_ZOOM, TILE_URL } from "./data";
 import { Label, LabelMarkers } from "./label-markers";
 import { ZoomHandler } from "./zoom-handler";
+import UniversityPanel from "./university-panel";
 
 const buttonClass = "px-3 py-1.5 rounded-lg font-bold text-xs uppercase cursor-pointer border-2 border-black transition-all";
 const raisedClass = "text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none";
@@ -45,6 +46,7 @@ export default function MapView() {
   const [schools, setSchools] = useState<School[]>([]);
   const [failed, setFailed] = useState(false);
   const [selectedCity, setSelectedCity] = useState<string | null>(null);
+  const [universityId, setUniversityId] = useState<string | null>(null);
   const mask = useGeoJson("/morocco-mask.geojson");
   const border = useGeoJson("/morocco-full.geojson");
 
@@ -69,13 +71,7 @@ export default function MapView() {
     id: school.id,
     text: school.abrv,
     position: [school.latitude, school.longitude],
-    popup: (
-      <div className="p-1 text-black">
-        <h4 className="font-bold text-sm m-0">{school.name}</h4>
-        <p className="text-xs text-gray-600 m-0">{t(`type.${school.type}`)}</p>
-        {school.address && <p className="text-xs text-gray-600 m-0">{school.address}</p>}
-      </div>
-    ),
+    onClick: () => setUniversityId(school.university_id),
   }));
 
   return (
@@ -120,6 +116,8 @@ export default function MapView() {
 
         <LabelMarkers labels={selectedGroup ? schoolLabels : cityLabels} cluster={!selectedGroup} />
       </MapContainer>
+
+      {universityId && <UniversityPanel universityId={universityId} onClose={() => setUniversityId(null)} />}
     </div>
   );
 }

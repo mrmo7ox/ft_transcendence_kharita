@@ -101,11 +101,13 @@ def location_to_dict(location, locale):
     university = location.university
     return {
         "id": location.id,
+        "university_id": university.id,
         "name": name_of(university.translations, locale) or university.abreviation,
         "abrv": university.abreviation,
         "type": university.type,
         "city": name_of(location.city.translations, locale),
         "address": location.address,
+        "website": location.website,
         "latitude": number(location.latitude),
         "longitude": number(location.longitude),
     }
@@ -141,3 +143,35 @@ def get_universities():
     )
     locations = prefetch(approved, University, UniversityTranslation, City, CityTranslation)
     return jsonify({"universities": [location_to_dict(location, locale) for location in locations]})
+
+
+@app.route("/api/universities/<uuid:university_id>")
+def get_university(university_id):
+    locale = get_locale()
+    university = University.get_or_none(University.id == university_id, University.is_approved == True)
+    if university is None:
+        return jsonify({"error": "university not found"}), 404
+
+    translation = translate(university.translations, locale)
+    locations = prefetch(
+        UniversityLocation.select().where(UniversityLocation.university == university),
+        University, UniversityTranslation, City, CityTranslation,
+    )
+    programs = prefetch(
+        Program.select().where(Program.university == university, Program.is_approved == True),
+        ProgramTranslation, ProgramRequirement, ProgramJobTitle, JobTitle, JobTitleTranslation,
+        University, UniversityTranslation, UniversityLocation,
+    )
+    diploma_names = get_diploma_names(locale)
+    return jsonify({"university": {
+        "id": university.id,
+        "name": translation.name if translation else university.abreviation,
+        "description": translation.description if translation else None,
+        "abrv": university.abreviation,
+        "type": university.type,
+        "internat_available": university.internat_available,
+        "bourse_available": university.bourse_available,
+        "image": next((location.image_url for location in locations if location.image_url), None),
+        "locations": [location_to_dict(location, locale) for location in locations],
+        "programs": [program_to_dict(program, locale, diploma_names) for program in programs],
+    }})

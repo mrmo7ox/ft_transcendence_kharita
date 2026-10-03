@@ -2,6 +2,7 @@
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Program } from "./path/types";
+import { Section, boxClass, isWebLink } from "./details";
 
 interface Props {
   program: Program | null;
@@ -9,10 +10,6 @@ interface Props {
   color2: string;
   onClose: () => void;
 }
-
-const isWebLink = (url: string | null) => !!url && /^https?:\/\//i.test(url);
-
-const boxClass = "border-2 border-black rounded-xl shadow-[2px_2px_0_#000]";
 
 export default function ProgramDetailsSidebar({ program, color1, color2, onClose }: Props) {
   const t = useTranslations("path");
@@ -156,17 +153,5 @@ export default function ProgramDetailsSidebar({ program, color1, color2, onClose
         </div>
       </div>
     </div>
-  );
-}
-
-function Section({ title, children }: { title: string; children: React.ReactNode }) {
-  return (
-    <section>
-      <div className="flex items-center gap-2 mb-2">
-        <span className="text-[9px] font-black uppercase tracking-widest text-slate-500 whitespace-nowrap">{title}</span>
-        <div className="flex-1 h-px bg-slate-300" />
-      </div>
-      {children}
-    </section>
   );
 }

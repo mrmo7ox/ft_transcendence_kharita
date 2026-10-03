@@ -25,6 +25,10 @@
         "loading": "Chargement...",
         "reset-map": "Réinitialiser",
         "error": "Impossible de charger les universités.",
+        "campuses": "Campus",
+        "programs": "Programmes",
+        "noPrograms": "Aucun programme pour le moment.",
+        "about": "À propos",
         "type": {
             "PUBLIC": "Public",
             "SEMI_PUBLIC": "Semi-public",

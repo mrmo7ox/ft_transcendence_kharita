@@ -1,7 +1,7 @@
 "use client";
 
-import { ReactNode, useEffect, useState } from "react";
-import { Marker, Popup, useMap } from "react-leaflet";
+import { useEffect, useState } from "react";
+import { Marker, useMap } from "react-leaflet";
 import L from "leaflet";
 import { createIcon } from "./icons";
 
@@ -16,7 +16,6 @@ export interface Label {
   position: [number, number];
   count?: number;
   onClick?: () => void;
-  popup?: ReactNode;
 }
 
 interface Placed {
@@ -71,9 +70,7 @@ export function LabelMarkers({ labels, cluster }: LabelMarkersProps) {
         position={position}
         icon={createIcon(merged ? `${label.text} +${merged}` : label.text, i, cluster ? count : undefined)}
         eventHandlers={{ click: merged ? zoomIn : () => label.onClick?.() }}
-      >
-        {label.popup && <Popup>{label.popup}</Popup>}
-      </Marker>
+      />
     );
   });
 }
