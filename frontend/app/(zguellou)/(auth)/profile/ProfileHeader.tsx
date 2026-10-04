@@ -24,6 +24,7 @@ export default function ProfileHeader({
   sharedStyles,
   t,
 }: any) {
+
   return (
     <div className={`${sharedStyles} flex flex-wrap items-center justify-between gap-4`}>
       {/* Profile picture */}
@@ -50,7 +51,7 @@ export default function ProfileHeader({
             )}
 
             <input ref={fileInputRef} type="file" accept="image/png,image/jpeg,image/webp" capture="user" className="hidden" onChange={onFileChange} />
-            {fieldErrors.profile_pic && <span className="text-xs whitespace-normal block text-red-700 font-semibold mt-1">{fieldErrors.profile_pic}</span>}
+            {/* {fieldErrors.profile_pic && <span className="text-xs whitespace-normal block text-red-700 font-semibold mt-1">{fieldErrors.profile_pic}</span>} */}
         </div>
         {/* Name & role */}
         <div>

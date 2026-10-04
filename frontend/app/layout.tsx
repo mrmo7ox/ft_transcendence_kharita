@@ -5,6 +5,7 @@ import { Inter, Cairo } from "next/font/google";
 import "./globals.css";
 import Providers from "./(zguellou)/providers";
 import Navbar from "@/components/navbar";
+import { Toaster } from "sonner"
 import { brandDir } from "@/components/logo";
 
 const inter = Inter({ subsets: ["latin"], variable: "--font-inter" });
@@ -60,6 +61,18 @@ export default async function RootLayout({ children }: { children: React.ReactNo
         <Providers locale={locale} messages={messages}>
           <Navbar />
           {children}
+          <Toaster
+            position={dir === "rtl" ? "top-left" : "top-right"}
+            dir={dir}
+            toastOptions={{
+              unstyled: true,
+              classNames: {
+                toast: "flex items-center gap-2 p-4",
+                error:
+                  "border-2 border-black shadow-[4px_4px_0px_0px_#000] rounded-none font-bold bg-[#82191B] text-white",
+              },
+            }}
+          />
         </Providers>
       </body>
     </html>

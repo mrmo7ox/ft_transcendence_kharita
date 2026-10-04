@@ -19,17 +19,17 @@ services:
       retries: 5
       start_period: 10s
 
-  dbgate:
-    image: dbgate/dbgate
-    container_name: dbgate
-    restart: always
-    ports:
-      - "8000:3000"
-    networks:
-      - transcendence_network
-    depends_on:
-      db:
-        condition: service_healthy
+  # dbgate:
+  #   image: dbgate/dbgate
+  #   container_name: dbgate
+  #   restart: always
+  #   ports:
+  #     - "8000:3000"
+  #   networks:
+  #     - transcendence_network
+  #   depends_on:
+  #     db:
+  #       condition: service_healthy
 
 #---------------zguellou-----------------------
   zguellou-backend:
@@ -38,7 +38,7 @@ services:
     container_name: zguellou-backend
     restart: unless-stopped
     env_file:
-      - ./.env
+      - ./zguellou/.env
     ports:
       - "5000:5000"
     volumes:
@@ -68,23 +68,23 @@ services:
   #     - transcendence_network
 
 #---------------tbenzaid-----------------------
-  tbenzaid-backend:
-    build:
-      context: ./tbenzaid
-    container_name: tbenzaid-backend
-    env_file:
-      - ./tbenzaid/.env
-    ports:
-      - "5002:5002"
-    volumes:
-      - ./tbenzaid/backend:/usr/src/app
-      - ./storage/pdfs:/usr/src/app/pdfs
-      - ./storage/vectorstore:/usr/src/app/vectorstore
-    depends_on:
-      db:
-        condition: service_healthy
-    networks:
-      - transcendence_network
+  # tbenzaid-backend:
+  #   build:
+  #     context: ./tbenzaid
+  #   container_name: tbenzaid-backend
+  #   env_file:
+  #     - ./tbenzaid/.env
+  #   ports:
+  #     - "5002:5002"
+  #   volumes:
+  #     - ./tbenzaid/backend:/usr/src/app
+  #     - ./storage/pdfs:/usr/src/app/pdfs
+  #     - ./storage/vectorstore:/usr/src/app/vectorstore
+  #   depends_on:
+  #     db:
+  #       condition: service_healthy
+  #   networks:
+  #     - transcendence_network
 
 #---------------yabounna-----------------------
   # yabounna-backend:
@@ -122,23 +122,23 @@ services:
 #       - transcendence_network
 
 # #---------------ctoujana backend-----------------------
-#   ctoujana-backend:
-#     build:
-#       context: ./ctoujana/backend
-#     container_name: ctoujana-backend
-#     restart: always
-#     env_file:
-#       - ./ctoujana/backend/.env
-#     ports:
-#       - "3003:3000"
-#     volumes:
-#       - ./ctoujana/backend:/usr/src/app
-#       - /usr/src/app/node_modules
-#     depends_on:
-#       db:
-#         condition: service_healthy
-#     networks:
-#       - transcendence_network
+  ctoujana-backend:
+    build:
+      context: ./ctoujana/backend
+    container_name: ctoujana-backend
+    restart: always
+    env_file:
+      - ./ctoujana/backend/.env
+    ports:
+      - "3003:3000"
+    volumes:
+      - ./ctoujana/backend:/usr/src/app
+      - /usr/src/app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - transcendence_network
 
 #---------------FRONTEND-----------------------
   frontend:
@@ -155,9 +155,9 @@ services:
     depends_on:
       - zguellou-backend
       # - moel-oua-backend
-      - tbenzaid-backend
+      # - tbenzaid-backend
       # - yabounna-backend
-      # - ctoujana-backend
+      - ctoujana-backend
       # - ctoujana-uploader
     networks:
       - transcendence_network

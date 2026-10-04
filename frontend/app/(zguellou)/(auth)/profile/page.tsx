@@ -16,6 +16,8 @@ import DeleteAccountModal from './DeleteAccountModal';
 import { isValidImage } from '@/utils/validateImage';
 import ProfileSkeleton from './ProfileSkeleton';
 
+import { toast } from "sonner"
+
 type Diploma = { id: string; rank: number; name: string };
 type Field = { id: string; name: string };
 
@@ -265,7 +267,8 @@ export default function ProfilePage() {
 
     const error = await isValidImage(t, file);
     if (error) {
-      setFieldErrors((prev) => ({ ...prev, profile_pic: error }));
+      // setFieldErrors((prev) => ({ ...prev, profile_pic: error }));
+      toast.error(error);
       e.target.value = '';
       return;
     }
@@ -345,6 +348,14 @@ export default function ProfilePage() {
       setFullUser(data.user);
       setIsEditing(false);
       setFieldErrors({});
+
+      if (data.warnings) {
+        toast.error(data.warnings.message);
+        setFieldErrors((prev) => ({
+          ...prev,
+          [data.warnings.field]: data.warnings.message,
+        }));
+      }
 
     } catch (err: any) {
       if (err?.errors?.length) {

@@ -1284,7 +1284,9 @@ async function uploadProfilePictureFromGoogle(googlePicUrl, locale) {
   if (!googlePicUrl)
       return null;
   try {
-    const response = await fetch(googlePicUrl);
+    const response = await fetch(googlePicUrl, {
+      signal: AbortSignal.timeout(3000),
+    });
     if (!response.ok)
       throw new Error(`Download failed: ${response.status}`);
 
@@ -1311,7 +1313,8 @@ async function uploadProfilePictureFromGoogle(googlePicUrl, locale) {
       headers: {
         'x-uploader-key': `${uploaderKey}`,
       },
-      body: formData
+      body: formData,
+      signal: AbortSignal.timeout(3000),
     });
 
 
@@ -1502,6 +1505,7 @@ async function deleteOldProfileImage(imageUrl, locale = 'en') {
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({ image_url: imageUrl }),
+      signal: AbortSignal.timeout(2000),
     });
     if (!response.ok) {
       const errorText = await response.text();
@@ -1527,6 +1531,7 @@ async function uploadFileToUploader(fileBuffer, mimetype, locale) {
       'x-uploader-key': `${uploaderKey}`,
     },
     body: formData,
+    signal: AbortSignal.timeout(3000),
   });
 
   if (!response.ok) {
@@ -1624,6 +1629,7 @@ async function updateProfile(req, res, next) {
     }
 
     let uploadedPicUrl = null;
+    let picUploadFailed = false;
     if (req.file) {
       try {
         uploadedPicUrl = await uploadFileToUploader(
@@ -1633,12 +1639,13 @@ async function updateProfile(req, res, next) {
         );
       } catch (uploadErr) {
         logger.error(`Profile picture upload failed: ${uploadErr.message}`);
-        return res.status(400).json({
-          errors: [{
-            field: 'profile_pic',
-            message: getMessage('validation/image_upload_failed', locale),
-          }],
-        });
+        picUploadFailed = true;
+        // return res.status(400).json({
+        //   errors: [{
+        //     field: 'profile_pic',
+        //     message: getMessage('validation/image_upload_failed', locale),
+        //   }],
+        // });
       }
     }
 
@@ -1737,13 +1744,22 @@ async function updateProfile(req, res, next) {
 
     await client.query('COMMIT');
 
-    // Fire‑and‑forget old image deletion
+    // Fire and forget old image deletion
     if (uploadedPicUrl && oldProfilePic && oldProfilePic !== uploadedPicUrl) {
       deleteOldProfileImage(oldProfilePic, locale);
     }
 
     const user = await getFullUserProfile(userId, locale);
-    return res.json({ user, message: getMessage('success/profile_updated', locale) });
+    return res.json({
+      user,
+      message: getMessage('success/profile_updated', locale),
+      ...(picUploadFailed && {
+        warnings: {
+          field: 'profile_pic',
+          message: getMessage('validation/image_upload_failed', locale),
+        },
+      }),
+    });
 
   } catch (error) {
     await client.query('ROLLBACK');
