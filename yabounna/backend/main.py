@@ -3,7 +3,8 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
 
-from database import ContactMessage, SessionLocal, engine
+from database import ContactMessage, engine, get_db
+from routers.universities import router as universities_router
 from schemas import ContactForm, ContactMessageOut
 
 app = FastAPI(title="Kharita - yabounna backend")
@@ -15,13 +16,7 @@ app.add_middleware(
     allow_headers=["Content-Type"],
 )
 
-
-def get_db():
-    db = SessionLocal()
-    try:
-        yield db
-    finally:
-        db.close()
+app.include_router(universities_router)
 
 
 @app.get("/")
