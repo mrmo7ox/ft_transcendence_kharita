@@ -1,3 +1,5 @@
+import os
+
 from fastapi import Depends, FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
@@ -11,7 +13,7 @@ app = FastAPI(title="Kharita - yabounna backend")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000"],
+    allow_origins=[os.getenv("FRONTEND_URL", "")],
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )

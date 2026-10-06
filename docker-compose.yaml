@@ -38,6 +38,7 @@ services:
   #   container_name: zguellou-backend
   #   restart: unless-stopped
   #   env_file:
+  #     - ./.env
   #     - ./zguellou/.env
   #   ports:
   #     - "5000:5000"
@@ -93,12 +94,12 @@ services:
     container_name: yabounna-backend
     restart: unless-stopped
     env_file:
+      - ./.env
       - ./yabounna/.env
     ports:
       - "5003:5003"
     volumes:
       - ./yabounna/backend:/usr/src/app
-      - ./storage/uploads:/usr/src/app/uploads
     depends_on:
       db:
         condition: service_healthy
@@ -112,6 +113,7 @@ services:
     container_name: ctoujana-uploader
     restart: always
     env_file:
+      - ./.env
       - ./ctoujana/uploader/.env
     ports:
       - "3334:3002"
@@ -121,13 +123,14 @@ services:
     networks:
       - transcendence_network
 
-# #---------------ctoujana backend-----------------------
+#---------------ctoujana backend-----------------------
   ctoujana-backend:
     build:
       context: ./ctoujana/backend
     container_name: ctoujana-backend
     restart: always
     env_file:
+      - ./.env
       - ./ctoujana/backend/.env
     ports:
       - "6767:3000"
@@ -157,8 +160,8 @@ services:
       # - moel-oua-backend
       # - tbenzaid-backend
       - yabounna-backend
-      # - ctoujana-backend
-      # - ctoujana-uploader
+      - ctoujana-backend
+      - ctoujana-uploader
     networks:
       - transcendence_network
 

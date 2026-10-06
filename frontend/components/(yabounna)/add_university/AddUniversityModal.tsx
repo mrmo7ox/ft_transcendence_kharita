@@ -6,14 +6,24 @@ import { LuCheck, LuPlus, LuTrash, LuX } from "react-icons/lu"
 import { toast } from "sonner"
 import Input from "@/components/input"
 import Dropdown from "@/components/dropdown"
-import { Campus, City, Languages, isValidImage } from "@/components/(ctoujana)/dashboard/UniversityDashboard"
+import {
+    Campus, City, Languages, isValidGoogleMapsLink, isValidImage, isValidUrl,
+} from "@/components/(ctoujana)/dashboard/UniversityDashboard"
+
+const API_URL = process.env.NEXT_PUBLIC_YABOUNNA_API_URL
+const DASHBOARD_API_URL = process.env.NEXT_PUBLIC_DASHBOARD_API_URL
 
 interface Props {
     onClose: () => void
 }
 
+interface Coordinates {
+    latitude: string
+    longitude: string
+}
+
 const emptyCampus = (): Campus => ({
-    id: Date.now().toString(),
+    id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
     city: "",
     image: null,
     imageName: "",
@@ -39,13 +49,19 @@ export default function AddUniversityModal({ onClose }: Props) {
     const [internat, setInternat] = useState(false)
     const [bourse, setBourse] = useState(false)
 
+    const [nameError, setNameError] = useState<string | null>(null)
+    const [abbreviationError, setAbbreviationError] = useState<string | null>(null)
+    const [typeError, setTypeError] = useState<string | null>(null)
+    const [descriptionError, setDescriptionError] = useState<string | null>(null)
+
     const [cities, setCities] = useState<City[]>([])
     const [campuses, setCampuses] = useState<Campus[]>([emptyCampus()])
+    const [isSubmitting, setIsSubmitting] = useState(false)
 
     useEffect(() => {
         const loadCities = async () => {
             try {
-                const response = await fetch(`${process.env.NEXT_PUBLIC_DASHBOARD_API_URL}/cities`)
+                const response = await fetch(`${DASHBOARD_API_URL}/cities`)
                 const data = await response.json()
                 if (!data.success) {
                     toast.error(t('errors.citiesLoad'))
@@ -60,14 +76,19 @@ export default function AddUniversityModal({ onClose }: Props) {
         loadCities()
     }, [t])
 
+    const handleClose = () => {
+        if (!isSubmitting)
+            onClose()
+    }
+
     useEffect(() => {
         const handleKey = (e: KeyboardEvent) => {
-            if (e.key === 'Escape')
+            if (e.key === 'Escape' && !isSubmitting)
                 onClose()
         }
         document.addEventListener('keydown', handleKey)
         return () => document.removeEventListener('keydown', handleKey)
-    }, [onClose])
+    }, [onClose, isSubmitting])
 
     useEffect(() => {
         formRef.current?.scrollTo({ top: formRef.current.scrollHeight, behavior: 'smooth' })
@@ -95,8 +116,129 @@ export default function AddUniversityModal({ onClose }: Props) {
         updateCampus(id, { image: error ? null : file, imageName: error ? "" : file.name, imageError: error })
     }
 
+    const validateForm = () => {
+        let hasError = false
+
+        if (!name.trim()) {
+            setNameError(tDashboard('universities.universityNameError'))
+            hasError = true
+        }
+        if (!abbreviation.trim()) {
+            setAbbreviationError(tDashboard('universities.universityAbbreviationError'))
+            hasError = true
+        }
+        if (!type) {
+            setTypeError(tDashboard('universities.universityTypeError'))
+            hasError = true
+        }
+        if (!description.trim()) {
+            setDescriptionError(tDashboard('universities.universityDescriptionError'))
+            hasError = true
+        }
+
+        const seenCities = new Set<string>()
+        const checkedCampuses = campuses.map(campus => {
+            const checked: Campus = { ...campus, cityError: null, googleMapLinkError: null, websiteError: null }
+
+            if (!campus.city)
+                checked.cityError = tDashboard('universities.universityCityError')
+            else if (seenCities.has(campus.city))
+                checked.cityError = t('errors.duplicateCity')
+            seenCities.add(campus.city)
+
+            if (!campus.googleMapLink.trim())
+                checked.googleMapLinkError = tDashboard('universities.universityGoogleMapLinkError')
+            else if (!isValidGoogleMapsLink(campus.googleMapLink.trim()))
+                checked.googleMapLinkError = tDashboard('universities.universityGoogleMapLinkErrorRegex')
+
+            if (!campus.website.trim())
+                checked.websiteError = tDashboard('universities.universityWebsiteError')
+            else if (!isValidUrl(campus.website.trim()))
+                checked.websiteError = tDashboard('universities.universityWebsiteErrorRegex')
+
+            if (!campus.image && !campus.imageError)
+                checked.imageError = tDashboard('universities.universityImageError')
+
+            if (checked.cityError || checked.googleMapLinkError || checked.websiteError || checked.imageError)
+                hasError = true
+            return checked
+        })
+        setCampuses(checkedCampuses)
+
+        return !hasError
+    }
+
+    const resolveCoordinates = async (url: string): Promise<Coordinates | { error: string }> => {
+        try {
+            const response = await fetch(`${DASHBOARD_API_URL}/resolve-link?url=${encodeURIComponent(url)}&lang=${locale}`)
+            const data = await response.json()
+            if (data.success)
+                return { latitude: String(data.latitude), longitude: String(data.longitude) }
+            return { error: data.message }
+        }
+        catch {
+            return { error: tDashboard('universities.branches.googleMapsUnableToResolve') }
+        }
+    }
+
+    const handleSubmit = async () => {
+        if (!validateForm())
+            return
+
+        setIsSubmitting(true)
+        try {
+            const coordinates: Coordinates[] = []
+            for (const campus of campuses) {
+                const result = await resolveCoordinates(campus.googleMapLink.trim())
+                if ('error' in result) {
+                    updateCampus(campus.id, { googleMapLinkError: result.error })
+                    toast.error(result.error)
+                    return
+                }
+                coordinates.push(result)
+            }
+
+            const formData = new FormData()
+            formData.append('name', name.trim())
+            formData.append('abbreviation', abbreviation.trim())
+            formData.append('type', type)
+            formData.append('description', description.trim())
+            formData.append('internatAvailable', String(internat))
+            formData.append('bourseAvailable', String(bourse))
+            formData.append('campuses', JSON.stringify(campuses.map((campus, index) => ({
+                city: campus.city,
+                website: campus.website.trim(),
+                latitude: coordinates[index].latitude,
+                longitude: coordinates[index].longitude,
+            }))))
+            campuses.forEach((campus, index) => {
+                if (campus.image)
+                    formData.append(`image_${index}`, campus.image)
+            })
+
+            const universityResponse = await fetch(`${API_URL}/universities?lang=${locale}`, {
+                method: 'POST',
+                body: formData,
+            })
+            const universityData = await universityResponse.json()
+            if (!universityData.success) {
+                toast.error(universityData.message)
+                return
+            }
+
+            toast.success(universityData.message)
+            onClose()
+        }
+        catch {
+            toast.error(tDashboard('universities.addUniFetchError'))
+        }
+        finally {
+            setIsSubmitting(false)
+        }
+    }
+
     return (
-        <div onClick={onClose} className="fixed inset-0 bg-black/40 flex items-center justify-center z-[1002] p-4">
+        <div onClick={handleClose} className="fixed inset-0 bg-black/40 flex items-center justify-center z-[1002] p-4">
             <div
                 dir={dir}
                 onClick={(e) => e.stopPropagation()}
@@ -106,8 +248,8 @@ export default function AddUniversityModal({ onClose }: Props) {
                     <h1 className="text-base md:text-xl font-bold uppercase tracking-wide text-(--color-text)">
                         {t('title')}
                     </h1>
-                    <button type="button" onClick={onClose}
-                        className="p-1 border-2 border-transparent hover:border-(--color-text) cursor-pointer">
+                    <button type="button" onClick={handleClose} disabled={isSubmitting}
+                        className="p-1 border-2 border-transparent hover:border-(--color-text) cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                         <LuX size={24} className="stroke-[3px]" />
                     </button>
                 </div>
@@ -123,14 +265,16 @@ export default function AddUniversityModal({ onClose }: Props) {
                                 label={t('name')}
                                 placeholder={t('namePlaceholder')}
                                 value={name}
-                                onChange={(e) => setName(e.target.value)}
+                                error={nameError}
+                                onChange={(e) => { setName(e.target.value); setNameError(null) }}
                             />
                             <Input
                                 label={t('abbreviation')}
                                 placeholder={t('abbreviationPlaceholder')}
                                 value={abbreviation}
+                                error={abbreviationError}
                                 inputDir="ltr"
-                                onChange={(e) => setAbbreviation(e.target.value.toUpperCase())}
+                                onChange={(e) => { setAbbreviation(e.target.value.toUpperCase()); setAbbreviationError(null) }}
                             />
                             <Dropdown
                                 label={t('type')}
@@ -141,7 +285,8 @@ export default function AddUniversityModal({ onClose }: Props) {
                                     { label: t('typePrivate'), value: 'PRIVATE' },
                                 ]}
                                 value={type}
-                                onChange={setType}
+                                error={typeError}
+                                onChange={(value) => { setType(value); setTypeError(null) }}
                             />
                         </div>
 
@@ -150,7 +295,8 @@ export default function AddUniversityModal({ onClose }: Props) {
                             label={t('description')}
                             placeholder={t('descriptionPlaceholder')}
                             value={description}
-                            onChange={(e) => setDescription(e.target.value)}
+                            error={descriptionError}
+                            onChange={(e) => { setDescription(e.target.value); setDescriptionError(null) }}
                         />
 
                         <div className="flex flex-col sm:flex-row gap-6 mt-2 pt-4 border-t-2 border-(--color-text)/20">
@@ -169,7 +315,7 @@ export default function AddUniversityModal({ onClose }: Props) {
                                 </span>
 
                                 {campuses.length > 1 && (
-                                    <button type="button" onClick={() => handleRemoveCampus(campus.id)}
+                                    <button type="button" onClick={() => handleRemoveCampus(campus.id)} disabled={isSubmitting}
                                         className="absolute -top-3.5 -end-3.5 bg-red-900 text-white border-2 border-(--color-text) p-1 hover:shadow-[2px_2px_0_0_rgba(0,0,0,1)] z-10 cursor-pointer">
                                         <LuTrash size={16} />
                                     </button>
@@ -231,7 +377,7 @@ export default function AddUniversityModal({ onClose }: Props) {
                             </div>
                         ))}
 
-                        <button type="button" onClick={handleAddCampus}
+                        <button type="button" onClick={handleAddCampus} disabled={isSubmitting}
                             className="flex items-center justify-center gap-2 w-full py-3 mt-2 border-2 border-dashed border-(--color-text) font-bold text-sm uppercase tracking-wide hover:bg-gray-50 hover:border-solid text-(--color-text) cursor-pointer">
                             <LuPlus size={18} className="stroke-[3px]" />
                             {t('addCampus')}
@@ -240,13 +386,13 @@ export default function AddUniversityModal({ onClose }: Props) {
                 </form>
 
                 <div className="p-4 md:p-6 border-t-2 border-(--color-text) flex justify-end gap-4">
-                    <button type="button" onClick={onClose}
-                        className="px-6 py-2.5 border-2 border-(--color-text) bg-white font-bold text-sm uppercase hover:bg-gray-100 cursor-pointer">
+                    <button type="button" onClick={handleClose} disabled={isSubmitting}
+                        className="px-6 py-2.5 border-2 border-(--color-text) bg-white font-bold text-sm uppercase hover:bg-gray-100 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
                         {t('cancel')}
                     </button>
-                    <button type="button"
-                        className="px-6 py-2.5 border-2 border-(--color-text) bg-(--color-text) text-white font-bold text-sm uppercase hover:opacity-90 cursor-pointer">
-                        {t('save')}
+                    <button type="button" onClick={handleSubmit} disabled={isSubmitting}
+                        className="px-6 py-2.5 border-2 border-(--color-text) bg-(--color-text) text-white font-bold text-sm uppercase hover:opacity-90 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed">
+                        {isSubmitting ? t('saving') : t('save')}
                     </button>
                 </div>
             </div>

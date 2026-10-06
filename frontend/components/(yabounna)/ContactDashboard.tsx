@@ -15,7 +15,7 @@ type ContactDashboardProps = {
   apiUrl?: string;
 };
 
-export default function ContactDashboard({ apiUrl = 'http://localhost:5003/contact' }: ContactDashboardProps) {
+export default function ContactDashboard({ apiUrl = `${process.env.NEXT_PUBLIC_YABOUNNA_API_URL}/contact` }: ContactDashboardProps) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
