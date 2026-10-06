@@ -1,5 +1,5 @@
 import MyMap from "@/components/(moel-oua)/map";
-import AddUniversityButton from "@/components/(yabounna)/add-university/AddUniversityButton";
+import AddUniversityButton from "@/components/(yabounna)/add_university/AddUniversityButton";
 
 export default function UniversitiesPage() {
   return (
