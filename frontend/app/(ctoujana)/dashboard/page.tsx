@@ -2,7 +2,7 @@
 import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 import { useRouter, useSearchParams, usePathname } from "next/navigation"
-import { LuUniversity, LuGraduationCap, LuUser, LuContact, LuScroll, LuBriefcase, LuMessageSquareText } from "react-icons/lu"
+import { LuUniversity, LuGraduationCap, LuUser, LuContact, LuScroll, LuBriefcase, LuMessageSquareText, LuMegaphone } from "react-icons/lu"
 import UniversitiesTab from "@/components/(ctoujana)/dashboard/UniversityDashboard"
 import ContactDashboard from "@/components/(yabounna)/ContactDashboard"
 import UsersTab from "@/components/(ctoujana)/dashboard/UsersDashboard"
@@ -10,6 +10,9 @@ import { useAuth } from "@/app/(zguellou)/providers/AuthProvider"
 import ProgramsDashboard from "@/components/(ctoujana)/dashboard/ProgramsDashboard"
 import DiplomasDashboard from "@/components/(ctoujana)/dashboard/DiplomasDashboard"
 import JobsDashboard from "@/components/(ctoujana)/dashboard/JobsDashboard"
+import AdminTestPanel from "@/components/(zguellou)/AdminTestPanel"
+import AnnouncementButton from "@/components/(zguellou)/AnnouncementButton"
+import AnnouncementModal from "@/components/(zguellou)/AnnouncementModal"
 
 type sidebar_keys = 'universities' | 'programs' | 'users' | 'contact' | 'diplomas' | 'jobs'
 
@@ -43,7 +46,8 @@ const sidebar_tabs = [
 const valid_tabs: sidebar_keys[] = ['universities', 'programs', 'users', 'contact', 'diplomas', 'jobs']
 
 const Page = () => {
-    const t = useTranslations('dashboard')
+    const t = useTranslations('dashboard');
+    const tAnnounce = useTranslations('notifications.announcement');
     const { user, accessToken, isInitialized, refreshToken } = useAuth()
     const router = useRouter()
     const pathname = usePathname()
@@ -52,6 +56,7 @@ const Page = () => {
     const initialTab = valid_tabs.includes(tabFromUrl as sidebar_keys) ? (tabFromUrl as sidebar_keys) : 'universities'
     const [selectedTab, setSelectedTab] = useState<sidebar_keys>(initialTab)
     const [mountedTabs, setMountedTabs] = useState<sidebar_keys[]>([initialTab])
+    const [announceOpen, setAnnounceOpen] = useState(false);
 
     useEffect(() => {
         if (!isInitialized) 
@@ -101,6 +106,8 @@ const Page = () => {
 							</button>
 						)
 					})}
+                    <div className="my-1 border-b-2 border-(--color-text)/30" />
+                    <AnnouncementButton />
 				</nav>
 			</div>
 			<div className="w-full md:w-[85%]">
@@ -148,7 +155,18 @@ const Page = () => {
                         </button>
                     )
                 })}
+                <button
+                    type="button"
+                    onClick={() => setAnnounceOpen(true)}
+                    aria-label={tAnnounce('modalTitle')}
+                    className={selectedTab === 'contact' ? 'fixed bottom-18 md:bottom-8 ltr:right-8 rtl:left-8 border-2 border-(--color-text) p-3 cursor-pointer bg-(--color-highlight) hover:shadow-[3px_3px_0_0_rgba(0,0,0,0.15)] z-50' : 'hidden'}
+                    >
+                    <LuMegaphone size={24} strokeWidth={2.5} />
+                </button>
+                {announceOpen && <AnnouncementModal onClose={() => setAnnounceOpen(false)} />}
             </nav>
+
+            <AdminTestPanel />
 		</div>
 	)
 }

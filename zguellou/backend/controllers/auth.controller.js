@@ -21,6 +21,7 @@ const logger = require('../utils/logger');
 const { generateOTP, hashOTP, verifyOTP } = require('../utils/otp');
 const { getLocationFromIP } = require('../utils/geo');
 const { OAuth2Client } = require('google-auth-library');
+const { disconnectUserSockets } = require('../utils/notifClient');
 
 
 
@@ -487,6 +488,7 @@ async function refreshToken(req, res, next) {
 
       if (revokedAgo > graceMs) {
         await refreshTokenModel.revokeAllUserTokens(storedToken.user_id);
+        await disconnectUserSockets(storedToken.user_id);
         res.clearCookie('refresh_token');
         res.clearCookie('device_id');
 
@@ -530,6 +532,7 @@ async function refreshToken(req, res, next) {
     // bad device
     if (deviceResult.rows.length === 0) {
       await refreshTokenModel.revokeAllUserTokens(storedToken.user_id);
+      await disconnectUserSockets(storedToken.user_id);
       res.clearCookie('refresh_token');
       res.clearCookie('device_id');
 
@@ -552,6 +555,7 @@ async function refreshToken(req, res, next) {
       // token reused
       if (alreadyBlacklisted.rows.length > 0) {
         await refreshTokenModel.revokeAllUserTokens(storedToken.user_id);
+        await disconnectUserSockets(storedToken.user_id);
         res.clearCookie('refresh_token');
         res.clearCookie('device_id');
 
@@ -844,6 +848,7 @@ async function resetPassword(req, res, next) {
     );
 
     await refreshTokenModel.revokeAllUserTokens(stored.user_id);
+    await disconnectUserSockets(stored.user_id);
 
     return res.json({ message: getMessage('auth/password_reset_success', locale) });
   } catch (error) {
@@ -1172,6 +1177,7 @@ async function changePassword(req, res, next) {
     );
 
     await refreshTokenModel.revokeAllUserTokens(userId);
+    await disconnectUserSockets(userId); 
 
     return res.json({
       message: getMessage('auth/password_reset_success', locale),

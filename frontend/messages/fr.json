@@ -383,7 +383,7 @@
         "previous": "Précédent",
         "finish": "Terminer",
         "submitting": "INITIALISATION...",
-        "finishedMessage": "Processus d'intégration terminé — consultez la console.",
+        "finishedMessage": "Processus d'intégration terminé - consultez la console.",
         "step2": {
             "firstName": "Prénom",
             "lastName": "Nom",
@@ -798,6 +798,36 @@
             "adding": "Ajout...",
             "addJobGeneralError": "Une erreur est survenue lors de la tentative d'ajout de ce poste",
             "addTitle": "Ajouter un poste"
+        }
+    },
+    "notifications": {
+        "title": "Notifications",
+        "markAllRead": "Tout marquer comme lu",
+        "unreadCount": "{count} non lue(s)",
+        "emptyAll": "Rien pour l'instant.",
+        "emptyNotifications": "Aucune notification.",
+        "unfulfilledRequests": "Demandes non traitées ({count})",
+        "fromUser": "de {firstName} {lastName}",
+        "timeAgo": {
+            "now": "à l'instant",
+            "minutes": "{count} min",
+            "hours": "{count} h",
+            "days": "{count} j"
+        },
+        "announcement": {
+            "sidebarButton": "Annonce",
+            "modalTitle": "Nouvelle annonce",
+            "titleLabel": "Titre",
+            "contentLabel": "Contenu",
+            "titleRequired": "Le titre est obligatoire",
+            "contentRequired": "Le contenu est obligatoire",
+            "titleTooLong": "Le titre doit contenir au maximum {max} caractères",
+            "contentTooLong": "Le contenu doit contenir au maximum {max} caractères",
+            "send": "Envoyer",
+            "sending": "Envoi…",
+            "close": "Fermer",
+            "successToast": "Annonce envoyée à {count, plural, =1 {1 utilisateur} other {# utilisateurs}}",
+            "errorToast": "Échec de l'envoi de l'annonce"
         }
     }
 }

@@ -8,10 +8,10 @@ import { useAuth } from '@/app/(zguellou)/providers/AuthProvider';
 import FullButton from './full-button';
 import IconButton from './icon-button';
 import LanguageIcon from '@/public/icons/navbar/LanguageIcon';
-import BellIcon from '@/public/icons/navbar/BellIcon';
 import FirstNameIcon from '@/public/icons/auth/label/FirstNameIcon';
 import LogoutIcon from '@/public/icons/auth/LogoutIcon';
 import Logo from './logo';
+import NotificationsDropdown from './NotificationsDropdown';
 
 const LANGUAGES = [
   { code: 'en', label: 'EN' },
@@ -155,7 +155,7 @@ export default function Navbar() {
             )}
 
             {/* ── Logged-in: Notifications bell (all screens) ── */}
-            {!isAuthPage && user && (
+            {/* {!isAuthPage && user && (
               <button
                 type="button"
                 aria-label="Notifications"
@@ -172,6 +172,12 @@ export default function Navbar() {
               >
                 <BellIcon aria-hidden="true" width={23} height={23} />
               </button>
+            )} */}
+            {!isAuthPage && user && (
+              <NotificationsDropdown
+                open={notificationsMenuOpen}
+                onToggle={() => setNotificationsMenuOpen((o) => !o)}
+              />
             )}
 
             {/* ── Logged-in: Profile + Logout icons (desktop only) ── */}
@@ -198,9 +204,9 @@ export default function Navbar() {
                   type="button"
                   aria-label="Logout"
                   onClick={() => void clearAuth()}
-                  className="hidden md:grid h-10 w-10 cursor-pointer place-items-center border-2 border-transparent hover:border-(--color-text) hover:bg-(--color-error-light) pl-1"
+                  className="hidden md:grid h-10 w-10 cursor-pointer place-items-center border-2 border-transparent hover:border-(--color-text) hover:bg-(--color-error-light) ltr:pl-1 rtl:pr-1"
                 >
-                  <LogoutIcon width={23} height={23} aria-hidden="true" />
+                  <LogoutIcon width={23} height={23} aria-hidden="true" className="rtl:rotate-180" />
                 </button>
               </>
             )}

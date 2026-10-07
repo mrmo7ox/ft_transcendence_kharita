@@ -5,6 +5,7 @@ import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools';
 import { NextIntlClientProvider } from 'next-intl';
 import { AuthProvider } from './providers/AuthProvider';
+import { SocketProvider } from './providers/SocketProvider';
 
 interface ProvidersProps {
   children: ReactNode;
@@ -18,9 +19,11 @@ export default function Providers({ children, locale, messages }: ProvidersProps
   return (
     <QueryClientProvider client={queryClient}>
       <AuthProvider>
-        <NextIntlClientProvider locale={locale} messages={messages} timeZone="Africa/Casablanca">
-          {children}
-        </NextIntlClientProvider>
+        <SocketProvider>
+          <NextIntlClientProvider locale={locale} messages={messages} timeZone="Africa/Casablanca">
+            {children}
+          </NextIntlClientProvider>
+        </SocketProvider>
       </AuthProvider>
     </QueryClientProvider>
   );

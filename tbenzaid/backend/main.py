@@ -100,9 +100,9 @@ def chat(request: Request, req: ChatRequest):
     if category == "OUT_OF_DOMAIN":
         return StreamingResponse(
             iter([{
-                "en": "I can only help with education and career guidance in Morocco — universities, schools, programs, admissions, studies, jobs, and career paths.",
-                "fr": "Je peux uniquement vous aider concernant l'éducation et l'orientation professionnelle au Maroc — universités, écoles, formations, admissions, études, métiers et parcours professionnels.",
-                "ar": "يمكنني مساعدتك فقط في التعليم والتوجيه الدراسي والمهني في المغرب — الجامعات والمدارس والتكوينات والقبول والدراسة والمهن والمسارات المهنية."
+                "en": "I can only help with education and career guidance in Morocco - universities, schools, programs, admissions, studies, jobs, and career paths.",
+                "fr": "Je peux uniquement vous aider concernant l'éducation et l'orientation professionnelle au Maroc - universités, écoles, formations, admissions, études, métiers et parcours professionnels.",
+                "ar": "يمكنني مساعدتك فقط في التعليم والتوجيه الدراسي والمهني في المغرب - الجامعات والمدارس والتكوينات والقبول والدراسة والمهن والمسارات المهنية."
             }.get(req.locale, "I can only help with education and career guidance in Morocco.")]),
             media_type="text/plain"
 )

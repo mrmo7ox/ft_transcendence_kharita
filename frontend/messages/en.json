@@ -350,7 +350,7 @@
         "previous": "Previous",
         "finish": "Finish",
         "submitting": "INITIALIZING...",
-        "finishedMessage": "Onboarding flow finished — check the console.",
+        "finishedMessage": "Onboarding flow finished - check the console.",
         "step2": {
             "firstName": "First name",
             "lastName": "Last name",
@@ -802,6 +802,36 @@
             "adding": "Adding...",
             "addJobGeneralError": "An error occured while trying to add this job",
             "addTitle": "Add a job"
+        }
+    },
+    "notifications": {
+        "title": "Notifications",
+        "markAllRead": "Mark all read",
+        "unreadCount": "{count} unread",
+        "emptyAll": "Nothing yet.",
+        "emptyNotifications": "No notifications.",
+        "unfulfilledRequests": "Unfulfilled requests ({count})",
+        "fromUser": "from {firstName} {lastName}",
+            "timeAgo": {
+            "now": "now",
+            "minutes": "{count}m",
+            "hours": "{count}h",
+            "days": "{count}d"
+        },
+        "announcement": {
+            "sidebarButton": "Announcement",
+            "modalTitle": "New announcement",
+            "titleLabel": "Title",
+            "contentLabel": "Content",
+            "titleRequired": "Title is required",
+            "contentRequired": "Content is required",
+            "titleTooLong": "Title must be {max} characters or fewer",
+            "contentTooLong": "Content must be {max} characters or fewer",
+            "send": "Send",
+            "sending": "Sending…",
+            "close": "Close",
+            "successToast": "Announcement sent to {count, plural, =1 {1 user} other {# users}}",
+            "errorToast": "Failed to send announcement"
         }
     }
 }

@@ -1,15 +1,6 @@
 const path = require('path');
-let envPath;
-if (process.env.NODE_ENV === 'test') {
-  envPath = path.join(__dirname, '..', '.env.test');
-} else {
-  envPath = path.join(__dirname, '.env'); //'..', 
-}
-require('dotenv')
-//.config({
-//   path: envPath,
-//   override: true,
-// });
+
+require('dotenv');
 
 const express = require('express');
 const cors = require('cors');

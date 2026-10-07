@@ -31,18 +31,37 @@ services:
   #     db:
   #       condition: service_healthy
 
-#---------------zguellou-----------------------
+#---------------zguellou authentication backend -----------------------
   zguellou-backend:
     build:
       context: ./zguellou/backend
     container_name: zguellou-backend
     restart: unless-stopped
     env_file:
-      - ./zguellou/.env
+      - ./zguellou/backend/.env
     ports:
       - "5000:5000"
     volumes:
       - ./zguellou/backend:/usr/src/app
+      - /usr/src/app/node_modules
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - transcendence_network
+
+  #---------------zguellou notification backend -----------------------
+  zguellou-notification:
+    build:
+      context: ./zguellou/notification
+    container_name: zguellou-notification
+    restart: unless-stopped
+    env_file:
+      - ./zguellou/notification/.env
+    ports:
+      - "7001:7001"
+    volumes:
+      - ./zguellou/notification:/usr/src/app
       - /usr/src/app/node_modules
     depends_on:
       db:
@@ -154,6 +173,7 @@ services:
       - /app/node_modules
     depends_on:
       - zguellou-backend
+      - zguellou-notification
       # - moel-oua-backend
       # - tbenzaid-backend
       # - yabounna-backend
