@@ -6,6 +6,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 
 from database import ContactMessage, engine, get_db
+from routers.programs import router as programs_router
 from routers.universities import router as universities_router
 from schemas import ContactForm, ContactMessageOut
 
@@ -19,6 +20,7 @@ app.add_middleware(
 )
 
 app.include_router(universities_router)
+app.include_router(programs_router)
 
 
 @app.get("/")
