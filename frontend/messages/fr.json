@@ -382,9 +382,9 @@
         },
         "contact": {
           "badge": "Signal entrant",
-          "titleLine1": "Ouvrir la",
-          "titleLine2": "Fréquence",
-          "description": "Signal perdu ? Besoin d'établir une connexion directe avec le mainframe ? Laisse tes coordonnées ci-dessous. Nos opérateurs sont prêts à décoder ta transmission.",
+          "titleLine1": "Envoyez-nous",
+          "titleLine2": " un message",
+          "description": "Une question ? Besoin d'établir une connexion ? Laisse-nous tes coordonnées et ton message. Notre équipe te répondra dès que possible. Ouvrons le canal de communication.",
           "nameLabel": "Nom et prénom",
           "namePlaceholder": "Entrez votre nom...",
           "emailLabel": "Email",

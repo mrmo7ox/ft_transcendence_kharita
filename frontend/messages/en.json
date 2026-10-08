@@ -449,9 +449,9 @@
         },
         "contact": {
           "badge": "Incoming Signal",
-          "titleLine1": "Open",
-          "titleLine2": "Frequency",
-          "description": "Signal lost? Need to establish a direct connection to the mainframe? Drop your coordinates below. Our operatives are standing by to decode your transmission.",
+          "titleLine1": "Send us ",
+          "titleLine2": "a message",
+          "description": "A question? Need to make a connection? Leave us your contact details and your message. Our team will respond to you as soon as possible. Let's open the communication channel.",
           "nameLabel": "FULL Name",
           "namePlaceholder": "Enter Your Name...",
           "emailLabel": "Email",
