@@ -415,7 +415,29 @@
             "contactUs": "Contact Us"
         },
         "trajet": {
-          "title": "Our Trajectories"
+          "title": "Our Trajectories",
+          "items": {
+            "sarah": {
+              "path": "CPGE → EMI",
+              "quote": "\"The grid helped me bypass the standard confusion. Found exactly the prep materials I needed without the fluff.\""
+            },
+            "omar": {
+              "path": "High school → INSA",
+              "quote": "\"Total visibility on the application process. The peer reviews were crucial. Avoided major pitfalls.\""
+            },
+            "mehdi": {
+              "path": "Self-taught → 1337",
+              "quote": "\"Raw data. No BS. Kharita gave me the coordinates, I just had to execute the plan.\""
+            },
+            "ayoub": {
+              "path": "CPGE → INPT",
+              "quote": "\"Science baccalaureate with 15.16. State engineer in Embedded Systems.\""
+            },
+            "fatihi": {
+              "path": "1337 → Software engineer",
+              "quote": "\"Intensive training, hands-on projects. Now a software engineer at Oracle.\""
+            }
+          }
         },
         "about": {
           "badge": "About Us",

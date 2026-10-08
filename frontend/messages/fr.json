@@ -348,7 +348,29 @@
             "contactUs": "Contactez-nous"
         },
         "trajet": {
-          "title": "Nos Trajets"
+          "title": "Nos Trajets",
+          "items": {
+            "sarah": {
+              "path": "CPGE → EMI",
+              "quote": "« La plateforme m'a permis d'éviter la confusion habituelle. J'ai trouvé exactement les ressources de préparation dont j'avais besoin, sans superflu. »"
+            },
+            "omar": {
+              "path": "Lycée → INSA",
+              "quote": "« Une visibilité totale sur le processus de candidature. Les avis des autres étudiants ont été décisifs. J'ai évité de gros pièges. »"
+            },
+            "mehdi": {
+              "path": "Autodidacte → 1337",
+              "quote": "« Des données brutes, sans détour. Kharita m'a donné les coordonnées, je n'avais plus qu'à suivre le plan. »"
+            },
+            "ayoub": {
+              "path": "CPGE → INPT",
+              "quote": "« Bac Sciences avec 15.16. Ingénieur d'État en Systèmes Embarqués. »"
+            },
+            "fatihi": {
+              "path": "1337 → Ingénieur logiciel",
+              "quote": "« Formation intensive, projets concrets. Aujourd'hui ingénieur logiciel chez Oracle. »"
+            }
+          }
         },
         "about": {
           "badge": "à propos de nous",
