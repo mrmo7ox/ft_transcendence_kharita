@@ -62,14 +62,16 @@ export default async function RootLayout({ children }: { children: React.ReactNo
           <Navbar />
           {children}
           <Toaster
-            position={dir === "rtl" ? "top-left" : "top-right"}
+            position={dir === 'rtl' ? 'top-left' : 'top-right'}
             dir={dir}
             toastOptions={{
               unstyled: true,
               classNames: {
-                toast: "flex items-center gap-2 p-4",
-                error:
-                  "border-2 border-black shadow-[4px_4px_0px_0px_#000] rounded-none font-bold bg-[#82191B] text-white",
+                toast: 'flex items-center gap-2 p-4 border-2 border-(--color-text) rounded-none font-bold shadow-[4px_4px_0px_0px_var(--color-text)]',
+                error: 'bg-(--color-error) text-white',
+                success: 'bg-(--color-success) text-white',
+                warning: 'bg-(--color-highlight) text-(--color-text)',
+                info: 'bg-(--color-accent-soft) text-(--color-text)',
               },
             }}
           />
