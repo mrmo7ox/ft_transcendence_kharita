@@ -132,8 +132,8 @@ export default function Navbar() {
                 className="justify-center"
               />
               <FullButton
-                href="/register"
-                isActive={isActiveRoute('/register')}
+                href="/registerr"
+                isActive={isActiveRoute('/registerr')}
                 text={t('getStarted')}
                 backgroundColor="var(--color-highlight)"
                 className="justify-center"

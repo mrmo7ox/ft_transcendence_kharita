@@ -21,6 +21,7 @@ const getLocale = require('./utils/locale');
 const { initSocket } = require('./socket');
 
 const notifRoutes = require('./routes/notif.routes');
+const reportRoutes = require('./routes/report.routes');
 const internalRoutes = require('./internal.routes');
 const { startCleanupJob } = require('./jobs/cleanup');
 
@@ -54,6 +55,7 @@ const io = initSocket(server);
 app.set('io', io);
 
 app.use('/api', notifRoutes);
+app.use('/api', reportRoutes);
 app.use('/internal', internalRoutes);
 
 app.get('/api/health', (req, res) =>

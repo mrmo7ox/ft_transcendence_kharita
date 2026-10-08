@@ -19,4 +19,6 @@ router.post('/notifications/read-all', authenticate, notification.markAllRead);
 // announcement
 router.post('/announcements', authenticate, authorize('ADMIN', 'SUPERADMIN'), limits.announcementLimit, notification.sendAnnouncement);
 
+
+
 module.exports = router;

@@ -34,4 +34,13 @@ const announcementLimit = rateLimit({
   handler,
 });
 
-module.exports = { submitRequestLimit, fulfillLimit, announcementLimit };
+const reportSubmitLimit = rateLimit({
+  windowMs: 60 * 60 * 1000,
+  max: 5,
+  keyGenerator: (req) => `report:${req.ip}`,
+  standardHeaders: true,
+  legacyHeaders: false,
+  handler,
+});
+
+module.exports = { submitRequestLimit, fulfillLimit, announcementLimit, reportSubmitLimit};

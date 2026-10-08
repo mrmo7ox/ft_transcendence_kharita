@@ -6,7 +6,7 @@ const { blacklistAccessToken, generateResetToken, hashResetToken, verifyPendingT
   hashRefreshToken,
   generateAccessToken,
   getDeviceFingerprint,
-    generatePendingToken,
+  generatePendingToken,
   decodeToken,
   generateDeviceIdentifier,
   hashDeviceIdentifier,

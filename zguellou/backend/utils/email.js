@@ -468,4 +468,76 @@ async function sendNewDeviceAlertEmail({ to, deviceName, locale, revokeToken, ip
   }, 'sendNewDeviceAlertEmail');
 }
 
-module.exports = { sendResetEmail, sendOTPEmail, sendLockoutAlertEmail, sendNewDeviceAlertEmail };
+
+async function sendReportClosedEmail({ to, reportTitle, note, locale }) {
+  if (isTest) {
+    logTestEmail({ to, subject: 'Your report has been closed', locale });
+    return;
+  }
+
+  const content = {
+    en: {
+      subject: 'Your report has been closed',
+      title: 'Report Closed',
+      kicker: 'Support // Report Update',
+      greeting: 'Thanks for taking the time to report this.',
+      reportLabel: 'Report',
+      noteLabel: 'Note from our team',
+      footer: 'You received this email because you submitted a report on Kharita.',
+    },
+    fr: {
+      subject: 'Votre signalement a été traité',
+      title: 'Signalement traité',
+      kicker: 'Support // Mise à jour',
+      greeting: 'Merci d’avoir pris le temps de nous signaler ce problème.',
+      reportLabel: 'Signalement',
+      noteLabel: 'Note de notre équipe',
+      footer: 'Vous recevez cet email car vous avez soumis un signalement sur Kharita.',
+    },
+    ar: {
+      subject: 'تمت معالجة تقريرك',
+      title: 'تمت معالجة التقرير',
+      kicker: 'الدعم // تحديث التقرير',
+      greeting: 'شكرًا لك على الوقت الذي قضيته في الإبلاغ عن هذا.',
+      reportLabel: 'التقرير',
+      noteLabel: 'ملاحظة من فريقنا',
+      footer: 'تلقيت هذا البريد لأنك قدّمت تقريرًا على خريطة.',
+    },
+  };
+
+  const c = content[locale] || content.en;
+
+  const bodyHtml = `
+    ${textBlock(c.greeting)}
+    ${labelValue(c.reportLabel, reportTitle)}
+    ${note ? `
+      ${textBlock(c.noteLabel, theme.muted)}
+      <p style="font-family:${theme.fontBody};font-size:14px;line-height:1.6;color:${theme.bodyText};margin:0 0 20px;white-space:pre-wrap;">${note}</p>
+    ` : ''}
+    <hr style="border:none;border-top:1px solid ${theme.muted}40;margin:24px 0;">
+    ${textBlock(c.footer, theme.muted)}
+  `;
+
+  const html = renderShell({
+    locale,
+    icon: ICONS.info,
+    kicker: c.kicker,
+    title: c.title,
+    bodyHtml,
+  });
+
+  return sendViaResend({
+    from: process.env.MAIL_FROM,
+    to,
+    subject: c.subject,
+    text: `${c.greeting}\n\n${c.reportLabel}: ${reportTitle}\n\n${note ? `${c.noteLabel}:\n${note}\n\n` : ''}${c.footer}`.trim(),
+    html,
+  }, 'sendReportClosedEmail');
+}
+
+module.exports = { sendResetEmail,
+  sendOTPEmail,
+  sendLockoutAlertEmail,
+  sendNewDeviceAlertEmail,
+  sendReportClosedEmail
+};

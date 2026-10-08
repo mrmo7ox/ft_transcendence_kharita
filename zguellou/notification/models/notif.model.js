@@ -1,11 +1,11 @@
 const pool = require('../db');
 
-async function createNotification({ userId, type, title, content, payload = {} }) {
+async function createNotification({ userId, type, title, content }) {
   const { rows } = await pool.query(
-    `INSERT INTO notifications (user_id, type, title, content, payload)
-     VALUES ($1, $2, $3, $4, $5::jsonb)
+    `INSERT INTO notifications (user_id, type, title, content)
+     VALUES ($1, $2, $3, $4)
      RETURNING *`,
-    [userId, type, title, content, JSON.stringify(payload)]
+    [userId, type, title, content]
   );
   return rows[0];
 }
@@ -49,12 +49,12 @@ async function markAllRead(userId) {
 }
 
 // Batched announcement fan-out - one round trip regardless of user count.
-async function createAnnouncementForAllUsers({ title, content, payload = {} }) {
+async function createAnnouncementForAllUsers({ title, content }) {
   const { rows, rowCount } = await pool.query(
-    `INSERT INTO notifications (user_id, type, title, content, payload)
-     SELECT id, 'announcement', $1, $2, $3::jsonb FROM users
+    `INSERT INTO notifications (user_id, type, title, content)
+     SELECT id, 'announcement', $1, $2 FROM users
      RETURNING created_at`,
-    [title, content, JSON.stringify(payload)]
+    [title, content]
   );
   return { count: rowCount, createdAt: rows[0]?.created_at ?? new Date() };
 }

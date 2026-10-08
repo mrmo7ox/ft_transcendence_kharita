@@ -6,6 +6,11 @@ CREATE TABLE IF NOT EXISTS universities (
   internat_available boolean NOT NULL DEFAULT false,
   bourse_available boolean NOT NULL DEFAULT false,
   abreviation text unique,
+
+  submitted_by UUID REFERENCES users(id) ON DELETE SET NULL,
+  reviewed_by UUID REFERENCES users(id) ON DELETE SET NULL,
+  reviewed_at TIMESTAMPTZ,
+
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now()
 );

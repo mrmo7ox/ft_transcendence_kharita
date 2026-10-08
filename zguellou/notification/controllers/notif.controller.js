@@ -73,7 +73,6 @@ async function fulfillRequest(req, res, next) {
       ? getMessage('notif/request_approved_title', 'en')
       : getMessage('notif/request_rejected_title', 'en'),
     content: updated.admin_message,
-    payload: { request_id: updated.id, status: updated.status },
   });
 
   // every admin's list drops it (not just the one who clicked)
@@ -159,7 +158,6 @@ async function sendAnnouncement(req, res) {
     type: 'announcement',
     title: cleanTitle,
     content: cleanContent,
-    payload: {},
     read_at: null,
     created_at: createdAt.toISOString(),
   });

@@ -346,6 +346,16 @@ const messages = {
     ar: "فشل تحميل الصورة.",
   },
 
+  'internal/missing_fields': {
+    fr: 'Champs requis manquants.',
+    en: 'Required fields are missing.',
+    ar: 'الحقول المطلوبة مفقودة.',
+  },
+  'internal/email_send_failed': {
+    fr: 'Échec de l’envoi de l’e-mail.',
+    en: 'Failed to send email.',
+    ar: 'فشل إرسال البريد الإلكتروني.',
+  },
   'internal_error': { 
     fr: 'Une erreur interne est survenue.', 
     en: 'Internal server error.', 

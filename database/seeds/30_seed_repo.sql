@@ -766,11 +766,6 @@ INSERT INTO programs (
   true
 )
 ON CONFLICT (id) DO NOTHING;
--- ---- seed: notifications ----
-INSERT INTO notifications (receiver_id, sender_id, category, title, message, action_url)
-VALUES
-  ('70000000-0000-0000-0000-000000000001', '70000000-0000-0000-0000-000000000002', 'USER_REPORT_ISSUE', 'User report issue', 'Salma has reported an issue concerning ENSA Casablanca.', '/admin/issue/40000000-0000-0000-0000-000000000001')
-ON CONFLICT (id) DO NOTHING;
 -- ---- seed: program_translations ----
 INSERT INTO program_translations (program_id, locale, name) VALUES
   (

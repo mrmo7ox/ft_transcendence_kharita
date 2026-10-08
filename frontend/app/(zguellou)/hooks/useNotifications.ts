@@ -7,10 +7,9 @@ import { useAuthFetch } from '../hooks/useAuthFetch';
 
 export type Notif = {
   id: string;
-  type: 'request_received' | 'request_reply' | 'announcement';
+  type: 'announcement' | 'submission_approved' | 'submission_rejected';
   title: string;
   content: string;
-  payload: { request_id?: string; status?: 'approved' | 'rejected' };
   read_at: string | null;
   created_at: string;
 };

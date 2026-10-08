@@ -27,5 +27,15 @@ function authorize(...roles) {
   };
 }
 
+function optionalAuthenticate(req, res, next) {
+  const header = req.headers.authorization;
+  if (!header?.startsWith('Bearer ')) {
+    req.user = null;
+    return next();
+  }
+  const decoded = verifyAccessToken(header.slice(7));
+  req.user = decoded || null;
+  next();
+}
 
-module.exports = { authenticate, authorize };
+module.exports = { authenticate, authorize, optionalAuthenticate };
