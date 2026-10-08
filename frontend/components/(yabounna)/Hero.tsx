@@ -20,10 +20,10 @@ export default async function Hero() {
         {t("badge")}
       </p>
 
-      <h1 className="text-4xl sm:text-6xl font-black uppercase leading-tight">
-        <span className="bg-(--color-accent-soft) px-2">{t("titleLine1")}</span>
+            <h1 className="text-4xl sm:text-6xl font-black uppercase leading-tight rtl:leading-normal">
+        <span className="bg-(--color-accent-soft) px-2 rtl:inline-block rtl:py-1">{t("titleLine1")}</span>
         <br />
-        <span className="bg-(--color-text) text-(--color-bg) px-2">{t("titleLine2")}</span>
+        <span className="bg-(--color-text) text-(--color-bg) px-2 rtl:inline-block rtl:py-1 rtl:mt-3">{t("titleLine2")}</span>
       </h1>
 
       <p className="mt-8 max-w-2xl border-2 border-(--color-text) bg-(--color-accent-soft)/10 p-6 text-lg shadow-[4px_4px_0_0_var(--color-text)]">
