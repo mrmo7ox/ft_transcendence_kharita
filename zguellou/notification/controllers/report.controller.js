@@ -4,34 +4,32 @@ const getLocale = require('../utils/locale');
 const logger = require('../utils/logger');
 const reportModel = require('../models/report.model');
 
-const TITLE_MAX = 255;
-const CONTENT_MAX = 5000;
-
 async function submitReport(req, res) {
-  const locale = getLocale(req);
-  const { title, content, email } = req.body || {};
+  const user_agent = req.headers['user-agent'] || null;
+  const { title, content, email, category, source_url } = req.body || {};
 
-  if (typeof title !== 'string' || typeof content !== 'string') {
-    return res.status(400).json({ error: getMessage('validation/invalid_payload', locale) });
+  const cleanSourceUrl = typeof source_url === 'string' ? source_url.slice(0, 2048) : null;
+  const cleanUserAgent = typeof user_agent === 'string' ? user_agent.slice(0, 512) : null;
+
+  let contactEmail = null;
+  if (req.user?.id) {
+    const { rows } = await pool.query(
+      'SELECT email FROM users WHERE id = $1',
+      [req.user.id]
+    );
+    contactEmail = rows[0]?.email || null;
+  } else if (typeof email === 'string' && email.trim()) {
+    contactEmail = email.trim();
   }
-  const cleanTitle = title.trim();
-  const cleanContent = content.trim();
-  const cleanEmail = typeof email === 'string' ? email.trim() : '';
-
-  if (!cleanTitle)
-    return res.status(400).json({ error: getMessage('validation/title_required', locale) });
-  if (cleanTitle.length > TITLE_MAX)
-    return res.status(400).json({ error: getMessage('validation/title_too_long', locale).replace('{max}', TITLE_MAX) });
-  if (!cleanContent)
-    return res.status(400).json({ error: getMessage('validation/content_required', locale) });
-  if (cleanContent.length > CONTENT_MAX)
-    return res.status(400).json({ error: getMessage('validation/content_too_long', locale).replace('{max}', CONTENT_MAX) });
 
   const report = await reportModel.createReport({
     reporterUserId: req.user?.id || null,
-    email: cleanEmail || null,
-    title: cleanTitle,
-    content: cleanContent,
+    email: contactEmail,
+    title: title,
+    content: content,
+    category: category,
+    sourceUrl: cleanSourceUrl,
+    userAgent: cleanUserAgent,
   });
 
   logger.info(`Report ${report.id} submitted (reporter=${req.user?.id || 'anonymous'})`);
@@ -40,14 +38,13 @@ async function submitReport(req, res) {
 }
 
 async function listReports(req, res) {
-  const statusParam = req.query.status; // 'open' | 'fixed' | undefined
+  const statusParam = req.query.status;
   let status;
-  if (statusParam === 'open')
-    status = ['new', 'in_progress'];
-  else if (statusParam === 'fixed')
-    status = ['fixed'];
-  else
-    status = ['new', 'in_progress'];
+  if (statusParam === 'all') status = undefined;
+  else if (statusParam === 'new') status = ['new'];
+  else if (statusParam === 'in_progress') status = ['in_progress'];
+  else if (statusParam === 'fixed') status = ['fixed'];
+  else status = ['new', 'in_progress'];   // default = open
 
   const reports = await reportModel.listReports({ status });
   res.json({ reports });
@@ -56,6 +53,22 @@ async function listReports(req, res) {
 async function getCount(req, res) {
   const count = await reportModel.openCount();
   res.json({ count });
+}
+
+async function getReportWithNames(id) {
+  const { rows } = await pool.query(
+    `SELECT r.*,
+            u.first_name AS reporter_first_name,
+            u.last_name  AS reporter_last_name,
+            a.first_name AS admin_first_name,
+            a.last_name  AS admin_last_name
+     FROM reports r
+     LEFT JOIN users u ON u.id = r.reporter_user_id
+     LEFT JOIN users a ON a.id = r.assigned_admin_id
+     WHERE r.id = $1`,
+    [id]
+  );
+  return rows[0] || null;
 }
 
 async function claimReport(req, res) {
@@ -67,7 +80,8 @@ async function claimReport(req, res) {
   if (!updated) {
     return res.status(409).json({ error: getMessage('report/already_claimed', locale) });
   }
-  res.json({ report: updated });
+  const full = await getReportWithNames(updated.id);
+  res.json({ report: full });
 }
 
 async function releaseReport(req, res) {

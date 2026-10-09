@@ -117,7 +117,8 @@
         "links": {
             "reddit": "Reddit",
             "supportUs": "Nous soutenir",
-            "privacy": "Confidentialité"
+            "privacy": "Confidentialité",
+            "report": "Signaler un problème"
         }
     },
     "homePage": "Par des étudiants marocains, pour l'avenir du Maroc.",
@@ -512,7 +513,8 @@
             "users": "utilisateurs",
             "contact": "messages",
             "diplomas": "Diplômes",
-            "jobs": "emplois"
+            "jobs": "emplois",
+            "reports": "signalements"
         },
         "universities": {
             "totalUniversities": "Total des universités",
@@ -798,6 +800,68 @@
             "adding": "Ajout...",
             "addJobGeneralError": "Une erreur est survenue lors de la tentative d'ajout de ce poste",
             "addTitle": "Ajouter un poste"
+        },
+        "reportsTab": {
+            "loading": "Chargement des signalements…",
+            "fetchError": "Impossible de charger les signalements.",
+            "actionFailed": "L’action a échoué. Veuillez réessayer.",
+            "alreadyClaimed": "Un autre administrateur a déjà pris en charge ce signalement.",
+            "claimed": "Vous prenez maintenant en charge ce signalement.",
+            "released": "Le signalement a été remis dans la file d’attente.",
+            "closed": "Le signalement a été marqué comme résolu.",
+            "submitting": "Envoi en cours…",
+
+            "statOpen": "Ouverts",
+            "statNew": "Nouveaux",
+            "statInProgress": "En cours",
+            "statFixed": "Résolus",
+
+            "filterOpen": "Ouverts",
+            "filterFixed": "Résolus",
+
+            "thTitle": "Titre",
+            "thCategory": "Catégorie",
+            "thReporter": "Auteur du signalement",
+            "thStatus": "Statut",
+            "thAssigned": "Assigné à",
+            "thActions": "Actions",
+
+            "statusNew": "Nouveau",
+            "statusInProgress": "En cours",
+            "statusFixed": "Résolu",
+
+            "category": {
+                "bug": "Bug",
+                "wrong_info": "Informations incorrectes",
+                "missing_info": "Informations manquantes",
+                "ux": "Suggestion",
+                "other": "Autre"
+            },
+
+            "reporterLabel": "Auteur du signalement",
+            "assignedLabel": "Assigné à",
+            "contentLabel": "Description",
+            "sourceLabel": "URL de la page",
+            "userAgentLabel": "Navigateur",
+            "resolutionLabel": "Résolution",
+
+            "anonymous": "Anonyme",
+            "unknownUser": "Utilisateur inconnu",
+            "unknownAdmin": "Administrateur inconnu",
+            "claimedByOther": "Seul l’administrateur assigné peut clôturer ce signalement.",
+
+            "noReports": "Aucun signalement ici.",
+            "view": "Voir",
+            "claim": "Prendre en charge",
+            "release": "Libérer",
+            "markFixed": "Marquer comme résolu",
+
+            "closeModalTitle": "Marquer comme résolu",
+            "closeModalHelper": "Ajoutez une note facultative pour votre équipe. Un e-mail sera envoyé à l’auteur lors de la clôture s’il a fourni une adresse.",
+            "noteLabel": "Note de résolution (facultatif)",
+            "noteTooLong": "La note ne doit pas dépasser {max} caractères.",
+            "cancel": "Annuler",
+            "confirmClose": "Marquer comme résolu"
         }
     },
     "notifications": {
@@ -828,6 +892,34 @@
             "close": "Fermer",
             "successToast": "Annonce envoyée à {count, plural, =1 {1 utilisateur} other {# utilisateurs}}",
             "errorToast": "Échec de l'envoi de l'annonce"
+        }
+    },
+    "report": {
+        "title": "Signaler un problème",
+        "kicker": "Assistance // Signalement utilisateur",
+        "categoryLabel": "Quel type de problème rencontrez-vous ?",
+        "categories": {
+            "bug": "Bug",
+            "wrong_info": "Informations incorrectes",
+            "missing_info": "Informations manquantes",
+            "ux": "Suggestion",
+            "other": "Autre"
+        },
+        "titleLabel": "Titre court",
+        "contentLabel": "Décrivez le problème en détail",
+        "emailLabel": "E-mail (facultatif)",
+        "emailHelper": "Nous utiliserons votre adresse uniquement pour vous informer lorsque le problème sera résolu.",
+        "submit": "Envoyer le signalement",
+        "submitting": "Envoi en cours…",
+        "cancel": "Annuler",
+        "successToast": "Merci, votre signalement a été envoyé.",
+        "errorToast": "Impossible d'envoyer votre signalement. Veuillez réessayer.",
+        "errors": {
+            "titleRequired": "Le titre est obligatoire",
+            "titleTooLong": "Le titre ne doit pas dépasser {max} caractères",
+            "contentRequired": "Veuillez décrire le problème",
+            "contentTooLong": "La description ne doit pas dépasser {max} caractères",
+            "emailInvalid": "Veuillez saisir une adresse e-mail valide"
         }
     }
 }

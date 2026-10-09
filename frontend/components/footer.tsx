@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
 import Logo from './logo';
+import ReportLink from '@/components/(zguellou)/ReportLink';
 
 export default function Footer() {
   const t = useTranslations('footer');
@@ -15,6 +16,9 @@ export default function Footer() {
     { href: '#support', label: t('links.supportUs'), external: false },
     { href: '#privacy', label: t('links.privacy'), external: false },
   ];
+
+  const linkClass =
+    'cursor-pointer inline-block transition-all duration-150 hover:-translate-y-0.5 hover:underline hover:decoration-3 hover:underline-offset-10 active:translate-y-0.5';
 
   return (
     <footer className="bg-black text-(--color-light)">
@@ -33,17 +37,20 @@ export default function Footer() {
               © {new Date().getFullYear()} {tLogo('logo')} - {t('phrase')}
             </div>
           </div>
-          <div className="flex gap-4 text-sm">
+          <div className="flex flex-wrap justify-center gap-x-4 gap-y-2 text-sm">
             {links.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
-                {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="inline-block transition-all duration-150 hover:-translate-y-0.5 hover:underline hover:decoration-3 hover:underline-offset-10 active:translate-y-0.5"
+                {...(link.external
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
+                className={linkClass}
               >
                 {link.label}
               </Link>
             ))}
+            <ReportLink label={t('links.report')} className={linkClass} />
           </div>
         </div>
 
@@ -64,12 +71,15 @@ export default function Footer() {
               <Link
                 key={link.href}
                 href={link.href}
-                {...(link.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
-                className="inline-block transition-all duration-150 hover:-translate-y-0.5 hover:underline hover:decoration-3 hover:underline-offset-10 active:translate-y-0.5"
+                {...(link.external
+                  ? { target: '_blank', rel: 'noopener noreferrer' }
+                  : {})}
+                className={linkClass}
               >
                 {link.label}
               </Link>
             ))}
+            <ReportLink label={t('links.report')} className={linkClass} />
           </div>
         </div>
       </div>

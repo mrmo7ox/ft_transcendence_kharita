@@ -1,7 +1,7 @@
 CREATE TABLE IF NOT EXISTS reports (
   id                UUID PRIMARY KEY DEFAULT gen_random_uuid(),
   reporter_user_id  UUID REFERENCES users(id) ON DELETE SET NULL,
-  email             TEXT,
+  email VARCHAR(255) NULL,
   category VARCHAR(20) NOT NULL DEFAULT 'other' CHECK (category IN ('bug','wrong_info','missing_info','ux','other')),
   source_url TEXT,
   user_agent TEXT,

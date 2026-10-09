@@ -2,7 +2,7 @@
 import { useTranslations } from "next-intl"
 import { useEffect, useState } from "react"
 import { useRouter, useSearchParams, usePathname } from "next/navigation"
-import { LuUniversity, LuGraduationCap, LuUser, LuContact, LuScroll, LuBriefcase, LuMessageSquareText, LuMegaphone } from "react-icons/lu"
+import { LuUniversity, LuGraduationCap, LuUser, LuTriangleAlert, LuContact, LuScroll, LuBriefcase, LuMessageSquareText, LuMegaphone } from "react-icons/lu"
 import UniversitiesTab from "@/components/(ctoujana)/dashboard/UniversityDashboard"
 import ContactDashboard from "@/components/(yabounna)/ContactDashboard"
 import UsersTab from "@/components/(ctoujana)/dashboard/UsersDashboard"
@@ -11,10 +11,11 @@ import ProgramsDashboard from "@/components/(ctoujana)/dashboard/ProgramsDashboa
 import DiplomasDashboard from "@/components/(ctoujana)/dashboard/DiplomasDashboard"
 import JobsDashboard from "@/components/(ctoujana)/dashboard/JobsDashboard"
 import AdminTestPanel from "@/components/(zguellou)/AdminTestPanel"
+import ReportsDashboard from "@/components/(zguellou)/dashboard/ReportsDashboard"
 import AnnouncementButton from "@/components/(zguellou)/AnnouncementButton"
 import AnnouncementModal from "@/components/(zguellou)/AnnouncementModal"
 
-type sidebar_keys = 'universities' | 'programs' | 'users' | 'contact' | 'diplomas' | 'jobs'
+type sidebar_keys = 'universities' | 'programs' | 'users' | 'contact' | 'diplomas' | 'jobs' | 'reports';
 
 const sidebar_tabs = [
     {
@@ -40,10 +41,14 @@ const sidebar_tabs = [
     {
         key: 'contact',
         icon: LuMessageSquareText,
+    },
+    {
+        key: 'reports',
+        icon: LuTriangleAlert,
     }
 ]
 
-const valid_tabs: sidebar_keys[] = ['universities', 'programs', 'users', 'contact', 'diplomas', 'jobs']
+const valid_tabs: sidebar_keys[] = ['universities', 'programs', 'users', 'contact', 'diplomas', 'jobs', 'reports']
 
 const Page = () => {
     const t = useTranslations('dashboard');
@@ -106,8 +111,10 @@ const Page = () => {
 							</button>
 						)
 					})}
-                    <div className="my-1 border-b-2 border-(--color-text)/30" />
-                    <AnnouncementButton />
+                    <div className="mt-auto">
+                        <div className="my-1 border-b-2 border-(--color-text)/30" />
+                        <AnnouncementButton />
+                    </div>
 				</nav>
 			</div>
 			<div className="w-full md:w-[85%]">
@@ -142,6 +149,11 @@ const Page = () => {
                             <JobsDashboard />
                         </div>
                     )}
+                    {mountedTabs.includes('reports') && (
+                        <div className={selectedTab === 'reports' ? 'block' : 'hidden'}>
+                            <ReportsDashboard />
+                        </div>
+                    )}
 				</div>
 			</div>
             <nav className="fixed bottom-0 inset-x-0 z-40 border-t-2 border-(--color-text) bg-(--color-surface) flex md:hidden">
@@ -166,7 +178,7 @@ const Page = () => {
                 {announceOpen && <AnnouncementModal onClose={() => setAnnounceOpen(false)} />}
             </nav>
 
-            <AdminTestPanel />
+            {/* <AdminTestPanel /> */}
 		</div>
 	)
 }

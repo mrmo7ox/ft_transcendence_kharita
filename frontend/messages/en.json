@@ -117,7 +117,8 @@
         "links": {
             "reddit": "Reddit",
             "supportUs": "Support Us",
-            "privacy": "Privacy"
+            "privacy": "Privacy",
+            "report": "Report a problem"
         }
     },
     "homePage": "By Moroccan students, for Moroccan futures.",
@@ -516,7 +517,8 @@
             "users": "users",
             "contact": "messages",
             "diplomas": "diplomas",
-            "jobs": "jobs"
+            "jobs": "jobs",
+            "reports": "reports"
         },
         "universities": {
             "totalUniversities": "Total universities",
@@ -802,6 +804,68 @@
             "adding": "Adding...",
             "addJobGeneralError": "An error occured while trying to add this job",
             "addTitle": "Add a job"
+        },
+        "reportsTab": {
+            "loading": "Loading reports…",
+            "fetchError": "Couldn't load reports.",
+            "actionFailed": "Action failed. Please try again.",
+            "alreadyClaimed": "Another admin already claimed this report.",
+            "claimed": "You're now working on this report.",
+            "released": "Report released back to the queue.",
+            "closed": "Report marked as fixed.",
+            "submitting": "Submitting…",
+
+            "statOpen": "Open",
+            "statNew": "New",
+            "statInProgress": "In progress",
+            "statFixed": "Fixed",
+
+            "filterOpen": "Open",
+            "filterFixed": "Fixed",
+
+            "thTitle": "Title",
+            "thCategory": "Category",
+            "thReporter": "Reporter",
+            "thStatus": "Status",
+            "thAssigned": "Assigned to",
+            "thActions": "Actions",
+
+            "statusNew": "New",
+            "statusInProgress": "In progress",
+            "statusFixed": "Fixed",
+
+            "category": {
+                "bug": "Bug",
+                "wrong_info": "Wrong info",
+                "missing_info": "Missing info",
+                "ux": "Suggestion",
+                "other": "Other"
+            },
+
+            "reporterLabel": "Reporter",
+            "assignedLabel": "Assigned to",
+            "contentLabel": "Content",
+            "sourceLabel": "Page URL",
+            "userAgentLabel": "Browser",
+            "resolutionLabel": "Resolution",
+
+            "anonymous": "anonymous",
+            "unknownUser": "Unknown user",
+            "unknownAdmin": "Unknown admin",
+            "claimedByOther": "Only the assigned admin can close this report.",
+
+            "noReports": "No reports here.",
+            "view": "View",
+            "claim": "Claim",
+            "release": "Release",
+            "markFixed": "Mark fixed",
+
+            "closeModalTitle": "Mark as fixed",
+            "closeModalHelper": "Add an optional note for your team. The reporter will be emailed on close if they provided an address.",
+            "noteLabel": "Resolution note (optional)",
+            "noteTooLong": "Note must be {max} characters or fewer.",
+            "cancel": "Cancel",
+            "confirmClose": "Mark fixed"
         }
     },
     "notifications": {
@@ -832,6 +896,34 @@
             "close": "Close",
             "successToast": "Announcement sent to {count, plural, =1 {1 user} other {# users}}",
             "errorToast": "Failed to send announcement"
+        }
+    },
+    "report": {
+        "title": "Report a problem",
+        "kicker": "Support // User Report",
+        "categoryLabel": "What kind of issue?",
+        "categories": {
+            "bug": "Bug",
+            "wrong_info": "Wrong info",
+            "missing_info": "Missing info",
+            "ux": "Suggestion",
+            "other": "Other"
+        },
+        "titleLabel": "Short title",
+        "contentLabel": "Describe it in detail",
+        "emailLabel": "Email (optional)",
+        "emailHelper": "We'll only use this to update you when it's resolved.",
+        "submit": "Send report",
+        "submitting": "Sending…",
+        "cancel": "Cancel",
+        "successToast": "Thanks, your report has been sent.",
+        "errorToast": "Couldn't send your report. Please try again.",
+        "errors": {
+            "titleRequired": "Title is required",
+            "titleTooLong": "Title must be {max} characters or fewer",
+            "contentRequired": "Please describe the issue",
+            "contentTooLong": "Description must be {max} characters or fewer",
+            "emailInvalid": "Please enter a valid email"
         }
     }
 }

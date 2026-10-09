@@ -2,12 +2,13 @@ const express = require('express');
 const report = require('../controllers/report.controller');
 const { authenticate, authorize, optionalAuthenticate } = require('../middleware/auth');
 const limits = require('../middleware/rateLimit');
+const { submitReportSchema } = require('../middleware/validationSchemas');
+const validate = require('../middleware/validate');
 
 const router = express.Router();
 
 // public
-router.post('/reports', limits.reportSubmitLimit, optionalAuthenticate, report.submitReport
-);
+router.post('/reports', limits.reportSubmitLimit, optionalAuthenticate, submitReportSchema, validate, report.submitReport );
 
 // admin
 router.get('/reports', authenticate, authorize('ADMIN', 'SUPERADMIN'), report.listReports);

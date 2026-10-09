@@ -117,7 +117,8 @@
     "links": {
       "reddit": "ريديت",
       "supportUs": "ادعمنا",
-      "privacy": "الخصوصية"
+      "privacy": "الخصوصية",
+      "report": "الإبلاغ عن مشكلة"
     }
   },
   "homePage": "من طلاب مغاربة، من أجل مستقبل المغرب.",
@@ -511,7 +512,8 @@
       "users": "المستخدمون",
       "contact": "الرسائل",
       "diplomas": "الدبلومات",
-      "jobs": "الوظائف"
+      "jobs": "الوظائف",
+      "reports": "التقارير"
     },
     "universities": {
       "totalUniversities": "إجمالي الجامعات",
@@ -797,6 +799,68 @@
       "adding": "جاري الإضافة...",
       "addJobGeneralError": "حدث خطأ أثناء محاولة إضافة هذه الوظيفة",
       "addTitle": "إضافة وظيفة"
+    },
+    "reportsTab": {
+      "loading": "جارٍ تحميل البلاغات…",
+      "fetchError": "تعذّر تحميل البلاغات.",
+      "actionFailed": "فشلت العملية. يُرجى المحاولة مرة أخرى.",
+      "alreadyClaimed": "لقد تولّى مشرف آخر هذا البلاغ بالفعل.",
+      "claimed": "أصبحت الآن مسؤولًا عن هذا البلاغ.",
+      "released": "تمت إعادة البلاغ إلى قائمة الانتظار.",
+      "closed": "تم تحديد البلاغ على أنه تم إصلاحه.",
+      "submitting": "جارٍ الإرسال…",
+
+      "statOpen": "مفتوحة",
+      "statNew": "جديدة",
+      "statInProgress": "قيد المعالجة",
+      "statFixed": "تم إصلاحها",
+
+      "filterOpen": "مفتوحة",
+      "filterFixed": "تم إصلاحها",
+
+      "thTitle": "العنوان",
+      "thCategory": "الفئة",
+      "thReporter": "مقدّم البلاغ",
+      "thStatus": "الحالة",
+      "thAssigned": "مسند إلى",
+      "thActions": "الإجراءات",
+
+      "statusNew": "جديد",
+      "statusInProgress": "قيد المعالجة",
+      "statusFixed": "تم إصلاحه",
+
+      "category": {
+        "bug": "خلل تقني",
+        "wrong_info": "معلومات غير صحيحة",
+        "missing_info": "معلومات ناقصة",
+        "ux": "اقتراح",
+        "other": "أخرى"
+      },
+
+      "reporterLabel": "مقدّم البلاغ",
+      "assignedLabel": "مسند إلى",
+      "contentLabel": "المحتوى",
+      "sourceLabel": "رابط الصفحة",
+      "userAgentLabel": "المتصفح",
+      "resolutionLabel": "الحل",
+
+      "anonymous": "مجهول",
+      "unknownUser": "مستخدم غير معروف",
+      "unknownAdmin": "مشرف غير معروف",
+      "claimedByOther": "يمكن للمشرف المعيّن فقط إغلاق هذا البلاغ.",
+
+      "noReports": "لا توجد بلاغات هنا.",
+      "view": "عرض",
+      "claim": "تولّي البلاغ",
+      "release": "إعادة البلاغ",
+      "markFixed": "تحديد كمُصلح",
+
+      "closeModalTitle": "تحديد البلاغ كمُصلح",
+      "closeModalHelper": "أضف ملاحظة اختيارية لفريقك. سيتم إرسال بريد إلكتروني إلى مقدّم البلاغ عند إغلاقه إذا كان قد قدّم عنوان بريده الإلكتروني.",
+      "noteLabel": "ملاحظة الحل (اختياري)",
+      "noteTooLong": "يجب ألا تتجاوز الملاحظة {max} حرفًا.",
+      "cancel": "إلغاء",
+      "confirmClose": "تحديد كمُصلح"
     }
   },
   "notifications": {
@@ -827,6 +891,34 @@
       "close": "إغلاق",
       "successToast": "تم إرسال الإعلان إلى {count, plural, =1 {مستخدم واحد} other {# مستخدمين}}",
       "errorToast": "فشل إرسال الإعلان"
+    }
+  },
+  "report": {
+    "title": "الإبلاغ عن مشكلة",
+    "kicker": "الدعم // بلاغ المستخدم",
+    "categoryLabel": "ما نوع المشكلة؟",
+    "categories": {
+      "bug": "خلل تقني",
+      "wrong_info": "معلومات غير صحيحة",
+      "missing_info": "معلومات ناقصة",
+      "ux": "اقتراح",
+      "other": "أخرى"
+    },
+    "titleLabel": "عنوان مختصر",
+    "contentLabel": "صف المشكلة بالتفصيل",
+    "emailLabel": "البريد الإلكتروني (اختياري)",
+    "emailHelper": "سنستخدم بريدك الإلكتروني فقط لإبلاغك عند حل المشكلة.",
+    "submit": "إرسال البلاغ",
+    "submitting": "جارٍ الإرسال…",
+    "cancel": "إلغاء",
+    "successToast": "شكرًا لك, تم إرسال بلاغك بنجاح.",
+    "errorToast": "تعذّر إرسال بلاغك. يُرجى المحاولة مرة أخرى.",
+    "errors": {
+      "titleRequired": "العنوان مطلوب",
+      "titleTooLong": "يجب ألا يتجاوز العنوان {max} حرفًا",
+      "contentRequired": "يُرجى وصف المشكلة",
+      "contentTooLong": "يجب ألا يتجاوز الوصف {max} حرفًا",
+      "emailInvalid": "يُرجى إدخال عنوان بريد إلكتروني صالح"
     }
   }
 }

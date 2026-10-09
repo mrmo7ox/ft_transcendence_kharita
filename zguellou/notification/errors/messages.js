@@ -381,15 +381,40 @@ const messages = {
       ar: 'المحتوى مطلوب.',
     },
     'validation/title_too_long': {
-      en: 'Title must be {max} characters or fewer.',
-      fr: 'Le titre doit contenir au maximum {max} caractères.',
-      ar: 'يجب ألا يتجاوز العنوان {max} حرفًا.',
+      en: 'Title must be 255 characters or fewer.',
+      fr: 'Le titre doit contenir au maximum 255 caractères.',
+      ar: 'يجب ألا يتجاوز العنوان 255 حرفًا.',
     },
     'validation/content_too_long': {
-      en: 'Content must be {max} characters or fewer.',
-      fr: 'Le contenu doit contenir au maximum {max} caractères.',
-      ar: 'يجب ألا يتجاوز المحتوى {max} حرفًا.',
+      en: 'Content must be 5000 characters or fewer.',
+      fr: 'Le contenu doit contenir au maximum 5000 caractères.',
+      ar: 'يجب ألا يتجاوز المحتوى 5000 حرفًا.',
     },
+  'validation/invalid_string': {
+    en: 'Invalid value.',
+    fr: 'Valeur invalide.',
+    ar: 'قيمة غير صالحة.',
+  },
+  'validation/invalid_email': {
+    en: 'Please enter a valid email address.',
+    fr: 'Veuillez saisir une adresse e-mail valide.',
+    ar: 'يرجى إدخال بريد إلكتروني صالح.',
+  },
+  'validation/email_too_long': {
+    en: 'Email address is too long.',
+    fr: 'L\'adresse e-mail est trop longue.',
+    ar: 'عنوان البريد الإلكتروني طويل جدًا.',
+  },
+  'validation/invalid_category': {
+    en: 'Invalid category.',
+    fr: 'Catégorie invalide.',
+    ar: 'فئة غير صالحة.',
+  },
+  'validation/source_url_too_long': {
+    en: 'Source URL is too long.',
+    fr: 'L\'URL source est trop longue.',
+    ar: 'رابط المصدر طويل جدًا.',
+  },
 
     'notif/request_approved_title': {
         en: 'Request approved', 

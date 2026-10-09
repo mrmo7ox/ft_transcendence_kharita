@@ -36,7 +36,7 @@ const announcementLimit = rateLimit({
 
 const reportSubmitLimit = rateLimit({
   windowMs: 60 * 60 * 1000,
-  max: 5,
+  max: 15,
   keyGenerator: (req) => `report:${req.ip}`,
   standardHeaders: true,
   legacyHeaders: false,

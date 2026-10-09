@@ -1,16 +1,17 @@
 const pool = require('../db');
 
-async function createReport({ reporterUserId, email, title, content }) {
+async function createReport({ reporterUserId, email, title, content, category = 'other', sourceUrl = null, userAgent = null, }) {
   const { rows } = await pool.query(
-    `INSERT INTO reports (reporter_user_id, email, title, content)
-     VALUES ($1, $2, $3, $4)
+    `INSERT INTO reports
+       (reporter_user_id, email, title, content, category, source_url, user_agent)
+     VALUES ($1, $2, $3, $4, $5, $6, $7)
      RETURNING *`,
-    [reporterUserId || null, email || null, title, content]
+    [reporterUserId || null, email || null, title, content, category, sourceUrl, userAgent]
   );
   return rows[0];
 }
 
-async function listReports({ status, limit = 100 } = {}) {
+async function listReports({ status, limit = 200 } = {}) {
   const params = [];
   let where = '';
   if (status && Array.isArray(status) && status.length > 0) {
@@ -18,12 +19,20 @@ async function listReports({ status, limit = 100 } = {}) {
     where = `WHERE r.status = ANY($1::text[])`;
   }
   params.push(limit);
+
   const { rows } = await pool.query(
-    `SELECT r.*, u.first_name, u.last_name
+    `SELECT r.*,
+            u.first_name AS reporter_first_name,
+            u.last_name  AS reporter_last_name,
+            a.first_name AS admin_first_name,
+            a.last_name  AS admin_last_name
      FROM reports r
      LEFT JOIN users u ON u.id = r.reporter_user_id
+     LEFT JOIN users a ON a.id = r.assigned_admin_id
      ${where}
-     ORDER BY r.created_at ASC
+     ORDER BY
+       CASE r.status WHEN 'new' THEN 0 WHEN 'in_progress' THEN 1 ELSE 2 END,
+       r.created_at ASC
      LIMIT $${params.length}`,
     params
   );

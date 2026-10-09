@@ -124,7 +124,7 @@ export default function DeleteAccountModal({ isGoogleUser, onConfirm, onClose, t
                 onClick={onClose}
                 disabled={loading}
                 backgroundColor="var(--color-grey)"
-                className="justify-center h-16 text-[15px] sm:text-xl"
+                className="max-sm:hidden justify-center h-16 text-[15px] sm:text-xl"
               >
                 {t('profile.cancel').toUpperCase()}
               </FullButton>

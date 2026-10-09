@@ -85,7 +85,7 @@ export default function Navbar() {
           </Link>
 
           {!isAuthPage && (
-            <nav className="hidden items-center gap-10 md:flex">
+            <nav className="hidden items-center gap-3 lg:gap-10 md:flex">
               <Link
                 href="/path"
                 className={`text-sm font-medium underline decoration-3 underline-offset-10 transition-all duration-150 ${
@@ -124,20 +124,20 @@ export default function Navbar() {
             {/* ── Guest: Get Started (all screens) ── */}
             {!isAuthPage && !user && (
               <>
-              <FullButton
-                href="/login"
-                isActive={isActiveRoute('/login')}
-                text={t('login')}
-                backgroundColor="var(--color-accent-soft)"
-                className="justify-center"
-              />
-              <FullButton
-                href="/registerr"
-                isActive={isActiveRoute('/registerr')}
-                text={t('getStarted')}
-                backgroundColor="var(--color-highlight)"
-                className="justify-center"
-              />
+                <FullButton
+                  href="/login"
+                  isActive={isActiveRoute('/login')}
+                  text={t('login')}
+                  backgroundColor="var(--color-accent-soft)"
+                  className="max-sm:hidden justify-center"
+                />
+                <FullButton
+                  href="/registerr"
+                  isActive={isActiveRoute('/registerr')}
+                  text={t('getStarted')}
+                  backgroundColor="var(--color-highlight)"
+                  className="justify-center"
+                />
               </>
             )}
 
@@ -146,7 +146,7 @@ export default function Navbar() {
               <div className="hidden md:flex">
                 <FullButton
                   href="/dashboard"
-                  isActive={isActiveRoute('/dashboard')}
+                 isActive={isActiveRoute('/dashboard')}
                   text={t('dashboard')}
                   backgroundColor="var(--color-accent-soft)"
                   className="justify-center"

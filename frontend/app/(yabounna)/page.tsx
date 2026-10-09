@@ -13,8 +13,6 @@ export default function Page() {
         <Trajectories />
         <About />
         <Contact/>
-        <Footer/>
-        
     </main>
   );
 }
