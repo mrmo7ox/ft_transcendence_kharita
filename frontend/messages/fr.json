@@ -86,26 +86,26 @@
         "recognitionMorocco": "Au Maroc",
         "recognitionAbroad": "À l'étranger",
         "recognitionStatus": {
-          "RECOGNIZED": "Reconnu",
-          "EVALUATION_REQUIRED": "Évaluation requise",
-          "NOT_RECOGNIZED": "Non reconnu"
+            "RECOGNIZED": "Reconnu",
+            "EVALUATION_REQUIRED": "Évaluation requise",
+            "NOT_RECOGNIZED": "Non reconnu"
         },
         "checks": {
-          "grade": {
-            "passed": "Note minimale {required}/20. Vous avez {actual}/20.",
-            "failed": "Note minimale {required}/20. Vous avez {actual}/20.",
-            "unknown": "Note minimale {required}/20. Ajoutez votre note pour vérifier."
-          },
-          "future_grade": "Il vous faudra au moins {required}/20 à l'étape précédente.",
-          "age": {
-            "passed": "Âge limite {max} ans. Vous aurez environ {actual} ans au début.",
-            "failed": "Âge limite {max} ans. Vous aurez environ {actual} ans au début."
-          },
-          "graduation": {
-            "passed": "Le diplôme doit dater de {max} ans maximum. Le vôtre date de {actual} ans.",
-            "failed": "Le diplôme doit dater de {max} ans maximum. Le vôtre date de {actual} ans.",
-            "unknown": "Le diplôme doit dater de {max} ans maximum. Ajoutez l'année d'obtention pour vérifier."
-          }
+            "grade": {
+                "passed": "Note minimale {required}/20. Vous avez {actual}/20.",
+                "failed": "Note minimale {required}/20. Vous avez {actual}/20.",
+                "unknown": "Note minimale {required}/20. Ajoutez votre note pour vérifier."
+            },
+            "future_grade": "Il vous faudra au moins {required}/20 à l'étape précédente.",
+            "age": {
+                "passed": "Âge limite {max} ans. Vous aurez environ {actual} ans au début.",
+                "failed": "Âge limite {max} ans. Vous aurez environ {actual} ans au début."
+            },
+            "graduation": {
+                "passed": "Le diplôme doit dater de {max} ans maximum. Le vôtre date de {actual} ans.",
+                "failed": "Le diplôme doit dater de {max} ans maximum. Le vôtre date de {actual} ans.",
+                "unknown": "Le diplôme doit dater de {max} ans maximum. Ajoutez l'année d'obtention pour vérifier."
+            }
         },
         "optionalInfo": "Facultatif : pour vérifier les programmes accessibles",
         "yourGrade": "Votre note (sur 20)",
@@ -200,8 +200,8 @@
         "rememberPassword": "Vous vous souvenez de votre mot de passe ?",
         "backToLogin": "Retour à la connexion",
         "errors": {
-        "missingToken": "Jeton de réinitialisation invalide ou manquant. Veuillez demander un nouveau lien.",
-        "generic": "Une erreur s'est produite. Veuillez réessayer."
+            "missingToken": "Jeton de réinitialisation invalide ou manquant. Veuillez demander un nouveau lien.",
+            "generic": "Une erreur s'est produite. Veuillez réessayer."
         }
     },
     "validation": {
@@ -247,7 +247,6 @@
                 "generic": "Une erreur s’est produite. Veuillez réessayer."
             }
         }
-
     },
     "profile": {
         "updatePassword": "Mettre à jour",
@@ -347,56 +346,62 @@
             "enterGrid": "Plongez dans vos rêves",
             "contactUs": "Contactez-nous"
         },
+        "helpUs": {
+            "title": "Aidez-nous",
+            "description": "Participez avec nous : ajoutez votre programme, votre parcours ou votre université. Ne soyez pas avare avec nous !",
+            "addUniversity": "Ajouter une université",
+            "addProgram": "Ajouter un programme"
+        },
         "trajet": {
-          "title": "Nos Trajets",
-          "items": {
-            "sarah": {
-              "path": "CPGE → EMI",
-              "quote": "« La plateforme m'a permis d'éviter la confusion habituelle. J'ai trouvé exactement les ressources de préparation dont j'avais besoin, sans superflu. »"
-            },
-            "omar": {
-              "path": "Lycée → INSA",
-              "quote": "« Une visibilité totale sur le processus de candidature. Les avis des autres étudiants ont été décisifs. J'ai évité de gros pièges. »"
-            },
-            "mehdi": {
-              "path": "Autodidacte → 1337",
-              "quote": "« Des données brutes, sans détour. Kharita m'a donné les coordonnées, je n'avais plus qu'à suivre le plan. »"
-            },
-            "ayoub": {
-              "path": "CPGE → INPT",
-              "quote": "« Bac Sciences avec 15.16. Ingénieur d'État en Systèmes Embarqués. »"
-            },
-            "fatihi": {
-              "path": "1337 → Ingénieur logiciel",
-              "quote": "« Formation intensive, projets concrets. Aujourd'hui ingénieur logiciel chez Oracle. »"
+            "title": "Nos Trajets",
+            "items": {
+                "sarah": {
+                    "path": "CPGE → EMI",
+                    "quote": "« La plateforme m'a permis d'éviter la confusion habituelle. J'ai trouvé exactement les ressources de préparation dont j'avais besoin, sans superflu. »"
+                },
+                "omar": {
+                    "path": "Lycée → INSA",
+                    "quote": "« Une visibilité totale sur le processus de candidature. Les avis des autres étudiants ont été décisifs. J'ai évité de gros pièges. »"
+                },
+                "mehdi": {
+                    "path": "Autodidacte → 1337",
+                    "quote": "« Des données brutes, sans détour. Kharita m'a donné les coordonnées, je n'avais plus qu'à suivre le plan. »"
+                },
+                "ayoub": {
+                    "path": "CPGE → INPT",
+                    "quote": "« Bac Sciences avec 15.16. Ingénieur d'État en Systèmes Embarqués. »"
+                },
+                "fatihi": {
+                    "path": "1337 → Ingénieur logiciel",
+                    "quote": "« Formation intensive, projets concrets. Aujourd'hui ingénieur logiciel chez Oracle. »"
+                }
             }
-          }
         },
         "about": {
-          "badge": "à propos de nous",
-          "title": "à propos de nous",
-          "quote": "Construit par des étudiants, pour des étudiants. Un réseau décentralisé de savoir académique partagé.",
-          "description": "Nous ne sommes pas des conseillers d'orientation en costume. Nous sommes ceux qui vivent au quotidien les tranchées de l'enseignement supérieur. Kharita rassemble des données brutes, des expériences réelles et des conseils sans filtre pour t'aider à survivre et réussir.",
-          "members": "+10k Membres",
-          "institutions": "+50 Établissements"
+            "badge": "à propos de nous",
+            "title": "à propos de nous",
+            "quote": "Construit par des étudiants, pour des étudiants. Un réseau décentralisé de savoir académique partagé.",
+            "description": "Nous ne sommes pas des conseillers d'orientation en costume. Nous sommes ceux qui vivent au quotidien les tranchées de l'enseignement supérieur. Kharita rassemble des données brutes, des expériences réelles et des conseils sans filtre pour t'aider à survivre et réussir.",
+            "members": "+10k Membres",
+            "institutions": "+50 Établissements"
         },
         "contact": {
-          "badge": "Signal entrant",
-          "titleLine1": "Envoyez-nous",
-          "titleLine2": " un message",
-          "description": "Une question ? Besoin d'établir une connexion ? Laisse-nous tes coordonnées et ton message. Notre équipe te répondra dès que possible. Ouvrons le canal de communication.",
-          "nameLabel": "Nom et prénom",
-          "namePlaceholder": "Entrez votre nom...",
-          "emailLabel": "Email",
-          "emailPlaceholder": "nom@domaine.com",
-          "messageLabel": "Message à transmettre",
-          "messagePlaceholder": "Écris ton message ici...",
-          "send": "Envoyer le message",
-          "sending": "Transmission en cours...",
+            "badge": "Signal entrant",
+            "titleLine1": "Envoyez-nous",
+            "titleLine2": " un message",
+            "description": "Une question ? Besoin d'établir une connexion ? Laisse-nous tes coordonnées et ton message. Notre équipe te répondra dès que possible. Ouvrons le canal de communication.",
+            "nameLabel": "Nom et prénom",
+            "namePlaceholder": "Entrez votre nom...",
+            "emailLabel": "Email",
+            "emailPlaceholder": "nom@domaine.com",
+            "messageLabel": "Message à transmettre",
+            "messagePlaceholder": "Écris ton message ici...",
+            "send": "Envoyer le message",
+            "sending": "Transmission en cours...",
             "success": "✓ Message envoyé avec succès !",
             "error": "✗ Une erreur est survenue. Réessaie."
         }
-      },
+    },
     "onboarding": {
         "stepOf": "Étape {step} sur {total}",
         "skipAll": "Passer toutes les étapes",
@@ -422,63 +427,63 @@
             "lastNamePlaceholder": "Doe",
             "footerNote": "Vous pouvez compléter votre profil à tout moment depuis votre page de profil."
         },
-    "step3": {
-        "schoolLevel": "Niveau scolaire",
-        "schoolLevelPlaceholder": "Quel est votre niveau actuel ?",
-        "middleSchool": "Collège",
-        "highSchool": "Lycée",
-        "filiere": "Filière",
-        "filierePlaceholder": "Choisissez votre filière",
-        "filiereError": "Sélection de filière invalide",
-        "dropout": "J'ai quitté l'école avant le baccalauréat",
-        "dropoutLabel": "J'ai quitté l'école avant d'avoir terminé mon baccalauréat",
-        "diplomaLevel": "Niveau de diplôme",
-        "diplomaLevelPlaceholder": "Sélectionnez votre plus haut niveau de diplôme",
-        "levels": {
-            "bac": "Baccalauréat (BAC)",
-            "bacPlus2": "Bac +2 (DEUG/DEUST/DUT/BTS)",
-            "bacPlus3": "Bac +3 (Licence)",
-            "bacPlus5": "Bac +5 (Master/Ingénieur)",
-            "doctorate": "Doctorat (PhD)"
+        "step3": {
+            "schoolLevel": "Niveau scolaire",
+            "schoolLevelPlaceholder": "Quel est votre niveau actuel ?",
+            "middleSchool": "Collège",
+            "highSchool": "Lycée",
+            "filiere": "Filière",
+            "filierePlaceholder": "Choisissez votre filière",
+            "filiereError": "Sélection de filière invalide",
+            "dropout": "J'ai quitté l'école avant le baccalauréat",
+            "dropoutLabel": "J'ai quitté l'école avant d'avoir terminé mon baccalauréat",
+            "diplomaLevel": "Niveau de diplôme",
+            "diplomaLevelPlaceholder": "Sélectionnez votre plus haut niveau de diplôme",
+            "levels": {
+                "bac": "Baccalauréat (BAC)",
+                "bacPlus2": "Bac +2 (DEUG/DEUST/DUT/BTS)",
+                "bacPlus3": "Bac +3 (Licence)",
+                "bacPlus5": "Bac +5 (Master/Ingénieur)",
+                "doctorate": "Doctorat (PhD)"
+            },
+            "diploma": "Diplôme",
+            "diplomaPlaceholder": "Choisissez votre diplôme",
+            "diplomaYear": "Année du diplôme",
+            "diplomaDetails": "Détails du diplôme",
+            "diplomaYearPlaceholder": "Sélectionnez l'année d'obtention de votre diplôme",
+            "diplomaYearError": "L'année du diplôme doit être comprise entre 2000 et {year}",
+            "diplomaNote": "Note du diplôme",
+            "gradeError": "Doit être comprise entre 0 et 20",
+            "invalidNumber": "Veuillez saisir un nombre entier positif (1 à 999).",
+            "title": "Votre parcours académique",
+            "subtitle": "Définissez votre niveau actuel pour débloquer un mapping de carrière personnalisé.",
+            "skip": "ignorer"
         },
-        "diploma": "Diplôme",
-        "diplomaPlaceholder": "Choisissez votre diplôme",
-        "diplomaYear": "Année du diplôme",
-        "diplomaDetails": "Détails du diplôme",
-        "diplomaYearPlaceholder": "Sélectionnez l'année d'obtention de votre diplôme",
-        "diplomaYearError": "L'année du diplôme doit être comprise entre 2000 et {year}",
-        "diplomaNote": "Note du diplôme",
-        "gradeError": "Doit être comprise entre 0 et 20",
-        "invalidNumber": "Veuillez saisir un nombre entier positif (1 à 999).",
-        "title": "Votre parcours académique",
-        "subtitle": "Définissez votre niveau actuel pour débloquer un mapping de carrière personnalisé.",
-        "skip": "ignorer"
+        "step4": {
+            "title": "Alignement final",
+            "subtitle": "Sélectionnez vos centres d'intérêt pour finaliser votre carte de carrière personnalisée.",
+            "categoriesTitle": "Sélectionnez vos centres d'intérêt (choisissez 1 ou plus)"
+        }
     },
-    "step4": {
-        "title": "Alignement final",
-        "subtitle": "Sélectionnez vos centres d'intérêt pour finaliser votre carte de carrière personnalisée.",
-        "categoriesTitle": "Sélectionnez vos centres d'intérêt (choisissez 1 ou plus)"
-    }
+    "chatbot": {
+        "title": "Assistant d'orientation universitaire IA",
+        "greeting": "Bonjour {userId} ! 👋 Je suis votre assistant d'orientation universitaire IA. Posez-moi vos questions sur les universités, écoles ou parcours professionnels au Maroc.",
+        "subtitle": "Posez vos questions sur les universités, écoles et parcours professionnels au Maroc.",
+        "placeholder": "Posez une question sur les universités, écoles ou parcours professionnels...",
+        "reset": "Réinitialiser",
+        "send": "Envoyer",
+        "thinking": "Pensée...",
+        "cmdPrompt": "CMD_PROMPT",
+        "moroccanOrientation": "Orientation marocaine",
+        "title_sug": "Questions suggérées",
+        "questions": [
+            "Quelles sont les conditions d'admission ?",
+            "Quelle est la différence entre l'EST et la FST ?",
+            "Puis-je étudier l'informatique après mon bac ?",
+            "Quelles opportunités sont disponibles après l'obtention du diplôme ?",
+            "Que puis-je faire si je ne suis pas accepté ?"
+        ]
     },
-     "chatbot": {
-    "title": "Assistant d'orientation universitaire IA",
-     "greeting": "Bonjour {userId} ! 👋 Je suis votre assistant d'orientation universitaire IA. Posez-moi vos questions sur les universités, écoles ou parcours professionnels au Maroc.",
-    "subtitle": "Posez vos questions sur les universités, écoles et parcours professionnels au Maroc.",
-    "placeholder": "Posez une question sur les universités, écoles ou parcours professionnels...",
-    "reset": "Réinitialiser",
-    "send": "Envoyer",
-    "thinking": "Pensée...",
-    "cmdPrompt": "CMD_PROMPT",
-    "moroccanOrientation": "Orientation marocaine",
-    "title_sug": "Questions suggérées",
-    "questions": [
-      "Quelles sont les conditions d'admission ?",
-      "Quelle est la différence entre l'EST et la FST ?",
-      "Puis-je étudier l'informatique après mon bac ?",
-      "Quelles opportunités sont disponibles après l'obtention du diplôme ?",
-      "Que puis-je faire si je ne suis pas accepté ?"
-    ]
-  },
     "addUniversity": {
         "title": "Ajouter une nouvelle université",
         "tabs": {
@@ -556,65 +561,65 @@
             "typePublic": "Public",
             "typeSemiPublic": "Semi-Public",
             "typePrivate": "Privé",
-			"addNewUniTitle": "Ajouter une nouvelle université",
-			"generalInfo": "Informations générales",
-			"viewUniTitle": "Détails de l'université",
+            "addNewUniTitle": "Ajouter une nouvelle université",
+            "generalInfo": "Informations générales",
+            "viewUniTitle": "Détails de l'université",
             "moreLocations": "et {count} autre{count, plural, =1 {} other {s}}",
-			"labels": {
-				"name": "Nom",
-				"namePlaceholder": "Nom de l'université",
-				"abbreviation": "Abréviation",
-				"abbreviationPlaceholder": "ex. ENSA",
-				"type": "Type",
-				"typePlaceholder": "Public, Privé, etc.",
-				"description": "Description",
-				"descriptionPlaceholder": "Entrez une description...",
-				"googleMaps": "Lien Google Maps",
-				"website": "Site Web",
-				"campusImage": "Image du campus",
-				"chooseFile": "Choisir un fichier",
-				"noFileChosen": "Aucun fichier choisi",
-				"city": "Ville"
-			},
-			"branches": {
+            "labels": {
+                "name": "Nom",
+                "namePlaceholder": "Nom de l'université",
+                "abbreviation": "Abréviation",
+                "abbreviationPlaceholder": "ex. ENSA",
+                "type": "Type",
+                "typePlaceholder": "Public, Privé, etc.",
+                "description": "Description",
+                "descriptionPlaceholder": "Entrez une description...",
+                "googleMaps": "Lien Google Maps",
+                "website": "Site Web",
+                "campusImage": "Image du campus",
+                "chooseFile": "Choisir un fichier",
+                "noFileChosen": "Aucun fichier choisi",
+                "city": "Ville"
+            },
+            "branches": {
                 "title": "Campus",
                 "branch": "Campus",
                 "removeBranch": "Supprimer le campus",
                 "selectCity": "Sélectionner une ville",
                 "addAnother": "Ajouter un autre campus",
-				"remove": "Supprimer",
-  				"cannotRemoveLast": "Au moins un emplacement est requis",
+                "remove": "Supprimer",
+                "cannotRemoveLast": "Au moins un emplacement est requis",
                 "googleMapsUnableToResolve": "Impossible de résoudre le lien",
                 "googleMapsRequired": "Le lien Google Maps est requis"
-			},
-			"actions": {
-				"cancel": "Annuler",
-				"save": "Enregistrer l'université",
-                "saving": "Enregistrement de l'université en cours..."
-			},
-            "table": {
-            "university": "Université",
-            "type": "Type",
-            "locations": "Emplacements",
-            "actions": "Actions"
             },
-			"universityNameError": "Le nom de l'université ne peut pas être vide",
-			"universityAbbreviationError": "L'abréviation de l'université ne peut pas être vide",
-			"universityTypeError": "Le type d'université ne peut pas être vide",
-			"universityDescriptionError": "La description de l'université ne peut pas être vide",
-			"universityCityError": "La ville ne peut pas être vide",
-			"universityGoogleMapLinkError": "Le lien Google Maps ne peut pas être vide",
-			"universityGoogleMapLinkErrorRegex": "Veuillez fournir un lien Google Maps valide",
-			"universityWebsiteError": "Le site web ne peut pas être vide",
-			"universityWebsiteErrorRegex": "Veuillez fournir une URL valide",
-			"universityImageError": "L'image du campus est requise",
-			"imageMimeTypeError": "L'image doit être un fichier JPEG ou PNG",
-			"imageSizeError": "La taille de l'image ne peut pas dépasser 10 Mo",
-			"imageCorruptError": "Fichier image invalide ou corrompu",
+            "actions": {
+                "cancel": "Annuler",
+                "save": "Enregistrer l'université",
+                "saving": "Enregistrement de l'université en cours..."
+            },
+            "table": {
+                "university": "Université",
+                "type": "Type",
+                "locations": "Emplacements",
+                "actions": "Actions"
+            },
+            "universityNameError": "Le nom de l'université ne peut pas être vide",
+            "universityAbbreviationError": "L'abréviation de l'université ne peut pas être vide",
+            "universityTypeError": "Le type d'université ne peut pas être vide",
+            "universityDescriptionError": "La description de l'université ne peut pas être vide",
+            "universityCityError": "La ville ne peut pas être vide",
+            "universityGoogleMapLinkError": "Le lien Google Maps ne peut pas être vide",
+            "universityGoogleMapLinkErrorRegex": "Veuillez fournir un lien Google Maps valide",
+            "universityWebsiteError": "Le site web ne peut pas être vide",
+            "universityWebsiteErrorRegex": "Veuillez fournir une URL valide",
+            "universityImageError": "L'image du campus est requise",
+            "imageMimeTypeError": "L'image doit être un fichier JPEG ou PNG",
+            "imageSizeError": "La taille de l'image ne peut pas dépasser 10 Mo",
+            "imageCorruptError": "Fichier image invalide ou corrompu",
             "update": "Mettre à jour",
-			"publicUniversities": "Universités publiques",
-			"semiPublicUniversities": "Universités semi-publiques",
-			"privateUniversities": "Universités privées",
+            "publicUniversities": "Universités publiques",
+            "semiPublicUniversities": "Universités semi-publiques",
+            "privateUniversities": "Universités privées",
             "noPendingUniversities": "Il n'y a aucune université en attente pour le moment",
             "noAllUniversities": "Il n'y a aucune université active pour le moment",
             "fetchUniversitiesError": "Impossible de récupérer les universités",
@@ -639,20 +644,20 @@
             "message": "Message",
             "date": "Date"
         },
-		"userDashboardTab": {
-			"totalUsers": "Total des utilisateurs",
-			"totalAdmins": "Total des administrateurs",
-			"totalSuperadmins": "Total des super-administrateurs",
-			"userInfo": "Informations de l'utilisateur",
-			"role": "Rôle",
-			"joinedDate": "Date d'inscription",
-			"actionsButton": "Actions",
-			"ADMIN": "Administrateur",
-			"SUPERADMIN": "Super-administrateur",
-			"USER": "Utilisateur",
-			"remove": "Supprimer",
-			"removeUser": "Supprimer cet utilisateur ?",
-			"editRole": "Modifier le rôle",
+        "userDashboardTab": {
+            "totalUsers": "Total des utilisateurs",
+            "totalAdmins": "Total des administrateurs",
+            "totalSuperadmins": "Total des super-administrateurs",
+            "userInfo": "Informations de l'utilisateur",
+            "role": "Rôle",
+            "joinedDate": "Date d'inscription",
+            "actionsButton": "Actions",
+            "ADMIN": "Administrateur",
+            "SUPERADMIN": "Super-administrateur",
+            "USER": "Utilisateur",
+            "remove": "Supprimer",
+            "removeUser": "Supprimer cet utilisateur ?",
+            "editRole": "Modifier le rôle",
             "editRoleTitle": "Modifier le rôle de cet utilisateur ?",
             "editRolePara": "Attribuez à {name} l'un des rôles ci-dessous :",
             "applyRole": "Appliquer le nouveau rôle",
@@ -665,11 +670,11 @@
             "adminEmailPlaceholder": "example@example.com",
             "adminPassword": "Mot de passe",
             "adminPasswordPlaceholder": "••••••••",
-			"fistnameError": "Le prénom ne peut pas être vide",
-			"lastnameError": "Le nom de famille ne peut pas être vide",
-			"emailError": "L'e-mail ne peut pas être vide",
-			"emailErrorRegex": "L'e-mail n'est pas valide",
-			"passwordError": "Le mot de passe ne peut pas être vide",
+            "fistnameError": "Le prénom ne peut pas être vide",
+            "lastnameError": "Le nom de famille ne peut pas être vide",
+            "emailError": "L'e-mail ne peut pas être vide",
+            "emailErrorRegex": "L'e-mail n'est pas valide",
+            "passwordError": "Le mot de passe ne peut pas être vide",
             "allRoles": "Tous les rôles",
             "NoUsersAvailable": "Aucun utilisateur actif pour le moment",
             "userFetchError": "Impossible de récupérer les utilisateurs",
@@ -681,7 +686,7 @@
             "adminSubmitting": "Création du nouvel administrateur en cours...",
             "adminSubmit": "Créer",
             "noActionsAvailable": "Aucune action disponible"
-		},
+        },
         "programsDashboardTab": {
             "fetchProgramsError": "Échec de la récupération des programmes",
             "totalPrograms": "Total des programmes",
@@ -807,7 +812,7 @@
             "jobDelete": "Supprimer",
             "unit": "MAD",
             "removeTitle": "Supprimer ce poste ?",
-            "removeConfirmDescription":"Êtes-vous sûr de vouloir supprimer {name} ? Cette action est irréversible.",
+            "removeConfirmDescription": "Êtes-vous sûr de vouloir supprimer {name} ? Cette action est irréversible.",
             "removing": "Suppression en cours...",
             "remove": "Supprimer",
             "deleteJobGeneralError": "Une erreur est survenue lors de la tentative de suppression de ce poste",

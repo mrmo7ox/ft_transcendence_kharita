@@ -86,26 +86,26 @@
         "recognitionMorocco": "In Morocco",
         "recognitionAbroad": "Abroad",
         "recognitionStatus": {
-          "RECOGNIZED": "Recognized",
-          "EVALUATION_REQUIRED": "Evaluation required",
-          "NOT_RECOGNIZED": "Not recognized"
+            "RECOGNIZED": "Recognized",
+            "EVALUATION_REQUIRED": "Evaluation required",
+            "NOT_RECOGNIZED": "Not recognized"
         },
         "checks": {
-          "grade": {
-            "passed": "Minimum grade {required}/20. You have {actual}/20.",
-            "failed": "Minimum grade {required}/20. You have {actual}/20.",
-            "unknown": "Minimum grade {required}/20. Add your grade to check."
-          },
-          "future_grade": "You will need at least {required}/20 in the previous step.",
-          "age": {
-            "passed": "Age limit {max}. You will be about {actual} when you start.",
-            "failed": "Age limit {max}. You will be about {actual} when you start."
-          },
-          "graduation": {
-            "passed": "Diploma must be at most {max} years old. Yours is {actual}.",
-            "failed": "Diploma must be at most {max} years old. Yours is {actual}.",
-            "unknown": "Diploma must be at most {max} years old. Add your graduation year to check."
-          }
+            "grade": {
+                "passed": "Minimum grade {required}/20. You have {actual}/20.",
+                "failed": "Minimum grade {required}/20. You have {actual}/20.",
+                "unknown": "Minimum grade {required}/20. Add your grade to check."
+            },
+            "future_grade": "You will need at least {required}/20 in the previous step.",
+            "age": {
+                "passed": "Age limit {max}. You will be about {actual} when you start.",
+                "failed": "Age limit {max}. You will be about {actual} when you start."
+            },
+            "graduation": {
+                "passed": "Diploma must be at most {max} years old. Yours is {actual}.",
+                "failed": "Diploma must be at most {max} years old. Yours is {actual}.",
+                "unknown": "Diploma must be at most {max} years old. Add your graduation year to check."
+            }
         },
         "optionalInfo": "Optional: to check which programs you qualify for",
         "yourGrade": "Your grade (out of 20)",
@@ -414,56 +414,62 @@
             "enterGrid": "Dive Into Your Dreams",
             "contactUs": "Contact Us"
         },
+        "helpUs": {
+            "title": "Help us",
+            "description": "Take part with us: add your program, your career path or your university. Don't hold back, share what you know with us!",
+            "addUniversity": "Add a university",
+            "addProgram": "Add a program"
+        },
         "trajet": {
-          "title": "Our Trajectories",
-          "items": {
-            "sarah": {
-              "path": "CPGE → EMI",
-              "quote": "\"The grid helped me bypass the standard confusion. Found exactly the prep materials I needed without the fluff.\""
-            },
-            "omar": {
-              "path": "High school → INSA",
-              "quote": "\"Total visibility on the application process. The peer reviews were crucial. Avoided major pitfalls.\""
-            },
-            "mehdi": {
-              "path": "Self-taught → 1337",
-              "quote": "\"Raw data. No BS. Kharita gave me the coordinates, I just had to execute the plan.\""
-            },
-            "ayoub": {
-              "path": "CPGE → INPT",
-              "quote": "\"Science baccalaureate with 15.16. State engineer in Embedded Systems.\""
-            },
-            "fatihi": {
-              "path": "1337 → Software engineer",
-              "quote": "\"Intensive training, hands-on projects. Now a software engineer at Oracle.\""
+            "title": "Our Trajectories",
+            "items": {
+                "sarah": {
+                    "path": "CPGE → EMI",
+                    "quote": "\"The grid helped me bypass the standard confusion. Found exactly the prep materials I needed without the fluff.\""
+                },
+                "omar": {
+                    "path": "High school → INSA",
+                    "quote": "\"Total visibility on the application process. The peer reviews were crucial. Avoided major pitfalls.\""
+                },
+                "mehdi": {
+                    "path": "Self-taught → 1337",
+                    "quote": "\"Raw data. No BS. Kharita gave me the coordinates, I just had to execute the plan.\""
+                },
+                "ayoub": {
+                    "path": "CPGE → INPT",
+                    "quote": "\"Science baccalaureate with 15.16. State engineer in Embedded Systems.\""
+                },
+                "fatihi": {
+                    "path": "1337 → Software engineer",
+                    "quote": "\"Intensive training, hands-on projects. Now a software engineer at Oracle.\""
+                }
             }
-          }
         },
         "about": {
-          "badge": "About Us",
-          "title": "About Us",
-          "quote": "Built by students, for students. A decentralized network of shared academic intelligence.",
-          "description": "We aren't guidance counselors in suits. We are the ones currently navigating the trenches of higher education. Kharita aggregates raw data, personal experiences, and unfiltered advice to help you survive and thrive.",
-          "members": "10k+ Members",
-          "institutions": "50+ Institutions"
+            "badge": "About Us",
+            "title": "About Us",
+            "quote": "Built by students, for students. A decentralized network of shared academic intelligence.",
+            "description": "We aren't guidance counselors in suits. We are the ones currently navigating the trenches of higher education. Kharita aggregates raw data, personal experiences, and unfiltered advice to help you survive and thrive.",
+            "members": "10k+ Members",
+            "institutions": "50+ Institutions"
         },
         "contact": {
-          "badge": "Incoming Signal",
-          "titleLine1": "Send us ",
-          "titleLine2": "a message",
-          "description": "A question? Need to make a connection? Leave us your contact details and your message. Our team will respond to you as soon as possible. Let's open the communication channel.",
-          "nameLabel": "FULL Name",
-          "namePlaceholder": "Enter Your Name...",
-          "emailLabel": "Email",
-          "emailPlaceholder": "username@domain.com",
-          "messageLabel": "Transmission Payload",
-          "messagePlaceholder": "Type your message here...",
-          "send": "Send Message" ,
-          "sending": "Transmitting...",
-          "success": "✓ Message sent successfully!",
+            "badge": "Incoming Signal",
+            "titleLine1": "Send us ",
+            "titleLine2": "a message",
+            "description": "A question? Need to make a connection? Leave us your contact details and your message. Our team will respond to you as soon as possible. Let's open the communication channel.",
+            "nameLabel": "FULL Name",
+            "namePlaceholder": "Enter Your Name...",
+            "emailLabel": "Email",
+            "emailPlaceholder": "username@domain.com",
+            "messageLabel": "Transmission Payload",
+            "messagePlaceholder": "Type your message here...",
+            "send": "Send Message",
+            "sending": "Transmitting...",
+            "success": "✓ Message sent successfully!",
             "error": "✗ Something went wrong. Try again."
         }
-      },
+    },
     "chatbot": {
         "title": "AI University Orientation Assistant",
         "greeting": "Hello {userId}! 👋 I'm your AI University Orientation Assistant. Ask me anything about Moroccan universities, schools, or career paths.",
@@ -476,13 +482,13 @@
         "moroccanOrientation": "Moroccan Orientation",
         "title_sug": "Suggested questions",
         "questions": [
-        "What are the admission requirements?",
-        "What is the difference between EST and FST?",
-        "Can I study computer science after my BAC?",
-        "What opportunities are available after graduation?",
-        "What can I do if I don't get accepted?"
+            "What are the admission requirements?",
+            "What is the difference between EST and FST?",
+            "Can I study computer science after my BAC?",
+            "What opportunities are available after graduation?",
+            "What can I do if I don't get accepted?"
         ]
-  },
+    },
     "addUniversity": {
         "title": "Add a new university",
         "tabs": {
@@ -560,65 +566,65 @@
             "typePublic": "Public",
             "typeSemiPublic": "Semi-Public",
             "typePrivate": "Private",
-			"addNewUniTitle": "Add a new university",
-			"generalInfo": "General Info",
-			"viewUniTitle": "University Details",
+            "addNewUniTitle": "Add a new university",
+            "generalInfo": "General Info",
+            "viewUniTitle": "University Details",
             "moreLocations": "and {count} other{count, plural, =1 {} other {s}}",
-			"labels": {
-				"name": "Name",
-				"namePlaceholder": "University Name",
-				"abbreviation": "Abbreviation",
-				"abbreviationPlaceholder": "e.g., ENSA",
-				"type": "Type",
-				"typePlaceholder": "Public, Private, etc.",
-				"description": "Description",
-				"descriptionPlaceholder": "Enter a description...",
-				"googleMaps": "Google Maps Link",
-				"website": "Website",
-				"campusImage": "Campus Image",
-				"chooseFile": "Choose File",
-				"noFileChosen": "No file chosen",
-				"city": "City"
-			},
-			"branches": {
-				"title": "Campuses",
-				"branch": "Campus",
-				"removeBranch": "Remove Campus",
-				"selectCity": "Select a City",
-				"addAnother": "Add Another Campus",
-				"remove": "Remove",
-  				"cannotRemoveLast": "At least one location is required",
+            "labels": {
+                "name": "Name",
+                "namePlaceholder": "University Name",
+                "abbreviation": "Abbreviation",
+                "abbreviationPlaceholder": "e.g., ENSA",
+                "type": "Type",
+                "typePlaceholder": "Public, Private, etc.",
+                "description": "Description",
+                "descriptionPlaceholder": "Enter a description...",
+                "googleMaps": "Google Maps Link",
+                "website": "Website",
+                "campusImage": "Campus Image",
+                "chooseFile": "Choose File",
+                "noFileChosen": "No file chosen",
+                "city": "City"
+            },
+            "branches": {
+                "title": "Campuses",
+                "branch": "Campus",
+                "removeBranch": "Remove Campus",
+                "selectCity": "Select a City",
+                "addAnother": "Add Another Campus",
+                "remove": "Remove",
+                "cannotRemoveLast": "At least one location is required",
                 "googleMapsUnableToResolve": "Unable to resolve the link",
                 "googleMapsRequired": "A Google Maps link is required"
-			},
-			"actions": {
-				"cancel": "Cancel",
-				"save": "Save University",
+            },
+            "actions": {
+                "cancel": "Cancel",
+                "save": "Save University",
                 "saving": "Saving university..."
-			},
+            },
             "table": {
                 "university": "University",
                 "type": "Type",
                 "locations": "Locations",
                 "actions": "Actions"
             },
-			"universityNameError": "University name cannot be empty",
-			"universityAbbreviationError": "University abbreviation cannot be empty",
-			"universityTypeError": "University type cannot be empty",
-			"universityDescriptionError": "University description cannot be empty",
-			"universityCityError": "City cannot be empty",
-			"universityGoogleMapLinkError": "Google Maps link cannot be empty",
-			"universityGoogleMapLinkErrorRegex": "Please provide a valid Google Maps link",
-			"universityWebsiteError": "Website cannot be empty",
-			"universityWebsiteErrorRegex": "Please provide a valid url",
-			"universityImageError": "Campus image is required",
-			"imageMimeTypeError": "Image must be a JPEG or PNG file",
-			"imageSizeError": "Image size cannot exceed 10MB",
-			"imageCorruptError": "Invalid or corrupted image file",
+            "universityNameError": "University name cannot be empty",
+            "universityAbbreviationError": "University abbreviation cannot be empty",
+            "universityTypeError": "University type cannot be empty",
+            "universityDescriptionError": "University description cannot be empty",
+            "universityCityError": "City cannot be empty",
+            "universityGoogleMapLinkError": "Google Maps link cannot be empty",
+            "universityGoogleMapLinkErrorRegex": "Please provide a valid Google Maps link",
+            "universityWebsiteError": "Website cannot be empty",
+            "universityWebsiteErrorRegex": "Please provide a valid url",
+            "universityImageError": "Campus image is required",
+            "imageMimeTypeError": "Image must be a JPEG or PNG file",
+            "imageSizeError": "Image size cannot exceed 10MB",
+            "imageCorruptError": "Invalid or corrupted image file",
             "update": "Update",
-			"publicUniversities": "Public universities",
-			"semiPublicUniversities": "Semi-public universities",
-			"privateUniversities": "Private universities",
+            "publicUniversities": "Public universities",
+            "semiPublicUniversities": "Semi-public universities",
+            "privateUniversities": "Private universities",
             "noPendingUniversities": "There is no pending universities at the moment",
             "noAllUniversities": "There is no active universities at the moment",
             "fetchUniversitiesError": "Failed to fetch universities",
@@ -643,20 +649,20 @@
             "message": "Message",
             "date": "Date"
         },
-		"userDashboardTab": {
-			"totalUsers": "Total users",
-			"totalAdmins": "Total admins",
-			"totalSuperadmins": "Total superadmins",
-			"userInfo": "User Info",
-			"role": "Role",
-			"joinedDate": "Joined Date",
-			"actionsButton": "Actions",
-			"ADMIN": "Admin",
-			"SUPERADMIN": "Superadmin",
-			"USER": "User",
-			"remove": "Delete",
-			"removeUser": "Remove this user?",
-			"editRole": "Edit Role",
+        "userDashboardTab": {
+            "totalUsers": "Total users",
+            "totalAdmins": "Total admins",
+            "totalSuperadmins": "Total superadmins",
+            "userInfo": "User Info",
+            "role": "Role",
+            "joinedDate": "Joined Date",
+            "actionsButton": "Actions",
+            "ADMIN": "Admin",
+            "SUPERADMIN": "Superadmin",
+            "USER": "User",
+            "remove": "Delete",
+            "removeUser": "Remove this user?",
+            "editRole": "Edit Role",
             "editRoleTitle": "Change this user role ?",
             "editRolePara": "Set {name} role to be one of the following roles bellow:",
             "applyRole": "Apply new role",
@@ -669,11 +675,11 @@
             "adminEmailPlaceholder": "example@example.com",
             "adminPassword": "Password",
             "adminPasswordPlaceholder": "••••••••",
-			"fistnameError": "Firstname cannot be empty",
-			"lastnameError": "Lastname cannout be empty",
-			"emailError": "Email cannot be empty",
-			"emailErrorRegex": "Email is not valid",
-			"passwordError": "Password cannot be empty",
+            "fistnameError": "Firstname cannot be empty",
+            "lastnameError": "Lastname cannout be empty",
+            "emailError": "Email cannot be empty",
+            "emailErrorRegex": "Email is not valid",
+            "passwordError": "Password cannot be empty",
             "allRoles": "All Roles",
             "NoUsersAvailable": "There are no active users at the moment",
             "userFetchError": "Failed to fetch users",
@@ -685,7 +691,7 @@
             "adminSubmitting": "Creating new admin...",
             "adminSubmit": "Create",
             "noActionsAvailable": "No actions available"
-		},
+        },
         "programsDashboardTab": {
             "fetchProgramsError": "Failed to fetch programs",
             "totalPrograms": "Total programs",
@@ -810,7 +816,7 @@
             "jobView": "View",
             "jobDelete": "Delete",
             "unit": "MAD",
-            "removeTitle":"Remove this job ?",
+            "removeTitle": "Remove this job ?",
             "removeConfirmDescription": "Are you sure you want to remove {name}? This action cannot be undone.",
             "removing": "Deleting...",
             "remove": "Delete",
@@ -824,6 +830,12 @@
             "adding": "Adding...",
             "addJobGeneralError": "An error occured while trying to add this job",
             "addTitle": "Add a job"
+        },
+        "helpUs": {
+            "title": "Help us",
+            "description": "Take part with us: add your program, your career path or your university. Don't hold back, share what you know with us!",
+            "addUniversity": "Add a university",
+            "addProgram": "Add a program"
         }
     }
 }
