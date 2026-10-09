@@ -1,13 +1,27 @@
 'use client'
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { LuPlus } from "react-icons/lu"
 import AddUniversityModal from "./AddUniversityModal"
 
 export default function AddUniversityButton() {
     const t = useTranslations('addUniversity')
-    const [isOpen, setIsOpen] = useState(false)
+    const router = useRouter()
+    const pathname = usePathname()
+    const searchParams = useSearchParams()
+    const openFromLink = searchParams.get('add') === 'university'
+    const [isOpen, setIsOpen] = useState(openFromLink)
+
+    useEffect(() => {
+        if (openFromLink) setIsOpen(true)
+    }, [openFromLink])
+
+    const handleClose = () => {
+        setIsOpen(false)
+        if (openFromLink) router.replace(pathname, { scroll: false })
+    }
 
     return (
         <>
@@ -22,7 +36,7 @@ export default function AddUniversityButton() {
                 </span>
             </button>
 
-            {isOpen && <AddUniversityModal onClose={() => setIsOpen(false)} />}
+            {isOpen && <AddUniversityModal onClose={handleClose} />}
         </>
     )
 }

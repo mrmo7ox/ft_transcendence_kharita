@@ -1,13 +1,27 @@
 'use client'
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
+import { usePathname, useRouter, useSearchParams } from "next/navigation"
 import { useTranslations } from "next-intl"
 import { LuPlus } from "react-icons/lu"
 import AddProgramModal from "./AddProgramModal"
 
 export default function AddProgramButton() {
     const t = useTranslations('dashboard.programsDashboardTab')
-    const [isOpen, setIsOpen] = useState(false)
+    const router = useRouter()
+    const pathname = usePathname()
+    const searchParams = useSearchParams()
+    const openFromLink = searchParams.get('add') === 'program'
+    const [isOpen, setIsOpen] = useState(openFromLink)
+
+    useEffect(() => {
+        if (openFromLink) setIsOpen(true)
+    }, [openFromLink])
+
+    const handleClose = () => {
+        setIsOpen(false)
+        if (openFromLink) router.replace(pathname, { scroll: false })
+    }
 
     return (
         <>
@@ -22,7 +36,7 @@ export default function AddProgramButton() {
                 </span>
             </button>
 
-            {isOpen && <AddProgramModal onClose={() => setIsOpen(false)} />}
+            {isOpen && <AddProgramModal onClose={handleClose} />}
         </>
     )
 }
