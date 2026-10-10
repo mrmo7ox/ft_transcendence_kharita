@@ -10,7 +10,6 @@ import { useAuth } from "@/app/(zguellou)/providers/AuthProvider"
 import ProgramsDashboard from "@/components/(ctoujana)/dashboard/ProgramsDashboard"
 import DiplomasDashboard from "@/components/(ctoujana)/dashboard/DiplomasDashboard"
 import JobsDashboard from "@/components/(ctoujana)/dashboard/JobsDashboard"
-import AdminTestPanel from "@/components/(zguellou)/AdminTestPanel"
 import ReportsDashboard from "@/components/(zguellou)/dashboard/ReportsDashboard"
 import AnnouncementButton from "@/components/(zguellou)/AnnouncementButton"
 import AnnouncementModal from "@/components/(zguellou)/AnnouncementModal"
@@ -79,19 +78,28 @@ const Page = () => {
     }, [isInitialized, user, accessToken, refreshToken, router])
 
     useEffect(() => {
-        const current = searchParams.get('tab')
-        if (current !== selectedTab) 
-        {
-            const params = new URLSearchParams(searchParams.toString())
-            params.set('tab', selectedTab)
-            router.replace(`${pathname}?${params.toString()}`)
-        }
-        setMountedTabs((prev) => {
-            if (!prev.includes(selectedTab))
-                return [...prev, selectedTab]
-            return prev
-        })
-    }, [selectedTab, pathname, router, searchParams])
+    const current = searchParams.get('tab') as sidebar_keys | null;
+    if (
+        current &&
+        valid_tabs.includes(current) &&
+        current !== selectedTab
+    ) {
+        setSelectedTab(current);
+    }
+    }, [searchParams]);
+
+    useEffect(() => {
+    const current = searchParams.get('tab');
+    if (current !== selectedTab) {
+        const params = new URLSearchParams(searchParams.toString());
+        params.set('tab', selectedTab);
+        router.replace(`${pathname}?${params.toString()}`);
+    }
+    setMountedTabs((prev) => {
+        if (!prev.includes(selectedTab)) return [...prev, selectedTab];
+        return prev;
+    });
+    }, [selectedTab, pathname, router, searchParams]);
 
     if (!isInitialized || !user || (user.role !== 'ADMIN' && user.role !== 'SUPERADMIN'))
         return null
@@ -177,8 +185,6 @@ const Page = () => {
                 </button>
                 {announceOpen && <AnnouncementModal onClose={() => setAnnounceOpen(false)} />}
             </nav>
-
-            {/* <AdminTestPanel /> */}
 		</div>
 	)
 }

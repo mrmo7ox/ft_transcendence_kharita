@@ -25,8 +25,11 @@ function initSocket(server) {
 
   io.on('connection', (socket) => {
     socket.join(`user:${socket.data.userId}`);
+
     if (socket.data.role === 'ADMIN' || socket.data.role === 'SUPERADMIN') {
       socket.join('admins');
+    } else {
+      socket.join('users');
     }
 
     // Re-auth on token refresh. Cheap: JWT verify only, no DB.
@@ -37,10 +40,13 @@ function initSocket(server) {
       }
       socket.data.role = decoded.role;
 
-      // role could theoretically change; keep room membership honest
-      if (decoded.role === 'ADMIN' || decoded.role === 'SUPERADMIN') {
+      // Role could theoretically change; keep room membership honest
+      const isAdmin = decoded.role === 'ADMIN' || decoded.role === 'SUPERADMIN';
+      if (isAdmin) {
         socket.join('admins');
+        socket.leave('users');
       } else {
+        socket.join('users');
         socket.leave('admins');
       }
       if (typeof cb === 'function') cb({ ok: true });

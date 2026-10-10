@@ -300,6 +300,7 @@ export class ProgramsService {
             return res.status(400).json({success: false, message: this.getMessage('en', 'languageNotSupported')})
         if (req.user.role !== 'ADMIN' && req.user.role !== 'SUPERADMIN')
             return res.status(401).json({success: false, message: this.getMessage(lang, 'notAuthorizedAdmin')})
+        // khsni nchecki if uni is approved before adding a new program to it.
         try
         {
             const localeMap = { en: 'EN', fr: 'FR', ar: 'AR' } as const

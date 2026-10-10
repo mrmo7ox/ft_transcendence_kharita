@@ -3,6 +3,7 @@ const { getMessage } = require('../errors/messages');
 const getLocale = require('../utils/locale');
 const logger = require('../utils/logger');
 const reportModel = require('../models/report.model');
+const { getIo } = require('../socket');
 
 async function submitReport(req, res) {
   const user_agent = req.headers['user-agent'] || null;
@@ -33,6 +34,8 @@ async function submitReport(req, res) {
   });
 
   logger.info(`Report ${report.id} submitted (reporter=${req.user?.id || 'anonymous'})`);
+
+  getIo().to('admins').emit('report:new', { id: report.id });
 
   return res.status(201).json({ report: { id: report.id } });
 }
@@ -99,8 +102,7 @@ async function releaseReport(req, res) {
 async function closeReport(req, res) {
   const locale = getLocale(req);
   const { resolution_note } = req.body || {};
-  const cleanNote =
-    typeof resolution_note === 'string' && resolution_note.trim()
+  const cleanNote = typeof resolution_note === 'string' && resolution_note.trim()
       ? resolution_note.trim()
       : 'Thanks for your report - this has been resolved.';
 
@@ -130,6 +132,15 @@ async function closeReport(req, res) {
   res.json({ report: updated });
 }
 
+async function deleteReport(req, res) {
+  const locale = getLocale(req);
+  const ok = await reportModel.deleteReport(req.params.id);
+  if (!ok) {
+    return res.status(404).json({ error: getMessage('report/not_found', locale) });
+  }
+  res.json({ ok: true });
+}
+
 async function notifyEmail({ to, template, locale, data }) {
   const res = await fetch(`${process.env.AUTH_SERVICE_URL}/internal/send-email`, {
     method: 'POST',
@@ -151,5 +162,6 @@ module.exports = {
   getCount,
   claimReport,
   releaseReport,
+  deleteReport,
   closeReport,
 };

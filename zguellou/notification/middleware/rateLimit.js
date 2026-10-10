@@ -7,24 +7,6 @@ function handler(req, res) {
   res.status(429).json({ error: getMessage('auth/too_many_requests', locale) });
 }
 
-const submitRequestLimit = rateLimit({
-  windowMs: 60 * 60 * 1000,
-  max: 20,
-  keyGenerator: (req) => `req-submit:${req.user.id}`,
-  standardHeaders: true,
-  legacyHeaders: false,
-  handler,
-});
-
-const fulfillLimit = rateLimit({
-  windowMs: 60 * 60 * 1000,
-  max: 200,
-  keyGenerator: (req) => `req-fulfill:${req.user.id}`,
-  standardHeaders: true,
-  legacyHeaders: false,
-  handler,
-});
-
 const announcementLimit = rateLimit({
   windowMs: 60 * 60 * 1000,
   max: 10,
@@ -36,11 +18,11 @@ const announcementLimit = rateLimit({
 
 const reportSubmitLimit = rateLimit({
   windowMs: 60 * 60 * 1000,
-  max: 15,
+  max: 5,
   keyGenerator: (req) => `report:${req.ip}`,
   standardHeaders: true,
   legacyHeaders: false,
   handler,
 });
 
-module.exports = { submitRequestLimit, fulfillLimit, announcementLimit, reportSubmitLimit};
+module.exports = { announcementLimit, reportSubmitLimit};

@@ -14,14 +14,10 @@ export type Notif = {
   created_at: string;
 };
 
-export type UnfulfilledRequest = {
-  id: string;
-  user_id: string;
-  first_name: string | null;
-  last_name: string | null;
-  title: string;
-  content: string;
-  created_at: string;
+export type AdminCounts = {
+  universities: number;
+  programs: number;
+  reports: number;
 };
 
 const BASE = process.env.NEXT_PUBLIC_NOTIF_URL!;
@@ -33,9 +29,12 @@ export function useNotifications() {
   const isAdmin = user?.role === 'ADMIN' || user?.role === 'SUPERADMIN';
 
   const [notifications, setNotifications] = useState<Notif[]>([]);
-  const [unfulfilledRequests, setUnfulfilledRequests] = useState<UnfulfilledRequest[]>([]);
   const [unreadCount, setUnreadCount] = useState(0);
-  const [requestsCount, setRequestsCount] = useState(0);
+  const [adminCounts, setAdminCounts] = useState<AdminCounts>({
+    universities: 0,
+    programs: 0,
+    reports: 0,
+  });
   const fetchedRef = useRef(false);
 
   const fetchAll = useCallback(async () => {
@@ -44,9 +43,10 @@ export function useNotifications() {
         authFetch(`${BASE}/api/notifications?limit=30`),
         authFetch(`${BASE}/api/notifications/unread-count`),
       ];
-      if (isAdmin) calls.push(authFetch(`${BASE}/api/requests/unfulfilled`));
+      if (isAdmin) 
+        calls.push(authFetch(`${BASE}/api/admin/counts`));
 
-      const [listRes, countRes, reqRes] = await Promise.all(calls);
+      const [listRes, countRes, adminRes] = await Promise.all(calls);
 
       if (listRes.ok) {
         const { notifications } = await listRes.json();
@@ -56,18 +56,40 @@ export function useNotifications() {
         const { count } = await countRes.json();
         setUnreadCount(count);
       }
-      if (isAdmin && reqRes?.ok) {
-        const { requests } = await reqRes.json();
-        setUnfulfilledRequests(requests);
-        setRequestsCount(requests.length);
+      if (isAdmin && adminRes?.ok) {
+        const counts = await adminRes.json();
+        setAdminCounts({
+          universities: counts.universities ?? 0,
+          programs: counts.programs ?? 0,
+          reports: counts.reports ?? 0,
+        });
       }
     } catch {
-      // transient - next 'connect' retries
+      // transient — next 'connect' retries
+    }
+  }, [authFetch, isAdmin]);
+
+  const refreshAdminCounts = useCallback(async () => {
+    if (!isAdmin) 
+      return;
+    try {
+      const res = await authFetch(`${BASE}/api/admin/counts`);
+      if (!res.ok) 
+        return;
+      const counts = await res.json();
+      setAdminCounts({
+        universities: counts.universities ?? 0,
+        programs: counts.programs ?? 0,
+        reports: counts.reports ?? 0,
+      });
+    } catch {
+      // ignore
     }
   }, [authFetch, isAdmin]);
 
   useEffect(() => {
-    if (!socket || fetchedRef.current) return;
+    if (!socket || fetchedRef.current) 
+      return;
     fetchedRef.current = true;
 
     fetchAll();
@@ -88,26 +110,15 @@ export function useNotifications() {
       setUnreadCount(0);
     };
 
-    // admin-specific live events
-    const onReqNew = (r: UnfulfilledRequest) => {
-      setUnfulfilledRequests((prev) => [...prev, r]);
-      setRequestsCount((c) => c + 1);
-    };
-    const onReqDone = ({ id }: { id: string }) => {
-      setUnfulfilledRequests((prev) => {
-        const next = prev.filter((x) => x.id !== id);
-        setRequestsCount(next.length);
-        return next;
-      });
-    };
+    // Admin-only: any of these signals → refetch the counts
+    const onAdminCountsChanged = () => refreshAdminCounts();
 
     socket.on('connect', onConnect);
     socket.on('notification:new', onNew);
     socket.on('notification:read', onRead);
     socket.on('notification:all_read', onAllRead);
     if (isAdmin) {
-      socket.on('request:new', onReqNew);
-      socket.on('request:fulfilled', onReqDone);
+      socket.on('report:new', onAdminCountsChanged);
     }
 
     return () => {
@@ -115,10 +126,9 @@ export function useNotifications() {
       socket.off('notification:new', onNew);
       socket.off('notification:read', onRead);
       socket.off('notification:all_read', onAllRead);
-      socket.off('request:new', onReqNew);
-      socket.off('request:fulfilled', onReqDone);
+      socket.off('report:new', onAdminCountsChanged);
     };
-  }, [socket, fetchAll, isAdmin]);
+  }, [socket, fetchAll, refreshAdminCounts, isAdmin]);
 
   const markRead = useCallback(
     async (id: string) => {
@@ -131,16 +141,19 @@ export function useNotifications() {
     await authFetch(`${BASE}/api/notifications/read-all`, { method: 'POST' });
   }, [authFetch]);
 
-  const totalBadge = unreadCount + requestsCount;
+  const adminTotal =
+    adminCounts.universities + adminCounts.programs + adminCounts.reports;
+
+  const totalBadge = unreadCount + (isAdmin ? adminTotal : 0);
 
   return {
     notifications,
-    unfulfilledRequests,
     unreadCount,
-    requestsCount,
+    adminCounts,
     totalBadge,
     markRead,
     markAllRead,
     refresh: fetchAll,
+    refreshAdminCounts,
   };
 }

@@ -1,88 +1,9 @@
 const pool = require('../db');
 const { getMessage } = require('../errors/messages');
 const getLocale = require('../utils/locale');
-const requestModel = require('../models/request.model');
 const notifModel = require('../models/notif.model');
 const { getIo } = require('../socket');
 const crypto = require('crypto');
-
-// -------- user submits a request --------
-async function submitRequest(req, res) {
-  const locale = getLocale(req);
-  const userId = req.user.id;
-  const { title, content } = req.body || {};
-
-  if (!title || typeof title !== 'string' || !title.trim()) {
-    return res.status(400).json({ error: getMessage('validation/title_required', locale) });
-  }
-  if (!content || typeof content !== 'string' || !content.trim()) {
-    return res.status(400).json({ error: getMessage('validation/content_required', locale) });
-  }
-
-  const request = await requestModel.createRequest({
-    userId, title: title.trim(), content: content.trim(),
-  });
-
-  getIo().to('admins').emit('request:new', {
-    id: request.id,
-    user_id: userId,
-    title: request.title,
-    content: request.content,
-    created_at: request.created_at,
-  });
-
-  return res.status(201).json({ request });
-}
-
-// -------- admin: list unfulfilled --------
-async function listUnfulfilled(req, res) {
-  const rows = await requestModel.listUnfulfilled();
-  res.json({ requests: rows });
-}
-
-// -------- admin: fulfill --------
-async function fulfillRequest(req, res, next) {
-  const locale = getLocale(req);
-  const adminId = req.user.id;
-  const { id } = req.params;
-  const { status, admin_message } = req.body || {};
-
-  if (status !== 'approved' && status !== 'rejected') {
-    return res.status(400).json({ error: getMessage('validation/invalid_status', locale) });
-  }
-  if (!admin_message || !String(admin_message).trim()) {
-    return res.status(400).json({ error: getMessage('validation/message_required', locale) });
-  }
-
-  const updated = await requestModel.fulfillRequest({
-    requestId: id,
-    adminId,
-    status,
-    adminMessage: String(admin_message).trim(),
-  });
-
-  if (!updated) {
-    return res.status(409).json({ error: getMessage('notif/already_fulfilled', locale) });
-  }
-
-  // notification to the requesting user
-  const replyNotif = await notifModel.createNotification({
-    userId: updated.user_id,
-    type: 'request_reply',
-    title: status === 'approved'
-      ? getMessage('notif/request_approved_title', 'en')
-      : getMessage('notif/request_rejected_title', 'en'),
-    content: updated.admin_message,
-  });
-
-  // every admin's list drops it (not just the one who clicked)
-  getIo().to('admins').emit('request:fulfilled', { id: updated.id });
-
-  // all the user's tabs get the reply
-  getIo().to(`user:${updated.user_id}`).emit('notification:new', replyNotif);
-
-  return res.json({ request: updated });
-}
 
 // -------- notifications --------
 async function listNotifications(req, res) {
@@ -153,7 +74,7 @@ async function sendAnnouncement(req, res) {
     content: cleanContent,
   });
 
-  getIo().emit('notification:new', {
+  getIo().to('users').emit('notification:new', {
     id: crypto.randomUUID(),
     type: 'announcement',
     title: cleanTitle,
@@ -166,9 +87,6 @@ async function sendAnnouncement(req, res) {
 }
 
 module.exports = {
-  submitRequest,
-  listUnfulfilled,
-  fulfillRequest,
   listNotifications,
   getUnreadCount,
   markOneRead,

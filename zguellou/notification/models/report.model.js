@@ -81,6 +81,14 @@ async function closeReport({ reportId, adminId, resolutionNote }) {
   return rows[0] || null;
 }
 
+async function deleteReport(reportId) {
+  const { rowCount } = await pool.query(
+    `DELETE FROM reports WHERE id = $1`,
+    [reportId]
+  );
+  return rowCount > 0;
+}
+
 async function openCount() {
   const { rows } = await pool.query(
     `SELECT COUNT(*)::int AS n FROM reports WHERE status IN ('new','in_progress')`
@@ -95,5 +103,6 @@ module.exports = {
   claimReport,
   releaseReport,
   closeReport,
+  deleteReport,
   openCount,
 };

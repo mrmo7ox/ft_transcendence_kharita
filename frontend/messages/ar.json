@@ -860,7 +860,14 @@
       "noteLabel": "ملاحظة الحل (اختياري)",
       "noteTooLong": "يجب ألا تتجاوز الملاحظة {max} حرفًا.",
       "cancel": "إلغاء",
-      "confirmClose": "تحديد كمُصلح"
+      "confirmClose": "تحديد كمُصلح",
+
+      "deleteModalTitle": "هل تريد حذف هذا التقرير؟",
+      "deleteModalDescription": "هل تريد حذف «{title}»؟ لا يمكن التراجع عن هذا الإجراء.",
+      "deleting": "جارٍ الحذف…",
+      "confirmDelete": "حذف",
+      "deleted": "تم حذف التقرير.",
+      "delete": "حذف"
     }
   },
   "notifications": {
@@ -869,8 +876,6 @@
     "unreadCount": "{count} غير مقروء",
     "emptyAll": "لا يوجد شيء بعد.",
     "emptyNotifications": "لا توجد إشعارات.",
-    "unfulfilledRequests": "الطلبات غير المعالجة ({count})",
-    "fromUser": "من {firstName} {lastName}",
     "timeAgo": {
       "now": "الآن",
       "minutes": "{count} د",
@@ -891,6 +896,12 @@
       "close": "إغلاق",
       "successToast": "تم إرسال الإعلان إلى {count, plural, =1 {مستخدم واحد} other {# مستخدمين}}",
       "errorToast": "فشل إرسال الإعلان"
+    },
+    "adminSection": "الأعمال المعلّقة",
+    "admin": {
+      "universities": "الجامعات",
+      "programs": "البرامج",
+      "reports": "التقارير"
     }
   },
   "report": {

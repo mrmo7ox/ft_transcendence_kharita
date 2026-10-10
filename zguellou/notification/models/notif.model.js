@@ -48,11 +48,11 @@ async function markAllRead(userId) {
   );
 }
 
-// Batched announcement fan-out - one round trip regardless of user count.
 async function createAnnouncementForAllUsers({ title, content }) {
   const { rows, rowCount } = await pool.query(
     `INSERT INTO notifications (user_id, type, title, content)
      SELECT id, 'announcement', $1, $2 FROM users
+     WHERE role = 'USER'
      RETURNING created_at`,
     [title, content]
   );

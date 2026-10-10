@@ -16,5 +16,6 @@ router.get('/reports/count', authenticate, authorize('ADMIN', 'SUPERADMIN'), rep
 router.post('/reports/:id/claim', authenticate, authorize('ADMIN', 'SUPERADMIN'), report.claimReport);
 router.post('/reports/:id/release', authenticate, authorize('ADMIN', 'SUPERADMIN'), report.releaseReport);
 router.post('/reports/:id/close', authenticate, authorize('ADMIN', 'SUPERADMIN'), report.closeReport);
+router.delete('/reports/:id', authenticate, authorize('ADMIN', 'SUPERADMIN'), report.deleteReport);
 
 module.exports = router;

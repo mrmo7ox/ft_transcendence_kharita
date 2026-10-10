@@ -7,9 +7,9 @@ CREATE TABLE IF NOT EXISTS universities (
   bourse_available boolean NOT NULL DEFAULT false,
   abreviation text unique,
 
-  submitted_by UUID REFERENCES users(id) ON DELETE SET NULL,
-  reviewed_by UUID REFERENCES users(id) ON DELETE SET NULL,
-  reviewed_at TIMESTAMPTZ,
+  submitted_by UUID REFERENCES users(id) ON DELETE SET NULL DEFAULT NULL,
+  reviewed_by UUID REFERENCES users(id) ON DELETE SET NULL DEFAULT NULL,
+  reviewed_at TIMESTAMPTZ DEFAULT NULL,
 
   created_at timestamptz NOT NULL DEFAULT now(),
   updated_at timestamptz NOT NULL DEFAULT now()

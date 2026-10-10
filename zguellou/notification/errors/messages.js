@@ -432,6 +432,12 @@ const messages = {
         ar: 'تمت معالجة هذا الطلب بالفعل من قبل مسؤول آخر.',
     },
 
+  'report/not_found': {
+    en: 'Report not found.',
+    fr: 'Signalement introuvable.',
+    ar: 'التقرير غير موجود.',
+  },
+
   'internal_error': { 
     fr: 'Une erreur interne est survenue.', 
     en: 'Internal server error.', 

@@ -12,11 +12,14 @@ import {
   LuHand,
   LuUndo2,
   LuCheck,
+  LuTrash,
 } from 'react-icons/lu';
 import Input from '@/components/input';
 import { useAuthFetch } from '@/app/(zguellou)/hooks/useAuthFetch';
 import { useAuth } from '@/app/(zguellou)/providers/AuthProvider';
 import { actionButtonStyle, tableActionButtonStyle } from '@/components/(ctoujana)/dashboard/UniversityDashboard';
+import { useSocket } from '@/app/(zguellou)/providers/SocketProvider';
+import { ProgramsSkeleton } from '@/components/(ctoujana)/dashboard/ProgramsSkeleton';
 
 const BASE = process.env.NEXT_PUBLIC_NOTIF_URL!;
 const NOTE_MAX = 2000;
@@ -59,6 +62,7 @@ const ReportsDashboard = () => {
   const locale = useLocale();
   const authFetch = useAuthFetch();
   const { user } = useAuth();
+  const socket = useSocket();
 
   const [reports, setReports] = useState<Report[]>([]);
   const [isLoading, setIsLoading] = useState(true);
@@ -67,6 +71,7 @@ const ReportsDashboard = () => {
   const [viewing, setViewing] = useState<Report | null>(null);
   const [closingReport, setClosingReport] = useState<Report | null>(null);
   const [note, setNote] = useState('');
+  const [deleting, setDeleting] = useState<Report | null>(null);
   const [noteError, setNoteError] = useState<string | null>(null);
 
   const [busyId, setBusyId] = useState<string | null>(null);
@@ -75,7 +80,8 @@ const ReportsDashboard = () => {
     try {
       setIsLoading(true);
       const res = await authFetch(`${BASE}/api/reports?status=all`);
-      if (!res.ok) throw new Error();
+      if (!res.ok) 
+        throw new Error();
       const { reports } = await res.json();
       setReports(reports);
     } catch {
@@ -89,6 +95,19 @@ const ReportsDashboard = () => {
     load();
   }, [load]);
 
+
+  useEffect(() => {
+    if (!socket) 
+      return;
+    const onNewReport = () => {
+      load(); 
+    };
+    socket.on('report:new', onNewReport);
+    return () => {
+      socket.off('report:new', onNewReport);
+    };
+  }, [socket, load])
+
   const newCount = reports.filter((r) => r.status === 'new').length;
   const inProgressCount = reports.filter((r) => r.status === 'in_progress').length;
   const fixedCount = reports.filter((r) => r.status === 'fixed').length;
@@ -99,7 +118,6 @@ const ReportsDashboard = () => {
       ? reports.filter((r) => r.status !== 'fixed')
       : reports.filter((r) => r.status === 'fixed');
 
-  // ----- actions -----
 
     const claimReport = async (r: Report) => {
         setBusyId(r.id);
@@ -147,6 +165,34 @@ const ReportsDashboard = () => {
         }
     };
 
+  const confirmDelete = async () => {
+    if (!deleting) 
+      return;
+    setBusyId(deleting.id);
+    try {
+      const res = await authFetch(`${BASE}/api/reports/${deleting.id}`, {
+        method: 'DELETE',
+      });
+      if (res.status === 404) {
+        toast.error(t('actionFailed'));
+        setDeleting(null);
+        await load();
+        return;
+      }
+      if (!res.ok) 
+        throw new Error();
+      setReports((prev) => prev.filter((x) => x.id !== deleting.id));
+      if (viewing?.id === deleting.id) 
+        setViewing(null);
+      setDeleting(null);
+      toast.success(t('deleted'));
+    } catch {
+      toast.error(t('actionFailed'));
+    } finally {
+      setBusyId(null);
+    }
+  };
+
     const submitClose = async () => {
         if (!closingReport) 
             return;
@@ -175,7 +221,6 @@ const ReportsDashboard = () => {
         }
     };
 
-  // ----- render helpers -----
 
   const statusBadge = (r: Report) => {
     const base = 'inline-block px-2 py-0.5 border-2 border-(--color-text) text-[10px] font-bold uppercase tracking-wide';
@@ -205,9 +250,9 @@ const assigneeLabel = (r: Report) => {
 
   const isMine = (r: Report) => r.assigned_admin_id && r.assigned_admin_id === user?.id;
 
-  // ----- render -----
 
-  if (isLoading) return <p className="text-sm opacity-60">{t('loading')}</p>;
+  if (isLoading)
+      return <ProgramsSkeleton />
 
   return (
     <div className="flex flex-col gap-6">
@@ -351,6 +396,14 @@ const assigneeLabel = (r: Report) => {
               >
                 <LuX size={24} className="stroke-[3px]" />
               </button>
+              {/* <button
+                disabled={busyId === r.id}
+                onClick={() => setDeleting(r)}
+                className={`${tableActionButtonStyle} bg-red-900 text-white rtl:flex-row-reverse disabled:opacity-50`}
+              >
+                {t('delete')}
+                <LuTrash size={16} className="stroke-[3px] md:stroke-2" />
+              </button> */}
             </div>
 
             {/* Body */}
@@ -397,13 +450,24 @@ const assigneeLabel = (r: Report) => {
             </div>
 
             {/* Footer actions */}
-            {viewing.status !== 'fixed' && (
-              <div className="p-4 md:p-6 border-t-2 border-(--color-text) bg-white flex flex-wrap justify-end gap-3 z-10">
+            <div className="p-4 md:p-6 border-t-2 border-(--color-text) bg-white flex flex-wrap justify-between items-center gap-3 z-10">
+              {/* Delete on the left */}
+              <button
+                disabled={busyId === viewing.id}
+                onClick={() => setDeleting(viewing)}
+                className={`${actionButtonStyle} bg-red-900 text-white rtl:flex-row-reverse disabled:opacity-50`}
+              >
+                {t('delete')}
+                <LuTrash size={16} className="stroke-[3px] md:stroke-2" />
+              </button>
+
+              {/* Status actions on the right */}
+              {/* <div className="flex flex-wrap gap-3"> */}
                 {viewing.status === 'new' && (
                   <button
                     disabled={busyId === viewing.id}
                     onClick={() => claimReport(viewing)}
-                    className={`${actionButtonStyle} bg-(--color-accent-soft) disabled:opacity-50 max-w-xs`}
+                    className={`${actionButtonStyle} bg-(--color-accent-soft) disabled:opacity-50`}
                   >
                     {t('claim')}
                     <LuHand size={16} className="stroke-[3px] md:stroke-2" />
@@ -414,7 +478,7 @@ const assigneeLabel = (r: Report) => {
                     <button
                       disabled={busyId === viewing.id}
                       onClick={() => releaseReport(viewing)}
-                      className={`${actionButtonStyle} bg-(--color-grey) disabled:opacity-50 max-w-xs`}
+                      className={`${actionButtonStyle} bg-(--color-grey) disabled:opacity-50`}
                     >
                       {t('release')}
                       <LuUndo2 size={16} className="stroke-[3px] md:stroke-2" />
@@ -422,7 +486,7 @@ const assigneeLabel = (r: Report) => {
                     <button
                       disabled={busyId === viewing.id}
                       onClick={() => openCloseModal(viewing)}
-                      className={`${actionButtonStyle} bg-(--color-success-light) disabled:opacity-50 max-w-xs`}
+                      className={`${actionButtonStyle} bg-(--color-success-light) disabled:opacity-50 whitespace-nowrap`}
                     >
                       {t('markFixed')}
                       <LuCheck size={16} className="stroke-[3px] md:stroke-2" />
@@ -433,7 +497,7 @@ const assigneeLabel = (r: Report) => {
                   <p className="text-xs opacity-60 italic">{t('claimedByOther')}</p>
                 )}
               </div>
-            )}
+            {/* </div> */}
           </div>
         </div>
       )}
@@ -479,7 +543,7 @@ const assigneeLabel = (r: Report) => {
               <button
                 onClick={() => setClosingReport(null)}
                 disabled={busyId !== null}
-                className={`${actionButtonStyle} bg-(--color-grey) max-w-xs disabled:opacity-50`}
+                className={`${actionButtonStyle} bg-(--color-grey) disabled:opacity-50`}
               >
                 {t('cancel')}
                 <LuX size={16} className="stroke-[3px] md:stroke-2" />
@@ -487,7 +551,7 @@ const assigneeLabel = (r: Report) => {
               <button
                 onClick={submitClose}
                 disabled={busyId !== null}
-                className={`${actionButtonStyle} bg-(--color-success-light) max-w-xs disabled:opacity-50`}
+                className={`${actionButtonStyle} bg-(--color-success-light) disabled:opacity-50`}
               >
                 {busyId ? t('submitting') : t('confirmClose')}
                 <LuCheck size={16} className="stroke-[3px] md:stroke-2" />
@@ -496,6 +560,36 @@ const assigneeLabel = (r: Report) => {
           </div>
         </div>
       )}
+
+{/* Delete confirmation modal */}
+{deleting && (
+  <div
+    onClick={() => busyId === null && setDeleting(null)}
+    className="fixed inset-0 bg-black/40 flex items-center justify-center z-1001 p-4"
+  >
+    <div
+      onClick={(e) => e.stopPropagation()}
+      className="bg-white border-2 border-(--color-text) p-4 md:p-6 w-full max-w-sm md:max-w-md relative shadow-[8px_8px_0_0_rgba(0,0,0,0.15)]"
+    >
+      <h1 className="text-base md:text-lg font-bold uppercase tracking-wide">
+        {t('deleteModalTitle')}
+      </h1>
+      <p className="text-xs md:text-sm mt-2 opacity-80">
+        {t('deleteModalDescription', { title: deleting.title })}
+      </p>
+      <div className="flex gap-3 mt-4 md:mt-6">
+        <button
+          disabled={busyId !== null}
+          onClick={confirmDelete}
+          className={`${actionButtonStyle} bg-red-900 text-white rtl:flex-row-reverse text-xs md:text-sm py-1.5 md:py-2 disabled:opacity-50 disabled:cursor-not-allowed`}
+        >
+          {busyId ? t('deleting') : t('confirmDelete')}
+          <LuTrash size={16} className="stroke-[3px] md:stroke-2" />
+        </button>
+      </div>
+    </div>
+  </div>
+)}
     </div>
   );
 };

@@ -11,9 +11,9 @@ CREATE TABLE IF NOT EXISTS programs (
   diploma_recognition_morocco_status diploma_recognition_type NULL,
   is_approved BOOLEAN NOT NULL DEFAULT FALSE,
   
-  submitted_by UUID REFERENCES users(id) ON DELETE SET NULL,
-  reviewed_by  UUID REFERENCES users(id) ON DELETE SET NULL,
-  reviewed_at  TIMESTAMPTZ,
+  submitted_by UUID REFERENCES users(id) ON DELETE SET NULL DEFAULT NULL,
+  reviewed_by UUID REFERENCES users(id) ON DELETE SET NULL DEFAULT NULL,
+  reviewed_at TIMESTAMPTZ DEFAULT NULL,
   
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT now()

@@ -861,7 +861,14 @@
             "noteLabel": "Note de résolution (facultatif)",
             "noteTooLong": "La note ne doit pas dépasser {max} caractères.",
             "cancel": "Annuler",
-            "confirmClose": "Marquer comme résolu"
+            "confirmClose": "Marquer comme résolu",
+
+            "deleteModalTitle": "Supprimer ce rapport ?",
+            "deleteModalDescription": "Supprimer « {title} » ? Cette action est irréversible.",
+            "deleting": "Suppression en cours…",
+            "confirmDelete": "Supprimer",
+            "deleted": "Rapport supprimé.",
+            "delete": "Supprimer"
         }
     },
     "notifications": {
@@ -870,8 +877,6 @@
         "unreadCount": "{count} non lue(s)",
         "emptyAll": "Rien pour l'instant.",
         "emptyNotifications": "Aucune notification.",
-        "unfulfilledRequests": "Demandes non traitées ({count})",
-        "fromUser": "de {firstName} {lastName}",
         "timeAgo": {
             "now": "à l'instant",
             "minutes": "{count} min",
@@ -892,6 +897,12 @@
             "close": "Fermer",
             "successToast": "Annonce envoyée à {count, plural, =1 {1 utilisateur} other {# utilisateurs}}",
             "errorToast": "Échec de l'envoi de l'annonce"
+        },
+        "adminSection": "Travaux en attente",
+        "admin": {
+            "universities": "Universités",
+            "programs": "Programmes",
+            "reports": "Rapports"
         }
     },
     "report": {
