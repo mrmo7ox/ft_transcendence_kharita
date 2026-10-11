@@ -1,6 +1,7 @@
 import Hero from "@/components/(yabounna)/Hero";
 import Trajectories from "@/components/(yabounna)/Trajectories";
 import About from "@/components/(yabounna)/About";
+import HelpUs from "@/components/(yabounna)/HelpUs"
 import Contact from "@/components/(yabounna)/Contact";
 
 export default function Page() {
@@ -9,6 +10,7 @@ export default function Page() {
         <Hero />
         <Trajectories />
         <About />
+        <HelpUs/>
         <Contact/>
     </main>
   );

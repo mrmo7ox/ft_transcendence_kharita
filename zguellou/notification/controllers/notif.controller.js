@@ -5,7 +5,7 @@ const notifModel = require('../models/notif.model');
 const { getIo } = require('../socket');
 const crypto = require('crypto');
 
-// -------- notifications --------
+// notifications
 async function listNotifications(req, res) {
   const unreadOnly = req.query.unread === 'true';
   const notifications = await notifModel.listForUser(req.user.id, { unreadOnly });
@@ -30,7 +30,7 @@ async function markAllRead(req, res) {
   res.json({ ok: true });
 }
 
-// -------- announcement --------
+// announcement
 const ANNOUNCEMENT_TITLE_MAX = 255;
 const ANNOUNCEMENT_CONTENT_MAX = 5000;
 

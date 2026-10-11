@@ -7,36 +7,11 @@ import 'swiper/css';
 import 'swiper/css/autoplay';
 
 const trajets = [
-    {
-      nom: 'Sarah J.',
-      poste: 'CPGE → EMI',
-      image: '/images/sarah.jpeg',
-      quote: '"The grid helped me bypass the standard confusion. Found exactly the prep materials I needed without the fluff."',
-    },
-    {
-      nom: 'Omar T.',
-      poste: 'LYCÉE → INSA',
-      image: '/images/omar.jpeg',
-      quote: '"Total visibility on the application process. The peer reviews were crucial. Avoided major pitfalls."',
-    },
-    {
-      nom: 'Mehdi R.',
-      poste: 'SELF-TAUGHT → 1337',
-      image: '/images/mehdi.jpeg',
-      quote: '"Raw data. No BS. Kharita gave me the coordinates, I just had to execute the plan."',
-    },
-    {
-      nom: 'Ayoub T.',
-      poste: 'CPGE → INPT',
-      image: '/images/ayoub.jpeg',
-      quote: '"Bac Sciences avec 15.16. Ingénieur d\'État en Systèmes Embarqués."',
-    },
-    {
-      nom: 'Fatihi H.',
-      poste: '1337 → SOFTWARE ENGINEER',
-      image: '/images/fatihi.jpeg',
-      quote: '"Formation intensive, projets concrets. Aujourd\'hui software engineer chez Fatihi."',
-    },
+    { key: 'sarah', nom: 'Sarah J.', image: '/images/sarah.jpeg' },
+    { key: 'omar', nom: 'Omar T.', image: '/images/omar.jpeg' },
+    { key: 'mehdi', nom: 'Mehdi R.', image: '/images/mehdi.jpeg' },
+    { key: 'ayoub', nom: 'Ayoub T.', image: '/images/ayoub.jpeg' },
+    { key: 'fatihi', nom: 'Fatihi H.', image: '/images/fatihi.jpeg' },
 ];
 
 export default  function Trajectories (){
@@ -66,7 +41,7 @@ export default  function Trajectories (){
                     <SwiperSlide key={trajet.nom} className="h-auto!">
                     <div className="border-2 border-(--color-text) shadow-[4px_4px_0_0_var(--color-text)] bg-(--color-surface) h-full flex flex-col">
                         <div className="bg-(--color-text) text-(--color-bg) px-4 py-2 flex items-center justify-between">
-                        <span className="text-xs font-bold uppercase tracking-wide">{trajet.poste}</span>
+                        <span className="text-xs font-bold uppercase tracking-wide">{t(`items.${trajet.key}.path`)}</span>
                         <span className="text-(--color-accent-soft)">{'</>'}</span>
                         </div>
 
@@ -75,7 +50,7 @@ export default  function Trajectories (){
                             <Image src={trajet.image} alt={trajet.nom} fill sizes="64px" className="object-cover" />
                         </div>
                         <h3 className="text-xl font-black uppercase mb-4">{trajet.nom}</h3>
-                        <p className="text-sm border-s-2 border-(--color-text) ps-3 italic flex-1">{trajet.quote}</p>
+                        <p className="text-sm border-s-2 border-(--color-text) ps-3 italic rtl:not-italic flex-1">{t(`items.${trajet.key}.quote`)}</p>
                         </div>
                     </div>
                     </SwiperSlide>

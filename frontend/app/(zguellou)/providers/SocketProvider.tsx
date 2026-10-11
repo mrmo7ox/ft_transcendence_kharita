@@ -23,8 +23,6 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
       reconnection: true,
     });
 
-    // If the server rejects the handshake because the access token expired,
-    // refresh it once and retry. If refresh fails, log the user out.
     s.on('connect_error', async (err) => {
       if (err.message !== 'unauthorized') 
         return;
@@ -44,7 +42,7 @@ export function SocketProvider({ children }: { children: React.ReactNode }) {
       s.disconnect();
       setSocket(null);
     };
-  }, [user?.id]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [user?.id]);
 
   return <SocketContext.Provider value={socket}>{children}</SocketContext.Provider>;
 }

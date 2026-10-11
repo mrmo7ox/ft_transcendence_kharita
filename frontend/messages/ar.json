@@ -175,17 +175,17 @@
     "register": "التسجيل"
   },
   "forgotPassword": {
-      "title1": "نسيت كلمة المرور؟",
-      "title": "إعادة ضبط الوصول",
-      "description": "هل فقدت بيانات الدخول الخاصة بك في الشبكة؟ قدّم معرّفك الأساسي لبدء تسلسل الاسترداد الآمن.",
-      "rememberPassword": "هل تذكر كلمة المرور؟",
-      "backToLogin": "العودة إلى تسجيل الدخول",
-      "emailLabel": "البريد الإلكتروني",
-      "emailPlaceholder": "nomad@kharita.ma",
-      "sendResetLink": "بدء عملية الاسترداد",
-      "sending": "جارٍ التهيئة...",
-      "success": "تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.",
-      "error": "حدث خطأ ما."
+    "title1": "نسيت كلمة المرور؟",
+    "title": "إعادة ضبط الوصول",
+    "description": "هل فقدت بيانات الدخول الخاصة بك في الشبكة؟ قدّم معرّفك الأساسي لبدء تسلسل الاسترداد الآمن.",
+    "rememberPassword": "هل تذكر كلمة المرور؟",
+    "backToLogin": "العودة إلى تسجيل الدخول",
+    "emailLabel": "البريد الإلكتروني",
+    "emailPlaceholder": "nomad@kharita.ma",
+    "sendResetLink": "بدء عملية الاسترداد",
+    "sending": "جارٍ التهيئة...",
+    "success": "تم إرسال رابط إعادة تعيين كلمة المرور إلى بريدك الإلكتروني.",
+    "error": "حدث خطأ ما."
   },
   "resetPassword": {
     "title": "إعادة تعيين كلمة المرور",
@@ -363,38 +363,38 @@
       "lastNamePlaceholder": "Doe",
       "footerNote": "يمكنك إكمال بقية ملفك الشخصي في أي وقت من صفحة الملف الشخصي."
     },
-  "step3": {
-    "schoolLevel": "المستوى الدراسي",
-    "schoolLevelPlaceholder": "ما هو مستواك الحالي؟",
-    "middleSchool": "الإعدادي",
-    "highSchool": "الثانوي",
-    "filiere": "الشعبة",
-    "filierePlaceholder": "اختر شعبتك",
-    "filiereError": "اختيار شعبة غير صالح",
-    "dropout": "غادرت المدرسة قبل الحصول على البكالوريا",
-    "dropoutLabel": "تركت المدرسة قبل إكمال البكالوريا",
-    "diplomaLevel": "مستوى الشهادة",
-    "diplomaLevelPlaceholder": "اختر أعلى مستوى شهادة لديك",
-    "levels": {
-      "bac": "بكالوريا (BAC)",
-      "bacPlus2": "بكالوريا +2 (DEUG/DEUST/DUT/BTS)",
-      "bacPlus3": "بكالوريا +3 (إجازة)",
-      "bacPlus5": "بكالوريا +5 (ماستر/مهندس)",
-      "doctorate": "دكتوراه (PhD)"
+    "step3": {
+      "schoolLevel": "المستوى الدراسي",
+      "schoolLevelPlaceholder": "ما هو مستواك الحالي؟",
+      "middleSchool": "الإعدادي",
+      "highSchool": "الثانوي",
+      "filiere": "الشعبة",
+      "filierePlaceholder": "اختر شعبتك",
+      "filiereError": "اختيار شعبة غير صالح",
+      "dropout": "غادرت المدرسة قبل الحصول على البكالوريا",
+      "dropoutLabel": "تركت المدرسة قبل إكمال البكالوريا",
+      "diplomaLevel": "مستوى الشهادة",
+      "diplomaLevelPlaceholder": "اختر أعلى مستوى شهادة لديك",
+      "levels": {
+        "bac": "بكالوريا (BAC)",
+        "bacPlus2": "بكالوريا +2 (DEUG/DEUST/DUT/BTS)",
+        "bacPlus3": "بكالوريا +3 (إجازة)",
+        "bacPlus5": "بكالوريا +5 (ماستر/مهندس)",
+        "doctorate": "دكتوراه (PhD)"
+      },
+      "diploma": "الشهادة",
+      "diplomaPlaceholder": "اختر شهادتك",
+      "diplomaYear": "سنة الحصول على الشهادة",
+      "diplomaDetails": "تفاصيل الشهادة",
+      "diplomaYearPlaceholder": "اختر السنة التي حصلت فيها على شهادتك",
+      "diplomaYearError": "يجب أن تكون سنة الشهادة بين 2000 و{year}",
+      "diplomaNote": "معدل الشهادة",
+      "gradeError": "يجب أن تكون القيمة بين 0 و 20",
+      "invalidNumber": "يرجى إدخال عدد صحيح موجب (من 1 إلى 999).",
+      "title": "مسارك الأكاديمي",
+      "subtitle": "حدد مستواك الحالي لفتح خريطة مسار مهني مخصصة لك.",
+      "skip": "تخطي"
     },
-    "diploma": "الشهادة",
-    "diplomaPlaceholder": "اختر شهادتك",
-    "diplomaYear": "سنة الحصول على الشهادة",
-    "diplomaDetails": "تفاصيل الشهادة",
-    "diplomaYearPlaceholder": "اختر السنة التي حصلت فيها على شهادتك",
-    "diplomaYearError": "يجب أن تكون سنة الشهادة بين 2000 و{year}",
-    "diplomaNote": "معدل الشهادة",
-    "gradeError": "يجب أن تكون القيمة بين 0 و 20",
-    "invalidNumber": "يرجى إدخال عدد صحيح موجب (من 1 إلى 999).",
-    "title": "مسارك الأكاديمي",
-    "subtitle": "حدد مستواك الحالي لفتح خريطة مسار مهني مخصصة لك.",
-    "skip": "تخطي"
-  },
     "step4": {
       "title": "التوافق النهائي",
       "subtitle": "اختر اهتماماتك لإنهاء خريطة المسار المهني المخصصة لك.",
@@ -403,19 +403,47 @@
   },
   "home": {
     "hero": {
-        "badge": "المستقبل قيد التحميل...",
-        "titleLine1": "خطط",
-        "titleLine2": "لنجاحك.",
-        "description": "المسارات التقليدية انهارت. خريطة هي البوصلة الصريحة لجيل جديد من الطلبة. افك رموز النظام، شارك المعلومة، وارسم طريقك الخاص.",
-        "enterGrid": "انغمس في أحلامك",
-        "contactUs": "اتصل بنا"
+      "badge": "المستقبل قيد التحميل...",
+      "titleLine1": "خطط",
+      "titleLine2": "لنجاحك.",
+      "description": "المسارات التقليدية انهارت. خريطة هي البوصلة الصريحة لجيل جديد من الطلبة. افك رموز النظام، شارك المعلومة، وارسم طريقك الخاص.",
+      "enterGrid": "انغمس في أحلامك",
+      "contactUs": "اتصل بنا"
+    },
+    "helpUs": {
+      "title": "ساعدنا",
+      "description": "شارك معنا: أضف برنامجك أو مسارك المهني أو جامعتك. لا تبخل علينا!",
+      "addUniversity": "أضف جامعة",
+      "addProgram": "أضف برنامجًا"
     },
     "trajet": {
-      "title": "مساراتنا"
+      "title": "مساراتنا",
+      "items": {
+        "sarah": {
+          "path": "الأقسام التحضيرية ← EMI",
+          "quote": "«.سمحت لي المنصة بتجنب الارتباك المعتاد. لقد وجدت بالضبط الموارد الإعدادية التي أحتاجها»"
+        },
+        "omar": {
+          "path": "الثانوية ← INSA",
+          "quote": "«رؤية كاملة لمسار التقديم. كانت آراء الطلبة الآخرين حاسمة، وتجنبت أخطاء كبيرة.»"
+        },
+        "mehdi": {
+          "path": "تعلم ذاتي ← 1337",
+          "quote": "« بدون مجاملة. أعطتني خريطة الإحداثيات، وما كان علي إلا تنفيذ الخطة.»"
+        },
+        "ayoub": {
+          "path": "الأقسام التحضيرية ← INPT",
+          "quote": "«باكالوريا علوم بمعدل 15.16. مهندس دولة في الأنظمة المدمجة.»"
+        },
+        "fatihi": {
+          "path": "1337 ← مهندس برمجيات",
+          "quote": "«تكوين مكثف ومشاريع ملموسة. اليوم مهندس برمجيات في Oracle.»"
+        }
+      }
     },
     "about": {
       "badge": "من نحن",
-      "title":  "من نحن",
+      "title": "من نحن",
       "quote": "بناه طلبة، لأجل الطلبة. شبكة لامركزية للمعرفة الأكاديمية المشتركة.",
       "description": "احنا ماشي مستشارين بالبدلة. احنا اللي كنعيشو دابا التحديات ديال التعليم العالي. خريطة كتجمع معلومات حقيقية، تجارب شخصية، ونصائح صريحة باش تعاونك تنجح.",
       "members": "أكثر من 10 آلاف عضو",
@@ -423,9 +451,9 @@
     },
     "contact": {
       "badge": "إشارة واردة",
-      "titleLine1": "افتح",
-      "titleLine2": "التردد",
-      "description": "ضاعت الإشارة؟ محتاج تتواصل مباشرة معانا؟ سيب المعلومات ديالك تحت. الفريق ديالنا واقف يستناك باش يفهم رسالتك.",
+      "titleLine1": "أرسل لنا ",
+      "titleLine2": "رسالة",
+      "description": "سؤال؟ هل تحتاج إلى إجراء اتصال؟ اترك لنا تفاصيل الاتصال الخاصة بك ورسالتك. سيقوم فريقنا بالرد عليك في أقرب وقت ممكن. دعونا نفتح قناة الاتصال.",
       "nameLabel": "الاسم",
       "namePlaceholder": "دخل الاسم ديالك...",
       "emailLabel": "البريد الإلكتروني",
@@ -438,9 +466,9 @@
       "error": "✗ حدث خطأ. حاول مرة أخرى."
     }
   },
-    "chatbot": {
+  "chatbot": {
     "title": "مساعد التوجيه الجامعي بالذكاء الاصطناعي",
-     "greeting": "مرحباً {userId}! 👋 أنا مساعدك للتوجيه الجامعي بالذكاء الاصطناعي. يمكنك أن تسألني عن الجامعات والمدارس أو المسارات المهنية في المغرب.",
+    "greeting": "مرحباً {userId}! 👋 أنا مساعدك للتوجيه الجامعي بالذكاء الاصطناعي. يمكنك أن تسألني عن الجامعات والمدارس أو المسارات المهنية في المغرب.",
     "subtitle": "اطرح أي سؤال حول الجامعات والمدارس والمسارات المهنية في المغرب.",
     "reset": "إعادة المحادثة",
     "placeholder": "اطرح سؤالاً حول الجامعات أو المدارس أو المسارات المهنية...",
@@ -457,54 +485,54 @@
       "ماذا يمكنني أن أفعل إذا لم يتم قبولي؟"
     ]
   },
-    "addUniversity": {
-        "title": "إضافة جامعة جديدة",
-        "tabs": {
-            "EN": "الإنجليزية",
-            "FR": "الفرنسية",
-            "AR": "العربية"
-        },
-        "generalInfo": "معلومات عامة",
-        "name": "الاسم",
-        "namePlaceholder": "اسم الجامعة",
-        "abbreviation": "الاختصار",
-        "abbreviationPlaceholder": "مثال: ENSA",
-        "type": "النوع",
-        "typePlaceholder": "عمومية، خاصة، إلخ.",
-        "typePublic": "عمومية",
-        "typeSemiPublic": "شبه عمومية",
-        "typePrivate": "خاصة",
-        "description": "الوصف",
-        "descriptionPlaceholder": "أدخل وصفًا...",
-        "dormAvailable": "داخلية متوفرة",
-        "scholarshipAvailable": "منحة متوفرة",
-        "campuses": "الفروع",
-        "campus": "الفرع {number}",
-        "city": "المدينة",
-        "selectCity": "اختر مدينة",
-        "googleMaps": "رابط Google Maps",
-        "website": "الموقع الإلكتروني",
-        "campusImage": "صورة الفرع",
-        "chooseFile": "اختر ملفًا",
-        "noFileChosen": "لم يتم اختيار أي ملف",
-        "addCampus": "إضافة فرع آخر",
-        "cancel": "إلغاء",
-        "save": "حفظ الجامعة",
-        "saving": "جارٍ الحفظ...",
-        "success": "تم إرسال اقتراحك.",
-        "errors": {
-            "nameRequired": "الاسم باللغة {language} إلزامي.",
-            "abbreviationInvalid": "يجب أن يتكون الاختصار من 2 إلى 20 حرفًا أو رقمًا أو شرطة.",
-            "typeRequired": "يرجى اختيار النوع.",
-            "cityRequired": "يرجى اختيار مدينة لكل فرع.",
-            "duplicateCity": "لا يمكن أن يكون فرعان في نفس المدينة.",
-            "imageType": "يجب أن تكون الصور بصيغة JPEG أو PNG أو WEBP.",
-            "imageSize": "يجب أن يكون حجم الصورة أقل من 10 ميغابايت.",
-            "citiesLoad": "تعذر تحميل قائمة المدن.",
-            "generic": "حدث خطأ. يرجى المحاولة مرة أخرى.",
-            "network": "تعذر الاتصال بالخادم. يرجى المحاولة مرة أخرى."
-        }
+  "addUniversity": {
+    "title": "إضافة جامعة جديدة",
+    "tabs": {
+      "EN": "الإنجليزية",
+      "FR": "الفرنسية",
+      "AR": "العربية"
     },
+    "generalInfo": "معلومات عامة",
+    "name": "الاسم",
+    "namePlaceholder": "اسم الجامعة",
+    "abbreviation": "الاختصار",
+    "abbreviationPlaceholder": "مثال: ENSA",
+    "type": "النوع",
+    "typePlaceholder": "عمومية، خاصة، إلخ.",
+    "typePublic": "عمومية",
+    "typeSemiPublic": "شبه عمومية",
+    "typePrivate": "خاصة",
+    "description": "الوصف",
+    "descriptionPlaceholder": "أدخل وصفًا...",
+    "dormAvailable": "داخلية متوفرة",
+    "scholarshipAvailable": "منحة متوفرة",
+    "campuses": "الفروع",
+    "campus": "الفرع {number}",
+    "city": "المدينة",
+    "selectCity": "اختر مدينة",
+    "googleMaps": "رابط Google Maps",
+    "website": "الموقع الإلكتروني",
+    "campusImage": "صورة الفرع",
+    "chooseFile": "اختر ملفًا",
+    "noFileChosen": "لم يتم اختيار أي ملف",
+    "addCampus": "إضافة فرع آخر",
+    "cancel": "إلغاء",
+    "save": "حفظ الجامعة",
+    "saving": "جارٍ الحفظ...",
+    "success": "تم إرسال اقتراحك.",
+    "errors": {
+      "nameRequired": "الاسم باللغة {language} إلزامي.",
+      "abbreviationInvalid": "يجب أن يتكون الاختصار من 2 إلى 20 حرفًا أو رقمًا أو شرطة.",
+      "typeRequired": "يرجى اختيار النوع.",
+      "cityRequired": "يرجى اختيار مدينة لكل فرع.",
+      "duplicateCity": "لا يمكن أن يكون فرعان في نفس المدينة.",
+      "imageType": "يجب أن تكون الصور بصيغة JPEG أو PNG أو WEBP.",
+      "imageSize": "يجب أن يكون حجم الصورة أقل من 10 ميغابايت.",
+      "citiesLoad": "تعذر تحميل قائمة المدن.",
+      "generic": "حدث خطأ. يرجى المحاولة مرة أخرى.",
+      "network": "تعذر الاتصال بالخادم. يرجى المحاولة مرة أخرى."
+    }
+  },
   "dashboard": {
     "navbar": {
       "universities": "الجامعات",
@@ -512,8 +540,7 @@
       "users": "المستخدمون",
       "contact": "الرسائل",
       "diplomas": "الدبلومات",
-      "jobs": "الوظائف",
-      "reports": "التقارير"
+      "jobs": "الوظائف"
     },
     "universities": {
       "totalUniversities": "إجمالي الجامعات",
@@ -556,27 +583,27 @@
         "city": "المدينة"
       },
       "branches": {
-      "title": "الحرم الجامعية",
-      "branch": "الحرم الجامعي",
-      "removeBranch": "إزالة الحرم الجامعي",
-      "selectCity": "اختر مدينة",
-      "addAnother": "إضافة حرم جامعي آخر",
+        "title": "الحرم الجامعية",
+        "branch": "الحرم الجامعي",
+        "removeBranch": "إزالة الحرم الجامعي",
+        "selectCity": "اختر مدينة",
+        "addAnother": "إضافة حرم جامعي آخر",
         "remove": "حذف",
         "cannotRemoveLast": "مطلوب موقع واحد على الأقل",
-      "googleMapsUnableToResolve": "تعذر حل الرابط",
-      "googleMapsRequired": "رابط خرائط جوجل مطلوب"
+        "googleMapsUnableToResolve": "تعذر حل الرابط",
+        "googleMapsRequired": "رابط خرائط جوجل مطلوب"
       },
       "actions": {
         "cancel": "إلغاء",
         "save": "حفظ الجامعة",
-      "saving": "جاري حفظ الجامعة..."
+        "saving": "جاري حفظ الجامعة..."
       },
-    "table": {
-      "university": "الجامعة",
-      "type": "النوع",
-      "locations": "المواقع",
-      "actions": "الإجراءات"
-    },
+      "table": {
+        "university": "الجامعة",
+        "type": "النوع",
+        "locations": "المواقع",
+        "actions": "الإجراءات"
+      },
       "universityNameError": "اسم الجامعة لا يمكن أن يكون فارغاً",
       "universityAbbreviationError": "اختصار الجامعة لا يمكن أن يكون فارغاً",
       "universityTypeError": "نوع الجامعة لا يمكن أن يكون فارغاً",
@@ -594,19 +621,19 @@
       "publicUniversities": "الجامعات العمومية",
       "semiPublicUniversities": "الجامعات شبه العمومية",
       "privateUniversities": "الجامعات الخاصة",
-    "noPendingUniversities": "لا توجد جامعات قيد الانتظار في الوقت الحالي",
-    "noAllUniversities": "لا توجد جامعات نشطة في الوقت الحالي",
-    "fetchUniversitiesError": "فشل في جلب الجامعات",
-    "removeUniFetchError": "فشل في حذف الجامعة",
-    "uploadImageFailed": "فشل رفع الصورة",
-    "updateUniFetchError": "فشل تحديث الجامعة",
-    "addUniFetchError": "فشل إنشاء الجامعة",
-    "approveUniFetchError": "فشل الموافقة على الجامعة",
-    "rejectUniFetchError": "فشل رفض الجامعة",
-    "removing": "جاري الحذف...",
-    "updating": "جاري التحديث...",
-    "rejecting": "جاري الرفض...",
-    "approving": "جاري الموافقة..."
+      "noPendingUniversities": "لا توجد جامعات قيد الانتظار في الوقت الحالي",
+      "noAllUniversities": "لا توجد جامعات نشطة في الوقت الحالي",
+      "fetchUniversitiesError": "فشل في جلب الجامعات",
+      "removeUniFetchError": "فشل في حذف الجامعة",
+      "uploadImageFailed": "فشل رفع الصورة",
+      "updateUniFetchError": "فشل تحديث الجامعة",
+      "addUniFetchError": "فشل إنشاء الجامعة",
+      "approveUniFetchError": "فشل الموافقة على الجامعة",
+      "rejectUniFetchError": "فشل رفض الجامعة",
+      "removing": "جاري الحذف...",
+      "updating": "جاري التحديث...",
+      "rejecting": "جاري الرفض...",
+      "approving": "جاري الموافقة..."
     },
     "contact": {
       "title": "الرسائل",
@@ -625,7 +652,7 @@
       "userInfo": "معلومات المستخدم",
       "role": "الدور",
       "joinedDate": "تاريخ الانضمام",
-      "actionsButton": "إجراءات" ,
+      "actionsButton": "إجراءات",
       "ADMIN": "مسؤول",
       "SUPERADMIN": "كبير المسؤولين",
       "USER": "مستخدم",
@@ -649,17 +676,17 @@
       "emailError": "البريد الإلكتروني لا يمكن أن يكون فارغاً",
       "emailErrorRegex": "البريد الإلكتروني غير صالح",
       "passwordError": "كلمة المرور لا يمكن أن تكون فارغة",
-    "allRoles": "جميع الأدوار",
-    "NoUsersAvailable": "لا يوجد مستخدمون نشطون في الوقت الحالي",
-    "userFetchError": "فشل في جلب المستخدمين",
-    "deleteUserFetchError": "فشل حذف المستخدم",
-    "updateUserRoleFetchError": "فشل تحديث دور المستخدم",
-    "addAdminFetchError": "فشل إنشاء المسؤول",
-    "removing": "جاري الحذف...",
-    "applyingRole": "جاري تطبيق الدور الجديد...",
+      "allRoles": "جميع الأدوار",
+      "NoUsersAvailable": "لا يوجد مستخدمون نشطون في الوقت الحالي",
+      "userFetchError": "فشل في جلب المستخدمين",
+      "deleteUserFetchError": "فشل حذف المستخدم",
+      "updateUserRoleFetchError": "فشل تحديث دور المستخدم",
+      "addAdminFetchError": "فشل إنشاء المسؤول",
+      "removing": "جاري الحذف...",
+      "applyingRole": "جاري تطبيق الدور الجديد...",
       "adminSubmitting": "جاري إنشاء مسؤول جديد...",
-    "adminSubmit": "إنشاء",
-    "noActionsAvailable": "لا توجد إجراءات متاحة"
+      "adminSubmit": "إنشاء",
+      "noActionsAvailable": "لا توجد إجراءات متاحة"
     },
     "programsDashboardTab": {
       "fetchProgramsError": "فشل في جلب البرامج",
@@ -768,7 +795,7 @@
       "updating": "جاري التعديل...",
       "diplomaNameError": "اسم الشهادة مطلوب",
       "updateDiplomaGeneralError": "حدث خطأ أثناء محاولة تعديل هذه الشهادة",
-      "categoryPlaceholder": "اختر فئة" ,
+      "categoryPlaceholder": "اختر فئة",
       "addTitle": "إضافة شهادة",
       "add": "إضافة",
       "adding": "جارٍ الإضافة...",

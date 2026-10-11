@@ -46,7 +46,6 @@ export default function Dropdown({
             : selectedOption.label
         : '';
 
-    // Close on outside click
     useEffect(() => {
         const handleClickOutside = (event: MouseEvent) => {
             if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
@@ -58,7 +57,6 @@ export default function Dropdown({
         return () => document.removeEventListener('mousedown', handleClickOutside);
     }, []);
 
-    // Reset highlighted index when options change
     useEffect(() => {
         setHighlightedIndex(-1);
     }, [options]);
@@ -67,25 +65,21 @@ export default function Dropdown({
         if (e.key === 'Enter' || e.key === ' ') {
             e.preventDefault();
             if (isOpen) {
-                // If a highlighted option exists, select it
                 if (highlightedIndex >= 0 && highlightedIndex < options.length) {
                     const opt = options[highlightedIndex];
                     const optValue = typeof opt === 'string' ? opt : opt.value;
                     selectOption(optValue);
                 } else {
-                    // No highlighted option → just close the dropdown
                     setIsOpen(false);
                     setHighlightedIndex(-1);
                 }
             } else {
-                // Open the dropdown and highlight the first option
                 setIsOpen(true);
                 setHighlightedIndex(0);
             }
             return;
         }
 
-        // Arrow Up / Down
         if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
             e.preventDefault();
             if (!isOpen) {
@@ -142,7 +136,6 @@ export default function Dropdown({
         }
     };
 
-    // Scroll highlighted option into view
     useEffect(() => {
         if (highlightedIndex >= 0 && optionsRef.current[highlightedIndex]) {
             optionsRef.current[highlightedIndex]?.scrollIntoView({

@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Input from '../input';
 
-const API_URL = 'http://localhost:5003';
+const API_URL = process.env.NEXT_PUBLIC_YABOUNNA_API_URL;
 
 export default function Contact() {
   const t = useTranslations('home.contact');

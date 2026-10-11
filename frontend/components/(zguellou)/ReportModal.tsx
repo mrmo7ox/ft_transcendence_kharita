@@ -61,7 +61,6 @@ export default function ReportModal({ onClose }: { onClose: () => void }) {
         errs.content = t('errors.contentRequired');
     else if (content.length > CONTENT_MAX)
       errs.content = t('errors.contentTooLong', { max: CONTENT_MAX });
-    // Email is only validated when anonymous and they typed something
     if (!user && email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) {
       errs.email = t('errors.emailInvalid');
     }
@@ -89,26 +88,20 @@ export default function ReportModal({ onClose }: { onClose: () => void }) {
             if (!res.ok) {
                 const body = await res.json().catch(() => ({}));
 
-                // Shape 1: validation errors → { errors: [{ field, message }, ...] }
                 if (Array.isArray(body.errors)) {
                     const fieldErrors: typeof errors = {};
                     for (const { field, message } of body.errors) {
                         if (field === 'title' || field === 'content' || field === 'email') {
                             fieldErrors[field] = message;
                         }
-                        // 'category' and 'source_url' can't fail in the UI (buttons + auto),
-                        // so we don't need to render those — but if you want to catch them,
-                        // add them to `errors` type and a fallback display.
                     }
                     setErrors(fieldErrors);
 
-                    // If nothing mapped to a visible field, still surface something.
                     if (Object.keys(fieldErrors).length === 0) {
                         toast.error(body.errors[0]?.message || t('errorToast'));
                     }
                     return;
                 }
-                // Shape 2: business error → { error: "..." }
                 throw new Error(body.error || `HTTP ${res.status}`);
             }
 

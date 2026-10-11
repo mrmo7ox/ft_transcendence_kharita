@@ -10,7 +10,7 @@ function initSocket(server) {
     pingTimeout: 20000,
   });
 
-  // --- handshake auth ---
+  // handshake auth
   io.use((socket, next) => {
     const token = socket.handshake.auth?.token;
     if (!token) return next(new Error('unauthorized'));
@@ -32,7 +32,7 @@ function initSocket(server) {
       socket.join('users');
     }
 
-    // Re-auth on token refresh. Cheap: JWT verify only, no DB.
+    // reauth on token refresh
     socket.on('auth:refresh', (newToken, cb) => {
       const decoded = verifyAccessToken(newToken);
       if (!decoded || decoded.id !== socket.data.userId) {
@@ -40,7 +40,6 @@ function initSocket(server) {
       }
       socket.data.role = decoded.role;
 
-      // Role could theoretically change; keep room membership honest
       const isAdmin = decoded.role === 'ADMIN' || decoded.role === 'SUPERADMIN';
       if (isAdmin) {
         socket.join('admins');

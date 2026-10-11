@@ -47,7 +47,7 @@ async function listReports(req, res) {
   else if (statusParam === 'new') status = ['new'];
   else if (statusParam === 'in_progress') status = ['in_progress'];
   else if (statusParam === 'fixed') status = ['fixed'];
-  else status = ['new', 'in_progress'];   // default = open
+  else status = ['new', 'in_progress'];
 
   const reports = await reportModel.listReports({ status });
   res.json({ reports });
