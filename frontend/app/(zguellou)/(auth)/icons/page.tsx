@@ -30,7 +30,7 @@ export default function IconShowcasePage() {
   }
 
   return (
-    <div className="p-10 min-h-screen font-sans">
+    <div className="p-10 min-h-screen ">
       <h1 className="text-3xl font-bold text-center mb-10 text-gray-800">
         Icon Gallery
       </h1>

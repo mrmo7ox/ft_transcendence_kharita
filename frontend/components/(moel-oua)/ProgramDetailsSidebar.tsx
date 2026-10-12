@@ -36,7 +36,7 @@ export default function ProgramDetailsSidebar({ program, checks, color1, color2,
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-stretch sm:justify-end font-sans">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-stretch sm:justify-end ">
       <div className="fixed inset-0 bg-black/50 backdrop-blur-sm" onClick={onClose} />
 
       <div className="relative w-full sm:w-[440px] max-h-[92vh] sm:max-h-none sm:h-full flex flex-col bg-[#faf7f2] border-t-2 sm:border-t-0 sm:border-s-2 border-black rounded-t-2xl sm:rounded-none overflow-y-auto">

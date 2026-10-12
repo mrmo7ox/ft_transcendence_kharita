@@ -21,7 +21,7 @@ export default function Card({ program, blocked, color1, color2, dir, onShowDeta
     <div
       dir={dir}
       style={{ backgroundColor: color1 }}
-      className="cursor-pointer w-[270px] h-[140px] p-3 rounded-2xl border-2 border-black text-black shadow-[3px_3px_0px_#000] hover:shadow-[5px_5px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between select-none font-sans"
+      className="cursor-pointer w-[270px] h-[140px] p-3 rounded-2xl border-2 border-black text-black shadow-[3px_3px_0px_#000] hover:shadow-[5px_5px_0px_#000] hover:-translate-x-0.5 hover:-translate-y-0.5 transition-all duration-200 flex flex-col justify-between select-none "
     >
       <div>
         <div className="flex items-center justify-between gap-1.5 mb-1.5">

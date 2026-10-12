@@ -47,7 +47,7 @@ export default function PathSetup({ categories, diplomas, categoryId, diplomaId,
   const entered = (key: keyof Student) => (profileStudent[key] ?? (values[key] ? Number(values[key]) : null));
 
   return (
-    <div className="squared-bg w-full flex-1 flex items-center justify-center p-4 font-sans">
+    <div className="squared-bg w-full flex-1 flex items-center justify-center p-4 ">
       <form
         onSubmit={(e) => {
           e.preventDefault();

@@ -4,7 +4,7 @@ import AddProgramButton from "@/components/(yabounna)/add_program/AddProgramButt
 
 export default function UniversitiesPage() {
   return (
-    <div dir="ltr" className="w-full flex-1 flex flex-col bg-[var(--color-bg)] font-sans">
+    <div dir="ltr" className="w-full flex-1 flex flex-col bg-[var(--color-bg)] ">
       <MyMap />
       <AddUniversityButton/>
       <AddProgramButton/>

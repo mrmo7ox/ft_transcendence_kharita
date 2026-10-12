@@ -46,27 +46,25 @@ export function useNotifications() {
       if (isAdmin) 
         calls.push(authFetch(`${BASE}/api/admin/counts`));
 
-      const [listRes, countRes, adminRes] = await Promise.all(calls);
+        const [listRes, countRes, adminRes] = await Promise.allSettled(calls);
 
-      if (listRes.ok) {
-        const { notifications } = await listRes.json();
-        setNotifications(notifications);
-      }
-      if (countRes.ok) {
-        const { count } = await countRes.json();
-        setUnreadCount(count);
-      }
-      if (isAdmin && adminRes?.ok) {
-        const counts = await adminRes.json();
-        setAdminCounts({
+        if (listRes.status === 'fulfilled' && listRes.value.ok) {
+          const { notifications } = await listRes.value.json();
+          setNotifications(notifications);
+        }
+        if (countRes.status === 'fulfilled' && countRes.value.ok) {
+          const { count } = await countRes.value.json();
+          setUnreadCount(count);
+        }
+        if (isAdmin && adminRes.status === 'fulfilled' && adminRes.value.ok) {
+          const counts = await adminRes.value.json();
+          setAdminCounts({
           universities: counts.universities ?? 0,
           programs: counts.programs ?? 0,
           reports: counts.reports ?? 0,
         });
       }
-    } catch {
-      // transient — next 'connect' retries
-    }
+    } catch {}
   }, [authFetch, isAdmin]);
 
   const refreshAdminCounts = useCallback(async () => {
@@ -82,9 +80,7 @@ export function useNotifications() {
         programs: counts.programs ?? 0,
         reports: counts.reports ?? 0,
       });
-    } catch {
-      // ignore
-    }
+    } catch {}
   }, [authFetch, isAdmin]);
 
   useEffect(() => {

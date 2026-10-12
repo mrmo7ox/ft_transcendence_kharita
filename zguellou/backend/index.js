@@ -20,7 +20,7 @@ const app = express();
 const PORT = process.env.AUTH_BACKEND_PORT || 5000;
 
 // if (process.env.TRUST_PROXY) 
-app.set('trust proxy', 1);
+// app.set('trust proxy', 1);
 
 app.use(helmet());
 app.use(compression());

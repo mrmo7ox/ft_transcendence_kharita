@@ -66,7 +66,7 @@ export default function PathPage() {
 
   if (status !== "ready") {
     return (
-      <div className="w-full flex-1 flex items-center justify-center font-sans">
+      <div className="w-full flex-1 flex items-center justify-center ">
         <div className="border-2 border-black bg-amber-300 px-6 py-4 rounded-2xl shadow-[4px_4px_0px_#000] font-bold text-lg text-black">
           {t(status)}
         </div>
@@ -75,7 +75,7 @@ export default function PathPage() {
   }
 
   return (
-    <div className="w-full flex-1 flex flex-col font-sans">
+    <div className="w-full flex-1 flex flex-col ">
       {categoryId && diplomaId ? (
         <PathFinder
           key={`${categoryId}-${diplomaId}-${locale}-${Object.values(student).join("-")}`}

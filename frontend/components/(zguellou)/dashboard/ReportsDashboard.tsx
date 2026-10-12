@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useState } from 'react';
-import { useLocale, useTranslations } from 'next-intl';
+import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
 import {
   LuTriangleAlert,
@@ -59,7 +59,6 @@ function timeAgo(iso: string) {
 
 const ReportsDashboard = () => {
   const t = useTranslations('dashboard.reportsTab');
-  const locale = useLocale();
   const authFetch = useAuthFetch();
   const { user } = useAuth();
   const socket = useSocket();
@@ -539,11 +538,11 @@ const assigneeLabel = (r: Report) => {
               />
             </div>
 
-            <div className="p-4 md:p-6 border-t-2 border-(--color-text) bg-white flex justify-end gap-3">
+            <div className="p-4 md:p-6 border-t-2 border-(--color-text) bg-white flex flex-wrap gap-3 ">
               <button
                 onClick={() => setClosingReport(null)}
                 disabled={busyId !== null}
-                className={`${actionButtonStyle} bg-(--color-grey) disabled:opacity-50`}
+                className={`${actionButtonStyle} bg-(--color-grey) disabled:opacity-50 whitespace-nowrap`}
               >
                 {t('cancel')}
                 <LuX size={16} className="stroke-[3px] md:stroke-2" />
@@ -551,7 +550,7 @@ const assigneeLabel = (r: Report) => {
               <button
                 onClick={submitClose}
                 disabled={busyId !== null}
-                className={`${actionButtonStyle} bg-(--color-success-light) disabled:opacity-50`}
+                className={`${actionButtonStyle} bg-(--color-success-light) disabled:opacity-50 whitespace-nowrap`}
               >
                 {busyId ? t('submitting') : t('confirmClose')}
                 <LuCheck size={16} className="stroke-[3px] md:stroke-2" />
