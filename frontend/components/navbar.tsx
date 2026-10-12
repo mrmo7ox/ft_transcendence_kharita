@@ -132,8 +132,8 @@ export default function Navbar() {
                   className="max-sm:hidden justify-center"
                 />
                 <FullButton
-                  href="/registerr"
-                  isActive={isActiveRoute('/registerr')}
+                  href="/register"
+                  isActive={isActiveRoute('/register')}
                   text={t('getStarted')}
                   backgroundColor="var(--color-highlight)"
                   className="justify-center"

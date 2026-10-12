@@ -9,11 +9,12 @@ import { locale_type } from '@prisma/client'
 import { CreateUniversityLocationDto } from './dto/create_uni_loc.dto'
 import { ApproveUniversityDto } from './dto/approve_uni.dto'
 import { UploaderService } from './uploader.service'
+import { ConfigService } from '@nestjs/config'
 
 @Injectable()
 export class UniversitiesService {
 
-    constructor(private prisma: PrismaService, private uploaderService: UploaderService) {}
+    constructor(private prisma: PrismaService, private uploaderService: UploaderService, private env: ConfigService) {}
 
     private messages = {
         en: {
@@ -113,6 +114,32 @@ export class UniversitiesService {
 
     private getMessage(language: string, key: string) {
         return this.messages[language][key]
+    }
+
+    private async sendNotification(user_id: string, type: string, title: string, content: string) {
+        try
+        {
+            const communicationService = this.env.get<string>('PRIVATE_COMMUNICATION_API_URL')!
+            const communicationSecret = this.env.get<string>('COMM_INTERNAL_SECRET')!
+            await fetch(`${communicationService}/internal/notify`, {
+                method: 'POST',
+                headers: {
+					'Content-Type': 'application/json',
+					'x-internal-secret': communicationSecret,
+				},
+                body: JSON.stringify({
+                    recipient_user_id: user_id,
+                    type: type,
+                    title: title,
+                    content: content
+                }),
+                signal: AbortSignal.timeout(5000),
+            })
+        }
+        catch
+        {
+            
+        }
     }
 
     async createUniversity(lang: string, body: CreateUniversityDto, req: Request, res: Response) {
@@ -661,9 +688,11 @@ export class UniversitiesService {
                     uniTableUpdate.bourse_available = bourseAvailable
                 if (abbreviation) 
                     uniTableUpdate.abreviation = abbreviation
+                uniTableUpdate.reviewed_by = req.user.id
+                uniTableUpdate.reviewed_at = new Date()
                 await transaction.universities.update({ 
                     where: { id }, 
-                    data: uniTableUpdate 
+                    data: uniTableUpdate  
                 })
                 const languages: Array<'en' | 'fr' | 'ar'> = ['en', 'fr', 'ar']
                 for (const locale of languages)
@@ -762,6 +791,8 @@ export class UniversitiesService {
                     }
                 }
             })
+            if (uni.submitted_by)
+                await this.sendNotification(uni.submitted_by, 'submission_approved', `Approval Complete: ${uni.abreviation} is now active on the platform!`, `An administrator has approved ${uni.abreviation}. Thank you for your contribution!`)
             return res.status(200).json({success: true, message: this.getMessage(lang, 'approvedUniversitySuccess')})
         }
         catch (error: any)
@@ -795,6 +826,8 @@ export class UniversitiesService {
                     id: uni.id
                 }
             })
+            if (uni.submitted_by)
+                await this.sendNotification(uni.submitted_by, 'submission_rejected', `Submission Rejected: ${uni.abreviation} request was not approved`, `An administrator has reviewed your request for ${uni.abreviation} and decided not to approve it. Thank you for your contribution to the platform!`)
             return res.status(200).json({success: true, message: this.getMessage(lang, 'rejectUniversitySuccess')})
         }
         catch (error)

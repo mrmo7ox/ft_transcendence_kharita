@@ -4,11 +4,12 @@ import { PrismaService } from 'src/prisma/prisma.service'
 import { CreateProgramDto } from './dto/create-program.dto'
 import { UpdateProgramDto } from './dto/update-program.dto'
 import { ApproveProgramDto } from './dto/approve-program.dto'
+import { ConfigService } from '@nestjs/config'
 
 @Injectable()
 export class ProgramsService {
 
-    constructor(private prisma: PrismaService) {}
+    constructor(private prisma: PrismaService, private env: ConfigService) {}
 
     private messages = {
         en: {
@@ -36,6 +37,7 @@ export class ProgramsService {
             createProgramGeneralError: "An error occured while trying to create this program",
             createProgramSuccess: "This program has been created succesfully",
             jobTitleDuplicate: "Cannot update this program because you entered the same job title twice",
+            uniNotFound: "This university does not exist or is not approved"
         },
         fr: {
             languageNotSupported: "La langue sélectionnée n'est pas prise en charge",
@@ -62,6 +64,7 @@ export class ProgramsService {
             createProgramGeneralError: "Une erreur est survenue lors de la création de ce programme",
             createProgramSuccess: "Ce programme a été créé avec succès",
             jobTitleDuplicate: "Impossible de mettre à jour ce programme car vous avez saisi le même métier deux fois",
+            uniNotFound: "Cette université n'existe pas ou n'est pas approuvée."
         },
         ar: {
             languageNotSupported: 'اللغة المحددة غير مدعومة',
@@ -87,12 +90,39 @@ export class ProgramsService {
             programAlreadyApproved: "تمت الموافقة على هذا البرنامج بالفعل",
             createProgramGeneralError: "حدث خطأ أثناء محاولة إنشاء هذا البرنامج",
             createProgramSuccess: "تم إنشاء هذا البرنامج بنجاح",
-            jobTitleDuplicate: "لا يمكن تحديث هذا البرنامج لأنك أدخلت نفس المسمى الوظيفي مرتين"
+            jobTitleDuplicate: "لا يمكن تحديث هذا البرنامج لأنك أدخلت نفس المسمى الوظيفي مرتين",
+            uniNotFound: "هذه الجامعة غير موجودة أو غير معتمدة."
         }
     }
 
     private getMessage(language: string, key: string) {
         return this.messages[language][key]
+    }
+
+    private async sendNotification(user_id: string, type: string, title: string, content: string) {
+        try
+        {
+            const communicationService = this.env.get<string>('PRIVATE_COMMUNICATION_API_URL')!
+            const communicationSecret = this.env.get<string>('COMM_INTERNAL_SECRET')!
+            await fetch(`${communicationService}/internal/notify`, {
+                method: 'POST',
+                headers: {
+					'Content-Type': 'application/json',
+					'x-internal-secret': communicationSecret,
+				},
+                body: JSON.stringify({
+                    recipient_user_id: user_id,
+                    type: type,
+                    title: title,
+                    content: content
+                }),
+                signal: AbortSignal.timeout(5000),
+            })
+        }
+        catch
+        {
+            
+        }
     }
 
     private programInclude = {
@@ -300,10 +330,16 @@ export class ProgramsService {
             return res.status(400).json({success: false, message: this.getMessage('en', 'languageNotSupported')})
         if (req.user.role !== 'ADMIN' && req.user.role !== 'SUPERADMIN')
             return res.status(401).json({success: false, message: this.getMessage(lang, 'notAuthorizedAdmin')})
-        // khsni nchecki if uni is approved before adding a new program to it.
         try
         {
             const localeMap = { en: 'EN', fr: 'FR', ar: 'AR' } as const
+            const uni = await this.prisma.universities.findUnique({
+                where: {
+                    id: body.universityId
+                }
+            })
+            if (!uni || !uni?.is_approved)
+                return res.status(400).json({success: false, message: this.getMessage(lang, 'uniNotFound')})
             const newProgramId = await this.prisma.$transaction(async (trans) => {
                 const program = await trans.programs.create({
                     data: {
@@ -526,6 +562,7 @@ export class ProgramsService {
                 select: {
                     id: true,
                     is_approved: true,
+                    submitted_by: true,
                     program_requirements: {
                         select: { 
                             id: true 
@@ -533,6 +570,12 @@ export class ProgramsService {
                     },
                     program_job_titles: {
                         select: { job_title_id: true }
+                    },
+                    program_translations: {
+                        select: {
+                            name: true,
+                            locale: true
+                        }
                     }
                 }
             })
@@ -560,7 +603,9 @@ export class ProgramsService {
                         max_age: body.maxAge ?? null,
                         has_concours: body.hasConcours,
                         diploma_recognition_abroad_status: body.diplomaRecognitionAbroadStatus ?? null,
-                        diploma_recognition_morocco_status: body.diplomaRecognitionMoroccoStatus ?? null
+                        diploma_recognition_morocco_status: body.diplomaRecognitionMoroccoStatus ?? null,
+                        reviewed_by: req.user.id,
+                        reviewed_at: new Date()
                     }
                 })
                 const localeMap = { en: 'EN', fr: 'FR', ar: 'AR' } as const
@@ -636,6 +681,11 @@ export class ProgramsService {
                     })
                 }
             })
+            if (existingProgram.submitted_by)
+            {
+                const programName = existingProgram.program_translations.find(t => t.locale === 'EN')?.name
+                await this.sendNotification(existingProgram.submitted_by, 'submission_approved', `Approval Complete: ${programName ?? ''} is now active on the platform!`, `An administrator has approved ${programName ?? ''}. Thank you for your contribution!`)
+            }
             return res.status(200).json({success: true, message: this.getMessage(lang, 'approveProgramSuccess')})
         }
         catch (error: any)
@@ -660,6 +710,14 @@ export class ProgramsService {
             const program = await this.prisma.programs.findUnique({
                 where: {
                     id
+                },
+                include: {
+                    program_translations: {
+                        select: {
+                            name: true,
+                            locale: true
+                        }
+                    }
                 }
             })
             if (!program)
@@ -669,6 +727,11 @@ export class ProgramsService {
             await this.prisma.programs.delete({
                 where: {id}
             })
+            if (program.submitted_by)
+            {
+                const programName = program.program_translations.find(t => t.locale === 'EN')?.name
+                await this.sendNotification(program.submitted_by, 'submission_rejected', `Submission Rejected: ${programName ?? ''} request was not approved`, `An administrator has reviewed your request for ${programName ?? ''} and decided not to approve it. Thank you for your contribution to the platform!`)
+            }
             return res.status(200).json({success: true, message: this.getMessage(lang, 'rejectProgramSuccess')})
         }
         catch (error)

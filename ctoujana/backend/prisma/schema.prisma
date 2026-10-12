@@ -58,24 +58,16 @@ model favoris {
 }
 
 model notifications {
-  id                                     String                @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  receiver_id                            String                @db.Uuid
-  sender_id                              String?               @db.Uuid
-  category                               notification_category
-  title                                  String                @db.VarChar
-  message                                String?
-  admin_message                          String?
-  is_read                                Boolean               @default(false)
-  is_actioned                            Boolean               @default(false)
-  action_url                             String?
-  created_at                             DateTime              @default(now()) @db.Timestamptz(6)
-  users_notifications_receiver_idTousers users                 @relation("notifications_receiver_idTousers", fields: [receiver_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
-  users_notifications_sender_idTousers   users?                @relation("notifications_sender_idTousers", fields: [sender_id], references: [id], onUpdate: NoAction)
+  id         String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  user_id    String?   @db.Uuid
+  type       String    @db.VarChar(50)
+  title      String    @db.VarChar(255)
+  content    String
+  read_at    DateTime? @db.Timestamptz(6)
+  created_at DateTime  @default(now()) @db.Timestamptz(6)
+  users      users?    @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 
-  @@index([category])
-  @@index([created_at(sort: Desc)], map: "notifications_created_at_desc_idx")
-  @@index([receiver_id])
-  @@index([receiver_id, is_read])
+  @@index([user_id, created_at(sort: Desc)], map: "idx_notifications_user_created")
 }
 
 model program_translations {
@@ -95,12 +87,15 @@ model programs {
   category_id                        String                    @db.Uuid
   output_diploma_id                  String?                   @db.Uuid
   years_of_study                     Int                       @db.SmallInt
-  monthly_subscription               Decimal?                  @db.Decimal(10, 2)
+  monthly_subscription               Int?
   max_age                            Int?                      @db.SmallInt
   has_concours                       Boolean                   @default(false)
   diploma_recognition_abroad_status  diploma_recognition_type?
   diploma_recognition_morocco_status diploma_recognition_type?
   is_approved                        Boolean                   @default(false)
+  submitted_by                       String?                   @db.Uuid
+  reviewed_by                        String?                   @db.Uuid
+  reviewed_at                        DateTime?                 @db.Timestamptz(6)
   created_at                         DateTime                  @default(now()) @db.Timestamptz(6)
   updated_at                         DateTime                  @default(now()) @db.Timestamptz(6)
   program_job_titles                 program_job_titles[]
@@ -108,22 +103,29 @@ model programs {
   program_translations               program_translations[]
   categories                         categories                @relation(fields: [category_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
   diplomas                           diplomas?                 @relation(fields: [output_diploma_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  users_programs_reviewed_byTousers  users?                    @relation("programs_reviewed_byTousers", fields: [reviewed_by], references: [id], onUpdate: NoAction)
+  users_programs_submitted_byTousers users?                    @relation("programs_submitted_byTousers", fields: [submitted_by], references: [id], onUpdate: NoAction)
   universities                       universities              @relation(fields: [university_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 }
 
 model universities {
-  id                      String                    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  type                    university_type
-  is_approved             Boolean                   @default(false)
-  internat_available      Boolean                   @default(false)
-  bourse_available        Boolean                   @default(false)
-  abreviation             String?                   @unique
-  created_at              DateTime                  @default(now()) @db.Timestamptz(6)
-  updated_at              DateTime                  @default(now()) @db.Timestamptz(6)
-  favoris                 favoris[]
-  programs                programs[]
-  university_locations    university_locations[]
-  university_translations university_translations[]
+  id                                     String                    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  type                                   university_type
+  is_approved                            Boolean                   @default(false)
+  internat_available                     Boolean                   @default(false)
+  bourse_available                       Boolean                   @default(false)
+  abreviation                            String?                   @unique
+  submitted_by                           String?                   @db.Uuid
+  reviewed_by                            String?                   @db.Uuid
+  reviewed_at                            DateTime?                 @db.Timestamptz(6)
+  created_at                             DateTime                  @default(now()) @db.Timestamptz(6)
+  updated_at                             DateTime                  @default(now()) @db.Timestamptz(6)
+  favoris                                favoris[]
+  programs                               programs[]
+  users_universities_reviewed_byTousers  users?                    @relation("universities_reviewed_byTousers", fields: [reviewed_by], references: [id], onUpdate: NoAction)
+  users_universities_submitted_byTousers users?                    @relation("universities_submitted_byTousers", fields: [submitted_by], references: [id], onUpdate: NoAction)
+  university_locations                   university_locations[]
+  university_translations                university_translations[]
 
   @@index([is_approved])
   @@index([type])
@@ -190,49 +192,54 @@ model user_interested_categories {
 
 /// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
 model users {
-  id                                             String                       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  first_name                                     String?                      @db.VarChar(255)
-  last_name                                      String?                      @db.VarChar(255)
-  role                                           user_type                    @default(USER)
-  email                                          String?                      @unique @db.VarChar(255)
-  year_of_birth                                  Int?                         @db.SmallInt
-  is_dropout                                     Boolean                      @default(false)
-  profile_pic                                    String?
-  password_hash                                  String?                      @db.VarChar(255)
-  auth_provider                                  auth_provider_type           @default(LOCAL)
-  google_id                                      String?                      @db.VarChar(255)
-  is_2fa_enabled                                 Boolean                      @default(false)
-  pending_2fa_code                               String?                      @db.VarChar(255)
-  pending_2fa_expires_at                         DateTime?                    @db.Timestamptz(6)
-  pending_2fa_request_count                      Int?                         @default(0) @db.SmallInt
-  pending_2fa_attempts                           Int?                         @default(0) @db.SmallInt
-  pending_2fa_request_reset                      DateTime?                    @db.Timestamptz(6)
-  toggle_2fa_attempts                            Int?                         @default(0) @db.SmallInt
-  toggle_2fa_locked_until                        DateTime?                    @db.Timestamptz(6)
-  must_change_password                           Boolean?                     @default(false)
-  failed_login_attempts                          Int?                         @default(0) @db.SmallInt
-  locked_until                                   DateTime?                    @db.Timestamptz(6)
-  change_password_attempts                       Int                          @default(0) @db.SmallInt
-  change_password_locked_until                   DateTime?                    @db.Timestamptz(6)
-  created_at                                     DateTime                     @default(now()) @db.Timestamptz(6)
-  updated_at                                     DateTime                     @default(now()) @db.Timestamptz(6)
-  blacklisted_tokens                             blacklisted_tokens[]
-  favoris                                        favoris[]
-  notifications_notifications_receiver_idTousers notifications[]              @relation("notifications_receiver_idTousers")
-  notifications_notifications_sender_idTousers   notifications[]              @relation("notifications_sender_idTousers")
-  password_reset_tokens                          password_reset_tokens[]
-  refresh_tokens                                 refresh_tokens[]
-  user_devices                                   user_devices[]
-  user_diplomas                                  user_diplomas?
-  user_interested_categories                     user_interested_categories[]
+  id                                            String                       @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  first_name                                    String?                      @db.VarChar(255)
+  last_name                                     String?                      @db.VarChar(255)
+  role                                          user_type                    @default(USER)
+  email                                         String?                      @unique @db.VarChar(255)
+  year_of_birth                                 Int?                         @db.SmallInt
+  is_dropout                                    Boolean                      @default(false)
+  profile_pic                                   String?
+  password_hash                                 String?                      @db.VarChar(255)
+  auth_provider                                 auth_provider_type           @default(LOCAL)
+  google_id                                     String?                      @db.VarChar(255)
+  is_2fa_enabled                                Boolean                      @default(false)
+  pending_2fa_code                              String?                      @db.VarChar(255)
+  pending_2fa_expires_at                        DateTime?                    @db.Timestamptz(6)
+  pending_2fa_request_count                     Int?                         @default(0) @db.SmallInt
+  pending_2fa_attempts                          Int?                         @default(0) @db.SmallInt
+  pending_2fa_request_reset                     DateTime?                    @db.Timestamptz(6)
+  toggle_2fa_attempts                           Int?                         @default(0) @db.SmallInt
+  toggle_2fa_locked_until                       DateTime?                    @db.Timestamptz(6)
+  must_change_password                          Boolean?                     @default(false)
+  failed_login_attempts                         Int?                         @default(0) @db.SmallInt
+  locked_until                                  DateTime?                    @db.Timestamptz(6)
+  change_password_attempts                      Int                          @default(0) @db.SmallInt
+  change_password_locked_until                  DateTime?                    @db.Timestamptz(6)
+  created_at                                    DateTime                     @default(now()) @db.Timestamptz(6)
+  updated_at                                    DateTime                     @default(now()) @db.Timestamptz(6)
+  blacklisted_tokens                            blacklisted_tokens[]
+  favoris                                       favoris[]
+  notifications                                 notifications[]
+  password_reset_tokens                         password_reset_tokens[]
+  programs_programs_reviewed_byTousers          programs[]                   @relation("programs_reviewed_byTousers")
+  programs_programs_submitted_byTousers         programs[]                   @relation("programs_submitted_byTousers")
+  refresh_tokens                                refresh_tokens[]
+  reports_reports_assigned_admin_idTousers      reports[]                    @relation("reports_assigned_admin_idTousers")
+  reports_reports_reporter_user_idTousers       reports[]                    @relation("reports_reporter_user_idTousers")
+  universities_universities_reviewed_byTousers  universities[]               @relation("universities_reviewed_byTousers")
+  universities_universities_submitted_byTousers universities[]               @relation("universities_submitted_byTousers")
+  user_devices                                  user_devices[]
+  user_diplomas                                 user_diplomas?
+  user_interested_categories                    user_interested_categories[]
 }
 
 model blacklisted_tokens {
   token      String   @id
-  user_id    String   @db.Uuid
+  user_id    String?  @db.Uuid
   expires_at DateTime @db.Timestamptz(6)
   created_at DateTime @default(now()) @db.Timestamptz(6)
-  users      users    @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  users      users?   @relation(fields: [user_id], references: [id], onUpdate: NoAction)
 
   @@index([expires_at], map: "idx_blacklisted_tokens_expires_at")
 }
@@ -409,6 +416,25 @@ model job_titles_translations {
 
   @@unique([job_title_id, locale], map: "job_titles_translations_job_titles_id_locale_uidx")
   @@unique([locale, title], map: "job_titles_translations_title_locale_uidx")
+}
+
+/// This table contains check constraints and requires additional setup for migrations. Visit https://pris.ly/d/check-constraints for more info.
+model reports {
+  id                                     String    @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  reporter_user_id                       String?   @db.Uuid
+  email                                  String?   @db.VarChar(255)
+  category                               String    @default("other") @db.VarChar(20)
+  source_url                             String?
+  user_agent                             String?
+  title                                  String    @db.VarChar(255)
+  content                                String
+  status                                 String    @default("new") @db.VarChar(20)
+  assigned_admin_id                      String?   @db.Uuid
+  resolution_note                        String?
+  created_at                             DateTime  @default(now()) @db.Timestamptz(6)
+  resolved_at                            DateTime? @db.Timestamptz(6)
+  users_reports_assigned_admin_idTousers users?    @relation("reports_assigned_admin_idTousers", fields: [assigned_admin_id], references: [id], onUpdate: NoAction)
+  users_reports_reporter_user_idTousers  users?    @relation("reports_reporter_user_idTousers", fields: [reporter_user_id], references: [id], onUpdate: NoAction)
 }
 
 enum auth_provider_type {
