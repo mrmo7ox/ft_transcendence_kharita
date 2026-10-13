@@ -162,6 +162,9 @@ export default function AllUniversities({ allUniversities, setAllUniversities, c
                         toast.error(locationData.message)
                         return
                     }
+                    if (imageFile && locationData.image_url) {
+                        location.image_url = locationData.image_url
+                    }
                 }
                 else
                 {

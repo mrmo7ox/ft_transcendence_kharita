@@ -10,7 +10,9 @@ async function bootstrap() {
     const env = app.get(ConfigService)
 
     app.useStaticAssets(join(__dirname, '..', 'public', 'images'), {
-        prefix: '/api/public/images/',
+        prefix: '/images/',
+        maxAge: '365d',
+        immutable: true,
     })
 
     app.enableCors({

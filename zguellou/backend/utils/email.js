@@ -27,10 +27,11 @@ const theme = {
 const ASSETS_BASE_URL = process.env.ASSETS_BASE_URL || '';
 
 const ICONS = {
-  key: `${ASSETS_BASE_URL}/key.png`,
-  recycle: `${ASSETS_BASE_URL}/recycle.png`,
-  defense: `${ASSETS_BASE_URL}/defense.png`,
-  info: `${ASSETS_BASE_URL}/info.png`,
+  key: `${ASSETS_BASE_URL}/auth/email/key.png`,
+  recycle: `${ASSETS_BASE_URL}/auth/email/recycle.png`,
+  defense: `${ASSETS_BASE_URL}/auth/email/defense.png`,
+  info: `${ASSETS_BASE_URL}/auth/email/info.png`,
+  report: `${ASSETS_BASE_URL}/auth/email/report.png`
 };
 
 function ctaButton({ href, label, bg }) {
@@ -520,7 +521,7 @@ async function sendReportClosedEmail({ to, reportTitle, note, locale }) {
 
   const html = renderShell({
     locale,
-    icon: ICONS.info,
+    icon: ICONS.report,
     kicker: c.kicker,
     title: c.title,
     bodyHtml,

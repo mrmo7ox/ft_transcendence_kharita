@@ -38,7 +38,6 @@ const { getIo } = require('./socket');
 const ALLOWED_INTERNAL_TYPES = ['submission_approved', 'submission_rejected'];
 
 router.post('/notify', requireInternalSecret, async (req, res) => {
-  console.log("zbi")
   const { recipient_user_id, type, title, content } = req.body || {};
 
   if (typeof recipient_user_id !== 'string' || !recipient_user_id) {
