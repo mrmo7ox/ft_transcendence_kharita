@@ -117,7 +117,8 @@
         "links": {
             "reddit": "Reddit",
             "supportUs": "Nous soutenir",
-            "privacy": "Confidentialité",
+            "privacy": "Politique de confidentialité",
+            "service" : "Conditions d’utilisation",
             "report": "Signaler un problème"
         }
     },
@@ -931,6 +932,139 @@
             "programs": "Programmes",
             "reports": "Rapports"
         }
+    },
+    "terms": {
+  "title": "Conditions d'utilisation",
+  "sections": {
+    "about": {
+      "title": "À propos de Kharita",
+      "body": [
+        "Kharita est un site gratuit créé par une équipe de cinq étudiants marocains. En l'utilisant, vous acceptez ces conditions. Si vous ne les acceptez pas, merci de ne pas utiliser le site."
+      ]
+    },
+    "what": {
+      "title": "Ce que fait Kharita",
+      "body": [
+        "Kharita montre les parcours qui mènent de votre diplôme aux filières, aux écoles et aux emplois au Maroc. Le site propose aussi une carte des écoles, un chatbot et un formulaire de contact."
+      ]
+    },
+    "guide": {
+      "title": "Les informations sont un guide, pas une promesse",
+      "list": [
+        "Les informations de Kharita (écoles, filières, coûts, examens, limites d'âge, notes minimales) sont rédigées par notre équipe et peuvent être incomplètes ou dépassées.",
+        "Vérifiez toujours les détails auprès de l'école, de l'université ou du ministère concerné avant de décider ou de postuler.",
+        "Nous ne sommes pas responsables des décisions que vous prenez uniquement à partir de ce que vous voyez sur Kharita."
+      ]
+    },
+    "account": {
+      "title": "Votre compte",
+      "list": [
+        "Vous n'avez pas besoin de compte pour consulter les parcours, les filières et les écoles.",
+        "Si vous en créez un, donnez des informations exactes et gardez votre mot de passe en sécurité.",
+        "Vous êtes responsable de ce qui se passe avec votre compte.",
+        "Prévenez-nous si vous pensez que quelqu'un d'autre utilise votre compte."
+      ]
+    },
+    "rules": {
+      "title": "Ce que vous ne devez pas faire",
+      "list": [
+        "Ne cassez pas, n'attaquez pas et ne surchargez pas le site.",
+        "N'essayez pas d'accéder à des comptes, des données ou des outils d'administration qui ne sont pas les vôtres.",
+        "N'envoyez pas de contenu faux, offensant ou illégal via le formulaire de contact, le chatbot ou les formulaires de suggestion.",
+        "Ne copiez pas les données du site en masse sans nous le demander."
+      ]
+    },
+    "suggestions": {
+      "title": "Vos suggestions",
+      "body": [
+        "Vous pouvez suggérer de nouvelles écoles, de nouvelles filières ou des corrections. Nos administrateurs examinent chaque suggestion et peuvent l'accepter, la modifier ou la refuser. En l'envoyant, vous nous autorisez à l'utiliser sur Kharita."
+      ]
+    },
+    "chatbot": {
+      "title": "Chatbot",
+      "body": [
+        "Le chatbot répond à partir de vrais récits de carrière. Ses réponses peuvent être fausses ou ne pas correspondre à votre situation. Considérez-les comme des idées, pas comme des conseils officiels."
+      ]
+    },
+    "content": {
+      "title": "Notre contenu",
+      "body": [
+        "Le design, le code et les textes de Kharita appartiennent à l'équipe. Vous pouvez utiliser le site pour votre usage personnel, mais vous ne pouvez pas le vendre ni le republier comme le vôtre."
+      ]
+    },
+    "closing": {
+      "title": "Fermeture d'un compte",
+      "body": [
+        "Vous pouvez nous demander de supprimer votre compte à tout moment. Nous pouvons suspendre ou supprimer un compte qui ne respecte pas ces conditions."
+      ]
+    },
+    "changes": {
+      "title": "Modifications",
+      "body": [
+        "Nous pouvons mettre à jour ces conditions à mesure que Kharita évolue. La dernière version est toujours disponible sur cette page. Si vous continuez à utiliser le site après une modification, vous acceptez les nouvelles conditions."
+      ]
+    }
+  }
+},
+    "privacy": {
+    "title": "Politique de confidentialité",
+    "sections": {
+        "who": {
+        "title": "Qui sommes-nous",
+        "body": [
+            "Kharita est un site gratuit créé par une équipe de cinq étudiants marocains. Il aide les étudiants à trouver les filières, les écoles et les emplois qui suivent leur diplôme."
+        ]
+        },
+        "collect": {
+        "title": "Ce que nous collectons",
+        "list": [
+            "Données du compte : votre nom, votre e-mail et votre mot de passe (stocké haché, jamais en clair). Si vous vous connectez avec Google, nous recevons votre nom et votre e-mail de la part de Google.",
+            "Données du profil : le diplôme et les centres d'intérêt que vous choisissez d'enregistrer.",
+            "Messages : ce que vous envoyez via le formulaire de contact.",
+            "Suggestions : les écoles et les filières que vous proposez.",
+            "Questions au chatbot : ce que vous écrivez au chatbot."
+        ]
+        },
+        "noAccount": {
+        "title": "Ce que vous pouvez faire sans compte",
+        "body": [
+            "Vous pouvez consulter les parcours, les filières et les écoles sans créer de compte et sans nous donner de données personnelles."
+        ]
+        },
+        "why": {
+        "title": "Pourquoi nous utilisons vos données",
+        "list": [
+            "Pour vous connecter et protéger votre compte (y compris la vérification en deux étapes).",
+            "Pour afficher directement vos parcours, selon le diplôme et les centres d'intérêt enregistrés.",
+            "Pour répondre à vos messages et à vos questions au chatbot.",
+            "Pour vérifier et améliorer les informations du site."
+        ]
+        },
+        "access": {
+        "title": "Qui peut y accéder",
+        "body": [
+            "Seuls l'équipe Kharita et les administrateurs peuvent accéder aux données personnelles, uniquement pour assurer le bon fonctionnement et l'exactitude du site. Nous ne vendons pas vos données et nous n'affichons pas de publicités."
+        ]
+        },
+        "storage": {
+        "title": "Où elles sont stockées",
+        "body": [
+            "Vos données sont stockées dans notre base de données PostgreSQL. Les mots de passe sont protégés et les sessions utilisent des jetons sécurisés (JWT)."
+        ]
+        },
+        "rights": {
+        "title": "Vos droits",
+        "body": [
+            "Vous pouvez modifier votre diplôme et vos centres d'intérêt à tout moment. Vous pouvez nous demander de corriger ou de supprimer votre compte et vos données en nous écrivant."
+        ]
+        },
+        "changes": {
+        "title": "Modifications",
+        "body": [
+            "Nous pouvons mettre à jour cette page à mesure que Kharita évolue. La dernière version est toujours disponible sur cette page."
+        ]
+        }
+    }
     },
     "report": {
         "title": "Signaler un problème",
