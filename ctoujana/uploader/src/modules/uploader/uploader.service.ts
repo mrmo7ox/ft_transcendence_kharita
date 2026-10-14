@@ -130,7 +130,7 @@ export class UploaderService {
             fs.writeFileSync(join(upload_dir, filename), image_buffer)
             const relativeDirectory = upload_dir === default_dir ? '' : upload_dir.replace(default_dir, '')
             const uploader_url = this.env.get<string>('PUBLIC_UPLOADER_API_URL')!
-            return res.status(201).json({success: true, message: this.getMessage(lang, 'imageUploadedSuccesfully'), filename: filename, path: `${uploader_url}/api/public/images/${relativeDirectory ? relativeDirectory.replace(/^\//, '') + '/' : ''}${filename}`})
+            return res.status(201).json({success: true, message: this.getMessage(lang, 'imageUploadedSuccesfully'), filename: filename, path: `${uploader_url}/images/${relativeDirectory ? relativeDirectory.replace(/^\//, '') + '/' : ''}${filename}`})
         }
         catch (error)
         {
@@ -148,7 +148,7 @@ export class UploaderService {
             const { image_url } = req.body
             if (!image_url)
                 return res.status(400).json({success: false, message: this.getMessage(lang, 'imageUrlNotProvided')})
-            const prefix = `${this.env.get<string>('PUBLIC_UPLOADER_API_URL')!}/api/public/images/`
+            const prefix = `${this.env.get<string>('PUBLIC_UPLOADER_API_URL')!}/images/`
             if (!image_url.startsWith(prefix))
                 return res.status(400).json({success: false, message: this.getMessage(lang, 'linkNotValid')})
             const path = image_url.slice(prefix.length)

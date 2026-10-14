@@ -51,7 +51,7 @@ services:
     networks:
       - transcendence_network
 
-  #---------------zguellou communication backend -----------------------
+  # #---------------zguellou communication backend -----------------------
   zguellou-communication:
     build:
       context: ./zguellou/communication
@@ -107,22 +107,22 @@ services:
   #     - transcendence_network
 
 #---------------yabounna-----------------------
-  # yabounna-backend:
-  #   build:
-  #     context: ./yabounna/backend
-  #   container_name: yabounna-backend
-  #   restart: unless-stopped
-  #   env_file:
-  #     - ./yabounna/.env
-  #   ports:
-  #     - "5003:5003"
-  #   volumes:
-  #     - ./yabounna/backend:/usr/src/app
-  #   depends_on:
-  #     db:
-  #       condition: service_healthy
-  #   networks:
-  #     - transcendence_network
+  yabounna-backend:
+    build:
+      context: ./yabounna/backend
+    container_name: yabounna-backend
+    restart: unless-stopped
+    env_file:
+      - ./yabounna/.env
+    ports:
+      - "5003:5003"
+    volumes:
+      - ./yabounna/backend:/usr/src/app
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - transcendence_network
 
 #---------------ctoujana uploader-----------------------
   ctoujana-uploader:
@@ -172,12 +172,12 @@ services:
       - ./frontend:/app
       - /app/node_modules
     depends_on:
-      - zguellou-backend
-      - zguellou-communication
+      # - zguellou-backend
+      # - zguellou-communication
       # - moel-oua-backend
       # - tbenzaid-backend
-      # - yabounna-backend
-      # - ctoujana-backend
+      - yabounna-backend
+      - ctoujana-backend
       - ctoujana-uploader
     networks:
       - transcendence_network

@@ -606,15 +606,18 @@ export class UniversitiesService {
                     return res.status(404).json({success: false, message: this.getMessage(lang, 'cityNotFound')})
                 locTableUpdate.city_id = cityTranslation.city_id
             }
-            await this.prisma.university_locations.update({
+            const updatedUniversity = await this.prisma.university_locations.update({
                 where: { 
                     id: locationId 
                 },
-                data: locTableUpdate
+                data: locTableUpdate,
+                select: {
+                    image_url: true
+                }
             })
             if (image && location.image_url)
                 await this.uploaderService.deleteImage(location.image_url, lang)
-            return res.status(200).json({success: true, message: this.getMessage(lang, 'updateLocationSuccess')})
+            return res.status(200).json({success: true, message: this.getMessage(lang, 'updateLocationSuccess'), image_url: updatedUniversity.image_url})
         }
         catch (error)
         {

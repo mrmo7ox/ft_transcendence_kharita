@@ -1,4 +1,4 @@
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Header
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy import text
@@ -6,6 +6,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from database import get_db
+from services.auth import get_user_id
 
 router = APIRouter(prefix="/programs")
 
@@ -142,7 +143,12 @@ def get_diplomas(db: Session = Depends(get_db)):
 
 
 @router.post("")
-def create_program(body: CreateProgramBody, lang: str = "en", db: Session = Depends(get_db)):
+async def create_program(
+    body: CreateProgramBody,
+    lang: str = "en",
+    authorization: str | None = Header(default=None),
+    db: Session = Depends(get_db),
+):
     if lang not in LANGUAGES:
         return response(400, "en", "languageNotSupported")
 
@@ -177,15 +183,17 @@ def create_program(body: CreateProgramBody, lang: str = "en", db: Session = Depe
         if requirement.maxYearsSinceGraduation is not None and requirement.maxYearsSinceGraduation < 0:
             return response(400, lang, "maxYearsInvalid", field="maxYearsSinceGraduation", index=index)
 
+    submitted_by = await get_user_id(authorization, lang)
+
     try:
         program = db.execute(
             text(
                 "INSERT INTO programs (university_id, category_id, output_diploma_id, years_of_study, "
                 "monthly_subscription, max_age, has_concours, diploma_recognition_abroad_status, "
-                "diploma_recognition_morocco_status, is_approved) "
+                "diploma_recognition_morocco_status, is_approved, submitted_by) "
                 "VALUES (CAST(:university_id AS uuid), CAST(:category_id AS uuid), CAST(:output_diploma_id AS uuid), "
                 ":years_of_study, :monthly_subscription, :max_age, :has_concours, "
-                "CAST(:abroad AS diploma_recognition_type), CAST(:morocco AS diploma_recognition_type), false) "
+                "CAST(:abroad AS diploma_recognition_type), CAST(:morocco AS diploma_recognition_type), false, CAST(:submitted_by AS uuid)) "
                 "RETURNING id"
             ),
             {
@@ -198,6 +206,7 @@ def create_program(body: CreateProgramBody, lang: str = "en", db: Session = Depe
                 "has_concours": body.hasConcours,
                 "abroad": body.diplomaRecognitionAbroadStatus,
                 "morocco": body.diplomaRecognitionMoroccoStatus,
+                "submitted_by": submitted_by,
             },
         ).mappings().one()
 

@@ -691,10 +691,10 @@ ON CONFLICT (university_id, locale) DO NOTHING;
 
 -- ---- seed: university_locations ----
 INSERT INTO university_locations (id, university_id, city_id, address, website, longitude, latitude, image_url) VALUES
-  ('50000000-0000-0000-0000-000000000001', '40000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000001', 'Km 7, Route El Jadida, Casablanca', 'https://ensam-casablanca.ma', -7.650000, 33.550000, 'http://localhost:3002/api/public/images/universities/58540296-8575-41e5-80ac-f585c3cd05c1.webp'),
-  ('50000000-0000-0000-0000-000000000002', '40000000-0000-0000-0000-000000000002', '30000000-0000-0000-0000-000000000002', 'Technopolis, Rabat-Shore', 'https://uir.ac.ma', -6.860000, 34.010000, 'http://localhost:3002/api/public/images/universities/87886ef3-b406-4537-bf43-132f4752f5ca.webp'),
-  ('50000000-0000-0000-0000-000000000003', '40000000-0000-0000-0000-000000000003', '30000000-0000-0000-0000-000000000003', 'Lot 660, Hay Moulay Rachid, Ben Guerir', 'https://um6p.ma', -7.950000, 32.230000, 'http://localhost:3002/api/public/images/universities/943ccc9b-eba1-4d5f-ae01-9bf0560e3c8c.webp'),
-  ('50000000-0000-0000-0000-000000000004', '40000000-0000-0000-0000-000000000003', '30000000-0000-0000-0000-000000000014', 'Technopole Foum El Oued, Laayoune', 'https://um6p.ma', -13.420000, 27.070000, 'http://localhost:3002/api/public/images/universities/7d2e111e-38b2-489d-9b99-933b58cf3339.webp')
+  ('50000000-0000-0000-0000-000000000001', '40000000-0000-0000-0000-000000000001', '30000000-0000-0000-0000-000000000001', 'Km 7, Route El Jadida, Casablanca', 'https://ensam-casablanca.ma', -7.650000, 33.550000, 'http://localhost:3002/images/universities/58540296-8575-41e5-80ac-f585c3cd05c1.webp'),
+  ('50000000-0000-0000-0000-000000000002', '40000000-0000-0000-0000-000000000002', '30000000-0000-0000-0000-000000000002', 'Technopolis, Rabat-Shore', 'https://uir.ac.ma', -6.860000, 34.010000, 'http://localhost:3002/images/universities/87886ef3-b406-4537-bf43-132f4752f5ca.webp'),
+  ('50000000-0000-0000-0000-000000000003', '40000000-0000-0000-0000-000000000003', '30000000-0000-0000-0000-000000000003', 'Lot 660, Hay Moulay Rachid, Ben Guerir', 'https://um6p.ma', -7.950000, 32.230000, 'http://localhost:3002/images/universities/943ccc9b-eba1-4d5f-ae01-9bf0560e3c8c.webp'),
+  ('50000000-0000-0000-0000-000000000004', '40000000-0000-0000-0000-000000000003', '30000000-0000-0000-0000-000000000014', 'Technopole Foum El Oued, Laayoune', 'https://um6p.ma', -13.420000, 27.070000, 'http://localhost:3002/images/universities/7d2e111e-38b2-489d-9b99-933b58cf3339.webp')
 ON CONFLICT (id) DO NOTHING;
 
 -- ---- seed: user_interested_categories ----

@@ -6,6 +6,7 @@ import { LuCheck, LuPlus, LuTrash2, LuX } from "react-icons/lu"
 import { toast } from "sonner"
 import Input from "@/components/input"
 import Dropdown from "@/components/dropdown"
+import { useAuth } from "@/app/(zguellou)/providers/AuthProvider"
 import { Languages } from "@/components/(ctoujana)/dashboard/UniversityDashboard"
 import {
     Category, Diploma, DiplomaRecognitionStatus, DiplomasCategories, UniversityForProgram,
@@ -54,6 +55,7 @@ async function loadList<T>(url: string, key: string): Promise<T[]> {
 export default function AddProgramModal({ onClose }: Props) {
     const t = useTranslations('dashboard.programsDashboardTab')
     const locale = useLocale() as Languages
+    const { getAccessToken } = useAuth()
     const dir = locale === 'ar' ? 'rtl' : 'ltr'
 
     const [categories, setCategories] = useState<Category[]>([])
@@ -193,9 +195,13 @@ export default function AddProgramModal({ onClose }: Props) {
 
         setIsSubmitting(true)
         try {
+            const token = getAccessToken()
             const response = await fetch(`${API_URL}/programs?lang=${locale}`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+                },
                 body: JSON.stringify({
                     name: name.trim(),
                     categoryId,

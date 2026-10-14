@@ -8,6 +8,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from database import get_db
+from services.auth import get_user_id
 from services.uploader import delete_image, upload_image
 
 router = APIRouter()
@@ -173,6 +174,8 @@ async def create_university(request: Request, lang: str = "en", db: Session = De
             "image": image,
         })
 
+    submitted_by = await get_user_id(request.headers.get("authorization"), lang)
+
     uploaded_urls: list[str] = []
     for index, location in enumerate(locations):
         image_url = await upload_image(location["image"], "universities", lang)
@@ -186,11 +189,17 @@ async def create_university(request: Request, lang: str = "en", db: Session = De
     try:
         university = db.execute(
             text(
-                "INSERT INTO universities (type, internat_available, bourse_available, abreviation, is_approved) "
-                "VALUES (CAST(:type AS university_type), :internat, :bourse, :abbreviation, false) "
+                "INSERT INTO universities (type, internat_available, bourse_available, abreviation, is_approved, submitted_by) "
+                "VALUES (CAST(:type AS university_type), :internat, :bourse, :abbreviation, false, CAST(:submitted_by AS uuid)) "
                 "RETURNING id"
             ),
-            {"type": university_type, "internat": internat, "bourse": bourse, "abbreviation": abbreviation},
+            {
+                "type": university_type,
+                "internat": internat,
+                "bourse": bourse,
+                "abbreviation": abbreviation,
+                "submitted_by": submitted_by,
+            },
         ).mappings().one()
 
         db.execute(
