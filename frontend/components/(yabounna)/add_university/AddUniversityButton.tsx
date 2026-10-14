@@ -29,9 +29,9 @@ export default function AddUniversityButton() {
                 type="button"
                 onClick={() => setIsOpen(true)}
                 aria-label={t('title')}
-                className="group absolute bottom-[84px] right-[10px] z-[1001] w-[34px] h-[34px] flex items-center justify-center border-2 border-(--color-text) bg-[#ccee00] text-black cursor-pointer hover:shadow-[3px_3px_0_0_rgba(0,0,0,0.15)]">
+                className="group relative w-10 h-10 sm:w-[34px] sm:h-[34px] flex items-center justify-center border-2 border-(--color-text) text-black cursor-pointer shadow-[2px_2px_0_0_rgba(0,0,0,1)] active:translate-x-[2px] active:translate-y-[2px] active:shadow-none bg-[#ccee00]">
                 <LuPlus size={20} className="stroke-[3px]" />
-                <span className="pointer-events-none absolute right-full mr-2 whitespace-nowrap border-2 border-(--color-text) bg-white px-3 py-1.5 text-xs font-bold uppercase text-black opacity-0 transition-opacity group-hover:opacity-100">
+                <span className="pointer-events-none absolute right-full top-1/2 -translate-y-1/2 mr-2 whitespace-nowrap border-2 border-(--color-text) bg-white px-3 py-1.5 text-xs font-bold uppercase text-black opacity-0 transition-opacity group-hover:opacity-100 hidden sm:block">
                     {t('title')}
                 </span>
             </button>
