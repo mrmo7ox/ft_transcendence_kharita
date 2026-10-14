@@ -6,6 +6,7 @@ import { LuCheck, LuPlus, LuTrash, LuX } from "react-icons/lu"
 import { toast } from "sonner"
 import Input from "@/components/input"
 import Dropdown from "@/components/dropdown"
+import { useAuth } from "@/app/(zguellou)/providers/AuthProvider"
 import {
     Campus, City, Languages, isValidGoogleMapsLink, isValidImage, isValidUrl,
 } from "@/components/(ctoujana)/dashboard/UniversityDashboard"
@@ -39,6 +40,7 @@ export default function AddUniversityModal({ onClose }: Props) {
     const t = useTranslations('addUniversity')
     const tDashboard = useTranslations('dashboard')
     const locale = useLocale() as Languages
+    const { getAccessToken } = useAuth()
     const dir = locale === 'ar' ? 'rtl' : 'ltr'
     const formRef = useRef<HTMLFormElement | null>(null)
 
@@ -216,8 +218,10 @@ export default function AddUniversityModal({ onClose }: Props) {
                     formData.append(`image_${index}`, campus.image)
             })
 
+            const token = getAccessToken()
             const universityResponse = await fetch(`${API_URL}/universities?lang=${locale}`, {
                 method: 'POST',
+                headers: token ? { Authorization: `Bearer ${token}` } : {},
                 body: formData,
             })
             const universityData = await universityResponse.json()
