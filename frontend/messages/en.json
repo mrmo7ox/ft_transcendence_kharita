@@ -117,7 +117,8 @@
         "links": {
             "reddit": "Reddit",
             "supportUs": "Support Us",
-            "privacy": "Privacy",
+            "privacy": "Privacy Policy ",
+            "service" : "Terms of Service",
             "report": "Report a problem"
         }
     },
@@ -936,6 +937,139 @@
             "programs": "Programs",
             "reports": "Reports"
         }
+    },
+    "terms": {
+  "title": "Terms of Service",
+  "sections": {
+    "about": {
+      "title": "About Kharita",
+      "body": [
+        "Kharita is a free website built by a team of five Moroccan students. By using it, you agree to these terms. If you do not agree, please do not use the website."
+      ]
+    },
+    "what": {
+      "title": "What Kharita does",
+      "body": [
+        "Kharita shows the paths from your diploma to programs, schools and jobs in Morocco. It also has a map of schools, a chatbot and a contact form."
+      ]
+    },
+    "guide": {
+      "title": "Information is a guide, not a promise",
+      "list": [
+        "The information on Kharita (schools, programs, costs, exams, age limits, minimum grades) is written by our team and may be incomplete or out of date.",
+        "Always check the details with the official school, university or ministry before you decide or apply.",
+        "We are not responsible for decisions you make only from what you see on Kharita."
+      ]
+    },
+    "account": {
+      "title": "Your account",
+      "list": [
+        "You do not need an account to look at paths, programs and schools.",
+        "If you create one, give true information and keep your password safe.",
+        "You are responsible for what happens under your account.",
+        "Tell us if you think someone else is using your account."
+      ]
+    },
+    "rules": {
+      "title": "What you must not do",
+      "list": [
+        "Do not break, attack or overload the website.",
+        "Do not try to access accounts, data or admin tools that are not yours.",
+        "Do not send false, offensive or illegal content through the contact form, the chatbot or the suggestion forms.",
+        "Do not copy the website data in bulk without asking us."
+      ]
+    },
+    "suggestions": {
+      "title": "Your suggestions",
+      "body": [
+        "You can suggest new schools, programs or corrections. Our admins check every suggestion and may accept, change or refuse it. By sending it, you allow us to use it on Kharita."
+      ]
+    },
+    "chatbot": {
+      "title": "Chatbot",
+      "body": [
+        "The chatbot answers using real career stories. Its answers can be wrong or not fit your situation. Use them as ideas, not as official advice."
+      ]
+    },
+    "content": {
+      "title": "Our content",
+      "body": [
+        "The design, code and text of Kharita belong to the team. You can use the website for your own personal use, but you cannot sell or republish it as your own."
+      ]
+    },
+    "closing": {
+      "title": "Closing an account",
+      "body": [
+        "You can ask us to delete your account at any time. We may suspend or remove an account that breaks these terms."
+      ]
+    },
+    "changes": {
+      "title": "Changes",
+      "body": [
+        "We may update these terms as Kharita grows. The latest version is always on this page. If you keep using the website after a change, you accept the new terms."
+      ]
+    }
+  }
+},
+    "privacy": {
+    "title": "Privacy Policy",
+    "sections": {
+        "who": {
+        "title": "Who we are",
+        "body": [
+            "Kharita is a free website built by a team of five Moroccan students. It helps students find the programs, schools and jobs that come after their diploma."
+        ]
+        },
+        "collect": {
+        "title": "What we collect",
+        "list": [
+            "Account data: your name, email and password (stored hashed, never in clear text). If you sign in with Google, we receive your name and email from Google.",
+            "Profile data: the diploma and interests you choose to save.",
+            "Messages: what you send through the contact form.",
+            "Suggestions: the schools and programs you propose.",
+            "Chatbot questions: what you type to the chatbot."
+        ]
+        },
+        "noAccount": {
+        "title": "What you can do without an account",
+        "body": [
+            "You can look at paths, programs and schools without creating an account and without giving us any personal data."
+        ]
+        },
+        "why": {
+        "title": "Why we use your data",
+        "list": [
+            "To log you in and keep your account safe (including two-step verification).",
+            "To show your paths directly, based on the diploma and interests you saved.",
+            "To answer your messages and chatbot questions.",
+            "To check and improve the information on the website."
+        ]
+        },
+        "access": {
+        "title": "Who can see it",
+        "body": [
+            "Only the Kharita team and admins can access personal data, and only to keep the website working and correct. We do not sell your data and we do not show ads."
+        ]
+        },
+        "storage": {
+        "title": "Where it is stored",
+        "body": [
+            "Your data is stored in our PostgreSQL database. Passwords are protected and sessions use secure tokens (JWT)."
+        ]
+        },
+        "rights": {
+        "title": "Your rights",
+        "body": [
+            "You can change your diploma and interests at any time. You can ask us to correct or delete your account and data by writing to us."
+        ]
+        },
+        "changes": {
+        "title": "Changes",
+        "body": [
+            "We may update this page as Kharita grows. The latest version is always on this page."
+        ]
+        }
+    }
     },
     "report": {
         "title": "Report a problem",

@@ -14,7 +14,8 @@ export default function Footer() {
       external: true,
     },
     { href: '#support', label: t('links.supportUs'), external: false },
-    { href: '#privacy', label: t('links.privacy'), external: false },
+    { href: '/terms-of-service', label: t('links.service'), external: false },
+    { href: '/privacy', label: t('links.privacy'), external: false },
   ];
 
   const linkClass =
