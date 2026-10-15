@@ -244,7 +244,7 @@ async def create_program(
     except Exception:
         db.rollback()
         return response(500, lang, "createProgramError")
-
+    print(program["id"])
     try:
         requests.post(
             f"{COMMUNICATION_SERVICE_URL}/internal/broadcast",
@@ -253,7 +253,7 @@ async def create_program(
             },
             json={
                 "event": "program:new",
-                "id": program.id,
+                "id": str(program["id"]),
             },
             timeout=10,
         )

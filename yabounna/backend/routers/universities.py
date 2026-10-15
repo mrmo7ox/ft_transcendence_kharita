@@ -249,7 +249,7 @@ async def create_university(request: Request, lang: str = "en", db: Session = De
             },
             json={
                 "event": "university:new",
-                "id": university.id,
+                "id": str(university["id"]),
             },
             timeout=10,
         )
