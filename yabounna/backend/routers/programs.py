@@ -4,6 +4,8 @@ from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
+import requests
+import os
 
 from database import get_db
 from services.auth import get_user_id
@@ -12,6 +14,9 @@ router = APIRouter(prefix="/programs")
 
 LANGUAGES = ("en", "fr", "ar")
 RECOGNITION_STATUSES = ("RECOGNIZED", "NOT_RECOGNIZED", "EVALUATION_REQUIRED")
+
+COMMUNICATION_SERVICE_URL = os.getenv('COMMUNICATION_SERVICE_URL')
+BROADCAST_INTERNAL_SECRET = os.getenv('BROADCAST_INTERNAL_SECRET')
 
 MESSAGES = {
     "en": {
@@ -239,5 +244,20 @@ async def create_program(
     except Exception:
         db.rollback()
         return response(500, lang, "createProgramError")
+
+    try:
+        requests.post(
+            f"{COMMUNICATION_SERVICE_URL}/internal/broadcast",
+            headers={
+                "x-internal-secret": BROADCAST_INTERNAL_SECRET,
+            },
+            json={
+                "event": "program:new",
+                "id": program.id,
+            },
+            timeout=10,
+        )
+    except Exception:
+        pass
 
     return response(201, lang, "createProgramSuccess", program={"id": str(program["id"])})

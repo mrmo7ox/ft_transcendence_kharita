@@ -1,11 +1,13 @@
 import json
 import re
+import os
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
+import requests
 
 from database import get_db
 from services.auth import get_user_id
@@ -17,6 +19,9 @@ LANGUAGES = ("en", "fr", "ar")
 UNIVERSITY_TYPES = ("PUBLIC", "SEMI_PUBLIC", "PRIVATE")
 URL_REGEX = re.compile(r"^https?://[^\s/$.?#].[^\s]*$", re.IGNORECASE)
 MAX_IMAGE_SIZE = 10 * 1024 * 1024
+
+COMMUNICATION_SERVICE_URL = os.getenv('COMMUNICATION_SERVICE_URL')
+BROADCAST_INTERNAL_SECRET = os.getenv('BROADCAST_INTERNAL_SECRET')
 
 MESSAGES = {
     "en": {
@@ -236,5 +241,18 @@ async def create_university(request: Request, lang: str = "en", db: Session = De
         for url in uploaded_urls:
             await delete_image(url, lang)
         return response(500, lang, "createUniversityError")
-
+    try:
+        requests.post(
+            f"{COMMUNICATION_SERVICE_URL}/internal/broadcast",
+            headers={
+                "x-internal-secret": BROADCAST_INTERNAL_SECRET,
+            },
+            json={
+                "event": "university:new",
+                "id": university.id,
+            },
+            timeout=10,
+        )
+    except Exception:
+        pass
     return response(201, lang, "createUniversitySuccess", university={"id": str(university["id"]), "abbreviation": abbreviation})
