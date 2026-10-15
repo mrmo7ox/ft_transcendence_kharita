@@ -153,7 +153,17 @@ def chat(request: Request, req: ChatRequest):
         USER MESSAGE:
         {req.question}
         """
+    elif category == "GENERAL":
+        user_message = f"""
+        LANGUAGE:
+        Respond entirely in {language}.
 
+        NOTE: No documents were provided. Answer from your general knowledge
+        of the Moroccan education system, concisely and factually.
+
+        USER QUESTION:
+        {req.question}
+        """
     elif category == "PERSONNEL":
         profile_text = get_profile_from_pdf(req.user_id)
 
