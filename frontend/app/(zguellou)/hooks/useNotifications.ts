@@ -106,7 +106,7 @@ export function useNotifications() {
       setUnreadCount(0);
     };
 
-    // Admin-only: any of these signals → refetch the counts
+    // Admin-only: any of these signals -> refetch the counts
     const onAdminCountsChanged = () => refreshAdminCounts();
 
     socket.on('connect', onConnect);
@@ -114,6 +114,8 @@ export function useNotifications() {
     socket.on('notification:read', onRead);
     socket.on('notification:all_read', onAllRead);
     if (isAdmin) {
+      socket.on('university:new', onAdminCountsChanged);
+      socket.on('program:new', onAdminCountsChanged);
       socket.on('report:new', onAdminCountsChanged);
     }
 
@@ -122,6 +124,8 @@ export function useNotifications() {
       socket.off('notification:new', onNew);
       socket.off('notification:read', onRead);
       socket.off('notification:all_read', onAllRead);
+      socket.off('university:new', onAdminCountsChanged);
+      socket.off('program:new', onAdminCountsChanged);
       socket.off('report:new', onAdminCountsChanged);
     };
   }, [socket, fetchAll, refreshAdminCounts, isAdmin]);

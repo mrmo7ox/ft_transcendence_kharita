@@ -415,27 +415,63 @@ const messages = {
     fr: 'L\'URL source est trop longue.',
     ar: 'رابط المصدر طويل جدًا.',
   },
+  'validation/recipient_required': {
+    en: 'recipient_user_id is required.',
+    fr: 'recipient_user_id est requis.',
+    ar: 'معرّف المستلم (recipient_user_id) مطلوب.',
+  },
+  'validation/invalid_notification_type': {
+    en: 'Invalid notification type.',
+    fr: 'Type de notification invalide.',
+    ar: 'نوع إشعار غير صالح.',
+  },
+  'validation/invalid_title': {
+    en: 'Title is required and must be 255 characters or fewer.',
+    fr: 'Le titre est requis et doit comporter 255 caractères maximum.',
+    ar: 'العنوان مطلوب ويجب ألا يتجاوز 255 حرفًا.',
+  },
+  'validation/invalid_content': {
+    en: 'Content must be 5000 characters or fewer.',
+    fr: 'Le contenu doit comporter 5000 caractères maximum.',
+    ar: 'يجب ألا يتجاوز المحتوى 5000 حرف.',
+  },
+  'validation/invalid_broadcast_event': {
+    en: 'Invalid broadcast event.',
+    fr: 'Événement de diffusion invalide.',
+    ar: 'حدث بث غير صالح.',
+  },
+  'validation/invalid_resource_id': {
+    en: 'id is required.',
+    fr: 'id est requis.',
+    ar: 'المعرّف (id) مطلوب.',
+  },
 
-    'notif/request_approved_title': {
-        en: 'Request approved', 
-        fr: 'Demande approuvée', 
-        ar: 'تمت الموافقة على الطلب',
-    },
-    'notif/request_rejected_title': {
-        en: 'Request rejected', 
-        fr: 'Demande rejetée', 
-        ar: 'تم رفض الطلب',
-    },
-    'notif/already_fulfilled': {
-        en: 'This request was already fulfilled by another admin.',
-        fr: 'Cette demande a déjà été traitée par un autre administrateur.',
-        ar: 'تمت معالجة هذا الطلب بالفعل من قبل مسؤول آخر.',
-    },
+  'notif/request_approved_title': {
+      en: 'Request approved', 
+      fr: 'Demande approuvée', 
+      ar: 'تمت الموافقة على الطلب',
+  },
+  'notif/request_rejected_title': {
+      en: 'Request rejected', 
+      fr: 'Demande rejetée', 
+      ar: 'تم رفض الطلب',
+  },
+  'notif/already_fulfilled': {
+      en: 'This request was already fulfilled by another admin.',
+      fr: 'Cette demande a déjà été traitée par un autre administrateur.',
+      ar: 'تمت معالجة هذا الطلب بالفعل من قبل مسؤول آخر.',
+  },
 
   'report/not_found': {
     en: 'Report not found.',
     fr: 'Signalement introuvable.',
     ar: 'التقرير غير موجود.',
+  },
+
+  'internal/notify_failed': {
+    en: 'Failed to create notification.',
+    fr: 'Échec de la création de la notification.',
+    ar: 'فشل إنشاء الإشعار.',
   },
 
   'internal_error': { 

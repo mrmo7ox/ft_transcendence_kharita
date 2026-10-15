@@ -36,13 +36,6 @@ async function revokeAllUserTokens(userId, currentRefreshTokenHash = null) { //l
   );
 }
 
-async function deleteExpiredTokens() {
-  const result = await pool.query(
-    `DELETE FROM refresh_tokens WHERE expires_at < NOW() OR revoked_at IS NOT NULL`
-  );
-  return result.rowCount;
-}
-
 async function revokeOtherDeviceTokens(deviceId, keepTokenId) {
   await pool.query(
     `UPDATE refresh_tokens
@@ -57,6 +50,5 @@ module.exports = {
   findRefreshTokenByHash,
   revokeRefreshToken,
   revokeAllUserTokens,
-  deleteExpiredTokens,
   revokeOtherDeviceTokens,
 };

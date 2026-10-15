@@ -20,10 +20,9 @@ const { getMessage } = require('./errors/messages');
 const getLocale = require('./utils/locale');
 const { initSocket } = require('./socket');
 
-const notifRoutes = require('./routes/notif.routes');
+const notifRoutes = require('./routes/notification.routes');
 const reportRoutes = require('./routes/report.routes');
-const internalRoutes = require('./internal.routes');
-const { startCleanupJob } = require('./jobs/cleanup');
+const internalRoutes = require('./routes/internal.routes');
 
 const app = express();
 const server = http.createServer(app);
@@ -69,7 +68,6 @@ app.use((err, req, res, next) => {
 
 server.listen(PORT, () => {
   logger.info(`Notif service running on port ${PORT}`);
-  startCleanupJob();
 });
 
 module.exports = { app, server, io };

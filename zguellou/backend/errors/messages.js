@@ -345,7 +345,22 @@ const messages = {
     en: "Image upload failed.",
     ar: "فشل تحميل الصورة.",
   },
+  'validation/email_to_required': {
+    en: 'A recipient email is required.',
+    fr: 'Une adresse e-mail du destinataire est requise.',
+    ar: 'عنوان البريد الإلكتروني للمستلم مطلوب.',
+  },
+  'validation/unknown_email_template': {
+    en: 'Unknown email template.',
+    fr: 'Modèle d\'e-mail inconnu.',
+    ar: 'نموذج البريد الإلكتروني غير معروف.',
+  },
 
+  'internal/email_send_failed': {
+    en: 'Failed to send email.',
+    fr: 'Échec de l\'envoi de l\'e-mail.',
+    ar: 'فشل إرسال البريد الإلكتروني.',
+  },
   'internal/missing_fields': {
     fr: 'Champs requis manquants.',
     en: 'Required fields are missing.',

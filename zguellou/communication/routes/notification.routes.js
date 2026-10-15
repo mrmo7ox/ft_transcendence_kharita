@@ -18,5 +18,4 @@ router.get('/admin/counts', authenticate, authorize('ADMIN', 'SUPERADMIN'), admi
 router.post('/announcements', authenticate, authorize('ADMIN', 'SUPERADMIN'), limits.announcementLimit, notification.sendAnnouncement);
 
 
-
 module.exports = router;

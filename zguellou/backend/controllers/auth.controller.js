@@ -724,14 +724,6 @@ async function validateToken(req, res, next) {
   }
 }
 
-async function cleanupBlacklistedTokens(req, res, next) { // hadi khasha tkon cron job
-  try {
-    await pool.query('DELETE FROM blacklisted_tokens WHERE expires_at < NOW()');
-  } catch (error) {
-    next(error);
-  }
-}
-
 async function forgotPassword(req, res) {
   const locale = getLocale(req);
   const genericMessage = getMessage('auth/reset_email_sent', locale);
@@ -851,16 +843,6 @@ async function resetPassword(req, res, next) {
     await disconnectUserSockets(stored.user_id);
 
     return res.json({ message: getMessage('auth/password_reset_success', locale) });
-  } catch (error) {
-    next(error);
-  }
-}
-
-async function cleanupPasswordResetTokens(req, res, next) { // hadi khasha tkon cron job
-  try {
-    await pool.query(
-      `DELETE FROM password_reset_tokens WHERE expires_at < NOW() OR used_at IS NOT NULL`
-    );
   } catch (error) {
     next(error);
   }
@@ -1906,10 +1888,8 @@ module.exports = {
   logout,
   getProfile,
   validateToken,
-  cleanupBlacklistedTokens,
   resetPassword,
   forgotPassword,
-  cleanupPasswordResetTokens,
   toggle2FA,
   verify2FA,
   revokeAllOnSuspicion,

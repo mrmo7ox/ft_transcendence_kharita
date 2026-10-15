@@ -3,7 +3,7 @@ const { getMessage } = require('../errors/messages');
 const getLocale = require('../utils/locale');
 const logger = require('../utils/logger');
 const reportModel = require('../models/report.model');
-const { getIo } = require('../socket');
+const { broadcastToAdmins } = require('../utils/broadcast');
 
 async function submitReport(req, res) {
   const user_agent = req.headers['user-agent'] || null;
@@ -35,7 +35,7 @@ async function submitReport(req, res) {
 
   logger.info(`Report ${report.id} submitted (reporter=${req.user?.id || 'anonymous'})`);
 
-  getIo().to('admins').emit('report:new', { id: report.id });
+  broadcastToAdmins('report:new', { id: report.id });
 
   return res.status(201).json({ report: { id: report.id } });
 }
@@ -43,11 +43,16 @@ async function submitReport(req, res) {
 async function listReports(req, res) {
   const statusParam = req.query.status;
   let status;
-  if (statusParam === 'all') status = undefined;
-  else if (statusParam === 'new') status = ['new'];
-  else if (statusParam === 'in_progress') status = ['in_progress'];
-  else if (statusParam === 'fixed') status = ['fixed'];
-  else status = ['new', 'in_progress'];
+  if (statusParam === 'all') 
+    status = undefined;
+  else if (statusParam === 'new') 
+    status = ['new'];
+  else if (statusParam === 'in_progress') 
+    status = ['in_progress'];
+  else if (statusParam === 'fixed') 
+    status = ['fixed'];
+  else 
+    status = ['new', 'in_progress'];
 
   const reports = await reportModel.listReports({ status });
   res.json({ reports });
@@ -142,11 +147,11 @@ async function deleteReport(req, res) {
 }
 
 async function notifyEmail({ to, template, locale, data }) {
-  const res = await fetch(`${process.env.AUTH_SERVICE_URL}/internal/send-email`, {
+  const res = await fetch(`${process.env.AUTH_SERVICE_URL}/internal/email/send`, {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
-      'x-internal-secret': process.env.AUTH_INTERNAL_SECRET,
+      'x-internal-secret': process.env.EMAIL_INTERNAL_SECRET,
     },
     body: JSON.stringify({ to, template, locale, data }),
     signal: AbortSignal.timeout(5000),

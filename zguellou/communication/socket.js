@@ -13,10 +13,12 @@ function initSocket(server) {
   // handshake auth
   io.use((socket, next) => {
     const token = socket.handshake.auth?.token;
-    if (!token) return next(new Error('unauthorized'));
+    if (!token) 
+      return next(new Error('unauthorized'));
 
     const decoded = verifyAccessToken(token);
-    if (!decoded) return next(new Error('unauthorized'));
+    if (!decoded) 
+      return next(new Error('unauthorized'));
 
     socket.data.userId = decoded.id;
     socket.data.role = decoded.role;
@@ -51,7 +53,7 @@ function initSocket(server) {
       if (typeof cb === 'function') cb({ ok: true });
     });
 
-    socket.on('disconnect', () => { /* optional log */ });
+    socket.on('disconnect', () => {});
   });
 
   return io;

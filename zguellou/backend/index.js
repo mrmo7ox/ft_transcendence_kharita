@@ -79,7 +79,7 @@ app.get('/api/cities', citiesController.getCities);
 app.get('/api/diplomas', diplomatController.getDiplomas);
 app.get('/api/diplomas/:id/fields', diplomatController.getDiplomaFields);
 
-app.use('/internal', require('./internal.routes'));
+app.use('/internal', require('./routes/internal.routes'));
 
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
