@@ -5,7 +5,7 @@ export default function ProfileSkeleton() {
 
   return (
     <main className="min-h-screen p-6 dotted-bg">
-      <div className="max-w-7xl mx-auto space-y-8">
+      <div className="container mx-auto space-y-8">
 
         {/* ─── Header Skeleton ─────────────────────────────── */}
         <div className="bg-(--color-surface) border-2 border-(--color-text) shadow-[4px_4px_0_0_var(--color-text)] p-4 sm:p-8 mb-8 flex flex-wrap items-center justify-between gap-4">

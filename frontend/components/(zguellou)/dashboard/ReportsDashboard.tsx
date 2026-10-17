@@ -98,12 +98,12 @@ const ReportsDashboard = () => {
   useEffect(() => {
     if (!socket) 
       return;
-    const onNewReport = () => {
-      load(); 
-    };
-    socket.on('report:new', onNewReport);
+    const onReportChanged = () => load();
+    socket.on('report:new', onReportChanged);
+    socket.on('report:reviewed', onReportChanged);
     return () => {
-      socket.off('report:new', onNewReport);
+      socket.off('report:new', onReportChanged);
+      socket.off('report:reviewed', onReportChanged);
     };
   }, [socket, load])
 
@@ -368,7 +368,7 @@ const assigneeLabel = (r: Report) => {
       {viewing && (
         <div
           onClick={() => busyId === null && setViewing(null)}
-          className="fixed inset-0 bg-black/40 flex items-center justify-center z-1000 p-4"
+          className="fixed inset-0 bg-black/40 flex items-center justify-center z-999 p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -505,7 +505,7 @@ const assigneeLabel = (r: Report) => {
       {closingReport && (
         <div
           onClick={() => busyId === null && setClosingReport(null)}
-          className="fixed inset-0 bg-black/40 flex items-center justify-center z-1001 p-4"
+          className="fixed inset-0 bg-black/40 flex items-center justify-center z-999 p-4"
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -564,7 +564,7 @@ const assigneeLabel = (r: Report) => {
 {deleting && (
   <div
     onClick={() => busyId === null && setDeleting(null)}
-    className="fixed inset-0 bg-black/40 flex items-center justify-center z-1001 p-4"
+    className="fixed inset-0 bg-black/40 flex items-center justify-center z-999 p-4"
   >
     <div
       onClick={(e) => e.stopPropagation()}

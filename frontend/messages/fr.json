@@ -117,8 +117,8 @@
         "links": {
             "reddit": "Reddit",
             "supportUs": "Nous soutenir",
-            "privacy": "Politique de confidentialité",
-            "service" : "Conditions d’utilisation",
+            "privacy": "Confidentialité",
+            "service": "Conditions",
             "report": "Signaler un problème"
         }
     },
@@ -395,7 +395,7 @@
             "nameLabel": "Nom et prénom",
             "namePlaceholder": "Entrez votre nom...",
             "emailLabel": "Email",
-            "emailPlaceholder": "nom@domaine.com",
+            "emailPlaceholder": "nomade@kharita.ma",
             "messageLabel": "Message à transmettre",
             "messagePlaceholder": "Écris ton message ici...",
             "send": "Envoyer le message",

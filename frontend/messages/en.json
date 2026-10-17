@@ -117,8 +117,8 @@
         "links": {
             "reddit": "Reddit",
             "supportUs": "Support Us",
-            "privacy": "Privacy Policy ",
-            "service" : "Terms of Service",
+            "privacy": "Privacy",
+            "service" : "Terms",
             "report": "Report a problem"
         }
     },
@@ -463,7 +463,7 @@
             "nameLabel": "FULL Name",
             "namePlaceholder": "Enter Your Name...",
             "emailLabel": "Email",
-            "emailPlaceholder": "username@domain.com",
+            "emailPlaceholder": "nomad@kharita.ma",
             "messageLabel": "Transmission Payload",
             "messagePlaceholder": "Type your message here...",
             "send": "Send Message",

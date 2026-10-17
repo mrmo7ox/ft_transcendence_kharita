@@ -14,7 +14,7 @@ export default function Footer() {
       external: true,
     },
     { href: '#support', label: t('links.supportUs'), external: false },
-    { href: '/terms-of-service', label: t('links.service'), external: false },
+    { href: '/terms', label: t('links.service'), external: false },
     { href: '/privacy', label: t('links.privacy'), external: false },
   ];
 
@@ -23,10 +23,10 @@ export default function Footer() {
 
   return (
     <footer className="bg-black text-(--color-light)">
-      <div className="mx-auto max-w-7xl px-5 py-6 lg:px-8">
+      <div className="mx-auto container px-5 py-6 xl:px-8">
         {/* Mobile layout */}
-        <div className="flex flex-col items-center gap-4 lg:hidden">
-          <div className="flex flex-col items-center gap-4 md:flex-row">
+        <div className="flex flex-col items-center gap-4 xl:hidden">
+          <div className="flex flex-col justify-between items-center gap-4 md:flex-row">
             <Link
               href="/"
               className="inline-flex items-center gap-2 text-xl font-extrabold tracking-tight transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95"
@@ -56,7 +56,7 @@ export default function Footer() {
         </div>
 
         {/* Desktop layout */}
-        <div className="hidden lg:flex lg:items-center lg:justify-between">
+        <div className="hidden xl:flex xl:flex-wrap xl:items-center xl:justify-between">
           <Link
             href="/"
             className="inline-flex items-center gap-2 text-xl font-extrabold tracking-tight transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0.5 active:scale-95"
@@ -64,7 +64,7 @@ export default function Footer() {
             <Logo variant="icon" className="h-8 w-8" />
             {tLogo('logo')}
           </Link>
-          <div className="text-center text-sm">
+          <div className="whitespace-nowrap text-center text-sm ">
             © {new Date().getFullYear()} {tLogo('logo')} - {t('phrase')}
           </div>
           <div className="flex gap-4 text-sm">

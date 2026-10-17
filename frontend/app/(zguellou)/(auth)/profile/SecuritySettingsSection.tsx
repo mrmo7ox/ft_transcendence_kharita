@@ -98,10 +98,11 @@ export default function SecuritySettingsSection({
       <div className="flex flex-col">
         <div className={`flex flex-col ${inputStyle}`}>
           <ToggleSwitch
-            label={isMdOrLarger ? truncateName(t('profile.2fa.title'), 30) : truncateName(t('profile.2fa.title'))}
+            label={isMdOrLarger ? truncateName(t('profile.2fa.title'), 40) : t('profile.2fa.title')}
             checked={is2FAEnabled}
             onChange={() => {
-              if (isLocked || isAdmin) return;
+              if (isLocked || isAdmin) 
+                return;
               onShowPasswordConfirm();
             }}
             disabled={toggling2FA || isLocked || isAdmin}
@@ -169,14 +170,14 @@ export default function SecuritySettingsSection({
         {/* ── Change Password ── */}
         <div className={`${inputStyle} mt-2`}>
           {!showChangePassword ? (
-            <div className="flex justify-between items-center gap-2">
-              <span className='text-sm sm:text-lg'>{t('profile.changePassword.title')}</span>
+            <div className="flex flex-wrap justify-between items-center gap-2">
+              <span className='text-sm sm:text-lg'>{t('profile.changePassword.title')}</span> 
               <FullButton
                 onClick={() => {
                   setShowChangePassword(true);
                   setChangePasswordSuccess(null);
                 }}
-                className="uppercase hover:bg-[var(--color-accent-soft)]"
+                className="flex-1 xl:flex-none xl:w-fit text-center justify-center uppercase hover:bg-[var(--color-accent-soft)]"
               >
                 {t('profile.updatePassword')}
               </FullButton>
@@ -248,7 +249,7 @@ export default function SecuritySettingsSection({
                 </div>
               )}
 
-              <div className="flex gap-2 mt-1">
+              <div className="flex flex-col sm:flex-row gap-2 mt-1">
                 <FullButton
                   type="submit"
                   backgroundColor="var(--color-accent-soft)"
@@ -268,7 +269,7 @@ export default function SecuritySettingsSection({
                   type="button"
                   onClick={resetChangePasswordForm}
                   disabled={changingPassword}
-                  className="uppercase"
+                  className="uppercase justify-center"
                   backgroundColor="var(--color-grey)"
                 >
                   {t('profile.2fa.cancel')}

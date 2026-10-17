@@ -597,7 +597,7 @@ export default function ProfilePage() {
           t={t}
         />
 
-        <div className="flex gap-8 flex-wrap">
+        <div className="flex gap-8 flex-wrap flex-col md:flex-row">
           <InterestsSection
             fullUser={fullUser}
             isEditing={isEditing}
@@ -629,8 +629,8 @@ export default function ProfilePage() {
             onClosePasswordModal={closePasswordModal}
             isMdOrLarger={isMdOrLarger}
             truncateName={truncateName}
-            labelStyle={labelStyle}
-            inputStyle={inputStyle}
+            labelStyle={'text-xs uppercase font-bold text-(--color-text) mb-1 sm:whitespace-nowrap'}
+            inputStyle={'bg-(--color-surface) text-lg font-semibold border-2 px-3 py-2 sm:whitespace-nowrap'}
             sharedStyles={sharedStyles}
             t={t}
             onShowPasswordConfirm={() => setShowPasswordConfirm(true)}
@@ -650,3 +650,4 @@ export default function ProfilePage() {
     </main>
   );
 }
+

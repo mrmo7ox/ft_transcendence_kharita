@@ -117,8 +117,8 @@
     "links": {
       "reddit": "ريديت",
       "supportUs": "ادعمنا",
-      "privacy": "سياسة الخصوصية",
-      "service" : "شروط الاستخدام",
+    "privacy": "الخصوصية",
+    "service": "الشروط",
       "report": "الإبلاغ عن مشكلة"
     }
   },
@@ -458,7 +458,7 @@
       "nameLabel": "الاسم",
       "namePlaceholder": "دخل الاسم ديالك...",
       "emailLabel": "البريد الإلكتروني",
-      "emailPlaceholder": "الايميل ديالك",
+      "emailPlaceholder": "nomad@kharita.ma",
       "messageLabel": "الرسالة",
       "messagePlaceholder": "كتب رسالتك هنا...",
       "send": "صيفط الرسالة",

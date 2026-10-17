@@ -142,6 +142,24 @@ export class UniversitiesService {
         }
     }
 
+    private async broadcast(event: 'university:reviewed', id: string): Promise<void> {
+        try 
+        {
+            const communicationService = this.env.get<string>('PRIVATE_COMMUNICATION_API_URL')!
+            const broadcastSecret = this.env.get<string>('BROADCAST_INTERNAL_SECRET')!
+
+            await fetch(`${communicationService}/internal/broadcast`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-internal-secret': broadcastSecret,
+                },
+                body: JSON.stringify({ event, id }),
+                signal: AbortSignal.timeout(5000),
+            });
+        } catch {}
+    }
+
     async createUniversity(lang: string, body: CreateUniversityDto, req: Request, res: Response) {
         if (!lang)
             lang = 'en'
@@ -796,6 +814,7 @@ export class UniversitiesService {
             })
             if (uni.submitted_by)
                 await this.sendNotification(uni.submitted_by, 'submission_approved', `Approval Complete: ${uni.abreviation} is now active on the platform!`, `An administrator has approved ${uni.abreviation}. Thank you for your contribution!`)
+            this.broadcast('university:reviewed', uni.id)
             return res.status(200).json({success: true, message: this.getMessage(lang, 'approvedUniversitySuccess')})
         }
         catch (error: any)
@@ -831,6 +850,7 @@ export class UniversitiesService {
             })
             if (uni.submitted_by)
                 await this.sendNotification(uni.submitted_by, 'submission_rejected', `Submission Rejected: ${uni.abreviation} request was not approved`, `An administrator has reviewed your request for ${uni.abreviation} and decided not to approve it. Thank you for your contribution to the platform!`)
+            this.broadcast('university:reviewed', uni.id)
             return res.status(200).json({success: true, message: this.getMessage(lang, 'rejectUniversitySuccess')})
         }
         catch (error)

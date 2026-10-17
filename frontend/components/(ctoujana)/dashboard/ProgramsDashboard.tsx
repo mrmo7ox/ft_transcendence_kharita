@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useCallback } from 'react'
 import { useTranslations, useLocale } from 'next-intl'
 import { toast } from 'sonner'
 import { LuGraduationCap } from "react-icons/lu"
@@ -10,6 +10,7 @@ import { ProgramsSkeleton } from './ProgramsSkeleton'
 import PendingPrograms from './PendingPrograms'
 import { useAuthFetch } from '@/app/(zguellou)/hooks/useAuthFetch'
 import { Jobs } from './JobsDashboard'
+import { useSocket } from '@/app/(zguellou)/providers/SocketProvider'
 
 type LocalizedText = {en: string; fr: string; ar: string}
 export type DiplomaRecognitionStatus = 'RECOGNIZED' | 'EVALUATION_REQUIRED' | 'NOT_RECOGNIZED'
@@ -83,47 +84,56 @@ const ProgramsDashboard = () => {
     const [viewMode, setViewMode] = useState<ViewMode>('ALL')
     const authFetch = useAuthFetch()
     const [jobs, setJobs] = useState<Jobs[]>([])
+    const socket = useSocket()
+
+    const fetchPrograms = useCallback(async () => {
+        try {
+            setIsLoading(true)
+            const url = process.env.NEXT_PUBLIC_DASHBOARD_API_URL
+            const [approvedProgramsResponse, pendingProgramsResponse, diplomasResponse, universitiesResponse, categoriesResponse, jobsResponse] = await Promise.all([
+                authFetch(`${url}/programs/approved`),
+                authFetch(`${url}/programs/non-approved`),
+                authFetch(`${url}/diplomas`),
+                authFetch(`${url}/programs/universities-names`),
+                authFetch(`${url}/programs/categories-names`),
+                authFetch(`${url}/jobs`)
+            ])
+            if (!approvedProgramsResponse.ok || !pendingProgramsResponse.ok || !diplomasResponse.ok || !universitiesResponse.ok || !categoriesResponse.ok || !jobsResponse.ok)
+                throw new Error()
+            const approvedProgramsData = await approvedProgramsResponse.json()
+            const pendingProgramsData = await pendingProgramsResponse.json()
+            const diplomasData = await diplomasResponse.json()
+            const universitiesData = await universitiesResponse.json()
+            const categoriesData = await categoriesResponse.json()
+            const jobsData = await jobsResponse.json()
+            setApprovedPrograms(approvedProgramsData.programs)
+            setPendingPrograms(pendingProgramsData.programs)
+            setDiplomas(diplomasData.diplomas)
+            setUniversities(universitiesData.universities)
+            setCategories(categoriesData.categories)
+            setJobs(jobsData.jobs)
+        } catch {
+            toast.error(t('fetchProgramsError'))
+        } finally {
+            setIsLoading(false)
+        }
+    }, [authFetch, t])
 
     useEffect(() => {
-        const fetchPrograms = async () => {
-            try
-            {
-                setIsLoading(true)
-                const url = process.env.NEXT_PUBLIC_DASHBOARD_API_URL
-                const [approvedProgramsResponse, pendingProgramsResponse, diplomasResponse, universitiesResponse, categoriesResponse, jobsResponse] = await Promise.all([
-                    authFetch(`${url}/programs/approved`),
-                    authFetch(`${url}/programs/non-approved`),
-                    authFetch(`${url}/diplomas`),
-                    authFetch(`${url}/programs/universities-names`),
-                    authFetch(`${url}/programs/categories-names`),
-                    authFetch(`${url}/jobs`)
-                ])
-                if (!approvedProgramsResponse.ok || !pendingProgramsResponse.ok || !diplomasResponse.ok || !universitiesResponse.ok || !categoriesResponse.ok || !jobsResponse.ok)
-                    throw new Error()
-                const approvedProgramsData = await approvedProgramsResponse.json()
-                const pendingProgramsData = await pendingProgramsResponse.json()
-                const diplomasData = await diplomasResponse.json()
-                const universitiesData = await universitiesResponse.json()
-                const categoriesData = await categoriesResponse.json()
-                const jobsData = await jobsResponse.json()
-                setApprovedPrograms(approvedProgramsData.programs)
-                setPendingPrograms(pendingProgramsData.programs)
-                setDiplomas(diplomasData.diplomas)
-                setUniversities(universitiesData.universities)
-                setCategories(categoriesData.categories)
-                setJobs(jobsData.jobs)
-            }
-            catch (error)
-            {
-                toast.error(t('fetchProgramsError'))
-            }
-            finally
-            {
-                setIsLoading(false)
-            }
-        }
         fetchPrograms()
-    }, [locale])
+    }, [fetchPrograms, locale])
+
+    useEffect(() => {
+        if (!socket) 
+            return
+        const onChange = () => fetchPrograms()
+        socket.on('program:new', onChange)
+        socket.on('program:reviewed', onChange)
+        return () => {
+            socket.off('program:new', onChange)
+            socket.off('program:reviewed', onChange)
+        }
+    }, [socket, fetchPrograms])
 
     if (isLoading)
         return <ProgramsSkeleton />

@@ -115,8 +115,11 @@ export function useNotifications() {
     socket.on('notification:all_read', onAllRead);
     if (isAdmin) {
       socket.on('university:new', onAdminCountsChanged);
+      socket.on('university:reviewed', onAdminCountsChanged);
       socket.on('program:new', onAdminCountsChanged);
+      socket.on('program:reviewed', onAdminCountsChanged);
       socket.on('report:new', onAdminCountsChanged);
+      socket.on('report:reviewed', onAdminCountsChanged);
     }
 
     return () => {
@@ -125,8 +128,11 @@ export function useNotifications() {
       socket.off('notification:read', onRead);
       socket.off('notification:all_read', onAllRead);
       socket.off('university:new', onAdminCountsChanged);
+      socket.off('university:reviewed', onAdminCountsChanged);
       socket.off('program:new', onAdminCountsChanged);
+      socket.off('program:reviewed', onAdminCountsChanged);
       socket.off('report:new', onAdminCountsChanged);
+      socket.off('report:reviewed', onAdminCountsChanged);
     };
   }, [socket, fetchAll, refreshAdminCounts, isAdmin]);
 

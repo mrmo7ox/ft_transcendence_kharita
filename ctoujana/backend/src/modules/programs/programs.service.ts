@@ -125,6 +125,24 @@ export class ProgramsService {
         }
     }
 
+    private async broadcast(event: 'program:reviewed', id: string): Promise<void> {
+        try 
+        {
+            const communicationService = this.env.get<string>('PRIVATE_COMMUNICATION_API_URL')!
+            const broadcastSecret = this.env.get<string>('BROADCAST_INTERNAL_SECRET')!
+
+            await fetch(`${communicationService}/internal/broadcast`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    'x-internal-secret': broadcastSecret,
+                },
+                body: JSON.stringify({ event, id }),
+                signal: AbortSignal.timeout(3000),
+            });
+        } catch {}
+    }
+
     private programInclude = {
         program_translations: {
             select: {
@@ -686,6 +704,7 @@ export class ProgramsService {
                 const programName = existingProgram.program_translations.find(t => t.locale === 'EN')?.name
                 await this.sendNotification(existingProgram.submitted_by, 'submission_approved', `Approval Complete: ${programName ?? ''} is now active on the platform!`, `An administrator has approved ${programName ?? ''}. Thank you for your contribution!`)
             }
+            this.broadcast('program:reviewed', existingProgram.id)
             return res.status(200).json({success: true, message: this.getMessage(lang, 'approveProgramSuccess')})
         }
         catch (error: any)
@@ -732,6 +751,7 @@ export class ProgramsService {
                 const programName = program.program_translations.find(t => t.locale === 'EN')?.name
                 await this.sendNotification(program.submitted_by, 'submission_rejected', `Submission Rejected: ${programName ?? ''} request was not approved`, `An administrator has reviewed your request for ${programName ?? ''} and decided not to approve it. Thank you for your contribution to the platform!`)
             }
+            this.broadcast('program:reviewed', program.id)
             return res.status(200).json({success: true, message: this.getMessage(lang, 'rejectProgramSuccess')})
         }
         catch (error)

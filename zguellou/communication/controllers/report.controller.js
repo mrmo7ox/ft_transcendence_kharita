@@ -89,6 +89,7 @@ async function claimReport(req, res) {
     return res.status(409).json({ error: getMessage('report/already_claimed', locale) });
   }
   const full = await getReportWithNames(updated.id);
+  broadcastToAdmins('report:reviewed', { id: updated.id });
   res.json({ report: full });
 }
 
@@ -101,6 +102,7 @@ async function releaseReport(req, res) {
   if (!updated) {
     return res.status(409).json({ error: getMessage('report/not_yours_to_release', locale) });
   }
+  broadcastToAdmins('report:reviewed', { id: updated.id });
   res.json({ report: updated });
 }
 
@@ -133,7 +135,7 @@ async function closeReport(req, res) {
       logger.error(`Failed to send report-closed email for ${updated.id}: ${e.message}`)
     );
   }
-
+  broadcastToAdmins('report:reviewed', { id: updated.id });
   res.json({ report: updated });
 }
 
@@ -143,6 +145,7 @@ async function deleteReport(req, res) {
   if (!ok) {
     return res.status(404).json({ error: getMessage('report/not_found', locale) });
   }
+  broadcastToAdmins('report:reviewed', { id: req.params.id });
   res.json({ ok: true });
 }
 

@@ -1,7 +1,14 @@
 const { getIo } = require('../socket');
 const logger = require('./logger');
 
-const ALLOWED_BROADCAST_EVENTS = ['university:new', 'program:new', 'report:new'];
+const ALLOWED_BROADCAST_EVENTS = [
+  'university:new',
+  'university:reviewed',
+  'program:new',
+  'program:reviewed',
+  'report:new',
+  'report:reviewed',
+];
 
 function broadcastToAdmins(event, payload) {
   if (!ALLOWED_BROADCAST_EVENTS.includes(event)) {

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect } from "react"
+import { useState, useEffect, useCallback } from "react"
 import { useTranslations } from "next-intl"
 import PendingUniversities from "./PendingUniversities"
 import AllUniversities from "./AllUniversities"
@@ -8,6 +8,7 @@ import { LuGraduationCap, LuClock, LuLandmark, LuBuilding2, LuLock } from "react
 import UniversitiesTabSkeleton from "./UniversityDashboardSkeleton"
 import { toast } from "sonner"
 import { useAuthFetch } from "@/app/(zguellou)/hooks/useAuthFetch"
+import { useSocket } from "@/app/(zguellou)/providers/SocketProvider"
 
 export const actionButtonStyle = "flex-1 flex items-center justify-center gap-2 px-4 py-2 border-2 border-(--color-text) font-semibold uppercase text-sm cursor-pointer hover:shadow-[3px_3px_0_0_rgba(0,0,0,0.15)]"
 export const tableActionButtonStyle = "flex items-center justify-center gap-2 px-3 py-1.5 border-2 border-(--color-text) font-semibold uppercase text-xs cursor-pointer transition-all focus:outline-none hover:shadow-[3px_3px_0_0_rgba(0,0,0,0.15)]"
@@ -123,38 +124,47 @@ const UniversitiesTab = () => {
     const [allUniversities, setAllUniversities] = useState<University[]>([]) 
     const [cities, setCities] = useState<City[]>([])
     const authFetch = useAuthFetch()
+    const socket = useSocket()
+
+    const fetchData = useCallback(async () => {
+        try {
+            setIsLoading(true)
+            const url = process.env.NEXT_PUBLIC_DASHBOARD_API_URL
+            const [approvedResponse, pendingResponse, citiesResponse] = await Promise.all([
+                authFetch(`${url}/universities/approved`),
+                authFetch(`${url}/universities/non-approved`),
+                authFetch(`${url}/cities`)
+            ])
+            if (!approvedResponse.ok || !pendingResponse.ok || !citiesResponse.ok)
+                throw new Error()
+            const approvedData = await approvedResponse.json()
+            const pendingData = await pendingResponse.json()
+            const citiesData = await citiesResponse.json()
+            setAllUniversities(approvedData.universities)
+            setPendingUniversities(pendingData.universities)
+            setCities(citiesData.cities)
+        } catch {
+            toast.error(t('universities.fetchUniversitiesError'))
+        } finally {
+            setIsLoading(false)
+        }
+    }, [authFetch, t])
 
     useEffect(() => {
-        const fetchData = async () => {
-            try 
-            {
-                setIsLoading(true)
-                const url = process.env.NEXT_PUBLIC_DASHBOARD_API_URL
-                const [approvedResponse, pendingResponse, citiesResponse] = await Promise.all([
-                    authFetch(`${url}/universities/approved`),
-                    authFetch(`${url}/universities/non-approved`),
-                    authFetch(`${url}/cities`)
-                ])
-                if (!approvedResponse.ok || !pendingResponse.ok || !citiesResponse.ok) 
-                    throw new Error()
-                const approvedData = await approvedResponse.json()
-                const pendingData = await pendingResponse.json()
-                const citiesData = await citiesResponse.json()
-                setAllUniversities(approvedData.universities)
-                setPendingUniversities(pendingData.universities)
-                setCities(citiesData.cities)
-            } 
-            catch (error) 
-            {
-                toast.error(t('universities.fetchUniversitiesError'))
-            } 
-            finally 
-            {
-                setIsLoading(false)
-            }
-        }
         fetchData()
-    }, [])
+    }, [fetchData])
+
+    useEffect(() => {
+        if (!socket) 
+            return
+        const onChange = () => fetchData()
+        socket.on('university:new', onChange)
+        socket.on('university:reviewed', onChange)
+        return () => {
+            socket.off('university:new', onChange)
+            socket.off('university:reviewed', onChange)
+        }
+    }, [socket, fetchData])
 
     if (isLoading)
         return <UniversitiesTabSkeleton />

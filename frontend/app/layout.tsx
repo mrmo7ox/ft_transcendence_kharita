@@ -56,7 +56,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
   const dir = locale === 'ar' ? 'rtl' : 'ltr';
 
   return (
-    <html lang={locale} dir={dir} className={`${inter.variable} ${cairo.variable} h-full antialiased`}>
+    <html lang={locale} dir={dir} data-scroll-behavior="smooth" className={`${inter.variable} ${cairo.variable} h-full antialiased`}>
       <body className={`${locale === 'ar' ? cairo.className : inter.className} min-h-full flex flex-col`}>
         <Providers locale={locale} messages={messages}>
           <Navbar />

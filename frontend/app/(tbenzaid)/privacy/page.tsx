@@ -8,8 +8,8 @@ export default function Privacy() {
 
   return (
     <section className="flex-1 border-t-4 border-(--color-text) squared-bg">
-      <div className="container mx-auto max-w-3xl px-6 py-24">
-        <h1 className="text-4xl sm:text-5xl font-black uppercase leading-tight mb-6">
+      <div className="container mx-auto px-2 py-6 sm:p-6 sm:py-8">
+        <h1 className="text-3xl sm:text-5xl font-black uppercase leading-tight mb-6">
           {t("title")}
         </h1>
 
