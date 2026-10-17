@@ -27,6 +27,7 @@ export default function ChatbotPage() {
 
   const chatRef = useRef<HTMLDivElement>(null)
 
+
   const isMobile = useMediaQuery("768px")
 
   useEffect(() => {
@@ -35,46 +36,44 @@ export default function ChatbotPage() {
     }
   }, [messages, isLoading])
 
-useEffect(() => {
-  if (!user_Id) {
-    return
-  }
-
-  const savedMessages = localStorage.getItem(
-    `chat_messages_${user_Id}`
-  )
-
-  if (savedMessages) {
-    const parsedMessages = JSON.parse(savedMessages)
-
-    if (
-      parsedMessages.length <= 1 &&
-      (parsedMessages.length === 0 || parsedMessages[0].role === "assistant")
-    ) {
-      setMessages([
-        {
-          role: "assistant",
-          content: t("greeting", {
-            userId: userName ?? "",
-          }),
-        },
-      ])
-    } else {
-      setMessages(parsedMessages)
+  useEffect(() => {
+    if (!user_Id) {
+      return
     }
 
-    return
-  }
+    const savedMessages = localStorage.getItem(`chat_messages_${user_Id}`)
 
-  setMessages([
-    {
-      role: "assistant",
-      content: t("greeting", {
-        userId: userName ?? "",
-      }),
-    },
-  ])
-}, [user_Id, userName, locale])
+    if (savedMessages) {
+      const parsedMessages = JSON.parse(savedMessages)
+
+      if (
+        parsedMessages.length <= 1 &&
+        (parsedMessages.length === 0 || parsedMessages[0].role === "assistant")
+      ) {
+        setMessages([
+          {
+            role: "assistant",
+            content: t("greeting", {
+              userId: userName ?? "",
+            }),
+          },
+        ])
+      } else {
+        setMessages(parsedMessages)
+      }
+
+      return
+    }
+
+    setMessages([
+      {
+        role: "assistant",
+        content: t("greeting", {
+          userId: userName ?? "",
+        }),
+      },
+    ])
+  }, [user_Id, userName, locale])
 
   useEffect(() => {
     if (!isInitialized) {
@@ -99,8 +98,10 @@ useEffect(() => {
 
           setUser_Id(data.user.id)
           setUserName(
-  `${data.user.first_name === null ? "" : data.user.first_name} ${data.user.last_name === null ? "" : data.user.last_name}`.trim()
-)
+            `${data.user.first_name === null ? "" : data.user.first_name} ${
+              data.user.last_name === null ? "" : data.user.last_name
+            }`.trim()
+          )
         } catch (error) {
           console.error("Profile fetch error:", error)
         }
@@ -126,10 +127,7 @@ useEffect(() => {
       return
     }
 
-    localStorage.setItem(
-      `chat_messages_${user_Id}`,
-      JSON.stringify(messages)
-    )
+    localStorage.setItem(`chat_messages_${user_Id}`, JSON.stringify(messages))
   }, [messages, user_Id])
 
   async function handleSend() {
@@ -219,7 +217,7 @@ useEffect(() => {
       dir={isArabic ? "rtl" : "ltr"}
       className="flex h-[90vh] min-h-full w-full items-center justify-center bg-[#f7f7f7] bg-[radial-gradient(#d6d6d6_1px,transparent_1px)] [background-size:24px_24px] p-3 sm:p-8"
     >
-      <div className="container flex h-full flex-col">
+      <div className="container flex h-full min-w-0 flex-col">
         <div className="flex w-full overflow-hidden border-[3px] border-black bg-white shadow-[8px_8px_0px_#000]">
           {isMobile ? (
             <div className="border-2 border-black p-6">
@@ -233,7 +231,7 @@ useEffect(() => {
             </div>
           ) : null}
 
-          <header className="flex-1 border-2 border-black bg-[#0f7c82] p-3 sm:px-10 sm:py-8">
+          <header className="min-w-0 flex-1 border-2 border-black bg-[#0f7c82] p-3 sm:px-10 sm:py-8">
             <h1 className="text-2xl font-black text-white sm:text-4xl">
               {t("title")}
             </h1>
@@ -244,7 +242,7 @@ useEffect(() => {
           </header>
         </div>
 
-        <div className="flex min-h-0 w-full flex-1 overflow-hidden border-[3px] border-black bg-white shadow-[8px_8px_0px_#000]">
+        <div className="flex min-h-0 w-full min-w-0 flex-1 overflow-hidden border-[3px] border-black bg-white shadow-[8px_8px_0px_#000]">
           {isMobile ? (
             <aside className="flex flex-col border-x-[4px] border-black bg-white">
               <div className="py-9">
@@ -284,12 +282,12 @@ useEffect(() => {
             </aside>
           ) : null}
 
-          <div className="flex flex-1 flex-col">
+          <div className="flex min-w-0 flex-1 flex-col">
             <section
               ref={chatRef}
-              className="flex-1 overflow-y-auto bg-[#fafafa] p-8"
+              className="flex-1 overflow-y-auto bg-[#fafafa] p-3 sm:p-8"
             >
-              <div className="space-y-6">
+              <div className="space-y-4 sm:space-y-6">
                 {messages.map((message, index) => {
                   if (message.role === "assistant" && !message.content) {
                     return null
@@ -303,13 +301,11 @@ useEffect(() => {
                         message.role === "user"
                           ? `${
                               isArabic ? "mr-auto" : "ml-auto"
-                            } w-fit max-w-[85%] border-[2px] border-black bg-[#0f7c82] p-3 text-sm text-white shadow-[4px_4px_0px_#000] sm:max-w-[70%] sm:border-[3px] sm:p-5 sm:text-base sm:shadow-[5px_5px_0px_#000]`
-                          : "w-fit max-w-[85%] border-[2px] border-black bg-white p-3 text-sm shadow-[4px_4px_0px_#000] sm:max-w-[70%] sm:border-[3px] sm:p-5 sm:text-base sm:shadow-[5px_5px_0px_#000]"
+                            } w-fit max-w-[85%] break-words border-[2px] border-black bg-[#0f7c82] p-3 text-sm text-white shadow-[4px_4px_0px_#000] sm:max-w-[70%] sm:border-[3px] sm:p-5 sm:text-base sm:shadow-[5px_5px_0px_#000]`
+                          : "w-fit max-w-[85%] break-words border-[2px] border-black bg-white p-3 text-sm shadow-[4px_4px_0px_#000] sm:max-w-[70%] sm:border-[3px] sm:p-5 sm:text-base sm:shadow-[5px_5px_0px_#000]"
                       }
                     >
-                      <ReactMarkdown>
-                        {message.content}
-                      </ReactMarkdown>
+                      <ReactMarkdown>{message.content}</ReactMarkdown>
                     </div>
                   )
                 })}
@@ -328,7 +324,7 @@ useEffect(() => {
             </section>
 
             {!isMobile && (
-              <div className="p-2">
+              <div className="p-2 pr-3">
                 <button
                   onClick={resetChat}
                   className="w-full cursor-pointer border-[2px] border-black bg-[#DFFF00] p-2 px-4 text-sm font-bold uppercase shadow-[3px_3px_0px_#000] transition hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none sm:border-[3px] sm:p-3 sm:px-5 sm:text-base sm:shadow-[4px_4px_0px_#000]"
@@ -338,8 +334,8 @@ useEffect(() => {
               </div>
             )}
 
-            <footer className="border-t-[3px] border-black bg-white p-6">
-              <div className="flex gap-4">
+            <footer className="border-t-[3px] border-black bg-white p-3 pr-4 sm:p-6">
+              <div className="flex gap-2 sm:gap-4">
                 <input
                   type="text"
                   value={input}
@@ -350,13 +346,13 @@ useEffect(() => {
                     }
                   }}
                   placeholder={t("placeholder")}
-                  className="h-11 flex-1 border-[2px] border-black bg-white px-3 text-sm outline-none focus:border-[#0f7c82] sm:h-14 sm:border-[3px] sm:px-5 sm:text-base"
+                  className="h-11 min-w-0 flex-1 border-[2px] border-black bg-white px-3 text-sm outline-none focus:border-[#0f7c82] sm:h-14 sm:border-[3px] sm:px-5 sm:text-base"
                 />
 
                 <button
                   onClick={handleSend}
                   disabled={isLoading || !input.trim()}
-                  className={`border-[2px] border-black px-4 text-sm font-black text-white shadow-[3px_3px_0px_#000] transition hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none sm:border-[3px] sm:px-8 sm:text-base sm:shadow-[4px_4px_0px_#000] ${
+                  className={`shrink-0 border-[2px] border-black px-4 text-sm font-black text-white shadow-[3px_3px_0px_#000] transition hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none sm:border-[3px] sm:px-8 sm:text-base sm:shadow-[4px_4px_0px_#000] ${
                     isLoading || !input.trim()
                       ? "cursor-not-allowed bg-gray-500"
                       : "cursor-pointer bg-[#0f7c82]"
