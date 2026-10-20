@@ -127,7 +127,8 @@ const UniversitiesTab = () => {
     const socket = useSocket()
 
     const fetchData = useCallback(async () => {
-        try {
+        try 
+        {
             setIsLoading(true)
             const url = process.env.NEXT_PUBLIC_DASHBOARD_API_URL
             const [approvedResponse, pendingResponse, citiesResponse] = await Promise.all([
@@ -143,9 +144,13 @@ const UniversitiesTab = () => {
             setAllUniversities(approvedData.universities)
             setPendingUniversities(pendingData.universities)
             setCities(citiesData.cities)
-        } catch {
+        } 
+        catch 
+        {
             toast.error(t('universities.fetchUniversitiesError'))
-        } finally {
+        } 
+        finally 
+        {
             setIsLoading(false)
         }
     }, [authFetch, t])

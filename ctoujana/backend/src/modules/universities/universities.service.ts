@@ -147,7 +147,6 @@ export class UniversitiesService {
         {
             const communicationService = this.env.get<string>('PRIVATE_COMMUNICATION_API_URL')!
             const broadcastSecret = this.env.get<string>('BROADCAST_INTERNAL_SECRET')!
-
             await fetch(`${communicationService}/internal/broadcast`, {
                 method: 'POST',
                 headers: {
@@ -156,8 +155,12 @@ export class UniversitiesService {
                 },
                 body: JSON.stringify({ event, id }),
                 signal: AbortSignal.timeout(5000),
-            });
-        } catch {}
+            })
+        } 
+        catch 
+        {
+            
+        }
     }
 
     async createUniversity(lang: string, body: CreateUniversityDto, req: Request, res: Response) {

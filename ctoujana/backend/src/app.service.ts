@@ -35,6 +35,10 @@ export class AppService {
 		return this.messages[language][key]
 	}
 
+	serverHealth() {
+		return {success: true, message: 'Kharita admin service is up and running', time: new Date().toLocaleTimeString()}
+	}
+
   	async resolveGoogleMapsLink(req: Request, res: Response, lang: string, url: string) {
 		if (!lang)
 			lang = 'en'

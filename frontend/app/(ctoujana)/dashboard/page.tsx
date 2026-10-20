@@ -50,8 +50,8 @@ const sidebar_tabs = [
 const valid_tabs: sidebar_keys[] = ['universities', 'programs', 'users', 'contact', 'diplomas', 'jobs', 'reports']
 
 const Page = () => {
-    const t = useTranslations('dashboard');
-    const tAnnounce = useTranslations('notifications.announcement');
+    const t = useTranslations('dashboard')
+    const tAnnounce = useTranslations('notifications.announcement')
     const { user, accessToken, isInitialized, refreshToken } = useAuth()
     const router = useRouter()
     const pathname = usePathname()
@@ -60,7 +60,7 @@ const Page = () => {
     const initialTab = valid_tabs.includes(tabFromUrl as sidebar_keys) ? (tabFromUrl as sidebar_keys) : 'universities'
     const [selectedTab, setSelectedTab] = useState<sidebar_keys>(initialTab)
     const [mountedTabs, setMountedTabs] = useState<sidebar_keys[]>([initialTab])
-    const [announceOpen, setAnnounceOpen] = useState(false);
+    const [announceOpen, setAnnounceOpen] = useState<boolean>(false)
 
     useEffect(() => {
         if (!isInitialized) 
@@ -78,28 +78,25 @@ const Page = () => {
     }, [isInitialized, user, accessToken, refreshToken, router])
 
     useEffect(() => {
-    const current = searchParams.get('tab') as sidebar_keys | null;
-    if (
-        current &&
-        valid_tabs.includes(current) &&
-        current !== selectedTab
-    ) {
-        setSelectedTab(current);
-    }
-    }, [searchParams]);
+        const current = searchParams.get('tab') as sidebar_keys | null
+        if (current && valid_tabs.includes(current) && current !== selectedTab)
+            setSelectedTab(current)
+    }, [searchParams])
 
     useEffect(() => {
-    const current = searchParams.get('tab');
-    if (current !== selectedTab) {
-        const params = new URLSearchParams(searchParams.toString());
-        params.set('tab', selectedTab);
-        router.replace(`${pathname}?${params.toString()}`);
-    }
-    setMountedTabs((prev) => {
-        if (!prev.includes(selectedTab)) return [...prev, selectedTab];
-        return prev;
-    });
-    }, [selectedTab, pathname, router, searchParams]);
+        const current = searchParams.get('tab')
+        if (current !== selectedTab) 
+        {
+            const params = new URLSearchParams(searchParams.toString())
+            params.set('tab', selectedTab)
+            router.replace(`${pathname}?${params.toString()}`)
+        }
+        setMountedTabs((prev) => {
+            if (!prev.includes(selectedTab)) 
+                return [...prev, selectedTab]
+            return prev
+        })
+    }, [selectedTab, pathname, router, searchParams])
 
     if (!isInitialized || !user || (user.role !== 'ADMIN' && user.role !== 'SUPERADMIN'))
         return null

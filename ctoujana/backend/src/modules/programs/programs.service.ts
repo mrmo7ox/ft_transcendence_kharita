@@ -125,12 +125,11 @@ export class ProgramsService {
         }
     }
 
-    private async broadcast(event: 'program:reviewed', id: string): Promise<void> {
+    private async broadcast(event: 'program:reviewed', id: string) {
         try 
         {
             const communicationService = this.env.get<string>('PRIVATE_COMMUNICATION_API_URL')!
             const broadcastSecret = this.env.get<string>('BROADCAST_INTERNAL_SECRET')!
-
             await fetch(`${communicationService}/internal/broadcast`, {
                 method: 'POST',
                 headers: {
@@ -138,9 +137,13 @@ export class ProgramsService {
                     'x-internal-secret': broadcastSecret,
                 },
                 body: JSON.stringify({ event, id }),
-                signal: AbortSignal.timeout(3000),
-            });
-        } catch {}
+                signal: AbortSignal.timeout(5000),
+            })
+        } 
+        catch 
+        {
+
+        }
     }
 
     private programInclude = {

@@ -11,15 +11,15 @@ import { JobsModule } from './modules/jobs/jobs.module';
 
 @Module({
   imports: [
-    ConfigModule.forRoot({
-      isGlobal: true,
-    }),
-    UniversitiesModule,
-    PrismaModule,
-    UsersModule,
-    ProgramsModule,
-    DiplomasModule,
-    JobsModule,
+	ConfigModule.forRoot({
+	  isGlobal: true,
+	}),
+	UniversitiesModule,
+	PrismaModule,
+	UsersModule,
+	ProgramsModule,
+	DiplomasModule,
+	JobsModule,
   ],
   controllers: [AppController],
   providers: [AppService],
