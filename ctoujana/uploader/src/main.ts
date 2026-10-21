@@ -3,7 +3,6 @@ import { NestExpressApplication } from '@nestjs/platform-express'
 import { AppModule } from './app.module'
 import { join } from 'path'
 import { ConfigService } from '@nestjs/config'
-import { uploaderLimiter } from './rate_limiter/rate_limiter'
 
 async function bootstrap() {
     const app = await NestFactory.create<NestExpressApplication>(AppModule)
@@ -20,8 +19,6 @@ async function bootstrap() {
         methods: ['GET', 'POST', 'DELETE'],
         credentials: true, 
     })
-
-    app.use('/uploader', uploaderLimiter)
 
     await app.listen(3002)
 }

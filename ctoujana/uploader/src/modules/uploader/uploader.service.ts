@@ -1,11 +1,10 @@
 import { Injectable } from '@nestjs/common'
 import type { Request, Response } from 'express'
-import * as fs from 'fs'
+import fs from 'node:fs/promises'
 import { join, extname } from 'path'
 import { randomUUID } from 'crypto'
 import sharp from 'sharp'
 import { ConfigService } from '@nestjs/config'
-
 
 @Injectable()
 export class UploaderService {
@@ -124,10 +123,16 @@ export class UploaderService {
                 upload_dir = default_dir + upload_dir.trim()
             const random_name = randomUUID()
             const filename = `${random_name}.webp`
-            if (!fs.existsSync(upload_dir))
-                fs.mkdirSync(upload_dir, {recursive: true})
+            try
+            {
+                await fs.access(upload_dir)
+            }
+            catch
+            {
+                await fs.mkdir(upload_dir, {recursive: true})
+            }
             const image_buffer = await sharp(file.buffer).webp({quality: 90, effort: 6}).toBuffer()
-            fs.writeFileSync(join(upload_dir, filename), image_buffer)
+            await fs.writeFile(join(upload_dir, filename), image_buffer)
             const relativeDirectory = upload_dir === default_dir ? '' : upload_dir.replace(default_dir, '')
             const uploader_url = this.env.get<string>('PUBLIC_UPLOADER_API_URL')!
             return res.status(201).json({success: true, message: this.getMessage(lang, 'imageUploadedSuccesfully'), filename: filename, path: `${uploader_url}/images/${relativeDirectory ? relativeDirectory.replace(/^\//, '') + '/' : ''}${filename}`})
@@ -158,9 +163,15 @@ export class UploaderService {
             if (path.includes('..') || path.includes('//'))
                 return res.status(400).json({success: false, message: this.getMessage(lang, 'linkNotValid')})
             const to_delete = join(__dirname, '..', '..', '..', 'public', 'images', `${path}`)
-            if (!fs.existsSync(to_delete))
+            try
+            {
+                await fs.access(to_delete)
+            }
+            catch
+            {
                 return res.status(404).json({success: false, message: this.getMessage(lang, 'imageNotFound')})
-            fs.rmSync(to_delete)
+            }
+            await fs.rm(to_delete)
             return res.status(200).json({success: true, message: this.getMessage(lang, 'imageDeletedSuccesfully')})
         }
         catch (error)
