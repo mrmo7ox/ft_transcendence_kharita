@@ -110,7 +110,14 @@
         "optionalInfo": "Optional: to check which programs you qualify for",
         "yourGrade": "Your grade (out of 20)",
         "birthYear": "Year of birth",
-        "graduationYear": "Year you got this diploma"
+        "graduationYear": "Year you got this diploma",
+        "errors": {
+            "required": "Please choose one.",
+            "grade": "Grade must be between 0 and 20.",
+            "birthYear": "Enter a valid year of birth.",
+            "graduationYear": "Enter a valid graduation year.",
+            "graduationBeforeBirth": "Graduation year must be after your year of birth."
+        }
     },
     "footer": {
         "phrase": "By Moroccan students, for Moroccan futures.",

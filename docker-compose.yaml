@@ -70,21 +70,22 @@ services:
       - transcendence_network
 
 #---------------moel-oua-----------------------
-  # moel-oua-backend:
-  #   build:
-  #     context: ./moel-oua
-  #   container_name: moel-oua-backend
-  #   env_file:
-  #     - ./moel-oua/.env
-  #   ports:
-  #     - "5001:5001"
-  #   volumes:
-  #     - ./moel-oua/backend:/usr/src/app
-  #   depends_on:
-  #     db:
-  #       condition: service_healthy
-  #   networks:
-  #     - transcendence_network
+  moel-oua-backend:
+    build:
+      context: ./moel-oua
+    container_name: moel-oua-backend
+    restart: unless-stopped
+    env_file:
+      - ./moel-oua/.env
+    ports:
+      - "5001:5001"
+    volumes:
+      - ./moel-oua/backend:/usr/src/app
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - transcendence_network
 
 #---------------tbenzaid-----------------------
   # tbenzaid-backend:
@@ -173,7 +174,7 @@ services:
     depends_on:
       - zguellou-backend
       - zguellou-communication
-      # - moel-oua-backend
+      - moel-oua-backend
       # - tbenzaid-backend
       - yabounna-backend
       - ctoujana-backend

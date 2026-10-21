@@ -43,7 +43,6 @@ def get_uuid(name):
 
 
 def get_number(name, low, high, cast=float):
-    """Optional numeric query param: None when absent, ValueError when out of range."""
     raw = request.args.get(name, "").strip()
     if not raw:
         return None
