@@ -1,6 +1,7 @@
 import os
 
-from fastapi import Depends, FastAPI
+import httpx
+from fastapi import Depends, FastAPI, Header, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -49,5 +50,13 @@ def create_contact(form: ContactForm, db: Session = Depends(get_db)):
 
 
 @app.get("/contact", response_model=list[ContactMessageOut])
-def list_contacts(db: Session = Depends(get_db)):
+async def list_contacts(authorization: str | None = Header(default=None), db: Session = Depends(get_db)):
+    async with httpx.AsyncClient() as client:
+        res = await client.get(f"{os.getenv('PRIVATE_AUTH_API_URL')}/api/auth/validate",
+                               headers={"Authorization": authorization or ""})
+    user = res.json().get("user") or {}
+
+    if user.get("role") not in ("ADMIN", "SUPERADMIN"):
+        raise HTTPException(status_code=403, detail="Admins only")
+
     return db.query(ContactMessage).order_by(ContactMessage.created_at.desc()).all()

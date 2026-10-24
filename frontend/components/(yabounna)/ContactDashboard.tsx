@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
+import { useAuth } from '@/app/(zguellou)/providers/AuthProvider';
 
 type Message = {
   id: number;
@@ -20,11 +21,17 @@ export default function ContactDashboard({ apiUrl = `${process.env.NEXT_PUBLIC_Y
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const t = useTranslations('dashboard');
+  const { getAccessToken, isInitialized } = useAuth();
 
   useEffect(() => {
+    if (!isInitialized) return;
+
     async function fetchMessages() {
       try {
-        const response = await fetch(apiUrl);
+        const token = getAccessToken();
+        const response = await fetch(apiUrl, {
+          headers: token ? { Authorization: `Bearer ${token}` } : {},
+        });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data: Message[] = await response.json();
         setMessages(data);
@@ -36,7 +43,7 @@ export default function ContactDashboard({ apiUrl = `${process.env.NEXT_PUBLIC_Y
     }
 
     fetchMessages();
-  }, [apiUrl]);
+  }, [apiUrl, isInitialized, getAccessToken]);
 
   return (
     <div className="text-(--color-text)">
