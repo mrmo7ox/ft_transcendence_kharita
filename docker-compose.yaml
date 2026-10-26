@@ -19,19 +19,17 @@ services:
       retries: 5
       start_period: 10s
 
-  # dbgate:
-  #   image: dbgate/dbgate
-  #   container_name: dbgate
-  #   restart: always
-  #   ports:
-  #     - "8000:3000"
-  #   networks:
-  #     - transcendence_network
-  #   depends_on:
-  #     db:
-  #       condition: service_healthy
+  dbgate:
+    image: dbgate/dbgate
+    container_name: dbgate
+    restart: always
+    networks:
+      - transcendence_network
+    depends_on:
+      db:
+        condition: service_healthy
 
-#---------------zguellou-----------------------
+  #---------------zguellou-----------------------
   zguellou-backend:
     build:
       context: ./zguellou/backend
@@ -39,8 +37,6 @@ services:
     restart: unless-stopped
     env_file:
       - ./zguellou/backend/.env
-    ports:
-      - "5000:5000"
     volumes:
       - ./zguellou/backend:/usr/src/app
       - /usr/src/app/node_modules
@@ -58,8 +54,6 @@ services:
     restart: unless-stopped
     env_file:
       - ./zguellou/communication/.env
-    ports:
-      - "7001:7001"
     volumes:
       - ./zguellou/communication:/usr/src/app
       - /usr/src/app/node_modules
@@ -69,7 +63,7 @@ services:
     networks:
       - transcendence_network
 
-#---------------moel-oua-----------------------
+  #---------------moel-oua-----------------------
   moel-oua-backend:
     build:
       context: ./moel-oua
@@ -77,8 +71,6 @@ services:
     restart: unless-stopped
     env_file:
       - ./moel-oua/.env
-    ports:
-      - "5001:5001"
     volumes:
       - ./moel-oua/backend:/usr/src/app
     depends_on:
@@ -87,26 +79,24 @@ services:
     networks:
       - transcendence_network
 
-#---------------tbenzaid-----------------------
-  # tbenzaid-backend:
-  #   build:
-  #     context: ./tbenzaid
-  #   container_name: tbenzaid-backend
-  #   env_file:
-  #     - ./tbenzaid/.env
-  #   ports:
-  #     - "5002:5002"
-  #   volumes:
-  #     - ./tbenzaid/backend:/usr/src/app
-  #     - ./storage/pdfs:/usr/src/app/pdfs
-  #     - ./storage/vectorstore:/usr/src/app/vectorstore
-  #   # depends_on:
-  #   #   db:
-  #   #     condition: service_healthy
-  #   networks:
-  #     - transcendence_network
+  #---------------tbenzaid-----------------------
+  tbenzaid-backend:
+    build:
+      context: ./tbenzaid
+    container_name: tbenzaid-backend
+    env_file:
+      - ./tbenzaid/.env
+    volumes:
+      - ./tbenzaid/backend:/usr/src/app
+      - ./storage/pdfs:/usr/src/app/pdfs
+      - ./storage/vectorstore:/usr/src/app/vectorstore
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - transcendence_network
 
-#---------------yabounna-----------------------
+  #---------------yabounna-----------------------
   yabounna-backend:
     build:
       context: ./yabounna/backend
@@ -114,8 +104,6 @@ services:
     restart: unless-stopped
     env_file:
       - ./yabounna/.env
-    ports:
-      - "5003:5003"
     volumes:
       - ./yabounna/backend:/usr/src/app
     depends_on:
@@ -124,23 +112,21 @@ services:
     networks:
       - transcendence_network
 
-#---------------ctoujana uploader-----------------------
-  # ctoujana-uploader:
-  #   build:
-  #     context: ./ctoujana/uploader
-  #   container_name: ctoujana-uploader
-  #   restart: always
-  #   env_file:
-  #     - ./ctoujana/uploader/.env
-  #   ports:
-  #     - "3002:3002"
-  #   volumes:
-  #     - ./ctoujana/uploader:/usr/src/app
-  #     - /usr/src/app/node_modules
-  #   networks:
-  #     - transcendence_network
+  #---------------ctoujana uploader-----------------------
+  ctoujana-uploader:
+    build:
+      context: ./ctoujana/uploader
+    container_name: ctoujana-uploader
+    restart: always
+    env_file:
+      - ./ctoujana/uploader/.env
+    volumes:
+      - ./ctoujana/uploader:/usr/src/app
+      - /usr/src/app/node_modules
+    networks:
+      - transcendence_network
 
-#---------------ctoujana backend-----------------------
+  #---------------ctoujana backend-----------------------
   ctoujana-backend:
     build:
       context: ./ctoujana/backend
@@ -148,8 +134,6 @@ services:
     restart: always
     env_file:
       - ./ctoujana/backend/.env
-    ports:
-      - "3003:3000"
     volumes:
       - ./ctoujana/backend:/usr/src/app
       - /usr/src/app/node_modules
@@ -159,15 +143,13 @@ services:
     networks:
       - transcendence_network
 
-#---------------FRONTEND-----------------------
+  #---------------FRONTEND-----------------------
   frontend:
     build:
       context: ./frontend
     container_name: frontend
     env_file:
       - ./frontend/.env
-    ports:
-      - "3000:3000"
     volumes:
       - ./frontend:/app
       - /app/node_modules
@@ -175,10 +157,67 @@ services:
       - zguellou-backend
       - zguellou-communication
       - moel-oua-backend
-      # - tbenzaid-backend
+      - tbenzaid-backend
       - yabounna-backend
       - ctoujana-backend
-      # - ctoujana-uploader
+      - ctoujana-uploader
+    networks:
+      - transcendence_network
+
+  #---------------traefik-----------------------
+  traefik:
+    image: traefik:v3.1.4
+    container_name: traefik
+    restart: unless-stopped
+    ports:
+      - "443:443"
+      - "3001:3001"
+      - "3002:3002"
+      - "3003:3003"
+      - "5000-5003:5000-5003"
+      - "7001:7001"
+      - "8000:8000"
+    volumes:
+      - ./infra/traefik/traefik.yml:/etc/traefik/traefik.yml:ro
+      - ./infra/traefik/dynamic.yml:/etc/traefik/dynamic.yml:ro
+    networks:
+      - transcendence_network
+
+  #---------------monitoring-----------------------
+  prometheus:
+    image: prom/prometheus:v2.54.1
+    container_name: prometheus
+    restart: unless-stopped
+    volumes:
+      - ./infra/prometheus:/etc/prometheus:ro
+      - prometheus_data:/prometheus
+    networks:
+      - transcendence_network
+
+  postgres-exporter:
+    image: prometheuscommunity/postgres-exporter:v0.15.0
+    container_name: postgres-exporter
+    restart: unless-stopped
+    environment:
+      DATA_SOURCE_URI: db:5432/${POSTGRES_DB}?sslmode=disable
+      DATA_SOURCE_USER: ${POSTGRES_USER}
+      DATA_SOURCE_PASS: ${POSTGRES_PASSWORD}
+    depends_on:
+      db:
+        condition: service_healthy
+    networks:
+      - transcendence_network
+
+  grafana:
+    image: grafana/grafana:11.2.0
+    container_name: grafana
+    restart: unless-stopped
+    environment:
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
+    volumes:
+      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ./infra/grafana/dashboards:/etc/grafana/dashboards:ro
+      - grafana_data:/var/lib/grafana
     networks:
       - transcendence_network
 
@@ -189,3 +228,5 @@ networks:
 
 volumes:
   db_data:
+  prometheus_data:
+  grafana_data:

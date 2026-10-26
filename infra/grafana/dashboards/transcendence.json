@@ -1,0 +1,18 @@
+{
+  "uid": "transcendence",
+  "title": "transcendence",
+  "panels": [
+    {
+      "type": "stat", "title": "up", "gridPos": { "x": 0, "y": 0, "w": 24, "h": 4 },
+      "targets": [{ "expr": "up", "legendFormat": "{{job}}" }]
+    },
+    {
+      "type": "timeseries", "title": "requests / second", "gridPos": { "x": 0, "y": 4, "w": 12, "h": 8 },
+      "targets": [{ "expr": "sum by (service) (rate(traefik_service_requests_total[5m]))", "legendFormat": "{{service}}" }]
+    },
+    {
+      "type": "timeseries", "title": "5xx error rate", "gridPos": { "x": 12, "y": 4, "w": 12, "h": 8 },
+      "targets": [{ "expr": "sum by (service) (rate(traefik_service_requests_total{code=~\"5..\"}[5m])) / sum by (service) (rate(traefik_service_requests_total[5m]))", "legendFormat": "{{service}}" }]
+    }
+  ]
+}

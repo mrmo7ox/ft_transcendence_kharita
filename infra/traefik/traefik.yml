@@ -1,0 +1,18 @@
+entryPoints:
+  frontend:               { address: ":443" }
+  zguellou-backend:       { address: ":5000" }
+  moel-oua-backend:       { address: ":5001" }
+  tbenzaid-backend:       { address: ":5002" }
+  yabounna-backend:       { address: ":5003" }
+  ctoujana-uploader:      { address: ":3002" }
+  ctoujana-backend:       { address: ":3003" }
+  zguellou-communication: { address: ":7001" }
+  grafana:                { address: ":3001" }
+  dbgate:                 { address: ":8000" }
+
+providers:
+  file:
+    filename: /etc/traefik/dynamic.yml
+
+metrics:
+  prometheus: {}

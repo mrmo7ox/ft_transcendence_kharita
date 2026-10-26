@@ -1,0 +1,10 @@
+groups:
+  - name: transcendence
+    rules:
+      - alert: TargetDown
+        expr: up == 0
+        for: 1m
+
+      - alert: HighErrorRate
+        expr: sum by (service) (rate(traefik_service_requests_total{code=~"5.."}[5m])) / sum by (service) (rate(traefik_service_requests_total[5m])) > 0.05
+        for: 5m

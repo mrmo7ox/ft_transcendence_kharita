@@ -5,6 +5,7 @@ from flask import Flask, request, jsonify
 from flask_cors import CORS
 from flask_limiter import Limiter
 from flask_limiter.util import get_remote_address
+from werkzeug.middleware.proxy_fix import ProxyFix
 from peewee import prefetch
 from models import (
     db, translate, DEFAULT_LOCALE, LOCALES,
@@ -15,6 +16,7 @@ from models import (
 from path_finder import find_paths
 
 app = Flask(__name__)
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)
 CORS(app, origins=[os.environ["FRONTEND_URL"]])
 Limiter(get_remote_address, app=app, default_limits=[os.environ.get("RATE_LIMIT", "60 per minute")])
 
