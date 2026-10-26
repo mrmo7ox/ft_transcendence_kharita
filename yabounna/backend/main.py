@@ -1,7 +1,7 @@
 import os
 
 import httpx
-from fastapi import Depends, FastAPI, Header, HTTPException
+from fastapi import Depends, FastAPI, Header, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
@@ -10,8 +10,15 @@ from database import ContactMessage, engine, get_db
 from routers.programs import router as programs_router
 from routers.universities import router as universities_router
 from schemas import ContactForm, ContactMessageOut
+from slowapi import Limiter, _rate_limit_exceeded_handler
+from slowapi.util import get_remote_address
+from slowapi.errors import RateLimitExceeded
 
-app = FastAPI(title="Kharita - yabounna backend")
+limiter = Limiter(key_func=get_remote_address)
+app = FastAPI()
+app.state.limiter = limiter
+app.add_exception_handler(RateLimitExceeded, _rate_limit_exceeded_handler)
+
 
 app.add_middleware(
     CORSMiddleware,
@@ -37,6 +44,7 @@ def check_db():
 
 
 @app.post("/contact", status_code=201)
+@limiter.limit("10/hour")
 def create_contact(form: ContactForm, db: Session = Depends(get_db)):
     new_message = ContactMessage(
         name=form.name,
