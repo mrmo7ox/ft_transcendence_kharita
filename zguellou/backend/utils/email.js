@@ -1,8 +1,6 @@
 const { Resend } = require('resend');
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-const isTest = process.env.NODE_ENV === 'test';
-
 const theme = {
   bg: '#f8f9fa',
   cardBg: '#ffffff',
@@ -111,15 +109,6 @@ function labelValue(label, value) {
     <p style="font-family:${theme.fontDisplay};font-size:15px;font-weight:900;color:${theme.bodyText};margin:0 0 20px;word-break:break-all;">${value}</p>`;
 }
 
-// ---- Test logger ----
-function logTestEmail({ to, subject, resetLink, otp, revokeUrl }) {
-  console.log(`📧 [TEST] Would send email to ${to}`);
-  console.log('  Subject:', subject);
-  if (resetLink) console.log('  Reset Link:', resetLink);
-  if (otp) console.log('  OTP:', otp);
-  if (revokeUrl) console.log('  Revoke URL:', revokeUrl);
-  console.log('---');
-}
 
 async function sendViaResend(payload, context) {
   const { data, error } = await resend.emails.send(payload);
@@ -130,10 +119,6 @@ async function sendViaResend(payload, context) {
 }
 
 async function sendResetEmail({ to, resetLink, locale }) {
-  if (isTest) {
-    logTestEmail({ to, subject: 'Reset Your Password', resetLink, locale });
-    return;
-  }
 
   const content = {
     en: {
@@ -211,10 +196,6 @@ async function sendOTPEmail({ to, otp, locale, pendingToken }) {
   const frontendBase = process.env.FRONTEND_URL || 'http://localhost:3000';
   const revokeUrl = `${frontendBase}/2fa-revoke?token=${pendingToken}`;
 
-  if (isTest) {
-    logTestEmail({ to, subject: 'Your login verification code', otp, revokeUrl, locale });
-    return;
-  }
 
   const content = {
     en: {
@@ -297,10 +278,6 @@ async function sendOTPEmail({ to, otp, locale, pendingToken }) {
 }
 
 async function sendLockoutAlertEmail({ to, locale }) {
-  if (isTest) {
-    logTestEmail({ to, subject: 'Account locked due to failed login attempts', locale });
-    return;
-  }
 
   const frontendBase = process.env.FRONTEND_URL;
   const forgotPasswordUrl = `${frontendBase}/forgot-password`;
@@ -379,11 +356,6 @@ async function sendLockoutAlertEmail({ to, locale }) {
 async function sendNewDeviceAlertEmail({ to, deviceName, locale, revokeToken, ip, location, authProvider }) {
   const frontendBase = process.env.FRONTEND_URL;
   const revokeUrl = `${frontendBase}/2fa-revoke?token=${revokeToken}&locale=${locale}`;
-
-  if (isTest) {
-    logTestEmail({ to, subject: 'New device login detected', revokeUrl, locale });
-    return;
-  }
 
   const isGoogle = authProvider === 'GOOGLE';
 
@@ -471,10 +443,6 @@ async function sendNewDeviceAlertEmail({ to, deviceName, locale, revokeToken, ip
 
 
 async function sendReportClosedEmail({ to, reportTitle, note, locale }) {
-  if (isTest) {
-    logTestEmail({ to, subject: 'Your report has been closed', locale });
-    return;
-  }
 
   const content = {
     en: {

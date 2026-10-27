@@ -28,7 +28,6 @@ const app = express();
 const server = http.createServer(app);
 const PORT = process.env.NOTIF_PORT || 7001;
 
-app.set('trust proxy', 1);
 app.use(helmet());
 app.use(compression());
 app.use(cors({
@@ -49,9 +48,7 @@ app.use('/api', (req, res, next) => {
   next();
 });
 
-// Socket.IO must be initialized BEFORE routes that use it
-const io = initSocket(server);
-app.set('io', io);
+initSocket(server);
 
 app.use('/api', notifRoutes);
 app.use('/api', reportRoutes);
@@ -69,5 +66,3 @@ app.use((err, req, res, next) => {
 server.listen(PORT, () => {
   logger.info(`Notif service running on port ${PORT}`);
 });
-
-module.exports = { app, server, io };

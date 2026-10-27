@@ -59,7 +59,6 @@ export default function TwoFactorRevokePage() {
     }
   };
 
-  // ── Missing token state (still uses the same shell) ──
   if (!token) {
     return (
       <div className="flex-1 dotted-bg flex items-center justify-center p-4 overflow-hidden">
@@ -86,7 +85,6 @@ export default function TwoFactorRevokePage() {
     );
   }
 
-  // ── Normal / success state ──
   return (
     <div className="flex-1 dotted-bg flex items-center justify-center p-4 overflow-hidden">
       <div className="container flex justify-center">
@@ -98,7 +96,7 @@ export default function TwoFactorRevokePage() {
         <div className="w-full sm:max-w-[70%] lg:max-w-[50%]">
           <div className="bg-(--color-surface) border-2 border-(--color-text) shadow-[4px_4px_0_0_var(--color-text)]">
 
-            {/* ── Header ── */}
+            {/* Header */}
             <div className="bg-(--color-error-light) border-b-[3px] border-b-black p-6 sm:p-8">
               <h1 className="uppercase font-black leading-none tracking-tight text-4xl sm:text-6xl lg:text-7xl">
                 {success ? t('revoke.successTitle') : t('revoke.title')}
@@ -108,7 +106,7 @@ export default function TwoFactorRevokePage() {
               </p>
             </div>
 
-            {/* ── Body ── */}
+            {/* Body */}
             <div className="p-6 sm:p-8">
               {success ? (
                 <div className="border-2 border-green-600 bg-green-50 p-3 text-sm font-semibold text-green-700 shadow-[2px_2px_0_0_green]">

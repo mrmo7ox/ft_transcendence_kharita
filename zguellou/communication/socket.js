@@ -10,7 +10,6 @@ function initSocket(server) {
     pingTimeout: 20000,
   });
 
-  // handshake auth
   io.use((socket, next) => {
     const token = socket.handshake.auth?.token;
     if (!token) 
@@ -33,34 +32,12 @@ function initSocket(server) {
     } else {
       socket.join('users');
     }
-
-    // reauth on token refresh
-    socket.on('auth:refresh', (newToken, cb) => {
-      const decoded = verifyAccessToken(newToken);
-      if (!decoded || decoded.id !== socket.data.userId) {
-        return typeof cb === 'function' && cb({ ok: false });
-      }
-      socket.data.role = decoded.role;
-
-      const isAdmin = decoded.role === 'ADMIN' || decoded.role === 'SUPERADMIN';
-      if (isAdmin) {
-        socket.join('admins');
-        socket.leave('users');
-      } else {
-        socket.join('users');
-        socket.leave('admins');
-      }
-      if (typeof cb === 'function') cb({ ok: true });
-    });
-
-    socket.on('disconnect', () => {});
   });
-
-  return io;
 }
 
 function getIo() {
-  if (!io) throw new Error('Socket.IO not initialized');
+  if (!io) 
+    throw new Error('Socket.IO not initialized');
   return io;
 }
 

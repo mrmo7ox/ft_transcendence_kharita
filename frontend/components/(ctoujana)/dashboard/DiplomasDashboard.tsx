@@ -72,7 +72,7 @@ const DiplomasDashboard = () => {
             try
             {
                 setIsLoading(true)
-                const res = await authFetch(`${process.env.NEXT_PUBLIC_DASHBOARD_API_URL}/diplomas?lang=${locale}`) // ..khsni nsift hna token
+                const res = await authFetch(`${process.env.NEXT_PUBLIC_DASHBOARD_API_URL}/diplomas?lang=${locale}`) 
                 const data = await res.json()
                 if (!data.success)
                 {
@@ -104,7 +104,7 @@ const DiplomasDashboard = () => {
         {
             setIsRemoving(true)
             const res = await authFetch(`${process.env.NEXT_PUBLIC_DASHBOARD_API_URL}/diplomas/${diploma.id}?lang=${locale}`, {
-                method: 'DELETE' // ..khsni nsift hna token
+                method: 'DELETE' 
             })
             const data = await res.json()
             if (!data.success)
@@ -150,7 +150,7 @@ const DiplomasDashboard = () => {
         {
             setIsUpdating(true)
             const res = await authFetch(`${process.env.NEXT_PUBLIC_DASHBOARD_API_URL}/diplomas/${updatedDiploma.id}?lang=${locale}`, {
-                method: 'PATCH', // ..khsni nsift hna token
+                method: 'PATCH', 
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(updatedDiploma)
             })
@@ -212,7 +212,7 @@ const DiplomasDashboard = () => {
         {
             setIsAdding(true)
             const res = await authFetch(`${process.env.NEXT_PUBLIC_DASHBOARD_API_URL}/diplomas?lang=${locale}`, {
-                method: 'POST', // ..khsni nsift hna token
+                method: 'POST', 
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(diplomaToAdd)
             })

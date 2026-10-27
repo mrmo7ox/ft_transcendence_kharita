@@ -60,7 +60,7 @@ const UsersTab = () => {
                 if (user?.role === 'SUPERADMIN')
                     setIsSuperAdmin(true)
                 const url = process.env.NEXT_PUBLIC_DASHBOARD_API_URL
-                const response = await authFetch(`${url}/users?lang=${locale}`)   // khsni npassi hna token mnb3d
+                const response = await authFetch(`${url}/users?lang=${locale}`)   
                 if (!response.ok)
                     throw new Error()
                 const data = await response.json()
@@ -89,7 +89,7 @@ const UsersTab = () => {
             setIsDeleting(true)
             const url = process.env.NEXT_PUBLIC_DASHBOARD_API_URL
             const res = await authFetch(`${url}/users/${user.id}?lang=${locale}`, {
-                method: 'DELETE'     // khsni npassi hna token mnb3d
+                method: 'DELETE'     
             })
             const data = await res.json()
             if (!data.success)
@@ -118,7 +118,7 @@ const UsersTab = () => {
             const url = process.env.NEXT_PUBLIC_DASHBOARD_API_URL
             const res = await authFetch(`${url}/users/update-role/${id}?lang=${locale}`, {
                 method: 'PATCH',
-                headers: {'Content-Type': 'application/json'}, // khsni npassi hna token mnb3d
+                headers: {'Content-Type': 'application/json'}, 
                 body: JSON.stringify({newRole: role})
             })
             const data = await res.json()
@@ -188,7 +188,7 @@ const UsersTab = () => {
             const url = process.env.NEXT_PUBLIC_DASHBOARD_API_URL
             const res = await authFetch(`${url}/users?lang=${locale}`, {
                 method: 'POST',
-                headers: {'Content-Type': 'application/json'},   // khsni npassi hna token mnb3d
+                headers: {'Content-Type': 'application/json'},   
                 body: JSON.stringify({
                     first_name: firstname,
                     last_name: lastname,

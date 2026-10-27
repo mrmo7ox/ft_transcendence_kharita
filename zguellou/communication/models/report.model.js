@@ -1,25 +1,17 @@
 const pool = require('../db');
 
-async function createReport({ reporterUserId, email, title, content, category = 'other', sourceUrl = null, userAgent = null, }) {
+async function createReport({ reporterUserId = null, email = null, title, content, category = 'other', sourceUrl = null, userAgent = null, }) {
   const { rows } = await pool.query(
     `INSERT INTO reports
        (reporter_user_id, email, title, content, category, source_url, user_agent)
      VALUES ($1, $2, $3, $4, $5, $6, $7)
      RETURNING *`,
-    [reporterUserId || null, email || null, title, content, category, sourceUrl, userAgent]
+    [reporterUserId, email, title, content, category, sourceUrl, userAgent]
   );
   return rows[0];
 }
 
-async function listReports({ status, limit = 200 } = {}) {
-  const params = [];
-  let where = '';
-  if (status && Array.isArray(status) && status.length > 0) {
-    params.push(status);
-    where = `WHERE r.status = ANY($1::text[])`;
-  }
-  params.push(limit);
-
+async function listReports({ limit = 200 } = {}) {
   const { rows } = await pool.query(
     `SELECT r.*,
             u.first_name AS reporter_first_name,
@@ -29,12 +21,11 @@ async function listReports({ status, limit = 200 } = {}) {
      FROM reports r
      LEFT JOIN users u ON u.id = r.reporter_user_id
      LEFT JOIN users a ON a.id = r.assigned_admin_id
-     ${where}
      ORDER BY
        CASE r.status WHEN 'new' THEN 0 WHEN 'in_progress' THEN 1 ELSE 2 END,
        r.created_at ASC
-     LIMIT $${params.length}`,
-    params
+     LIMIT $1`,
+    [limit]
   );
   return rows;
 }
@@ -44,7 +35,6 @@ async function getReport(id) {
   return rows[0] || null;
 }
 
-// Atomic claim: only succeeds if status is 'new'
 async function claimReport({ reportId, adminId }) {
   const { rows } = await pool.query(
     `UPDATE reports
@@ -56,7 +46,6 @@ async function claimReport({ reportId, adminId }) {
   return rows[0] || null;
 }
 
-// Release: only the assigned admin (or superadmin, enforced in controller) can release
 async function releaseReport({ reportId, adminId }) {
   const { rows } = await pool.query(
     `UPDATE reports

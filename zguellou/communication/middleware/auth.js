@@ -12,7 +12,7 @@ function authenticate(req, res, next) {
   if (!decoded) {
     return res.status(401).json({ error: getMessage('auth/invalid_token', locale) });
   }
-  req.user = decoded; // { id, role }
+  req.user = decoded;
   next();
 }
 

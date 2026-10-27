@@ -1,4 +1,3 @@
-// dto/create-program.dto.ts
 import { Type } from 'class-transformer'
 import { ArrayMinSize, IsArray, IsBoolean, IsEnum, IsInt, IsNotEmpty, IsNumber, IsOptional, IsPositive, IsString, Max, Min, ValidateNested } from 'class-validator'
 

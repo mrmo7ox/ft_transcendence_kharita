@@ -3,10 +3,7 @@
   "version": "1.0.0",
   "scripts": {
     "start": "node index.js",
-    "dev": "node --watch index.js",
-    "pretest": "npm ci && cd .. && docker exec -i database createdb -U admin tawjih_test 2>/dev/null || true && docker compose run --rm -e DATABASE_URL=postgresql://admin:password@db:5432/tawjih_test migrator node migrate.js",
-    "test": "NODE_ENV=test jest --runInBand --forceExit",
-    "test:watch": "jest --watch"
+    "dev": "node --watch index.js"
   },
   "dependencies": {
     "bcrypt": "^5.1.1",
@@ -25,9 +22,5 @@
     "pg": "^8.11.5",
     "resend": "^6.20.0",
     "winston": "^3.13.0"
-  },
-  "devDependencies": {
-    "jest": "^30.4.2",
-    "supertest": "^7.2.2"
   }
 }

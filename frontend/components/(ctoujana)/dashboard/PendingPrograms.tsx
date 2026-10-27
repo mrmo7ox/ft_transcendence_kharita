@@ -43,7 +43,7 @@ export default function PendingPrograms({ pendingPrograms, setPendingPrograms, d
             setIsApproving(true)
             const res = await authFetch(`${process.env.NEXT_PUBLIC_DASHBOARD_API_URL}/programs/${program.id}/approve?lang=${locale}`, {
                 method: 'PATCH',
-                headers: { 'Content-Type': 'application/json' }, // ..khsni nzid token hnaya
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(program)
             })
             const data = await res.json()
@@ -71,7 +71,7 @@ export default function PendingPrograms({ pendingPrograms, setPendingPrograms, d
         try
         {
             setIsRejecting(true)
-            const res = await authFetch(`${process.env.NEXT_PUBLIC_DASHBOARD_API_URL}/programs/${program.id}/reject?lang=${locale}`) // .. khsni nzid token hnaya
+            const res = await authFetch(`${process.env.NEXT_PUBLIC_DASHBOARD_API_URL}/programs/${program.id}/reject?lang=${locale}`)
             const data = await res.json()
             if (!data.success)
             {

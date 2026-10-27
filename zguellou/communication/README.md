@@ -33,10 +33,10 @@ Socket.IO is a library on top of WebSocket, not the protocol itself. It adds:
 
 Two layers:
 
-| Layer         | Responsibility                                                                        |
-| ------------- | ------------------------------------------------------------------------------------- |
+| Layer | Responsibility |
+|---|---|
 | **Engine.IO** | Transport selection, upgrade polling → WebSocket, heartbeat (ping/pong), reconnection |
-| **Socket.IO** | Events, rooms, acks, middleware                                                       |
+| **Socket.IO** | Events, rooms, acks, middleware |
 
 ---
 
@@ -48,8 +48,8 @@ Express and Socket.IO share one Node `http.Server`. They do not share routing �
 
 ```js
 const app = express();
-const server = http.createServer(app); // attaches app to 'request'
-const io = new Server(server); // attaches to 'upgrade' + wraps 'request'
+const server = http.createServer(app);          // attaches app to 'request'
+const io = new Server(server);                  // attaches to 'upgrade' + wraps 'request'
 server.listen(7001);
 ```
 
@@ -151,7 +151,7 @@ Two error shapes by design — the frontend branches on `body.errors` vs `body.e
 io.use((socket, next) => {
   const token = socket.handshake.auth?.token;
   const decoded = verifyAccessToken(token);
-  if (!decoded) return next(new Error("unauthorized"));
+  if (!decoded) return next(new Error('unauthorized'));
   socket.data.userId = decoded.id;
   socket.data.role = decoded.role;
   next();
@@ -164,15 +164,15 @@ Signature verification only. No DB lookup. On failure the client receives `conne
 
 ```js
 socket.join(`user:${socket.data.userId}`);
-if (role === "ADMIN" || role === "SUPERADMIN") socket.join("admins");
-else socket.join("users");
+if (role === 'ADMIN' || role === 'SUPERADMIN') socket.join('admins');
+else socket.join('users');
 ```
 
-| Room          | Members                   | Purpose                |
-| ------------- | ------------------------- | ---------------------- |
+| Room | Members | Purpose |
+|---|---|---|
 | `user:<uuid>` | All of one user's sockets | Personal notifications |
-| `admins`      | Connected admins          | Pending-work signals   |
-| `users`       | Connected non-admins      | Announcements          |
+| `admins` | Connected admins | Pending-work signals |
+| `users` | Connected non-admins | Announcements |
 
 Every emit targets a room. Never an individual socket id.
 
@@ -198,21 +198,21 @@ This is the only mechanism that kills an authenticated socket. The socket never 
 
 ## 6. HTTP API (public, JWT)
 
-| Method   | Path                              | Auth     | Purpose                                             |
-| -------- | --------------------------------- | -------- | --------------------------------------------------- |
-| `GET`    | `/api/notifications`              | JWT      | User's notification list                            |
-| `GET`    | `/api/notifications/unread-count` | JWT      | Bell badge count                                    |
-| `POST`   | `/api/notifications/:id/read`     | JWT      | Mark one read; emits `notification:read`            |
-| `POST`   | `/api/notifications/read-all`     | JWT      | Mark all read; emits `notification:all_read`        |
-| `GET`    | `/api/admin/counts`               | ADMIN    | `{ universities, programs, reports }`               |
-| `POST`   | `/api/announcements`              | ADMIN    | Insert one row per `role='USER'`, emit to `users`   |
-| `POST`   | `/api/reports`                    | optional | Submit report (anonymous or logged in)              |
-| `GET`    | `/api/reports?status=`            | ADMIN    | `all` \| `new` \| `in_progress` \| `fixed`          |
-| `GET`    | `/api/reports/count`              | ADMIN    | Open report count                                   |
-| `POST`   | `/api/reports/:id/claim`          | ADMIN    | Atomic `UPDATE ... WHERE status='new'`; 409 on race |
-| `POST`   | `/api/reports/:id/release`        | ADMIN    | Assigned admin only                                 |
-| `POST`   | `/api/reports/:id/close`          | ADMIN    | Assigned admin only; triggers email to reporter     |
-| `DELETE` | `/api/reports/:id`                | ADMIN    | Hard delete                                         |
+| Method | Path | Auth | Purpose |
+|---|---|---|---|
+| `GET` | `/api/notifications` | JWT | User's notification list |
+| `GET` | `/api/notifications/unread-count` | JWT | Bell badge count |
+| `POST` | `/api/notifications/:id/read` | JWT | Mark one read; emits `notification:read` |
+| `POST` | `/api/notifications/read-all` | JWT | Mark all read; emits `notification:all_read` |
+| `GET` | `/api/admin/counts` | ADMIN | `{ universities, programs, reports }` |
+| `POST` | `/api/announcements` | ADMIN | Insert one row per `role='USER'`, emit to `users` |
+| `POST` | `/api/reports` | optional | Submit report (anonymous or logged in) |
+| `GET` | `/api/reports?status=` | ADMIN | `all` \| `new` \| `in_progress` \| `fixed` |
+| `GET` | `/api/reports/count` | ADMIN | Open report count |
+| `POST` | `/api/reports/:id/claim` | ADMIN | Atomic `UPDATE ... WHERE status='new'`; 409 on race |
+| `POST` | `/api/reports/:id/release` | ADMIN | Assigned admin only |
+| `POST` | `/api/reports/:id/close` | ADMIN | Assigned admin only; triggers email to reporter |
+| `DELETE` | `/api/reports/:id` | ADMIN | Hard delete |
 
 Admin work events carry **only `{ id }`**. Clients refetch the full list — payload stays decoupled from schema.
 
@@ -220,30 +220,25 @@ Admin work events carry **only `{ id }`**. Clients refetch the full list — pay
 
 Requires `x-internal-secret` matching the service's own `NOTIF_INTERNAL_SECRET` (constant-time compared). All best-effort — failures logged, not propagated to the caller.
 
-| Method | Path                           | Caller       | Effect                                   |
-| ------ | ------------------------------ | ------------ | ---------------------------------------- |
-| `POST` | `/internal/notify`             | Any service  | Insert notification, emit to `user:<id>` |
-| `POST` | `/internal/broadcast`          | Any service  | Emit one allowlisted event to `admins`   |
-| `POST` | `/internal/disconnect/:userId` | Auth service | Kill all sockets in `user:<userId>`      |
+| Method | Path | Caller | Effect |
+|---|---|---|---|
+| `POST` | `/internal/notify` | Any service | Insert notification, emit to `user:<id>` |
+| `POST` | `/internal/broadcast` | Any service | Emit one allowlisted event to `admins` |
+| `POST` | `/internal/disconnect/:userId` | Auth service | Kill all sockets in `user:<userId>` |
 
 ### Allowlisted broadcast events
 
 ```js
-[
-  "university:new",
-  "university:reviewed",
-  "program:new",
-  "program:reviewed",
-  "report:new",
-  "report:reviewed",
-];
+['university:new', 'university:reviewed',
+ 'program:new',    'program:reviewed',
+ 'report:new',     'report:reviewed']
 ```
 
 All emits funnel through `utils/broadcast.js`:
 
 ```js
 function broadcastToAdmins(event, payload) {
-  getIo().to("admins").emit(event, payload);
+  getIo().to('admins').emit(event, payload);
 }
 ```
 
@@ -269,7 +264,7 @@ components/AnnouncementModal.tsx
 ```tsx
 const s = io(NEXT_PUBLIC_NOTIF_URL, {
   auth: { token: getAccessToken() },
-  transports: ["websocket", "polling"],
+  transports: ['websocket', 'polling'],
   reconnection: true,
 });
 ```
@@ -291,11 +286,11 @@ Mounted once (navbar). Responsibilities:
 
 Each dashboard tab subscribes to the events that affect its list:
 
-| Component           | Events                                  | Action                     |
-| ------------------- | --------------------------------------- | -------------------------- |
-| `UniversitiesTab`   | `university:new`, `university:reviewed` | Refetch approved + pending |
-| `ProgramsDashboard` | `program:new`, `program:reviewed`       | Refetch approved + pending |
-| `ReportsDashboard`  | `report:new`, `report:reviewed`         | Refetch list               |
+| Component | Events | Action |
+|---|---|---|
+| `UniversitiesTab` | `university:new`, `university:reviewed` | Refetch approved + pending |
+| `ProgramsDashboard` | `program:new`, `program:reviewed` | Refetch approved + pending |
+| `ReportsDashboard` | `report:new`, `report:reviewed` | Refetch list |
 
 Duplication with `useNotifications` is intentional — the bell needs updates even when the tab is unmounted; the tab needs to refetch its full list, not just bump a counter.
 
@@ -305,17 +300,17 @@ Duplication with `useNotifications` is intentional — the bell needs updates ev
 
 ## 9. Event catalog
 
-| Event                   | Emitter          | Target                | Payload  | Client reaction            |
-| ----------------------- | ---------------- | --------------------- | -------- | -------------------------- |
-| `notification:new`      | notif controller | `user:<id>` / `users` | Full row | Prepend, +1 badge          |
-| `notification:read`     | notif controller | `user:<id>`           | `{ id }` | Mark read locally          |
-| `notification:all_read` | notif controller | `user:<id>`           | —        | Clear badge                |
-| `university:new`        | teammate service | `admins`              | `{ id }` | Bell refetch + tab refetch |
-| `university:reviewed`   | teammate service | `admins`              | `{ id }` | Same                       |
-| `program:new`           | teammate service | `admins`              | `{ id }` | Bell refetch + tab refetch |
-| `program:reviewed`      | teammate service | `admins`              | `{ id }` | Same                       |
-| `report:new`            | notif controller | `admins`              | `{ id }` | Bell refetch + tab refetch |
-| `report:reviewed`       | notif controller | `admins`              | `{ id }` | Same                       |
+| Event | Emitter | Target | Payload | Client reaction |
+|---|---|---|---|---|
+| `notification:new` | notif controller | `user:<id>` / `users` | Full row | Prepend, +1 badge |
+| `notification:read` | notif controller | `user:<id>` | `{ id }` | Mark read locally |
+| `notification:all_read` | notif controller | `user:<id>` | — | Clear badge |
+| `university:new` | teammate service | `admins` | `{ id }` | Bell refetch + tab refetch |
+| `university:reviewed` | teammate service | `admins` | `{ id }` | Same |
+| `program:new` | teammate service | `admins` | `{ id }` | Bell refetch + tab refetch |
+| `program:reviewed` | teammate service | `admins` | `{ id }` | Same |
+| `report:new` | notif controller | `admins` | `{ id }` | Bell refetch + tab refetch |
+| `report:reviewed` | notif controller | `admins` | `{ id }` | Same |
 
 ## 10. Cross-service integration
 
@@ -338,12 +333,12 @@ All cross-service calls use `x-internal-secret` (the target service's inbound se
 
 ## 11. Token revocation model
 
-| Layer            | Enforcement                                                    |
-| ---------------- | -------------------------------------------------------------- |
-| HTTP request     | `verifyAccessToken` per request; expired → 401                 |
+| Layer | Enforcement |
+|---|---|
+| HTTP request | `verifyAccessToken` per request; expired → 401 |
 | Socket handshake | `verifyAccessToken` once at connect; expired → `connect_error` |
-| Socket events    | No per-event verification                                      |
-| Revocation       | `POST /internal/disconnect/:userId` from auth service          |
+| Socket events | No per-event verification |
+| Revocation | `POST /internal/disconnect/:userId` from auth service |
 
 **Why not per-event:** verifying on every emit would require a blacklist DB query — thousands per second under load. Verifying only at handshake is O(1) per connection, not per event.
 
@@ -359,15 +354,15 @@ All cross-service calls use `x-internal-secret` (the target service's inbound se
 
 ## 12. Configuration
 
-| Env var                 | Purpose                                         |
-| ----------------------- | ----------------------------------------------- |
-| `NOTIF_PORT`            | HTTP + WS port (default 7001)                   |
-| `NOTIF_INTERNAL_SECRET` | Inbound secret for `/internal/*`                |
-| `AUTH_INTERNAL_SECRET`  | Outbound secret for auth `/internal/email/send` |
-| `JWT_SECRET`            | Same value as auth service                      |
-| `DATABASE_URL`          | Shared Postgres                                 |
-| `FRONTEND_URL`          | CORS origin                                     |
-| `AUTH_SERVICE_URL`      | `http://auth-service:5000` (internal network)   |
+| Env var | Purpose |
+|---|---|
+| `NOTIF_PORT` | HTTP + WS port (default 7001) |
+| `NOTIF_INTERNAL_SECRET` | Inbound secret for `/internal/*` |
+| `AUTH_INTERNAL_SECRET` | Outbound secret for auth `/internal/email/send` |
+| `JWT_SECRET` | Same value as auth service |
+| `DATABASE_URL` | Shared Postgres |
+| `FRONTEND_URL` | CORS origin |
+| `AUTH_SERVICE_URL` | `http://auth-service:5000` (internal network) |
 
 Frontend: `NEXT_PUBLIC_NOTIF_URL`.
 

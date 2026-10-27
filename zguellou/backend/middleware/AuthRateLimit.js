@@ -60,7 +60,7 @@ const googleCallbackRateLimit = rateLimit({
 });
 
 const resetLimiter = rateLimit({
-  windowMs: 15 * 60 * 1000, // 15min
+  windowMs: 15 * 60 * 1000,
   max: RESET_LIMIT_MAX_ATTEMPTS,
   keyGenerator: (req) => {
     return req.body.email || req.ip;

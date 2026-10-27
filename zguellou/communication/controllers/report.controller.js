@@ -41,20 +41,7 @@ async function submitReport(req, res) {
 }
 
 async function listReports(req, res) {
-  const statusParam = req.query.status;
-  let status;
-  if (statusParam === 'all') 
-    status = undefined;
-  else if (statusParam === 'new') 
-    status = ['new'];
-  else if (statusParam === 'in_progress') 
-    status = ['in_progress'];
-  else if (statusParam === 'fixed') 
-    status = ['fixed'];
-  else 
-    status = ['new', 'in_progress'];
-
-  const reports = await reportModel.listReports({ status });
+  const reports = await reportModel.listReports({});
   res.json({ reports });
 }
 

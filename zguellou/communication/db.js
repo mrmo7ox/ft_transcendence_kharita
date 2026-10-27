@@ -11,15 +11,24 @@ const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
 });
 
-pool.connect((err, client, release) => {
-  if (err) {
-    console.error('❌ Error connecting to the database:', err.stack);
-    process.exit(1);
-  } else {
-    console.log('✅ Database connected successfully');
-    release();
+const connectWithRetry = async () => {
+  while (true) {
+    try {
+      const client = await pool.connect();
+
+      console.log('✅ Database connected successfully');
+      client.release();
+
+      break;
+    } catch (err) {
+      console.error('❌ Error connecting to the database:', err.message);
+
+      await new Promise(resolve => setTimeout(resolve, 1000));
+    }
   }
-});
+};
+
+connectWithRetry();
 
 module.exports = pool;
 

@@ -63,7 +63,7 @@ export default function AllUniversities({ allUniversities, setAllUniversities, c
             setIsRemoving(true)
             const url = process.env.NEXT_PUBLIC_DASHBOARD_API_URL
             const res = await authFetch(`${url}/universities/${university.id}`, {
-                method: 'DELETE' // khsni nsift hna token mnb3d
+                method: 'DELETE'
             })
             const data = await res.json()
             if (!data.success)
@@ -92,7 +92,7 @@ export default function AllUniversities({ allUniversities, setAllUniversities, c
             const url = process.env.NEXT_PUBLIC_DASHBOARD_API_URL
             const uniResponse = await authFetch(`${url}/universities/${university.id}?lang=${locale}`, {
                 method: 'PATCH',
-                headers: {'Content-Type': 'application/json'}, // khsni nsift hna token mnb3d
+                headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({
                     type: university.type,
                     abbreviation: university.abbreviation,
@@ -114,7 +114,7 @@ export default function AllUniversities({ allUniversities, setAllUniversities, c
             {
                 const deleteResponse = await authFetch(`${url}/universities/${university.id}/locations/${location.id}?lang=${locale}`, {
                     method: 'DELETE',
-                    headers: {'Content-Type': 'application/json'}, // khsni nsift hna token mnb3d
+                    headers: {'Content-Type': 'application/json'},
                 })
                 const deleteData = await deleteResponse.json()
                 if (!deleteData.success)
@@ -139,7 +139,7 @@ export default function AllUniversities({ allUniversities, setAllUniversities, c
                         formData.append('city', location.city[locale as Languages])
                         formData.append('image', imageFile)
                         locationResponse = await authFetch(`${url}/universities/${university.id}/locations/${location.id}?lang=${locale}`, {
-                            method: 'PATCH', // khsni nsift hna token mnb3d
+                            method: 'PATCH',
                             body: formData
                         })
                     }
@@ -147,7 +147,7 @@ export default function AllUniversities({ allUniversities, setAllUniversities, c
                     {
                         locationResponse = await authFetch(`${url}/universities/${university.id}/locations/${location.id}?lang=${locale}`, {
                             method: 'PATCH',
-                            headers: {'Content-Type': 'application/json'}, // khsni nsift hna token mnb3d
+                            headers: {'Content-Type': 'application/json'},
                             body: JSON.stringify({
                                 website: location.website,
                                 longitude: location.longitude,
@@ -176,7 +176,7 @@ export default function AllUniversities({ allUniversities, setAllUniversities, c
                     if (imageFile)
                         formData.append('image', imageFile)
                     const locationResponse = await authFetch(`${url}/universities/${university.id}/add-location?lang=${locale}`, {
-                        method: 'POST', // khsni nsift hna token mnb3d
+                        method: 'POST',
                         body: formData
                     })
                     const locationData = await locationResponse.json()
@@ -310,7 +310,7 @@ export default function AllUniversities({ allUniversities, setAllUniversities, c
             const url = process.env.NEXT_PUBLIC_DASHBOARD_API_URL
             const uniResponse = await authFetch(`${url}/universities?lang=${locale}`, {
                 method: 'POST',
-                headers: {'Content-Type': 'application/json'}, // khsni nsift hna token mnb3d
+                headers: {'Content-Type': 'application/json'},
                 body: JSON.stringify({
                     type: universityType,
                     abbreviation: universityAbbreviation,
@@ -349,7 +349,7 @@ export default function AllUniversities({ allUniversities, setAllUniversities, c
                 if (branch.image)
                     formData.append('image', branch.image)
                 const locationResponse = await authFetch(`${url}/universities/${createdUniversity.id}/add-location?lang=${locale}`, {
-                    method: 'POST', // khsni nsift hna token mnb3d
+                    method: 'POST',
                     body: formData
                 })
                 const locationData = await locationResponse.json()

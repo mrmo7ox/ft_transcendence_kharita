@@ -9,7 +9,6 @@ export const DIPLOMA_LEVELS = [
   { value: '20', labelKey: 'doctorate' },
 ];
 
-// Category icons
 import AgricultureIcon from '@/public/icons/auth/categories/AgricultureIcon';
 import CommunicationIcon from '@/public/icons/auth/categories/CommunicationIcon';
 import DefenseIcon from '@/public/icons/auth/categories/DefenseIcon';

@@ -59,7 +59,7 @@ async function blacklistAccessToken(token) {
 }
 
 function generateResetToken() {
-  return crypto.randomBytes(32).toString('hex');   // 64-char hex string
+  return crypto.randomBytes(32).toString('hex');
 }
 
 function hashResetToken(token) {
@@ -90,7 +90,7 @@ function generateRevokeToken(userId, deviceId) {
   return jwt.sign(
     { id: userId, deviceId },
     PENDING_2FA_SECRET,
-    { expiresIn: '7d' } // Long expiry for email links
+    { expiresIn: '7d' }
   );
 }
 

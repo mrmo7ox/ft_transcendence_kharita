@@ -80,7 +80,7 @@ const JobsDashboard = () => {
 			try
 			{
 				setIsLoading(true)
-				const res = await authFetch(`${process.env.NEXT_PUBLIC_DASHBOARD_API_URL}/jobs?lang=${locale}`) // khsni nsift token hna
+				const res = await authFetch(`${process.env.NEXT_PUBLIC_DASHBOARD_API_URL}/jobs?lang=${locale}`)
 				const data = await res.json()
 				if (!data.success)
 				{

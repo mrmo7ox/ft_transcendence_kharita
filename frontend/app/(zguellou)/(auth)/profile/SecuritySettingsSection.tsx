@@ -80,7 +80,6 @@ export default function SecuritySettingsSection({
       setNewPassword('');
       setConfirmNewPassword('');
 
-      // Auto-hide the success message after 5 seconds
       setTimeout(() => setChangePasswordSuccess(null), 5000);
     } catch (err: any) {
       setChangePasswordError(err.message || t('profile.changePassword.error'));

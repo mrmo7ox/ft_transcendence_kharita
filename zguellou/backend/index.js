@@ -19,24 +19,19 @@ const diplomatController = require('./controllers/diplomat.controller');
 const app = express();
 const PORT = process.env.AUTH_BACKEND_PORT || 5000;
 
-if (process.env.TRUST_PROXY)
-  app.set('trust proxy', 1);
-
 app.use(helmet());
 app.use(compression());
 
 app.use(cors({
   origin: process.env.FRONTEND_URL || 'http://localhost:3000',
   credentials: true,
-exposedHeaders: ['RateLimit-Limit', 'RateLimit-Remaining', 'RateLimit-Reset'],}));
+  exposedHeaders: ['RateLimit-Limit', 'RateLimit-Remaining', 'RateLimit-Reset'],
+}));
 
 app.use(cookieParser());
 app.use(express.json({ limit: '10mb' }));
 app.use(express.urlencoded({ extended: true }));
 
-
-// app.use('/api/images', express.static(path.join(__dirname, 'public', 'images')));
-app.use(express.static('public'))
 
 morgan.token('body', (req) => {
   if (!req.body || req.method === 'GET') return '-';
@@ -73,7 +68,6 @@ app.use('/api', (req, res, next) => {
 // routes
 app.use('/api/auth', authRoutes);
 
-// hado khashom it7eto 3nd youssef
 app.get('/api/categories', categoriesController.getCategories);
 app.get('/api/cities', citiesController.getCities);
 app.get('/api/diplomas', diplomatController.getDiplomas);
@@ -85,6 +79,7 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
+// Express error-handling middleware
 app.use((err, req, res, next) => {
   logger.error(err.stack, {
     method: req.method,
@@ -100,11 +95,7 @@ app.use((err, req, res, next) => {
   res.status(500).json(response);
 });
 
-if (require.main === module) { // 3la wdit tests because kaydi lport 5000
-  app.listen(PORT, () => {
-    logger.info(`Server running on port ${PORT}`);
-    logger.info(`Health check: http://localhost:${PORT}/api/health`);
-  });
-}
-
-module.exports = app; // testing
+app.listen(PORT, () => {
+  logger.info(`Server running on port ${PORT}`);
+  logger.info(`Health check: http://localhost:${PORT}/api/health`);
+});

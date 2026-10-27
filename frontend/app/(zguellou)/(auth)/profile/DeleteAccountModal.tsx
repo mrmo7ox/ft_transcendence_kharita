@@ -23,12 +23,10 @@ export default function DeleteAccountModal({ isGoogleUser, onConfirm, onClose, t
   const [error, setError] = useState<string | null>(null);
   const [mounted, setMounted] = useState(false);
 
-  // Portal mount guard (SSR-safe)
   useEffect(() => {
     setMounted(true);
   }, []);
 
-  // Lock body scroll while open
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';

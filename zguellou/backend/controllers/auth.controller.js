@@ -12,7 +12,8 @@ const { blacklistAccessToken, generateResetToken, hashResetToken, verifyPendingT
   hashDeviceIdentifier,
   generateRevokeToken,
   generateRandomHex,
-  getFullUserProfile
+  getFullUserProfile,
+  verifyAccessToken
 } = require("./auth.helpers")
 const refreshTokenModel = require('../models/refreshToken.model');
 const { sendResetEmail, sendOTPEmail, sendLockoutAlertEmail, sendNewDeviceAlertEmail } = require('../utils/email');
@@ -21,7 +22,6 @@ const logger = require('../utils/logger');
 const { generateOTP, hashOTP, verifyOTP } = require('../utils/otp');
 const { getLocationFromIP } = require('../utils/geo');
 const { OAuth2Client } = require('google-auth-library');
-const { disconnectUserSockets } = require('../utils/notifClient');
 
 
 
@@ -127,7 +127,6 @@ async function sendOTPChallenge({ user, deviceId, locale, res, redirectBase }) {
     pendingToken,
   });
 
-  // For OAuth (redirect flow) vs LOCAL (JSON flow)
   if (redirectBase) {
     const redirectUrl = `${redirectBase}/verify-2fa?token=${pendingToken}&email=${encodeURIComponent(user.email)}&expires_at=${expiresAt.toISOString()}`;
     return res.redirect(redirectUrl);
@@ -286,12 +285,12 @@ async function register(req, res, next) {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
-      maxAge: 30 * 24 * 60 * 60 * 1000, // 30fays
+      maxAge: 30 * 24 * 60 * 60 * 1000,
     });
 
-    res.cookie('onboarding_entry', 'granted', { // if you need to update it, update it in google too
+    res.cookie('onboarding_entry', 'granted', {
       httpOnly: false,
-      maxAge: 5 * 60 * 1000 // 5min
+      maxAge: 5 * 60 * 1000
     });
 
     return res.status(201).json({
@@ -488,7 +487,6 @@ async function refreshToken(req, res, next) {
 
       if (revokedAgo > graceMs) {
         await refreshTokenModel.revokeAllUserTokens(storedToken.user_id);
-        await disconnectUserSockets(storedToken.user_id);
         res.clearCookie('refresh_token');
         res.clearCookie('device_id');
 
@@ -511,7 +509,6 @@ async function refreshToken(req, res, next) {
 
     // check device
     if (!deviceCookie) {
-      // await refreshTokenModel.revokeAllUserTokens(storedToken.user_id);
       await refreshTokenModel.revokeRefreshToken(storedToken.id);
       res.clearCookie('refresh_token');
       res.clearCookie('device_id');
@@ -532,7 +529,6 @@ async function refreshToken(req, res, next) {
     // bad device
     if (deviceResult.rows.length === 0) {
       await refreshTokenModel.revokeAllUserTokens(storedToken.user_id);
-      await disconnectUserSockets(storedToken.user_id);
       res.clearCookie('refresh_token');
       res.clearCookie('device_id');
 
@@ -555,7 +551,6 @@ async function refreshToken(req, res, next) {
       // token reused
       if (alreadyBlacklisted.rows.length > 0) {
         await refreshTokenModel.revokeAllUserTokens(storedToken.user_id);
-        await disconnectUserSockets(storedToken.user_id);
         res.clearCookie('refresh_token');
         res.clearCookie('device_id');
 
@@ -615,6 +610,7 @@ async function refreshToken(req, res, next) {
     });
 
     await refreshTokenModel.revokeOtherDeviceTokens(storedToken.device_id, newToken.id);
+
 
     // keep cookie
     res.cookie('device_id', deviceCookie, {
@@ -840,7 +836,6 @@ async function resetPassword(req, res, next) {
     );
 
     await refreshTokenModel.revokeAllUserTokens(stored.user_id);
-    await disconnectUserSockets(stored.user_id);
 
     return res.json({ message: getMessage('auth/password_reset_success', locale) });
   } catch (error) {
@@ -1159,7 +1154,6 @@ async function changePassword(req, res, next) {
     );
 
     await refreshTokenModel.revokeAllUserTokens(userId);
-    await disconnectUserSockets(userId); 
 
     return res.json({
       message: getMessage('auth/password_reset_success', locale),
@@ -1628,23 +1622,17 @@ async function updateProfile(req, res, next) {
       } catch (uploadErr) {
         logger.error(`Profile picture upload failed: ${uploadErr.message}`);
         picUploadFailed = true;
-        // return res.status(400).json({
-        //   errors: [{
-        //     field: 'profile_pic',
-        //     message: getMessage('validation/image_upload_failed', locale),
-        //   }],
-        // });
       }
     }
 
-    // ─── Fetch old profile_pic BEFORE update ───
+    // Fetch old profile_pic BEFORE update
     const oldPicResult = await client.query(
       `SELECT profile_pic FROM users WHERE id = $1`,
       [userId]
     );
     const oldProfilePic = oldPicResult.rows[0]?.profile_pic;
 
-    // ─── Build dynamic updates ───
+    // Build dynamic updates
     const updates = [];
     const values = [];
     let paramIndex = 1;
@@ -1679,10 +1667,9 @@ async function updateProfile(req, res, next) {
       });
     }
 
-    // ─── Begin Transaction
+    // Begin Transaction
     await client.query('BEGIN');
 
-    // 1. Update user fields
     if (updates.length > 0) {
       values.push(userId);
       await client.query(
@@ -1691,7 +1678,6 @@ async function updateProfile(req, res, next) {
       );
     }
 
-    // 2. Update interests (using parsed array)
     if (parsedInterestedCategoryIds !== undefined) {
       await client.query('DELETE FROM user_interested_categories WHERE user_id = $1', [userId]);
       if (Array.isArray(parsedInterestedCategoryIds) && parsedInterestedCategoryIds.length > 0) {
@@ -1703,7 +1689,6 @@ async function updateProfile(req, res, next) {
       }
     }
 
-    // 3. Update diplomas
     const isDropoutValue = is_dropout !== undefined ? is_dropout : false;
 
     if (isDropoutValue) {
@@ -1852,7 +1837,7 @@ async function deleteAccount(req, res, next) {
       }
     }
 
-    // Blacklist BEFORE delete (blacklisted_tokens FKs to users)
+    // Blacklist BEFORE delete
     const accessToken = req.headers.authorization?.split(' ')[1];
     if (accessToken) {
       await blacklistAccessToken(accessToken).catch((e) =>

@@ -1,7 +1,6 @@
 import Image from 'next/image';
 import { useLocale, useTranslations } from 'next-intl';
 
-// Arabic gets the "خ" mark, English and French share the "KH" mark.
 export const brandDir = (locale: string) => (locale === 'ar' ? 'ar' : 'en');
 
 const WORDMARK_SIZE = {

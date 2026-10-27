@@ -102,17 +102,12 @@ export default function ForceChangePasswordPage() {
   }
 
   return (
-    // <div className="flex items-center justify-center min-h-screen dotted-bg">
-    //   <div className="w-full sm:max-w-[70%] lg:max-w-[50%] p-6 border-2 border-(--color-text) bg-(--color-surface) shadow-[4px_4px_0_0_var(--color-text)]">
-    //     <h1 className="text-2xl font-black uppercase mb-4">{t('resetPassword.title')}</h1>
-    //     <p className="text-sm text-(--color-muted) mb-6">{t('resetPassword.description')}</p>
 
     <div className="flex-1 dotted-bg flex items-center justify-center p-4 overflow-hidden">
       <div className="container flex justify-center">
         <div className="glow-corners w-full sm:max-w-[70%] lg:max-w-[50%]">
           <div className="bg-(--color-surface) border-2 border-(--color-text) shadow-[4px_4px_0_0_var(--color-text)]">
 
-            {/* ── Header (login style) ── */}
             <div className="bg-(--color-accent-soft) border-b-[3px] border-b-black p-6 sm:p-8">
               <h1 className="uppercase font-black leading-none tracking-tight text-4xl sm:text-6xl lg:text-7xl">
                 {t('resetPassword.title')}

@@ -14,7 +14,7 @@ export default function AnnouncementButton() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex items-center gap-3 px-4 py-3 cursor-pointer border-2 border-transparent font-semibold uppercase text-sm tracking-wide transition-all duration-150 hover:border-(--color-text) hover:-translate-y-0.5 hover:shadow-[3px_3px_0_0_rgba(0,0,0,0.15)]"
+        className="flex w-full items-center gap-3 px-4 py-3 cursor-pointer border-2 border-transparent font-semibold uppercase text-sm tracking-wide transition-all duration-150 hover:border-(--color-text) hover:-translate-y-0.5 hover:shadow-[3px_3px_0_0_rgba(0,0,0,0.15)]"
       >
         <LuMegaphone size={20} strokeWidth={2} />
         <span>{t('sidebarButton')}</span>

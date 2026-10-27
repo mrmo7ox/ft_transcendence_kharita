@@ -95,7 +95,7 @@ export default function AllPrograms({ allPrograms, setAllPrograms, diplomas, uni
             setIsUpdating(true)
             const res = await authFetch(`${process.env.NEXT_PUBLIC_DASHBOARD_API_URL}/programs/${program.id}?lang=${locale}`, {
                 method: 'PATCH',
-                headers: { 'Content-Type': 'application/json' }, // khsni nsift hna token ..
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(program)
             })
             const data = await res.json()
@@ -123,7 +123,7 @@ export default function AllPrograms({ allPrograms, setAllPrograms, diplomas, uni
         {
             setIsRemoving(true)
             const res = await authFetch(`${process.env.NEXT_PUBLIC_DASHBOARD_API_URL}/programs/${program.id}?lang=${locale}`, {
-                method: 'DELETE', // khsni nsift hna token ..
+                method: 'DELETE',
             })
             const data = await res.json()
             if (!data.success)
@@ -290,13 +290,13 @@ export default function AllPrograms({ allPrograms, setAllPrograms, diplomas, uni
                     requiredDiplomaId: req.requiredDiploma!.id,
                     minGrade: req.minGrade,
                     maxYearsSinceGraduation: req.maxYearsSinceGraduation,
-                    requirementGroup: 1 // hadi tanswl wrdi chnahia
+                    requirementGroup: 1 
                 })),
                 jobTitles: newProgramJobTitles
             }
             const res = await authFetch(`${process.env.NEXT_PUBLIC_DASHBOARD_API_URL}/programs?lang=${locale}`, {
                 method: 'POST',
-                headers: { 'Content-Type': 'application/json' }, // khsni nsift hna token ..
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(body)
             })
             const data = await res.json()

@@ -1,4 +1,5 @@
 const pool = require('../db');
+const { disconnectUserSockets } = require('../utils/notifClient');
 
 async function createRefreshToken({ userId, tokenHash, deviceId, expiresAt }) {
   const result = await pool.query(
@@ -34,6 +35,8 @@ async function revokeAllUserTokens(userId, currentRefreshTokenHash = null) { //l
      WHERE user_id = $1 AND revoked_at IS NULL AND ($2::text IS NULL OR token_hash != $2)`,
     [userId, currentRefreshTokenHash] //AND revoked_at IS NULL to skip already revoked tokens
   );
+  if (!currentRefreshTokenHash)
+    await disconnectUserSockets(userId); 
 }
 
 async function revokeOtherDeviceTokens(deviceId, keepTokenId) {
