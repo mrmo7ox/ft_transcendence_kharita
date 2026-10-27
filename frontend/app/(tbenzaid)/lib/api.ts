@@ -5,7 +5,7 @@ export async function sendMessage(
   onChunk: (chunk: string) => void
 ) {
     const res = await fetch(
-    `${process.env.NEXT_PUBLIC_API_URL}/chat`,
+    `${process.env.NEXT_PUBLIC_RAG_API_URL}/chat`,
     {
       method: "POST",
       headers: {

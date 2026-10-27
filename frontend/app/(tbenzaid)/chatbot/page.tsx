@@ -184,7 +184,7 @@ export default function ChatbotPage() {
   async function resetChat() {
     try {
       const res = await fetch(
-        `${process.env.NEXT_PUBLIC_API_URL}/chat/${user_Id}`,
+        `${process.env.NEXT_PUBLIC_RAG_API_URL}/chat/${user_Id}`,
         {
           method: "DELETE",
         }
