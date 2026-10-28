@@ -92,7 +92,7 @@ export default function ReportModal({ onClose }: { onClose: () => void }) {
                     const fieldErrors: typeof errors = {};
                     for (const { field, message } of body.errors) {
                         if (field === 'title' || field === 'content' || field === 'email') {
-                            fieldErrors[field] = message;
+                            fieldErrors[field as keyof typeof fieldErrors] = message;
                         }
                     }
                     setErrors(fieldErrors);

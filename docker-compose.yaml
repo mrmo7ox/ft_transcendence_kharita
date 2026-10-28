@@ -150,9 +150,6 @@ services:
     container_name: frontend
     env_file:
       - ./frontend/.env
-    volumes:
-      - ./frontend:/app
-      - /app/node_modules
     depends_on:
       - zguellou-backend
       - zguellou-communication
@@ -170,7 +167,7 @@ services:
     container_name: traefik
     restart: unless-stopped
     ports:
-      - "443:443"
+      - "3000:3000"
       - "3001:3001"
       - "3002:3002"
       - "3003:3003"

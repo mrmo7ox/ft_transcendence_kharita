@@ -1,5 +1,7 @@
 import { getTranslations } from "next-intl/server"
 
+type Section = { title: string; body?: string[]; list?: string[] };
+
 export default async function TermsOfService() {
   const t = await getTranslations("terms")
   const sections = Object.values(t.raw("sections")) as Section[];

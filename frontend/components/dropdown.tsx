@@ -14,6 +14,9 @@ interface DropdownProps {
     placeholder: string;
     label: string;
     error?: string | null;
+    containerClassName?: string;
+    triggerClassName?: string;
+    spanClassName?: string;
 }
 
 export default function Dropdown({
@@ -24,7 +27,10 @@ export default function Dropdown({
     maxVisible = 5,
     placeholder,
     label,
-    error
+    error,
+    containerClassName = '',
+    triggerClassName = '',
+    spanClassName = ''
 }: DropdownProps) {
     const [isOpen, setIsOpen] = useState(false);
     const [highlightedIndex, setHighlightedIndex] = useState(-1);
@@ -152,7 +158,7 @@ export default function Dropdown({
     };
 
     return (
-        <div className="relative w-full flex flex-col gap-1" ref={dropdownRef}>
+        <div className={`relative w-full flex flex-col gap-1 ${containerClassName}`} ref={dropdownRef}>
             <label className="text-sm font-bold uppercase tracking-wide text-(--color-text) flex gap-2 items-center">
                 {icon && icon}
                 {label}
@@ -176,9 +182,9 @@ export default function Dropdown({
                         ? 'border-red-600 bg-red-50 hover:shadow-[2px_2px_0_0_red-600] focus:shadow-[2px_2px_0_0_red-600]'
                         : 'border-(--color-text) hover:shadow-[2px_2px_0_0_var(--color-text)] focus:shadow-[2px_2px_0_0_var(--color-text)]'
                     } ${isOpen ? (error ? 'shadow-[2px_2px_0_0_red-600]' : 'shadow-[2px_2px_0_0_var(--color-text)]') : ''
-                    }`}
+                    } ${triggerClassName}`}
             >
-                <span className={`text-xs sm:text-sm ${value ? 'text-(--color-text)' : 'text-gray-400'}`}>
+                <span className={`text-xs sm:text-sm ${value ? 'text-(--color-text)' : 'text-gray-400'} ${spanClassName}`}>
                     {displayValue || placeholder}
                 </span>
                 <FiChevronDown

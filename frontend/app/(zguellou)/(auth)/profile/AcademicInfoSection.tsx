@@ -42,7 +42,7 @@ export default function AcademicInfoSection({
         setDraftDiplomaFields({});
     };
     const updateDiplomaFieldValue = (fieldId: string, value: string) => {
-        setDraftDiplomaFields((prev) => ({ ...prev, [fieldId]: value }));
+        setDraftDiplomaFields((prev: Record<string, string>) => ({ ...prev, [fieldId]: value }));
     };
 
     const diplomasAtLevel = diplomas.filter((d: any) => d.rank === Number(draftDiplomaLevel));

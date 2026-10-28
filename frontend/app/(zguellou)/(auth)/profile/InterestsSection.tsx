@@ -17,8 +17,8 @@ export default function InterestsSection({
     t,
 }: any) {
     const toggleCategory = (id: string) => {
-        setDraftCategories((prev) =>
-            prev.includes(id) ? prev.filter((c) => c !== id) : [...prev, id]
+        setDraftCategories((prev: string[]) =>
+            prev.includes(id) ? prev.filter((c: string) => c !== id) : [...prev, id]
         );
     };
 

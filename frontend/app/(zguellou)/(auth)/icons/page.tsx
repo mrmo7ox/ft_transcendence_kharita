@@ -1,11 +1,11 @@
 'use client';
 
-let iconList = [];
+let iconList: { fileName: string; Component: React.ComponentType<any> }[] = [];
 
 try {
-  const req = require.context('../../../../', true, /Icon\.tsx$/);
+  const req = (require as any).context('../../../../', true, /Icon\.tsx$/);
 
-  iconList = req.keys()
+  iconList = (req.keys() as string[])
     .map((key) => {
       const fileName = key.split('/').pop()?.replace('.tsx', '') || 'Unknown';
       const Component = req(key).default;

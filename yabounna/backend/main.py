@@ -45,7 +45,7 @@ def check_db():
 
 @app.post("/contact", status_code=201)
 @limiter.limit("10/hour")
-def create_contact(form: ContactForm, db: Session = Depends(get_db)):
+def create_contact(request: Request, form: ContactForm, db: Session = Depends(get_db)):
     new_message = ContactMessage(
         name=form.name,
         email=form.email,
