@@ -1,42 +1,47 @@
-const path = require('path');
+const path = require("path");
 
-require('dotenv');
+require("dotenv");
 
-const express = require('express');
-const cors = require('cors');
-const helmet = require('helmet');
-const compression = require('compression');
-const cookieParser = require('cookie-parser');
-const morgan = require('morgan');
-const { getMessage } = require('./errors/messages');
-const logger = require('./utils/logger');
+const express = require("express");
+const cors = require("cors");
+const helmet = require("helmet");
+const compression = require("compression");
+const cookieParser = require("cookie-parser");
+const morgan = require("morgan");
+const { getMessage } = require("./errors/messages");
+const logger = require("./utils/logger");
 
-const authRoutes = require('./routes/auth.routes');
-const categoriesController = require('./controllers/categories.controller');
-const citiesController = require('./controllers/cities.controller');
-const diplomatController = require('./controllers/diplomat.controller');
+const authRoutes = require("./routes/auth.routes");
+const categoriesController = require("./controllers/categories.controller");
+const citiesController = require("./controllers/cities.controller");
+const diplomatController = require("./controllers/diplomat.controller");
 
 const app = express();
 const PORT = process.env.AUTH_BACKEND_PORT || 5000;
 
-app.set('trust proxy', 1);
+app.set("trust proxy", 1);
 
 app.use(helmet());
 app.use(compression());
 
-app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:3000',
-  credentials: true,
-  exposedHeaders: ['RateLimit-Limit', 'RateLimit-Remaining', 'RateLimit-Reset'],
-}));
+app.use(
+  cors({
+    origin: process.env.FRONTEND_URL || "http://localhost:3000",
+    credentials: true,
+    exposedHeaders: [
+      "RateLimit-Limit",
+      "RateLimit-Remaining",
+      "RateLimit-Reset",
+    ],
+  }),
+);
 
 app.use(cookieParser());
-app.use(express.json({ limit: '10mb' }));
+app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
 
-
-morgan.token('body', (req) => {
-  if (!req.body || req.method === 'GET') return '-';
+morgan.token("body", (req) => {
+  if (!req.body || req.method === "GET") return "-";
   const safe = { ...req.body };
   delete safe.password;
   delete safe.password_hash;
@@ -49,36 +54,44 @@ morgan.token('body', (req) => {
 const stream = {
   write: (message) => logger.info(message.trim()),
 };
-morgan.token('url-redacted', (req) => {
-  const url = req.originalUrl || req.url; // Remove token=... from query string
-  return url.replace(/([?&])token=[^&]+/g, '$1token=[REDACTED]');
+morgan.token("url-redacted", (req) => {
+  const url = req.originalUrl || req.url;
+  return url.replace(/([?&])token=[^&]+/g, "$1token=[REDACTED]");
 });
 
-app.use(morgan(':method :url-redacted :status :response-time ms - :remote-addr  :body', { stream }));
+app.use(
+  morgan(
+    ":method :url-redacted :status :response-time ms - :remote-addr  :body",
+    { stream },
+  ),
+);
 
-const getLocale = require('./utils/locale');
+const getLocale = require("./utils/locale");
 
 // Prevent caching of all API responses
-app.use('/api', (req, res, next) => {
-  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, private');
-  res.setHeader('Pragma', 'no-cache');
-  res.setHeader('Expires', '0');
-  res.setHeader('Vary', 'Authorization, Origin');
+app.use("/api", (req, res, next) => {
+  res.setHeader(
+    "Cache-Control",
+    "no-store, no-cache, must-revalidate, private",
+  );
+  res.setHeader("Pragma", "no-cache");
+  res.setHeader("Expires", "0");
+  res.setHeader("Vary", "Authorization, Origin");
   next();
 });
 
 // routes
-app.use('/api/auth', authRoutes);
+app.use("/api/auth", authRoutes);
 
-app.get('/api/categories', categoriesController.getCategories);
-app.get('/api/cities', citiesController.getCities);
-app.get('/api/diplomas', diplomatController.getDiplomas);
-app.get('/api/diplomas/:id/fields', diplomatController.getDiplomaFields);
+app.get("/api/categories", categoriesController.getCategories);
+app.get("/api/cities", citiesController.getCities);
+app.get("/api/diplomas", diplomatController.getDiplomas);
+app.get("/api/diplomas/:id/fields", diplomatController.getDiplomaFields);
 
-app.use('/internal', require('./routes/internal.routes'));
+app.use("/internal", require("./routes/internal.routes"));
 
-app.get('/api/health', (req, res) => {
-  res.json({ status: 'ok', timestamp: new Date().toISOString() });
+app.get("/api/health", (req, res) => {
+  res.json({ status: "ok", timestamp: new Date().toISOString() });
 });
 
 // Express error-handling middleware
@@ -88,7 +101,7 @@ app.use((err, req, res, next) => {
     url: req.originalUrl,
   });
   const locale = getLocale(req);
-  const message = getMessage('internal_error', locale);
+  const message = getMessage("internal_error", locale);
   const response = { error: message };
   if (err.sendValid) {
     response.valid = false;
