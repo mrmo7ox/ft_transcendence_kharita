@@ -11,7 +11,7 @@ services:
     networks:
       - transcendence_network
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -83,7 +83,13 @@ services:
       db:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "python", "-c", "import socket;socket.create_connection(('localhost',5001))"]
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import socket;socket.create_connection(('localhost',5001))",
+        ]
       interval: 5s
       retries: 30
     networks:
@@ -105,7 +111,13 @@ services:
       db:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "python", "-c", "import socket;socket.create_connection(('localhost',5002))"]
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import socket;socket.create_connection(('localhost',5002))",
+        ]
       interval: 5s
       retries: 30
     networks:
@@ -125,7 +137,13 @@ services:
       db:
         condition: service_healthy
     healthcheck:
-      test: ["CMD", "python", "-c", "import socket;socket.create_connection(('localhost',5003))"]
+      test:
+        [
+          "CMD",
+          "python",
+          "-c",
+          "import socket;socket.create_connection(('localhost',5003))",
+        ]
       interval: 5s
       retries: 30
     networks:
@@ -136,7 +154,7 @@ services:
     build:
       context: ./ctoujana/uploader
     container_name: ctoujana-uploader
-    restart: always
+    restart: on-failure:5
     env_file:
       - ./ctoujana/uploader/.env
     volumes:
@@ -144,8 +162,11 @@ services:
       - /usr/src/app/node_modules
     healthcheck:
       test: ["CMD", "nc", "-z", "localhost", "3002"]
-      interval: 5s
-      retries: 30
+      start_period: 300s
+      start_interval: 2s
+      interval: 10s
+      timeout: 3s
+      retries: 3
     networks:
       - transcendence_network
 
@@ -154,7 +175,7 @@ services:
     build:
       context: ./ctoujana/backend
     container_name: ctoujana-backend
-    restart: always
+    restart: on-failure:5
     env_file:
       - ./ctoujana/backend/.env
     volumes:
@@ -165,8 +186,11 @@ services:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "nc", "-z", "localhost", "3000"]
-      interval: 5s
-      retries: 30
+      start_period: 300s
+      start_interval: 2s
+      interval: 10s
+      timeout: 3s
+      retries: 3
     networks:
       - transcendence_network
 
