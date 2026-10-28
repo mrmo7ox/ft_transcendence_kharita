@@ -1,14 +1,10 @@
-CERT_DIR = infra/traefik/certs
+CERT_DIR = ./infra/traefik/certs
 
-certs: $(CERT_DIR)/localhost.crt
-
-$(CERT_DIR)/localhost.crt:
+up:
 	mkdir -p $(CERT_DIR)
 	openssl req -x509 -nodes -newkey rsa:2048 -days 365 \
 		-keyout $(CERT_DIR)/localhost.key -out $(CERT_DIR)/localhost.crt \
 		-subj "/CN=localhost" -addext "subjectAltName=DNS:localhost,IP:127.0.0.1"
-
-up: certs
 	docker compose up -d
 
 down:
