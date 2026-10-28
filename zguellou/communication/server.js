@@ -28,6 +28,8 @@ const app = express();
 const server = http.createServer(app);
 const PORT = process.env.NOTIF_PORT || 7001;
 
+app.set('trust proxy', 1);
+
 app.use(helmet());
 app.use(compression());
 app.use(cors({

@@ -1,15 +1,15 @@
 http:
   routers:
-    frontend:               { entryPoints: [frontend],               rule: "Host(`localhost`)", service: frontend,               tls: {} }
-    zguellou-backend:       { entryPoints: [zguellou-backend],       rule: "Host(`localhost`)", service: zguellou-backend,       tls: {} }
-    moel-oua-backend:       { entryPoints: [moel-oua-backend],       rule: "Host(`localhost`)", service: moel-oua-backend,       tls: {} }
-    tbenzaid-backend:       { entryPoints: [tbenzaid-backend],       rule: "Host(`localhost`)", service: tbenzaid-backend,       tls: {} }
-    yabounna-backend:       { entryPoints: [yabounna-backend],       rule: "Host(`localhost`)", service: yabounna-backend,       tls: {} }
-    ctoujana-uploader:      { entryPoints: [ctoujana-uploader],      rule: "Host(`localhost`)", service: ctoujana-uploader,      tls: {} }
-    ctoujana-backend:       { entryPoints: [ctoujana-backend],       rule: "Host(`localhost`)", service: ctoujana-backend,       tls: {} }
+    frontend:               { entryPoints: [frontend],               rule: "Host(`localhost`)", service: frontend, tls: {} }
+    zguellou-backend:       { entryPoints: [zguellou-backend],       rule: "Host(`localhost`)", service: zguellou-backend, tls: {} }
+    moel-oua-backend:       { entryPoints: [moel-oua-backend],       rule: "Host(`localhost`)", service: moel-oua-backend, tls: {} }
+    tbenzaid-backend:       { entryPoints: [tbenzaid-backend],       rule: "Host(`localhost`)", service: tbenzaid-backend, tls: {} }
+    yabounna-backend:       { entryPoints: [yabounna-backend],       rule: "Host(`localhost`)", service: yabounna-backend, tls: {} }
+    ctoujana-uploader:      { entryPoints: [ctoujana-uploader],      rule: "Host(`localhost`)", service: ctoujana-uploader, tls: {} }
+    ctoujana-backend:       { entryPoints: [ctoujana-backend],       rule: "Host(`localhost`)", service: ctoujana-backend, tls: {} }
     zguellou-communication: { entryPoints: [zguellou-communication], rule: "Host(`localhost`)", service: zguellou-communication, tls: {} }
-    grafana:                { entryPoints: [grafana],                rule: "Host(`localhost`)", service: grafana,                tls: {} }
-    dbgate:                 { entryPoints: [dbgate],                 rule: "Host(`localhost`)", service: dbgate,                 tls: {} }
+    grafana:                { entryPoints: [grafana],                rule: "Host(`localhost`)", service: grafana, tls: {} }
+    dbgate:                 { entryPoints: [dbgate],                 rule: "Host(`localhost`)", service: dbgate, tls: {} }
 
   services:
     frontend:               { loadBalancer: { servers: [{ url: "http://frontend:3000" }] } }
@@ -22,3 +22,10 @@ http:
     zguellou-communication: { loadBalancer: { servers: [{ url: "http://zguellou-communication:7001" }] } }
     grafana:                { loadBalancer: { servers: [{ url: "http://grafana:3000" }] } }
     dbgate:                 { loadBalancer: { servers: [{ url: "http://dbgate:3000" }] } }
+
+tls:
+  stores:
+    default:
+      defaultCertificate:
+        certFile: /etc/traefik/certs/localhost.crt
+        keyFile: /etc/traefik/certs/localhost.key

@@ -6,8 +6,6 @@ services:
     restart: always
     env_file:
       - .env
-    ports:
-      - "5433:5432"
     volumes:
       - db_data:/var/lib/postgresql/data
     networks:
@@ -177,6 +175,7 @@ services:
     volumes:
       - ./infra/traefik/traefik.yml:/etc/traefik/traefik.yml:ro
       - ./infra/traefik/dynamic.yml:/etc/traefik/dynamic.yml:ro
+      - ./infra/traefik/certs:/etc/traefik/certs:ro
     networks:
       - transcendence_network
 

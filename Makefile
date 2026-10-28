@@ -1,11 +1,21 @@
-up:
+CERT_DIR = infra/traefik/certs
+
+certs: $(CERT_DIR)/localhost.crt
+
+$(CERT_DIR)/localhost.crt:
+	mkdir -p $(CERT_DIR)
+	openssl req -x509 -nodes -newkey rsa:2048 -days 365 \
+		-keyout $(CERT_DIR)/localhost.key -out $(CERT_DIR)/localhost.crt \
+		-subj "/CN=localhost" -addext "subjectAltName=DNS:localhost,IP:127.0.0.1"
+
+up: certs
 	docker compose up -d
 
 down:
 	docker compose down
 
-build:
-	docker compose up -d --build 
+build: certs
+	docker compose up -d --build
 
 reset:
 	docker compose down -v
@@ -18,11 +28,3 @@ destroy:
 
 psql:
 	docker compose exec db psql -U admin -d tawjih
-
-#---------------------moel-oua-----------------------
-.PHONY: moel-oua-install moel-oua
-moel-oua-install:
-	pip install -r moel-oua/backend/requirements.txt
-
-moel-oua:
-	cd moel-oua/backend && gunicorn --bind 0.0.0.0:5001 --reload app:app
