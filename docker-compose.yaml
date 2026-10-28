@@ -14,8 +14,8 @@ services:
       test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
       interval: 5s
       timeout: 5s
-      retries: 5
-      start_period: 10s
+      retries: 10
+      start_period: 30s
 
   dbgate:
     image: dbgate/dbgate
@@ -41,6 +41,10 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "5000"]
+      interval: 5s
+      retries: 30
     networks:
       - transcendence_network
 
@@ -58,6 +62,10 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "7001"]
+      interval: 5s
+      retries: 30
     networks:
       - transcendence_network
 
@@ -74,6 +82,10 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket;socket.create_connection(('localhost',5001))"]
+      interval: 5s
+      retries: 30
     networks:
       - transcendence_network
 
@@ -82,6 +94,7 @@ services:
     build:
       context: ./tbenzaid
     container_name: tbenzaid-backend
+    restart: unless-stopped
     env_file:
       - ./tbenzaid/.env
     volumes:
@@ -91,6 +104,10 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket;socket.create_connection(('localhost',5002))"]
+      interval: 5s
+      retries: 30
     networks:
       - transcendence_network
 
@@ -107,6 +124,10 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket;socket.create_connection(('localhost',5003))"]
+      interval: 5s
+      retries: 30
     networks:
       - transcendence_network
 
@@ -121,6 +142,10 @@ services:
     volumes:
       - ./ctoujana/uploader:/usr/src/app
       - /usr/src/app/node_modules
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "3002"]
+      interval: 5s
+      retries: 30
     networks:
       - transcendence_network
 
@@ -138,6 +163,10 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    healthcheck:
+      test: ["CMD", "nc", "-z", "localhost", "3000"]
+      interval: 5s
+      retries: 30
     networks:
       - transcendence_network
 
@@ -146,16 +175,24 @@ services:
     build:
       context: ./frontend
     container_name: frontend
+    restart: unless-stopped
     env_file:
       - ./frontend/.env
     depends_on:
-      - zguellou-backend
-      - zguellou-communication
-      - moel-oua-backend
-      - tbenzaid-backend
-      - yabounna-backend
-      - ctoujana-backend
-      - ctoujana-uploader
+      zguellou-backend:
+        condition: service_healthy
+      zguellou-communication:
+        condition: service_healthy
+      moel-oua-backend:
+        condition: service_healthy
+      tbenzaid-backend:
+        condition: service_healthy
+      yabounna-backend:
+        condition: service_healthy
+      ctoujana-backend:
+        condition: service_healthy
+      ctoujana-uploader:
+        condition: service_healthy
     networks:
       - transcendence_network
 

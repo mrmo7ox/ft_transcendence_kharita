@@ -5,13 +5,13 @@ up:
 	openssl req -x509 -nodes -newkey rsa:2048 -days 365 \
 		-keyout $(CERT_DIR)/localhost.key -out $(CERT_DIR)/localhost.crt \
 		-subj "/CN=localhost" -addext "subjectAltName=DNS:localhost,IP:127.0.0.1"
-	docker compose up -d
+	docker compose up -d --wait
 
 down:
 	docker compose down
 
 build:
-	docker compose up -d --build
+	docker compose up -d --build --wait
 
 reset:
 	docker compose down -v
