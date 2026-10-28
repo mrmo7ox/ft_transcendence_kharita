@@ -10,7 +10,7 @@ up:
 down:
 	docker compose down
 
-build: certs
+build:
 	docker compose up -d --build
 
 reset:
