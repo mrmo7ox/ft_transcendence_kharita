@@ -154,19 +154,13 @@ services:
     build:
       context: ./ctoujana/uploader
     container_name: ctoujana-uploader
-    restart: on-failure:5
+    restart: unless-stopped
     env_file:
       - ./ctoujana/uploader/.env
-    volumes:
-      - ./ctoujana/uploader:/usr/src/app
-      - /usr/src/app/node_modules
     healthcheck:
       test: ["CMD", "nc", "-z", "localhost", "3002"]
-      start_period: 300s
-      start_interval: 2s
-      interval: 10s
-      timeout: 3s
-      retries: 3
+      interval: 5s
+      retries: 30
     networks:
       - transcendence_network
 
@@ -175,22 +169,16 @@ services:
     build:
       context: ./ctoujana/backend
     container_name: ctoujana-backend
-    restart: on-failure:5
+    restart: unless-stopped
     env_file:
       - ./ctoujana/backend/.env
-    volumes:
-      - ./ctoujana/backend:/usr/src/app
-      - /usr/src/app/node_modules
     depends_on:
       db:
         condition: service_healthy
     healthcheck:
       test: ["CMD", "nc", "-z", "localhost", "3000"]
-      start_period: 300s
-      start_interval: 2s
-      interval: 10s
-      timeout: 3s
-      retries: 3
+      interval: 5s
+      retries: 30
     networks:
       - transcendence_network
 

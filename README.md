@@ -49,7 +49,7 @@ _This project has been created as part of the 42 curriculum by moel-oua, ctoujan
    make build
    ```
 
-4. Open **https://localhost** in your browser. The certificate is self-signed, so you will need to accept the browser warning.
+4. Open **https://localhost:3000** in your browser. The certificate is self-signed, so you will need to accept the browser warning.
 
 ### Make targets
 
@@ -64,7 +64,7 @@ _This project has been created as part of the 42 curriculum by moel-oua, ctoujan
 
 | Port | Service                                    |
 | ---- | ------------------------------------------ |
-| 443  | Frontend                                   |
+| 3000 | Frontend                                   |
 | 5000 | Auth backend (zguellou)                    |
 | 5001 | Path finder API (moel-oua)                 |
 | 5002 | Chatbot (tbenzaid)                         |
