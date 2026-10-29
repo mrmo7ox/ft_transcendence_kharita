@@ -4,7 +4,7 @@ from pydantic import BaseModel
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
-import requests
+import httpx
 import os
 
 from database import get_db
@@ -244,19 +244,13 @@ async def create_program(
     except Exception:
         db.rollback()
         return response(500, lang, "createProgramError")
-    print(program["id"])
     try:
-        requests.post(
-            f"{COMMUNICATION_SERVICE_URL}/internal/broadcast",
-            headers={
-                "x-internal-secret": BROADCAST_INTERNAL_SECRET,
-            },
-            json={
-                "event": "program:new",
-                "id": str(program["id"]),
-            },
-            timeout=10,
-        )
+        async with httpx.AsyncClient(timeout=10) as client:
+            await client.post(
+                f"{COMMUNICATION_SERVICE_URL}/internal/broadcast",
+                headers={"x-internal-secret": BROADCAST_INTERNAL_SECRET},
+                json={"event": "program:new", "id": str(program["id"])},
+            )
     except Exception:
         pass
 

@@ -1,13 +1,13 @@
 import json
 import re
 import os
+import httpx
 
 from fastapi import APIRouter, Depends, Request
 from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
-import requests
 
 from database import get_db
 from services.auth import get_user_id
@@ -242,17 +242,12 @@ async def create_university(request: Request, lang: str = "en", db: Session = De
             await delete_image(url, lang)
         return response(500, lang, "createUniversityError")
     try:
-        requests.post(
-            f"{COMMUNICATION_SERVICE_URL}/internal/broadcast",
-            headers={
-                "x-internal-secret": BROADCAST_INTERNAL_SECRET,
-            },
-            json={
-                "event": "university:new",
-                "id": str(university["id"]),
-            },
-            timeout=10,
-        )
+        async with httpx.AsyncClient(timeout=10) as client:
+            await client.post(
+                f"{COMMUNICATION_SERVICE_URL}/internal/broadcast",
+                headers={"x-internal-secret": BROADCAST_INTERNAL_SECRET},
+                json={"event": "university:new", "id": str(university["id"])},
+            )
     except Exception:
         pass
     return response(201, lang, "createUniversitySuccess", university={"id": str(university["id"]), "abbreviation": abbreviation})
