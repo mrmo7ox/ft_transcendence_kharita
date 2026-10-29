@@ -37,6 +37,13 @@
         }
     },
     "path": {
+        "errors": {
+            "required": "This field is required.",
+            "grade": "Grade must be between 0 and 20.",
+            "birthYear": "Enter a valid year of birth.",
+            "graduationYear": "Enter a valid graduation year.",
+            "graduationBeforeBirth": "Graduation year must be after your year of birth."
+        },
         "loading": "Calculating Pathways...",
         "error": "Could not load pathways.",
         "noPaths": "No pathways found for this selection.",

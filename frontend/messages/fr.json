@@ -37,6 +37,13 @@
         }
     },
     "path": {
+        "errors": {
+            "required": "Ce champ est obligatoire.",
+            "grade": "La note doit être comprise entre 0 et 20.",
+            "birthYear": "Saisissez une année de naissance valide.",
+            "graduationYear": "Saisissez une année d'obtention valide.",
+            "graduationBeforeBirth": "L'année d'obtention doit être postérieure à l'année de naissance."
+        },
         "loading": "Calcul des parcours...",
         "error": "Impossible de charger les parcours.",
         "noPaths": "Aucun parcours trouvé pour cette sélection.",
