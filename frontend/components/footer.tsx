@@ -13,7 +13,6 @@ export default function Footer() {
       label: t('links.reddit'),
       external: true,
     },
-    { href: '#support', label: t('links.supportUs'), external: false },
     { href: '/terms', label: t('links.service'), external: false },
     { href: '/privacy', label: t('links.privacy'), external: false },
   ];
