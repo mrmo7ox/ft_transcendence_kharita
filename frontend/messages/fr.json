@@ -487,6 +487,8 @@
         "reset": "Réinitialiser",
         "send": "Envoyer",
         "thinking": "Pensée...",
+        "error": "Désolé, une erreur est survenue. Veuillez réessayer.",
+        "rateLimit": "Vous envoyez des messages trop rapidement. Patientez une minute puis réessayez.",
         "cmdPrompt": "CMD_PROMPT",
         "moroccanOrientation": "Orientation marocaine",
         "title_sug": "Questions suggérées",

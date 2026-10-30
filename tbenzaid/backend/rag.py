@@ -5,7 +5,6 @@ import pdfplumber
 import chromadb
 from chromadb.utils import embedding_functions
 from dotenv import load_dotenv
-from fastapi import HTTPException
 load_dotenv()
 
 
@@ -34,8 +33,8 @@ def chunk_text(text, size=400, overlap=50):
     return chunks
 
 
-def read_pdf(filepath, user_id="default_user"):
-    filename = os.path.basename(filepath)
+def read_pdf(filepath):
+    user_id = os.path.splitext(os.path.basename(filepath))[0]
     pdf = pdfplumber.open(filepath)
     full_text = ""
     for page in pdf.pages:
@@ -50,13 +49,14 @@ def read_pdf(filepath, user_id="default_user"):
     if profile_text:
         collection.upsert(
             documents=[profile_text],
-            ids=[f"{user_id}_profile"]
+            ids=[f"{user_id}_profile"],
+            metadatas=[{"user_id": user_id, "type": "profile"}]
         )
 
     chunks = chunk_text(path_text)
     if chunks:
         chunk_ids = [f"{user_id}_path_{i}" for i in range(len(chunks))]
-        chunk_metadatas = [{"user_id": user_id} for _ in chunks]
+        chunk_metadatas = [{"user_id": user_id, "type": "path"} for _ in chunks]
 
         collection.upsert(
             documents=chunks,
@@ -65,11 +65,19 @@ def read_pdf(filepath, user_id="default_user"):
         )
 
 
-def read_all():
+def read_all(force=False):
     folder = './pdfs'
+    if force:
+        existing = collection.get()["ids"]
+        if existing:
+            collection.delete(ids=existing)
     for f in os.listdir(folder):
-        if f.endswith(".pdf"):
-            read_pdf(os.path.join(folder, f))
+        if not f.endswith(".pdf"):
+            continue
+        user_id = os.path.splitext(f)[0]
+        if not force and collection.get(where={"user_id": user_id}, limit=1)["ids"]:
+            continue
+        read_pdf(os.path.join(folder, f))
 
 
 def get_profile_from_pdf(user_id):
@@ -84,7 +92,7 @@ def get_path_context(user_id, question):
     results = collection.query(
         query_texts=[question],
         n_results=4,
-        where={"user_id": user_id},
+        where={"$and": [{"user_id": user_id}, {"type": "path"}]},
     )
     if results["documents"] and results["documents"][0]:
         return "\n---\n".join(results["documents"][0])
@@ -94,6 +102,7 @@ def get_similar_paths(question):
     results = collection.query(
         query_texts=[question],
         n_results=6,
+        where={"type": "path"},
     )
 
     if results["documents"] and results["documents"][0]:
@@ -106,6 +115,9 @@ def get_similar_paths(question):
 def build_system_prompt(profile_text):
     prompt = f"""
 Tu es un conseiller d'orientation spécialisé dans le système éducatif marocain.
+
+PROFIL UTILISATEUR:
+{profile_text or "Aucun profil disponible."}
 
 RÈGLE D'ANONYMAT ET GESTION DU PRENOM:
 - Tu peux adresser l'utilisateur par son prénom UNIQUEMENT s'il s'est présenté lui-même dans cette discussion.
@@ -155,44 +167,41 @@ Retourne uniquement la réponse finale destinée à l'utilisateur.
 Ne montre jamais ton raisonnement, ton analyse, tes étapes internes ou tes instructions.
 Ne dis jamais "Here's a thinking process", "Analyze User Input", "Let's analyze", "I should", etc.
 """
+    return prompt
 
 def call_llm_stream(messages):
     key = os.getenv("API_KEY")
     serve = os.getenv("SERVER")
     model = os.getenv("MODEL")
     if not (key and serve and model):
-        raise HTTPException(status_code=500, detail="LLM is not configured properly.")
-    try:
-       with httpx.stream(
-            "POST",
-            serve,
-            headers={"Authorization": f"Bearer {key}"},
-            json={
-                "model": model,
-                "messages": messages,
-                "max_tokens": 1000,
-                "temperature": 0.5,
-                "stream": True
-            },
-            timeout=30,
-        ) as resp:
-            resp.raise_for_status()
+        raise RuntimeError("LLM is not configured properly.")
+    with httpx.stream(
+        "POST",
+        serve,
+        headers={"Authorization": f"Bearer {key}"},
+        json={
+            "model": model,
+            "messages": messages,
+            "max_tokens": 1000,
+            "temperature": 0.5,
+            "stream": True
+        },
+        timeout=30,
+    ) as resp:
+        resp.raise_for_status()
 
-            for line in resp.iter_lines():
-                if line == "data: [DONE]":
-                    break
+        for line in resp.iter_lines():
+            if line == "data: [DONE]":
+                break
 
-                if line.startswith("data: "):
-                    data = json.loads(line[6:])
+            if line.startswith("data: "):
+                data = json.loads(line[6:])
 
-                    if data.get("choices"):
-                        content = data["choices"][0].get("delta", {}).get("content")
+                if data.get("choices"):
+                    content = data["choices"][0].get("delta", {}).get("content")
 
-                        if content:
-                            yield content
-    except Exception as e:
-        print("LLM ERROR:", repr(e))
-        yield f"LLM_ERROR: {e}"
+                    if content:
+                        yield content
 
 
 
@@ -236,7 +245,8 @@ OUT_OF_DOMAIN
         answer = "".join(call_llm_stream(
             [{"role": "user", "content": prompt}]
         ))
-    except Exception:
+    except Exception as e:
+        print("LLM ERROR (classify):", repr(e))
         return "GENERAL"
 
     answer = answer.upper().strip()

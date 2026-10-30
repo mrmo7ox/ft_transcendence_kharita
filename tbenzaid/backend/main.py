@@ -55,8 +55,12 @@ app.add_middleware(
 
 @app.on_event("startup")
 def startup_event():
-        read_all()
+    read_all()
 
+
+@app.post("/read")
+def read():
+    read_all(force=True)
 
 
 @app.delete("/chat/{user_id}", status_code=204)
@@ -204,8 +208,9 @@ def chat(request: Request, req: ChatRequest):
             })
 
         except Exception as e:
+            print("LLM ERROR:", repr(e))
             sessions[req.user_id].pop()
-            yield f"ERROR: {e}"
+            yield "LLM_ERROR"
 
     return StreamingResponse(
     generate(),
