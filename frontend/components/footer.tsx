@@ -24,7 +24,7 @@ export default function Footer() {
   return (
     <footer className="bg-black text-(--color-light)">
       <div className="mx-auto container px-5 py-6 xl:px-8">
-        {/* Mobile layout */}
+        {/* this is mobile layout */}
         <div className="flex flex-col items-center gap-4 xl:hidden">
           <div className="flex flex-col justify-between items-center gap-4 md:flex-row">
             <Link
@@ -55,7 +55,7 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Desktop layout */}
+        {/* this is desktop layout */}
         <div className="hidden xl:flex xl:flex-wrap xl:items-center xl:justify-between">
           <Link
             href="/"

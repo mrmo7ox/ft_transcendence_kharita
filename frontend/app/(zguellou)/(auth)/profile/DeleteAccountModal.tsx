@@ -62,7 +62,6 @@ export default function DeleteAccountModal({ isGoogleUser, onConfirm, onClose, t
           className="w-full sm:max-w-[70%] lg:max-w-[50%] bg-(--color-surface) border-2 border-(--color-text) shadow-[4px_4px_0_0_var(--color-text)]"
           onClick={(e) => e.stopPropagation()}
         >
-          {/* Header */}
           <div className="bg-(--color-error-light) border-b-[3px] border-b-black p-6 sm:p-8">
             <h1
               id="delete-account-title"
@@ -75,7 +74,6 @@ export default function DeleteAccountModal({ isGoogleUser, onConfirm, onClose, t
             </p>
           </div>
 
-          {/* Body */}
           <div className="p-6 sm:p-8 flex flex-col gap-4">
             <p className="text-lg text-(--color-text)">
               {t('profile.deleteAccount.warning')}

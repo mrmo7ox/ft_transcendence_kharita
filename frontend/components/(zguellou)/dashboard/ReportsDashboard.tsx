@@ -255,7 +255,6 @@ const assigneeLabel = (r: Report) => {
 
   return (
     <div className="flex flex-col gap-6">
-      {/* Stat cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="relative overflow-hidden border-2 border-(--color-text) bg-(--color-surface) p-5">
           <LuTriangleAlert className="absolute ltr:right-3 rtl:left-3 top-1/2 -translate-y-1/2 text-(--color-text)/10" size={64} />
@@ -279,7 +278,6 @@ const assigneeLabel = (r: Report) => {
         </div>
       </div>
 
-      {/* Filter */}
       <div className="flex flex-wrap items-center gap-2">
         <button
           onClick={() => setFilter('open')}
@@ -295,7 +293,6 @@ const assigneeLabel = (r: Report) => {
         </button>
       </div>
 
-      {/* Table */}
       <div className="border-2 border-(--color-text) overflow-hidden bg-(--color-surface)">
         <div className="overflow-x-auto overflow-y-auto custom-scrollbar max-h-[60vh]">
           <table className="w-full text-left border-collapse min-w-200 rtl:text-right">
@@ -364,7 +361,6 @@ const assigneeLabel = (r: Report) => {
         </div>
       </div>
 
-      {/* View modal */}
       {viewing && (
         <div
           onClick={() => busyId === null && setViewing(null)}
@@ -374,7 +370,6 @@ const assigneeLabel = (r: Report) => {
             onClick={(e) => e.stopPropagation()}
             className="bg-white border-2 border-(--color-text) w-full max-w-xl md:max-w-3xl relative flex flex-col max-h-[90vh] shadow-[8px_8px_0_0_rgba(0,0,0,0.15)]"
           >
-            {/* Header */}
             <div className="flex items-start justify-between p-4 md:p-6 border-b-2 border-(--color-text) bg-white z-10 gap-4">
               <div className="min-w-0">
                 <h1 title={viewing.title} className="text-base md:text-xl font-bold uppercase tracking-wide text-(--color-text) truncate">
@@ -395,17 +390,8 @@ const assigneeLabel = (r: Report) => {
               >
                 <LuX size={24} className="stroke-[3px]" />
               </button>
-              {/* <button
-                disabled={busyId === r.id}
-                onClick={() => setDeleting(r)}
-                className={`${tableActionButtonStyle} bg-red-900 text-white rtl:flex-row-reverse disabled:opacity-50`}
-              >
-                {t('delete')}
-                <LuTrash size={16} className="stroke-[3px] md:stroke-2" />
-              </button> */}
             </div>
 
-            {/* Body */}
             <div className="overflow-y-auto p-4 md:p-6 flex-1 flex flex-col gap-5 custom-scrollbar">
               <div>
                 <p className="text-xs font-bold uppercase tracking-wide opacity-60 mb-1">{t('contentLabel')}</p>
@@ -448,9 +434,7 @@ const assigneeLabel = (r: Report) => {
               )}
             </div>
 
-            {/* Footer actions */}
             <div className="p-4 md:p-6 border-t-2 border-(--color-text) bg-white flex flex-wrap justify-between items-center gap-3 z-10">
-              {/* Delete on the left */}
               <button
                 disabled={busyId === viewing.id}
                 onClick={() => setDeleting(viewing)}
@@ -460,8 +444,6 @@ const assigneeLabel = (r: Report) => {
                 <LuTrash size={16} className="stroke-[3px] md:stroke-2" />
               </button>
 
-              {/* Status actions on the right */}
-              {/* <div className="flex flex-wrap gap-3"> */}
                 {viewing.status === 'new' && (
                   <button
                     disabled={busyId === viewing.id}
@@ -496,12 +478,10 @@ const assigneeLabel = (r: Report) => {
                   <p className="text-xs opacity-60 italic">{t('claimedByOther')}</p>
                 )}
               </div>
-            {/* </div> */}
           </div>
         </div>
       )}
 
-      {/* Close (resolve) modal */}
       {closingReport && (
         <div
           onClick={() => busyId === null && setClosingReport(null)}
@@ -560,7 +540,6 @@ const assigneeLabel = (r: Report) => {
         </div>
       )}
 
-{/* Delete confirmation modal */}
 {deleting && (
   <div
     onClick={() => busyId === null && setDeleting(null)}

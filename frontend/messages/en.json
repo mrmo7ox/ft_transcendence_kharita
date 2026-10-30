@@ -135,6 +135,11 @@
         "description": "The page you're looking for doesn't exist.",
         "home": "Go back home"
     },
+    "error": {
+        "title": "Something went wrong",
+        "description": "An unexpected error occurred. Please try again.",
+        "home": "Go back home"
+    },
     "register": {
         "title": "Join\nThe Network.",
         "subtitle": "THE GATEWAY // INITIALIZING IDENTITY",

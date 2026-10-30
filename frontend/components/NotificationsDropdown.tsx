@@ -83,7 +83,6 @@ export default function NotificationsDropdown({ open, onToggle, }: { open: boole
             )}
           </div>
 
-          {/* Admin: pending work counts */}
           {isAdmin && (
             <div className="border-b-2 border-(--color-text)">
               <ul>
@@ -102,7 +101,6 @@ export default function NotificationsDropdown({ open, onToggle, }: { open: boole
             </div>
           )}
 
-          {/* Notifications list */}
           {!isAdmin && isEmpty ? (
             <p className="p-4 text-sm opacity-60">{t('emptyAll')}</p>
           ) : !isAdmin && visibleNotifications.length === 0 ? (

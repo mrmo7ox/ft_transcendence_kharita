@@ -166,7 +166,6 @@ export default function SecuritySettingsSection({
           </div>
         )}
 
-        {/* ── Change Password ── */}
         <div className={`${inputStyle} mt-2`}>
           {!showChangePassword ? (
             <div className="flex flex-wrap justify-between items-center gap-2">

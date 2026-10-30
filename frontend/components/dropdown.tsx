@@ -164,7 +164,6 @@ export default function Dropdown({
                 {label}
             </label>
 
-            {/* Trigger */}
             <div
                 ref={triggerRef}
                 tabIndex={0}
@@ -193,7 +192,6 @@ export default function Dropdown({
                 />
             </div>
 
-            {/* Options list */}
             {isOpen && (
                 <div
                     className="absolute top-full left-0 w-full bg-(--color-light) border-2 border-(--color-text) mt-1 z-50 overflow-y-auto custom-scrollbar shadow-[4px_4px_0_0_var(--color-text)]"

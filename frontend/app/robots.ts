@@ -1,5 +1,7 @@
 import { MetadataRoute } from 'next';
 
+const base = process.env.NEXT_PUBLIC_FRONTEND_URL!;
+
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: [
@@ -17,6 +19,6 @@ export default function robots(): MetadataRoute.Robots {
         ],
       },
     ],
-    sitemap: 'https://kharita.ma/sitemap.xml',
+    sitemap: `${base}/sitemap.xml`,
   };
 }

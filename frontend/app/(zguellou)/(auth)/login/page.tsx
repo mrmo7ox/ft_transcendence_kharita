@@ -3,7 +3,6 @@ import FullButton from '@/components/full-button';
 import LoginForm from './LoginForm';
 import { getTranslations } from 'next-intl/server';
 import GoogleMonoIcon from '@/public/icons/auth/GoogleMonoIcon';
-import GoogleIcon from '@/public/icons/auth/GoogleIcon';
 
 export default async function LoginPage() {
   const t = await getTranslations('login');
@@ -33,7 +32,6 @@ export default async function LoginPage() {
                 tabIndex={1}
               >
                 <GoogleMonoIcon className="w-5 h-5 text-black" />
-                {/* <GoogleIcon className="w-5 h-5" /> */}
               </FullButton>
 
               <div className="relative p-6">

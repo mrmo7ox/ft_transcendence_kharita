@@ -227,7 +227,6 @@ const Step3Content = ({
         />
       </div>
 
-      {/* Diploma selection */}
       {!formData.is_dropout && (
         <div className="p-6 sm:p-8 space-y-6 border-b-[3px] border-b-black">
           <div>

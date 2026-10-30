@@ -27,7 +27,6 @@ export default function ProfileHeader({
 
   return (
     <div className={`${sharedStyles} flex flex-wrap items-center justify-between gap-4`}>
-      {/* Profile picture */}
       <div className="flex flex-wrap justify-center items-center gap-4">
         <div className="relative w-30 h-30">
             <div className={`w-full h-full border-2 box-border overflow-hidden ${fieldErrors.profile_pic ? 'border-red-600' : 'border-(--color-text)'}`}>
@@ -51,9 +50,7 @@ export default function ProfileHeader({
             )}
 
             <input ref={fileInputRef} type="file" accept="image/png,image/jpeg,image/webp" capture="user" className="hidden" onChange={onFileChange} />
-            {/* {fieldErrors.profile_pic && <span className="text-xs whitespace-normal block text-red-700 font-semibold mt-1">{fieldErrors.profile_pic}</span>} */}
         </div>
-        {/* Name & role */}
         <div>
             <h1 className="text-3xl text-center font-black uppercase">
             <span title={fullUser.first_name || ''}>
@@ -73,7 +70,6 @@ export default function ProfileHeader({
       </div>
 
 
-      {/* Actions */}
       <div className="w-full md:w-auto flex flex-row flex-wrap md:flex-col gap-2">
         {isEditing ? (
           <>

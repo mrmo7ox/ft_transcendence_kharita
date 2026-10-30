@@ -121,7 +121,6 @@ export default function Navbar() {
           )}
 
           <div className="flex items-center gap-3">
-            {/* ── Guest: Get Started (all screens) ── */}
             {!isAuthPage && !user && (
               <>
                 <FullButton
@@ -141,7 +140,6 @@ export default function Navbar() {
               </>
             )}
 
-            {/* ── Admin: Dashboard FullButton (desktop only) ── */}
             {!isAuthPage && user && isAdmin && (
               <div className="hidden md:flex">
                 <FullButton
@@ -153,26 +151,6 @@ export default function Navbar() {
                 />
               </div>
             )}
-
-            {/* ── Logged-in: Notifications bell (all screens) ── */}
-            {/* {!isAuthPage && user && (
-              <button
-                type="button"
-                aria-label="Notifications"
-                onClick={() => setNotificationsMenuOpen((open) => !open)}
-                className={`
-                  grid h-10 w-10 cursor-pointer place-items-center
-                  border-2 hover:bg-(--color-light)
-                  ${
-                    notificationsMenuOpen
-                      ? 'border-(--color-text) rounded-none'
-                      : 'border-transparent hover:border-(--color-text)'
-                  }
-                `}
-              >
-                <BellIcon aria-hidden="true" width={23} height={23} />
-              </button>
-            )} */}
             {!isAuthPage && user && (
               <NotificationsDropdown
                 open={notificationsMenuOpen}
@@ -180,7 +158,6 @@ export default function Navbar() {
               />
             )}
 
-            {/* ── Logged-in: Profile + Logout icons (desktop only) ── */}
             {!isAuthPage && user && (
               <>
                 <button
@@ -211,7 +188,6 @@ export default function Navbar() {
               </>
             )}
 
-            {/* ── Language dropdown (desktop only) ── */}
             <div className="hidden md:block">
               <div
                 className={`relative ${
@@ -256,7 +232,6 @@ export default function Navbar() {
               </div>
             </div>
 
-            {/* ── Hamburger (mobile only) ── */}
             <IconButton
               onClick={() => setMobileMenuOpen((open) => !open)}
               aria-label="Toggle mobile menu"
@@ -340,7 +315,6 @@ export default function Navbar() {
                   {t('links.chatbot')}
               </IconButton>
 
-              {/* ── Logged-in: Profile + Logout + Dashboard IconButtons (mobile) ── */}
               {!isAuthPage && user && (
                 <>
                   {isAdmin && (

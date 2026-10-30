@@ -107,7 +107,6 @@ export default function AnnouncementModal({ onClose }: { onClose: () => void }) 
         onClick={(e) => e.stopPropagation()}
         className="bg-white border-2 border-(--color-text) w-full max-w-xl md:max-w-2xl relative max-h-[90vh] flex flex-col shadow-[8px_8px_0_0_rgba(0,0,0,0.15)]"
       >
-        {/* Header */}
         <div className="flex items-center justify-between p-4 md:p-6 border-b-2 border-(--color-text) bg-white z-10">
           <div className="flex items-center gap-3 min-w-0 ltr:pr-4 rtl:pl-4">
             <LuMegaphone size={22} className="shrink-0 stroke-[2.5px]" />
@@ -125,7 +124,6 @@ export default function AnnouncementModal({ onClose }: { onClose: () => void }) 
           </button>
         </div>
 
-        {/* Body */}
         <div className="overflow-y-auto p-4 md:p-6 flex flex-col gap-5 custom-scrollbar">
           <Input
             inputDir={dir}
@@ -145,7 +143,6 @@ export default function AnnouncementModal({ onClose }: { onClose: () => void }) 
           />
         </div>
 
-        {/* Footer */}
         <div className="p-4 md:p-6 border-t-2 border-(--color-text) bg-white flex justify-end gap-4 z-10">
           <button
             onClick={submit}

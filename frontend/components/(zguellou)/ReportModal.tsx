@@ -129,7 +129,6 @@ export default function ReportModal({ onClose }: { onClose: () => void }) {
           className="w-full sm:max-w-[70%] lg:max-w-[50%] bg-(--color-surface) border-2 border-(--color-text) shadow-[4px_4px_0_0_var(--color-text)]"
           onClick={(e) => e.stopPropagation()}
         >
-          {/* Header */}
           <div className="bg-(--color-highlight) border-b-[3px] border-b-black p-6 sm:p-8">
             <h1
               id="report-modal-title"
@@ -142,9 +141,7 @@ export default function ReportModal({ onClose }: { onClose: () => void }) {
             </p>
           </div>
 
-          {/* Body */}
           <div className="p-6 sm:p-8 flex flex-col gap-5">
-            {/* Category */}
             <div className="flex flex-col gap-3">
               <p className="text-sm font-bold uppercase tracking-wide">
                 {t('categoryLabel')}
@@ -169,7 +166,6 @@ export default function ReportModal({ onClose }: { onClose: () => void }) {
               </div>
             </div>
 
-            {/* Title */}
             <Input
               label={t('titleLabel') + "*"}
               type="text"
@@ -181,7 +177,6 @@ export default function ReportModal({ onClose }: { onClose: () => void }) {
               }}
             />
 
-            {/* Content */}
             <Input
               label={t('contentLabel') + "*"}
               multiline
@@ -193,7 +188,6 @@ export default function ReportModal({ onClose }: { onClose: () => void }) {
               }}
             />
 
-            {/* Email — anonymous only */}
             {!user && (
               <div>
                 <Input
@@ -210,7 +204,6 @@ export default function ReportModal({ onClose }: { onClose: () => void }) {
               </div>
             )}
 
-            {/* Footer buttons — same layout as DeleteAccountModal */}
             <div className="flex flex-col md:flex-row gap-3 mt-1">
               <FullButton
                 onClick={submit}

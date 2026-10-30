@@ -135,6 +135,11 @@
         "description": "La page que vous cherchez n'existe pas.",
         "home": "Retourner à l'accueil"
     },
+    "error": {
+        "title": "Une erreur est survenue",
+        "description": "Une erreur inattendue s'est produite. Veuillez réessayer.",
+        "home": "Retour à l'accueil"
+    },
     "register": {
         "title": "Rejoignez\nLe Réseau.",
         "subtitle": "LA PORTE D'ENTRÉE // INITIALISATION DE L'IDENTITÉ",
