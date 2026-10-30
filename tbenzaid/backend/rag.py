@@ -5,17 +5,14 @@ import pdfplumber
 import chromadb
 from chromadb.utils import embedding_functions
 from dotenv import load_dotenv
+from fastapi import HTTPException
 load_dotenv()
 
-dev = os.getenv("DEV", "true").lower() == "true"
+
 
 sessions = {}
 
-
-if dev:
-    vectorstore_path = '../../storage/vectorstore'
-else:
-    vectorstore_path = './vectorstore'
+vectorstore_path = './vectorstore'
 
 client = chromadb.PersistentClient(path=vectorstore_path)
 embed = embedding_functions.SentenceTransformerEmbeddingFunction(model_name="all-MiniLM-L6-v2")
@@ -37,7 +34,7 @@ def chunk_text(text, size=400, overlap=50):
     return chunks
 
 
-def read_pdf(filepath):
+def read_pdf(filepath, user_id="default_user"):
     filename = os.path.basename(filepath)
     pdf = pdfplumber.open(filepath)
     full_text = ""
@@ -49,18 +46,27 @@ def read_pdf(filepath):
     pdf.close()
 
     profile_text, path_text = split_profile_and_path(full_text)
+    
     if profile_text:
-        collection.upsert(documents=[profile_text])
+        collection.upsert(
+            documents=[profile_text],
+            ids=[f"{user_id}_profile"]
+        )
+
     chunks = chunk_text(path_text)
     if chunks:
-        collection.upsert(documents=chunks)
+        chunk_ids = [f"{user_id}_path_{i}" for i in range(len(chunks))]
+        chunk_metadatas = [{"user_id": user_id} for _ in chunks]
+
+        collection.upsert(
+            documents=chunks,
+            ids=chunk_ids,
+            metadatas=chunk_metadatas
+        )
 
 
 def read_all():
-    if dev:
-        folder = '../../storage/pdfs'
-    else:
-        folder = './pdf'
+    folder = './pdfs'
     for f in os.listdir(folder):
         if f.endswith(".pdf"):
             read_pdf(os.path.join(folder, f))
@@ -78,7 +84,7 @@ def get_path_context(user_id, question):
     results = collection.query(
         query_texts=[question],
         n_results=4,
-        where={"$and": [{"user_id": user_id}, {"type": "path"}]},
+        where={"user_id": user_id},
     )
     if results["documents"] and results["documents"][0]:
         return "\n---\n".join(results["documents"][0])
@@ -88,7 +94,6 @@ def get_similar_paths(question):
     results = collection.query(
         query_texts=[question],
         n_results=6,
-        where={"type": "path"},
     )
 
     if results["documents"] and results["documents"][0]:
@@ -99,11 +104,13 @@ def get_similar_paths(question):
 
 
 def build_system_prompt(profile_text):
-    return f"""
+    prompt = f"""
 Tu es un conseiller d'orientation spécialisé dans le système éducatif marocain.
 
-PROFIL UTILISATEUR:
-{profile_text or "Aucun profil disponible."}
+RÈGLE D'ANONYMAT ET GESTION DU PRENOM:
+- Tu peux adresser l'utilisateur par son prénom UNIQUEMENT s'il s'est présenté lui-même dans cette discussion.
+- Ne cite et n'utilise JAMAIS les noms ou prénoms d'individus présents dans les documents/contexte (comme Sara, Imane, Omar, etc.).
+- Traite tous les parcours issus du contexte de manière 100% anonyme (ex: "Pour un Bac Sciences Math...", "Un parcours possible est..."), même si le prénom de l'utilisateur actuel est à l'intérieur des documents.
 
 LANGUE:
 La langue de réponse est déterminée par l'application.
@@ -124,6 +131,7 @@ RÈGLES PDF:
 - Ne suppose jamais des informations sur le profil de l'utilisateur.
 - Si une information nécessaire n'est pas disponible dans le contexte, dis simplement qu'elle n'est pas disponible.
 - Ne recommande pas une école, une formation, une ville ou un parcours qui n'est pas présent dans le contexte fourni.
+- **ANONYMISATION STRICTE : Ne cite jamais les noms de personnes ou de profils présents dans le contexte (comme Sara, Imane, Omar, etc.). Présente toujours les parcours de manière neutre et générale (par exemple, en fonction du type de Bac ou de profil, sans mentionner d'individus).**
 
 RÈGLES:
 - Si un contexte (PATH ou PROFIL) est fourni dans le message, utilise uniquement ce contexte et n'invente rien.
@@ -153,7 +161,7 @@ def call_llm_stream(messages):
     serve = os.getenv("SERVER")
     model = os.getenv("MODEL")
     if not (key and serve and model):
-        raise RuntimeError("LLM is not configured")
+        raise HTTPException(status_code=500, detail="LLM is not configured properly.")
     try:
        with httpx.stream(
             "POST",
@@ -200,6 +208,8 @@ Reply with only one word:
 MY_PATH if the question asks about the user's own educational/career path or how to reach their target career.
 
 CAREER_PATH if the user asks about a path for a career, job, school, or goal that is different from the user's target career.
+Examples:
+- Profile target is "Avocat" (Lawyer), but the user asks: "How do I become a Data Scientist?" or "What schools should I study to become a web developer?"
 
 PERSONNEL if the user asks about their personal information such as age, BAC, grades, or target job.
 

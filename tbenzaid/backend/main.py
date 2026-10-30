@@ -53,12 +53,13 @@ app.add_middleware(
 )
 
 
-@app.post("/read")
-def read():
-    read_all()
+@app.on_event("startup")
+def startup_event():
+        read_all()
 
 
-@app.delete("/chat/{user_id}")
+
+@app.delete("/chat/{user_id}", status_code=204)
 def reset_chat(user_id: str):
     sessions.pop(user_id, None)
     return {"message": "Chat reset successfully"}
@@ -79,7 +80,12 @@ def chat(request: Request, req: ChatRequest):
     if profile_text is None:
         profile_text = None
 
+    if len(sessions.get(req.user_id, [])) >= 30:
+        sessions.pop(req.user_id, None)
+
     if req.user_id not in sessions:
+        if len(sessions) >= 30:
+            sessions.pop(next(iter(sessions)))
         sessions[req.user_id] = [
             {
                 "role": "system",

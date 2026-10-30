@@ -1,56 +1,53 @@
-"use client";
+"use client"
 
-import { useEffect, useRef, useState } from "react";
-import ReactMarkdown from "react-markdown";
-import { useLocale, useTranslations } from "next-intl";
+import { useEffect, useRef, useState } from "react"
+import ReactMarkdown from "react-markdown"
+import { useLocale, useTranslations } from "next-intl"
 
-import { sendMessage } from "../lib/api";
-import { useAuth } from "@/app/(zguellou)/providers/AuthProvider";
-import { useAuthFetch } from "@/app/(zguellou)/hooks/useAuthFetch";
-import { useMediaQuery } from "@/app/(zguellou)/hooks/useMediaQuery";
+import { sendMessage } from "../lib/api"
+import { useAuth } from "@/app/(zguellou)/providers/AuthProvider"
+import { useAuthFetch } from "@/app/(zguellou)/hooks/useAuthFetch"
+import { useMediaQuery } from "@/app/(zguellou)/hooks/useMediaQuery"
 
 export default function ChatbotPage() {
-  const locale = useLocale();
-  const isArabic = locale === "ar";
+  const locale = useLocale()
+  const isArabic = locale === "ar"
 
-  const { user, accessToken, isInitialized } = useAuth();
-  const authFetch = useAuthFetch();
+  const { user, accessToken, isInitialized } = useAuth()
+  const authFetch = useAuthFetch()
 
-  const t = useTranslations("chatbot");
+  const t = useTranslations("chatbot")
 
-  const [user_Id, setUser_Id] = useState<string | null>(null);
-  const [userName, setUserName] = useState<string | null>(null);
-  const [messages, setMessages] = useState<{ role: string; content: string }[]>(
-    [],
-  );
-  const [input, setInput] = useState("");
-  const [isLoading, setIsLoading] = useState(false);
-  const [isThinking, setIsThinking] = useState(false);
+  const [user_Id, setUser_Id] = useState<string | null>(null)
+  const [userName, setUserName] = useState<string | null>(null)
+  const [messages, setMessages] = useState<{ role: string; content: string }[]>([])
+  const [input, setInput] = useState("")
+  const [isLoading, setIsLoading] = useState(false)
+  const [isThinking, setIsThinking] = useState(false)
 
-  const chatRef = useRef<HTMLDivElement>(null);
+  const chatRef = useRef<HTMLDivElement>(null)
 
-  const isMobile = useMediaQuery("768px");
+
+  const isMobile = useMediaQuery("768px")
 
   useEffect(() => {
     if (chatRef.current) {
-      chatRef.current.scrollTop = chatRef.current.scrollHeight;
+      chatRef.current.scrollTop = chatRef.current.scrollHeight
     }
-  }, [messages, isLoading]);
+  }, [messages, isLoading])
 
   useEffect(() => {
     if (!user_Id) {
-      return;
+      return
     }
 
-    const savedMessages = localStorage.getItem(`chat_messages_${user_Id}`);
+    const savedMessages = localStorage.getItem(`chat_messages_${user_Id}`)
 
     if (savedMessages) {
-      const parsedMessages = JSON.parse(savedMessages);
+      const parsedMessages = JSON.parse(savedMessages)
 
-      if (
-        parsedMessages.length <= 1 &&
-        (parsedMessages.length === 0 || parsedMessages[0].role === "assistant")
-      ) {
+      if (parsedMessages.length ===  1)
+      {
         setMessages([
           {
             role: "assistant",
@@ -58,27 +55,17 @@ export default function ChatbotPage() {
               userId: userName ?? "",
             }),
           },
-        ]);
+        ])
       } else {
-        setMessages(parsedMessages);
+        setMessages(parsedMessages)
       }
-
-      return;
+      return
     }
-
-    setMessages([
-      {
-        role: "assistant",
-        content: t("greeting", {
-          userId: userName ?? "",
-        }),
-      },
-    ]);
-  }, [user_Id, userName, locale]);
+  }, [user_Id, userName, locale])
 
   useEffect(() => {
     if (!isInitialized) {
-      return;
+      return
     }
 
     if (user && accessToken) {
@@ -88,97 +75,97 @@ export default function ChatbotPage() {
             `${process.env.NEXT_PUBLIC_AUTH_API_URL}/api/auth/profile`,
             {
               method: "GET",
-            },
-          );
+            }
+          )
 
           if (!res.ok) {
-            throw new Error("Failed to fetch profile");
+            throw new Error("Failed to fetch profile")
           }
 
-          const data = await res.json();
+          const data = await res.json()
 
-          setUser_Id(data.user.id);
+          setUser_Id(data.user.id)
           setUserName(
             `${data.user.first_name === null ? "" : data.user.first_name} ${
               data.user.last_name === null ? "" : data.user.last_name
-            }`.trim(),
-          );
+            }`.trim()
+          )
         } catch (error) {
-          console.error("Profile fetch error:", error);
+          console.error("Profile fetch error:", error)
         }
-      };
+      }
 
-      fetchProfile();
-      return;
+      fetchProfile()
+      return
     }
 
-    let guestId = localStorage.getItem("chatbot_guest_id");
+    let guestId = localStorage.getItem("chatbot_guest_id")
 
     if (!guestId) {
-      guestId = crypto.randomUUID();
-      localStorage.setItem("chatbot_guest_id", guestId);
+      guestId = crypto.randomUUID()
+      localStorage.setItem("chatbot_guest_id", guestId)
     }
 
-    setUser_Id(guestId);
-    setUserName(null);
-  }, [isInitialized, user, accessToken]);
+    setUser_Id(guestId)
+    setUserName(null)
+  }, [isInitialized, user, accessToken])
 
   useEffect(() => {
     if (!user_Id || messages.length === 0) {
-      return;
+      return
     }
 
-    localStorage.setItem(`chat_messages_${user_Id}`, JSON.stringify(messages));
-  }, [messages, user_Id]);
+    localStorage.setItem(`chat_messages_${user_Id}`, JSON.stringify(messages))
+  }, [messages, user_Id])
 
   async function handleSend() {
     if (!input.trim() || !user_Id) {
-      return;
+      return
     }
 
     setMessages((prev) => [
       ...prev,
       { role: "user", content: input },
       { role: "assistant", content: "" },
-    ]);
+    ])
 
-    setInput("");
-    setIsLoading(true);
-    setIsThinking(true);
+    setInput("")
+    setIsLoading(true)
+    setIsThinking(true)
 
     try {
-      let answer = "";
+      let answer = ""
 
       await sendMessage(user_Id, input, locale, (chunk) => {
-        setIsThinking(false);
+        setIsThinking(false)
 
-        answer += chunk;
+        answer += chunk
 
         setMessages((prev) => {
-          const updated = [...prev];
+          const updated = [...prev]
 
           updated[updated.length - 1] = {
             role: "assistant",
             content: answer,
-          };
+          }
 
-          return updated;
-        });
-      });
+          return updated
+        })
+      })
     } catch (error) {
       setMessages((prev) => {
-        const updated = [...prev];
+        const updated = [...prev]
 
         updated[updated.length - 1] = {
           role: "assistant",
           content: "Something went wrong.",
-        };
+        }
 
-        return updated;
-      });
+        return updated
+      })
     } finally {
-      setIsThinking(false);
-      setIsLoading(false);
+      setIsThinking(false)
+      setIsLoading(false)
     }
   }
 
@@ -188,14 +175,14 @@ export default function ChatbotPage() {
         `${process.env.NEXT_PUBLIC_RAG_API_URL}/chat/${user_Id}`,
         {
           method: "DELETE",
-        },
-      );
+        }
+      )
 
       if (!res.ok) {
-        throw new Error("Failed to reset chat");
+        throw new Error("Failed to reset chat")
       }
 
-      localStorage.removeItem(`chat_messages_${user_Id}`);
+      localStorage.removeItem(`chat_messages_${user_Id}`)
 
       setMessages([
         {
@@ -204,14 +191,15 @@ export default function ChatbotPage() {
             userId: userName ?? "",
           }),
         },
-      ]);
+      ])
 
-      setInput("");
-      setIsLoading(false);
+      setInput("")
+      setIsLoading(false)
     } catch (error) {
-      console.error("Failed to reset", error);
+      console.error("Failed to reset", error)
     }
   }
+
 
   return (
     <main

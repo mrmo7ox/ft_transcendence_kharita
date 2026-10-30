@@ -105,8 +105,8 @@ services:
       - ./tbenzaid/.env
     volumes:
       - ./tbenzaid/backend:/usr/src/app
-      - ./storage/pdfs:/usr/src/app/pdfs
-      - ./storage/vectorstore:/usr/src/app/vectorstore
+      - ./tbenzaid/backend/pdfs:/usr/src/app/pdfs
+      - ./tbenzaid/backend/vectorstore:/usr/src/app/vectorstore
     depends_on:
       db:
         condition: service_healthy
