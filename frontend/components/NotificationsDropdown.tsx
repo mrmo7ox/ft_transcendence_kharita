@@ -50,7 +50,7 @@ export default function NotificationsDropdown({ open, onToggle, }: { open: boole
       markAllRead();
     }
     wasOpen.current = open;
-  }, [open, markAllRead]);
+  }, [open]);
 
   return (
     <div className="relative">

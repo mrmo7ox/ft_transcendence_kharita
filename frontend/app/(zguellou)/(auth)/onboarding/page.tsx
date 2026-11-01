@@ -18,12 +18,7 @@ import SkipIcon from '@/public/icons/auth/SkipIcon';
 import ArrowRightIcon from '@/public/icons/auth/ArrowRight';
 import InfoIcon from '@/public/icons/auth/InfoIcon';
 
-import {
-  CURRENT_YEAR,
-  BIRTH_YEARS,
-  DIPLOMA_LEVELS,
-  categoryIconMap,
-} from '@/app/(zguellou)/constants'
+import { CURRENT_YEAR, BIRTH_YEARS, DIPLOMA_LEVELS, categoryIconMap, } from '@/app/(zguellou)/constants'
 
 type OnboardingFormData = {
   first_name: string;
@@ -201,17 +196,7 @@ const Step2Content = ({ formData, errors, updateField, t }: any) => {
   );
 };
 
-const Step3Content = ({
-  formData,
-  errors,
-  updateField,
-  t,
-  diplomas,
-  diplomaFieldsList,
-  handleLevelChange,
-  handleDiplomaChange,
-  updateDiplomaFieldValue,
-}: any) => {
+const Step3Content = ({ formData, errors, updateField, t, diplomas, diplomaFieldsList, handleLevelChange, handleDiplomaChange, updateDiplomaFieldValue, }: any) => {
   const selectedLevel = formData.diploma_level ? Number(formData.diploma_level) : null;
   const diplomasAtLevel = selectedLevel !== null ? diplomas.filter((d: Diploma) => d.rank === selectedLevel) : [];
 
@@ -274,7 +259,7 @@ const Step3Content = ({
               <div>
                 <Input
                   label={t('step3.diplomaNote')}
-                  type="text"
+                  type="number"
                   placeholder="10.00"
                   dir="ltr"
                   value={formData.diploma_note}
@@ -287,7 +272,7 @@ const Step3Content = ({
                 <div key={field.id}>
                   <Input
                     label={field.name}
-                    type="text"
+                    type="number"
                     dir="ltr"
                     value={formData.diploma_fields[field.id] ?? ''}
                     onChange={(e) => updateDiplomaFieldValue(field.id, e.target.value)}
@@ -351,7 +336,6 @@ export default function OnboardingPage() {
   const [categories, setCategories] = useState<Option[]>([]);
   const [diplomas, setDiplomas] = useState<Diploma[]>([]);
   const [diplomaFieldsList, setDiplomaFieldsList] = useState<Field[]>([]);
-  const [finished, setFinished] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 
   function getCookie(name: string): string | null {
@@ -408,7 +392,7 @@ export default function OnboardingPage() {
       }
     }
     loadOptions();
-  }, [authFetch]);
+  }, []);
 
   // Fetch fields when diploma changes
   useEffect(() => {
@@ -429,7 +413,7 @@ export default function OnboardingPage() {
       }
     }
     loadFields();
-  }, [formData.diploma_id, authFetch]);
+  }, [formData.diploma_id]);
 
   const updateField = <K extends keyof OnboardingFormData>(field: K, value: OnboardingFormData[K]) => {
     setFormData((prev) => ({ ...prev, [field]: value }));
@@ -496,14 +480,12 @@ export default function OnboardingPage() {
     clearStorage();
     clearCookie('onboarding_entry');
     router.replace('/profile');
-    setFinished(true);
   };
 
   const finishFlow = async (finalData: OnboardingFormData) => {
     if (!hasAnyNonDefaultValue(finalData)) {
       clearStorage();
       clearCookie('onboarding_entry');
-      setFinished(true);
       router.replace('/profile');
       return;
     }
@@ -571,10 +553,6 @@ export default function OnboardingPage() {
     }
     await finishFlow(formData);
   };
-
-  if (finished) {
-    return <div>{t('finishedMessage')}</div>;
-  }
 
   const progressRatio = step >= 2 ? 0.5 + (step - 2) * 0.25 : 0;
 

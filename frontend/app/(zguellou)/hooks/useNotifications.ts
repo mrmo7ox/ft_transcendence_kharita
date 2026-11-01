@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useSocket } from '../providers/SocketProvider';
 import { useAuth } from '../providers/AuthProvider';
 import { useAuthFetch } from '../hooks/useAuthFetch';
@@ -35,9 +35,8 @@ export function useNotifications() {
     programs: 0,
     reports: 0,
   });
-  const fetchedRef = useRef(false);
 
-  const fetchAll = useCallback(async () => {
+  const fetchAll = async () => {
     try {
       const calls: Promise<Response>[] = [
         authFetch(`${BASE}/api/notifications?limit=30`),
@@ -65,9 +64,9 @@ export function useNotifications() {
         });
       }
     } catch {}
-  }, [authFetch, isAdmin]);
+  }
 
-  const refreshAdminCounts = useCallback(async () => {
+  const refreshAdminCounts = async () => {
     if (!isAdmin) 
       return;
     try {
@@ -81,12 +80,11 @@ export function useNotifications() {
         reports: counts.reports ?? 0,
       });
     } catch {}
-  }, [authFetch, isAdmin]);
+  }
 
   useEffect(() => {
-    if (!socket || fetchedRef.current) 
+    if (!socket) 
       return;
-    fetchedRef.current = true;
 
     fetchAll();
 
@@ -136,18 +134,11 @@ export function useNotifications() {
         socket.off('report:reviewed', onAdminCountsChanged);
       }
     };
-  }, [socket, fetchAll, refreshAdminCounts, isAdmin]);
+  }, [socket]);
 
-  const markRead = useCallback(
-    async (id: string) => {
-      await authFetch(`${BASE}/api/notifications/${id}/read`, { method: 'POST' });
-    },
-    [authFetch]
-  );
-
-  const markAllRead = useCallback(async () => {
+  const markAllRead = async () => {
     await authFetch(`${BASE}/api/notifications/read-all`, { method: 'POST' });
-  }, [authFetch]);
+  }
 
   const adminTotal =
     adminCounts.universities + adminCounts.programs + adminCounts.reports;
@@ -159,9 +150,6 @@ export function useNotifications() {
     unreadCount,
     adminCounts,
     totalBadge,
-    markRead,
     markAllRead,
-    refresh: fetchAll,
-    refreshAdminCounts,
   };
 }

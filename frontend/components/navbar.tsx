@@ -81,7 +81,8 @@ export default function Navbar() {
             onClick={closeMobileMenu}
             className="shrink-0"
           >
-            <Logo priority className="h-9 w-auto sm:h-11" />
+            <Logo priority className="hidden sm:block h-9 w-auto sm:h-11" />
+            <Logo priority className="block sm:hidden h-9 w-auto sm:h-11" variant='icon' />
           </Link>
 
           {!isAuthPage && (

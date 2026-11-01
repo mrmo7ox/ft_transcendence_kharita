@@ -83,8 +83,8 @@ app.use("/api", (req, res, next) => {
 // routes
 app.use("/api/auth", authRoutes);
 
-app.get("/api/categories", categoriesController.getCategories);
 app.get("/api/cities", citiesController.getCities);
+app.get("/api/categories", categoriesController.getCategories);
 app.get("/api/diplomas", diplomatController.getDiplomas);
 app.get("/api/diplomas/:id/fields", diplomatController.getDiplomaFields);
 

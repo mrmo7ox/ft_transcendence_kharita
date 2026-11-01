@@ -38,9 +38,6 @@ router.post('/change-own-password', authenticate, changeOwnPasswordRateLimit, ch
 router.get('/google', googleRedirectRateLimit, authController.googleRedirect);
 router.get('/google/callback', googleCallbackRateLimit, authController.googleCallback);
 
-router.get('/admin-test', authenticate, authorize('ADMIN'), (req, res) => {
-  res.json({ message: 'Admin access granted' });
-});
 
 module.exports = router;
 

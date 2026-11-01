@@ -22,7 +22,7 @@ type Diploma = { id: string; rank: number; name: string };
 type Field = { id: string; name: string };
 
 export default function ProfilePage() {
-  const { user, accessToken, isInitialized, refreshToken, clearAuth } = useAuth();
+  const { user, accessToken, isInitialized, clearAuth } = useAuth();
   const authFetch = useAuthFetch();
   const router = useRouter();
   const t = useTranslations();
@@ -83,10 +83,7 @@ export default function ProfilePage() {
       router.replace('/login');
       return;
     }
-    if (user && !accessToken) {
-      refreshToken().catch(() => router.replace('/login'));
-    }
-  }, [isInitialized, user, accessToken, refreshToken, router]);
+  }, [isInitialized, user, router]);
 
   useEffect(() => {
     if (!isInitialized)
@@ -116,7 +113,7 @@ export default function ProfilePage() {
     };
 
     fetchProfile();
-  }, [isInitialized, user, authFetch]);
+  }, [isInitialized, user]);
 
   useEffect(() => {
     if (fullUser) {
@@ -137,7 +134,7 @@ export default function ProfilePage() {
       }
     };
     fetchCategories();
-  }, [isInitialized, user, authFetch]);
+  }, [isInitialized, user ]);
 
   useEffect(() => {
     if (!isInitialized || !user) return;
@@ -152,7 +149,7 @@ export default function ProfilePage() {
       }
     };
     fetchDiplomas();
-  }, [isInitialized, user, authFetch]);
+  }, [isInitialized, user ]);
 
   // Fetch fields when diploma changes in edit mode
   useEffect(() => {
@@ -173,7 +170,7 @@ export default function ProfilePage() {
       }
     };
     fetchFields();
-  }, [draftDiplomaId, authFetch]);
+  }, [draftDiplomaId ]);
 
   // Edit handlers
   const startEditing = () => {
@@ -282,24 +279,67 @@ export default function ProfilePage() {
     setProfilePicPreview(URL.createObjectURL(file));
   };
 
+  const validateForm = (): Record<string, string> => {
+    const errors: Record<string, string> = {};
+
+    const first = draft.first_name.trim();
+    const last = draft.last_name.trim();
+
+    if (first.length < 2 || first.length > 30) {
+      errors.first_name = t('validation.lengthRange', { min: 2, max: 30 });
+    }
+    if (last.length < 2 || last.length > 30) {
+      errors.last_name = t('validation.lengthRange', { min: 2, max: 30 });
+    }
+
+    if (!draftIsDropout) {
+      if (draftDiplomaNote !== '') {
+        const grade = Number(draftDiplomaNote);
+        if (Number.isNaN(grade)) {
+          errors.diploma_note = t('validation.numberInvalid');
+        } else if (grade < 0 || grade > 20) {
+          errors.diploma_note = t('validation.numberRange', { min: 0, max: 20 });
+        }
+      }
+
+      for (const field of diplomaFieldsList) {
+        const val = draftDiplomaFields[field.id];
+        if (val === undefined || val === null || val === '')
+          continue;
+
+        const num = Number(val);
+        if (Number.isNaN(num)) {
+          errors[`diploma_field_${field.id}`] = t('validation.numberInvalid');
+        } else if (num < 0 || num > 100) {
+          errors[`diploma_field_${field.id}`] = t('validation.numberRange', { min: 0, max: 100 });
+        }
+      }
+    }
+
+    return errors;
+  };
+
   const saveProfile = async () => {
+    const validationErrors = validateForm();
+    if (Object.keys(validationErrors).length > 0) {
+      // setFieldErrors(validationErrors);
+      return;
+    }
+
     setSaving(true);
     setSaveError(null);
     let orderedDiplomaFieldIds: string[] = [];
     try {
       const formData = new FormData();
 
-      // Append file (if changed)
       if (profilePicFile) {
         formData.append('profile_pic', profilePicFile);
       }
 
-      // Personal info
       if (draft.first_name.trim()) formData.append('first_name', draft.first_name.trim());
       if (draft.last_name.trim()) formData.append('last_name', draft.last_name.trim());
       if (draft.year_of_birth) formData.append('year_of_birth', draft.year_of_birth);
 
-      // Categories
       const currentCategoryIds = fullUser.interested_categories?.map((c: any) => c.category_id) || [];
       const hasCategoryChanges =
         draftCategories.length !== currentCategoryIds.length ||
@@ -308,7 +348,6 @@ export default function ProfilePage() {
         formData.append('interested_category_ids', JSON.stringify(draftCategories));
       }
 
-      // Academic info
       if (draftIsDropout !== fullUser.is_dropout) {
         formData.append('is_dropout', String(draftIsDropout));
       }

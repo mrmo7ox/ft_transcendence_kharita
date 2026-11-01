@@ -1,6 +1,6 @@
 'use client';
 
-import { createContext, useContext, useRef, useState, useEffect, ReactNode, useCallback } from 'react';
+import { createContext, useContext, useRef, useState, useEffect, ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
 import { jwtDecode } from 'jwt-decode';
 
@@ -45,9 +45,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const accessTokenRef = useRef<string | null>(null);
 
-  const getAccessToken = useCallback(() => accessTokenRef.current, []);
+  const getAccessToken = () => accessTokenRef.current;
 
-  const refreshToken = useCallback(async (): Promise<string> => {
+  const refreshToken = async (): Promise<string> => {
     if (refreshPromise) return refreshPromise;
 
     refreshPromise = (async () => {
@@ -84,7 +84,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     })();
 
     return refreshPromise;
-  }, []);
+  }
 
   useEffect(() => {
     const initAuth = async () => {
@@ -100,16 +100,15 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     };
 
     initAuth();
-  }, [refreshToken]);
+  }, []);
 
-  const setAuth = useCallback((token: string, user: User) => {
+  const setAuth = (token: string, user: User) => {
     accessTokenRef.current = token;
     setAccessToken(token);
     setUser(user);
-  }, []);
+  };
 
-  const clearAuth = useCallback(
-    async (options?: { skipServer?: boolean }): Promise<void> => {
+  const clearAuth = async (options?: { skipServer?: boolean }): Promise<void> => {
       try {
         if (!options?.skipServer) {
           const token = accessTokenRef.current;
@@ -130,9 +129,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         setUser(null);
         router.replace('/login');
       }
-    },
-    [router]
-  );
+    }
 
   return (
     <AuthContext.Provider value={{ user, accessToken, isInitialized, getAccessToken, setAuth, clearAuth, refreshToken }}>

@@ -3,18 +3,7 @@
 import { useTranslations } from "next-intl";
 import Link from "next/link";
 
-interface ErrorWithDigest extends Error 
-{
-  digest?: string;
-}
-
-interface ErrorProps 
-{
-  error: ErrorWithDigest;
-  reset: () => void;
-}
-
-export default function Error({ error, reset }: ErrorProps) {
+export default function ErrorPage() {
   const t = useTranslations("error");
 
   return (
@@ -33,13 +22,6 @@ export default function Error({ error, reset }: ErrorProps) {
           </p>
 
           <div className="mt-6 flex gap-4 justify-center">
-            <button
-              onClick={() => reset()}
-              className="uppercase bg-(--color-bg) border-2 border-(--color-text) px-6 py-3 font-semibold shadow-[4px_4px_0_0_var(--color-text)] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_0_var(--color-text)] active:translate-x-1 active:translate-y-1 active:shadow-none"
-            >
-              Try again
-            </button>
-
             <Link
               href="/"
               className="uppercase bg-(--color-bg) border-2 border-(--color-text) px-6 py-3 font-semibold shadow-[4px_4px_0_0_var(--color-text)] transition-all hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_0_var(--color-text)] active:translate-x-1 active:translate-y-1 active:shadow-none"

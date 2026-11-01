@@ -229,7 +229,12 @@
         "passwordRequired": "Password is required.",
         "passwordInvalid": "8 characters minimum, including uppercase, lowercase, number and symbol.",
         "confirmPasswordRequired": "Please confirm your password.",
-        "passwordsDoNotMatch": "Passwords do not match."
+        "passwordsDoNotMatch": "Passwords do not match.",
+        "numberMin": "Value must be at least {min}.",
+        "numberMax": "Value must be at most {max}.",
+        "numberRange": "Value must be between {min} and {max}.",
+        "lengthRange": "Must be between {min} and {max} characters.",
+        "numberInvalid": "Please enter a valid number."
     },
     "verify2fa": {
         "title": "VERIFY IDENTITY",
@@ -408,7 +413,7 @@
             "diplomaYearError": "Diploma year must be between 2000 and {year}",
             "diplomaNote": "Diploma grade",
             "gradeError": "Must be between 0 and 20",
-            "invalidNumber": "Please enter a positive integer (1 to 999).",
+            "invalidNumber": "Please enter a positive integer (0 to 100).",
             "title": "Your Academic Path",
             "subtitle": "Define your current level to unlock personalized career mapping.",
             "skip": "skip"

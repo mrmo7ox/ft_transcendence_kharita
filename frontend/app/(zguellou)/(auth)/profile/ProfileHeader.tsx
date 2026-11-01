@@ -6,24 +6,7 @@ import LogoutIcon from '@/public/icons/auth/LogoutIcon';
 import { FaTrash } from 'react-icons/fa';
 import { LuTrash } from 'react-icons/lu';
 
-export default function ProfileHeader({
-  fullUser,
-  isEditing,
-  saving,
-  profilePicPreview,
-  fieldErrors,
-  isMdOrLarger,
-  truncateName,
-  onEdit,
-  onSave,
-  onCancel,
-  onClearAuth,
-  onDeleteAccount,
-  onFileChange,
-  fileInputRef,
-  sharedStyles,
-  t,
-}: any) {
+export default function ProfileHeader({ fullUser, isEditing, saving, profilePicPreview, fieldErrors, isMdOrLarger, truncateName, onEdit, onSave, onCancel, onClearAuth, onDeleteAccount, onFileChange, fileInputRef, sharedStyles, t, }: any) {
 
   return (
     <div className={`${sharedStyles} flex flex-wrap items-center justify-between gap-4`}>

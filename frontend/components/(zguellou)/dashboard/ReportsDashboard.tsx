@@ -1,19 +1,9 @@
 'use client';
 
-import { useCallback, useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useTranslations } from 'next-intl';
 import { toast } from 'sonner';
-import {
-  LuTriangleAlert,
-  LuClock,
-  LuCircleCheck,
-  LuEye,
-  LuX,
-  LuHand,
-  LuUndo2,
-  LuCheck,
-  LuTrash,
-} from 'react-icons/lu';
+import { LuTriangleAlert, LuClock, LuCircleCheck, LuEye, LuX, LuHand, LuUndo2, LuCheck, LuTrash } from 'react-icons/lu';
 import Input from '@/components/input';
 import { useAuthFetch } from '@/app/(zguellou)/hooks/useAuthFetch';
 import { useAuth } from '@/app/(zguellou)/providers/AuthProvider';
@@ -75,7 +65,7 @@ const ReportsDashboard = () => {
 
   const [busyId, setBusyId] = useState<string | null>(null);
 
-  const load = useCallback(async () => {
+  const load = async () => {
     try {
       setIsLoading(true);
       const res = await authFetch(`${BASE}/api/reports?status=all`);
@@ -88,11 +78,11 @@ const ReportsDashboard = () => {
     } finally {
       setIsLoading(false);
     }
-  }, [authFetch, t]);
+  }
 
   useEffect(() => {
     load();
-  }, [load]);
+  }, []);
 
 
   useEffect(() => {
@@ -105,7 +95,7 @@ const ReportsDashboard = () => {
       socket.off('report:new', onReportChanged);
       socket.off('report:reviewed', onReportChanged);
     };
-  }, [socket, load])
+  }, [socket])
 
   const newCount = reports.filter((r) => r.status === 'new').length;
   const inProgressCount = reports.filter((r) => r.status === 'in_progress').length;

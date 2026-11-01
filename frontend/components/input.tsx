@@ -1,6 +1,6 @@
 'use client';
 
-import { forwardRef, useState, useId, useRef, useEffect, InputHTMLAttributes, ReactNode, ChangeEvent } from 'react';
+import { useState, useId, useRef, useEffect, InputHTMLAttributes, ReactNode, ChangeEvent } from 'react';
 import { FiEye, FiEyeOff } from 'react-icons/fi';
 import Link from 'next/link';
 import { useTranslations } from 'next-intl';
@@ -18,23 +18,7 @@ interface InputProps extends InputHTMLAttributes<HTMLInputElement> {
 
 const EMAIL_REGEX = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/;
 
-const Input = forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProps>(({
-  label,
-  icon,
-  helper,
-  error: externalError,
-  type,
-  className,
-  containerClassName,
-  inputDir,
-  forgotPasswordHref,
-  multiline,
-  value,
-  onChange,
-  onBlur,
-  required,
-  ...props
-}, ref) => {
+export default function Input({ label, icon, helper, error: externalError, type, className, containerClassName, inputDir, forgotPasswordHref, multiline, value, onChange, onBlur, required, min, max, ...props }: InputProps) {
   const t = useTranslations();
   const [showPassword, setShowPassword] = useState(false);
   const [internalError, setInternalError] = useState<string | null>(null);
@@ -65,12 +49,44 @@ const Input = forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProps>(({
 
   const handleBlur = (e: React.FocusEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const val = e.target.value as string;
+    let validationError: string | null = null;
 
     if (isEmail && val && !EMAIL_REGEX.test(val)) {
-      setInternalError(t('validation.emailInvalid'));
-    } else {
-      setInternalError(null);
+      validationError = t('validation.emailInvalid');
     }
+
+    if (type === 'number' && val !== '') {
+      const num = Number(val);
+      const hasMin = min !== undefined && min !== '';
+      const hasMax = max !== undefined && max !== '';
+      const minNum = hasMin ? Number(min) : undefined;
+      const maxNum = hasMax ? Number(max) : undefined;
+
+      if (Number.isNaN(num)) {
+        validationError = t('validation.numberInvalid');
+      } else if (minNum !== undefined && maxNum !== undefined && (num < minNum || num > maxNum)) {
+        validationError = t('validation.numberRange', { min: minNum, max: maxNum });
+      } else if (minNum !== undefined && num < minNum) {
+        validationError = t('validation.numberMin', { min: minNum });
+      } else if (maxNum !== undefined && num > maxNum) {
+        validationError = t('validation.numberMax', { max: maxNum });
+      }
+    }
+
+    const isTextLike = type === undefined || type === 'text';
+    if (isTextLike && val !== '') {
+      const num = val.length;
+      const hasMin = min !== undefined && min !== '';
+      const hasMax = max !== undefined && max !== '';
+      const minNum = hasMin ? Number(min) : undefined;
+      const maxNum = hasMax ? Number(max) : undefined;
+
+      if (minNum !== undefined && maxNum !== undefined && (num < minNum || num > maxNum)) {
+        validationError = t('validation.lengthRange', { min: minNum, max: maxNum });
+      }
+    }
+
+    setInternalError(validationError);
 
     if (onBlur) {
       onBlur(e as React.FocusEvent<HTMLInputElement>);
@@ -126,14 +142,7 @@ const Input = forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProps>(({
       <div className="relative">
         {multiline ? (
           <textarea
-            ref={(el) => {
-              textareaRef.current = el;
-              if (typeof ref === 'function') {
-                ref(el);
-              } else if (ref) {
-                (ref as React.MutableRefObject<HTMLTextAreaElement | null>).current = el;
-              }
-            }}
+            ref={textareaRef}
             id={inputId}
             value={value}
             onChange={handleChange}
@@ -147,10 +156,11 @@ const Input = forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProps>(({
           />
         ) : (
           <input
-            ref={ref as React.Ref<HTMLInputElement>}
             type={inputType}
             value={value}
             id={inputId}
+            min={min}
+            max={max}
             onChange={handleChange}
             onBlur={handleBlur}
             className={sharedClassName}
@@ -180,8 +190,4 @@ const Input = forwardRef<HTMLInputElement | HTMLTextAreaElement, InputProps>(({
       )}
     </div>
   );
-});
-
-Input.displayName = 'Input';
-
-export default Input;
+};

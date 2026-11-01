@@ -27,14 +27,24 @@ export default function ChatbotPage() {
 
   const chatRef = useRef<HTMLDivElement>(null)
 
+  const isDesktop = useMediaQuery("768px")
 
-  const isMobile = useMediaQuery("768px")
+    useEffect(() => {
+    setMessages([
+          {
+            role: "assistant",
+            content: t("greeting", {
+              userId: userName ?? "",
+            }),
+          },
+        ])
+  }, [])
 
   useEffect(() => {
     if (chatRef.current) {
       chatRef.current.scrollTop = chatRef.current.scrollHeight
     }
-  }, [messages, isLoading])
+  }, [messages, isLoading, isThinking])
 
   useEffect(() => {
     if (!user_Id) {
@@ -46,8 +56,7 @@ export default function ChatbotPage() {
     if (savedMessages) {
       const parsedMessages = JSON.parse(savedMessages)
 
-      if (parsedMessages.length ===  1)
-      {
+      if (parsedMessages.length === 1) {
         setMessages([
           {
             role: "assistant",
@@ -200,15 +209,14 @@ export default function ChatbotPage() {
     }
   }
 
-
   return (
     <main
       dir={isArabic ? "rtl" : "ltr"}
-      className="flex-1 flex w-full items-center justify-center bg-(--color-surface) bg-[radial-gradient(#d6d6d6_1px,transparent_1px)] [background-size:24px_24px] p-3 sm:p-8"
+      className="flex h-[calc(100dvh-80px)] min-h-0 w-full items-center justify-center overflow-hidden bg-(--color-surface) bg-[radial-gradient(#d6d6d6_1px,transparent_1px)] [background-size:24px_24px] p-3 sm:p-8"
     >
-      <div className="stretch container flex h-full min-w-0 flex-col">
-        <div className="flex w-full overflow-hidden border-[3px] border-black bg-white shadow-[8px_8px_0px_#000]">
-          {isMobile ? (
+      <div className="container flex h-full min-h-0 min-w-0 flex-col">
+        {isDesktop && (
+          <div className="flex w-full shrink-0 overflow-hidden border-[3px] border-black bg-white shadow-[8px_8px_0px_#000]">
             <div className="border-2 border-black p-6">
               <h2 className="w-48 text-2xl font-black tracking-wide">
                 KHARITA AI
@@ -218,22 +226,21 @@ export default function ChatbotPage() {
                 {t("moroccanOrientation")}
               </p>
             </div>
-          ) : null}
 
-          <header className="min-w-0 flex-1 border-2 border-black bg-[#0f7c82] p-3 sm:px-10 sm:py-8">
-            <h1 className="text-2xl font-black text-white sm:text-4xl">
-              {t("title")}
-            </h1>
+            <header className="min-w-0 flex-1 border-2 border-black bg-[#0f7c82] p-3 sm:px-10 sm:py-8">
+              <h1 className="text-2xl font-black text-white sm:text-4xl">
+                {t("title")}
+              </h1>
 
-            <p className="mt-2 text-[10px] uppercase tracking-[0.14em] text-white/80 sm:mt-3 sm:text-base sm:tracking-[0.18em]">
-              {t("subtitle")}
-            </p>
-          </header>
-        </div>
-
+              <p className="mt-2 text-[10px] uppercase tracking-[0.14em] text-white/80 sm:mt-3 sm:text-base sm:tracking-[0.18em]">
+                {t("subtitle")}
+              </p>
+            </header>
+          </div>
+        )}
         <div className="flex min-h-0 w-full min-w-0 flex-1 overflow-hidden border-[3px] border-black bg-white shadow-[8px_8px_0px_#000]">
-          {isMobile ? (
-            <aside className="flex flex-col border-x-[4px] border-black bg-white">
+          {isDesktop ? (
+            <aside className="flex min-h-0 flex-col overflow-y-auto border-x-[4px] border-black bg-white">
               <div className="py-9">
                 <p className="mb-9 text-center text-base font-black uppercase tracking-wide">
                   {t("title_sug")}
@@ -271,15 +278,15 @@ export default function ChatbotPage() {
             </aside>
           ) : null}
 
-          <div className="flex min-w-0 flex-1 flex-col">
+          <div className="flex min-h-0 min-w-0 flex-1 flex-col">
             <section
               ref={chatRef}
-              className="flex-1 overflow-y-auto bg-[#fafafa] p-3 sm:p-8"
+              className="min-h-0 flex-1 overflow-y-auto overscroll-contain bg-[#fafafa] p-3 sm:p-8"
             >
               <div className="space-y-4 sm:space-y-6">
                 {messages.map((message, index) => {
                   if (message.role === "assistant" && !message.content) {
-                    return null;
+                    return null
                   }
 
                   return (
@@ -296,7 +303,7 @@ export default function ChatbotPage() {
                     >
                       <ReactMarkdown>{message.content}</ReactMarkdown>
                     </div>
-                  );
+                  )
                 })}
 
                 {isThinking && (
@@ -312,8 +319,8 @@ export default function ChatbotPage() {
               </div>
             </section>
 
-            {!isMobile && (
-              <div className="p-2 pr-3">
+            {!isDesktop && (
+              <div className="shrink-0 p-2 pr-3">
                 <button
                   onClick={resetChat}
                   className="w-full cursor-pointer border-[2px] border-black bg-[#DFFF00] p-2 px-4 text-sm font-bold uppercase shadow-[3px_3px_0px_#000] transition hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-none sm:border-[3px] sm:p-3 sm:px-5 sm:text-base sm:shadow-[4px_4px_0px_#000]"
@@ -323,7 +330,7 @@ export default function ChatbotPage() {
               </div>
             )}
 
-            <footer className="border-t-[3px] border-black bg-white p-3 pr-4 sm:p-6">
+            <footer className="shrink-0 border-t-[3px] border-black bg-white p-3 pr-4 sm:p-6">
               <div className="flex gap-2 sm:gap-4">
                 <input
                   type="text"
@@ -331,7 +338,7 @@ export default function ChatbotPage() {
                   onChange={(e) => setInput(e.target.value)}
                   onKeyDown={(e) => {
                     if (e.key === "Enter" && !isLoading) {
-                      handleSend();
+                      handleSend()
                     }
                   }}
                   placeholder={t("placeholder")}
@@ -355,5 +362,5 @@ export default function ChatbotPage() {
         </div>
       </div>
     </main>
-  );
+  )
 }

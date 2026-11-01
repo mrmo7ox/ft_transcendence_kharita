@@ -5,31 +5,7 @@ import Dropdown from '@/components/dropdown';
 import ToggleSwitch from '@/components/toggle-switch';
 import { DIPLOMA_LEVELS, CURRENT_YEAR } from '@/app/(zguellou)/constants';
 
-export default function AcademicInfoSection({
-    fullUser,
-    isEditing,
-    draftIsDropout,
-    setDraftIsDropout,
-    draftDiplomaLevel,
-    setDraftDiplomaLevel,
-    draftDiplomaId,
-    setDraftDiplomaId,
-    draftDiplomaYear,
-    setDraftDiplomaYear,
-    draftDiplomaNote,
-    setDraftDiplomaNote,
-    draftDiplomaFields,
-    setDraftDiplomaFields,
-    diplomas,
-    diplomaFieldsList,
-    fieldErrors,
-    isMdOrLarger,
-    truncateName,
-    labelStyle,
-    inputStyle,
-    sharedStyles,
-    t,
-}: any) {
+export default function AcademicInfoSection({ fullUser, isEditing, draftIsDropout, setDraftIsDropout, draftDiplomaLevel, setDraftDiplomaLevel, draftDiplomaId, setDraftDiplomaId, draftDiplomaYear, setDraftDiplomaYear, draftDiplomaNote, setDraftDiplomaNote, draftDiplomaFields, setDraftDiplomaFields, diplomas, diplomaFieldsList, fieldErrors, isMdOrLarger, truncateName, labelStyle, inputStyle, sharedStyles, t, }: any) {
     const handleLevelChange = (level: string) => {
         setDraftDiplomaLevel(level);
         setDraftDiplomaId('');
@@ -105,8 +81,10 @@ export default function AcademicInfoSection({
 
                                     <Input
                                         label={t('onboarding.step3.diplomaNote')}
-                                        type="text"
+                                        type="number"
                                         placeholder="10.00"
+                                        min={0}
+                                        max={20}
                                         dir="ltr"
                                         value={draftDiplomaNote}
                                         error={fieldErrors.diploma_note}
@@ -119,7 +97,9 @@ export default function AcademicInfoSection({
                                         <div key={field.id}>
                                             <Input
                                                 label={field.name}
-                                                type="text"
+                                                type="number"
+                                                min={0}
+                                                max={100}
                                                 dir="ltr"
                                                 value={draftDiplomaFields[field.id] ?? ''}
                                                 onChange={(e) => updateDiplomaFieldValue(field.id, e.target.value)}

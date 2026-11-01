@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useEffect, useCallback } from "react"
+import { useState, useEffect } from "react"
 import { useTranslations } from "next-intl"
 import PendingUniversities from "./PendingUniversities"
 import AllUniversities from "./AllUniversities"
@@ -126,7 +126,7 @@ const UniversitiesTab = () => {
     const authFetch = useAuthFetch()
     const socket = useSocket()
 
-    const fetchData = useCallback(async () => {
+    const fetchData = async () => {
         try 
         {
             setIsLoading(true)
@@ -153,11 +153,11 @@ const UniversitiesTab = () => {
         {
             setIsLoading(false)
         }
-    }, [authFetch, t])
+    }
 
     useEffect(() => {
         fetchData()
-    }, [fetchData])
+    }, [])
 
     useEffect(() => {
         if (!socket) 
@@ -169,7 +169,7 @@ const UniversitiesTab = () => {
             socket.off('university:new', onChange)
             socket.off('university:reviewed', onChange)
         }
-    }, [socket, fetchData])
+    }, [socket])
 
     if (isLoading)
         return <UniversitiesTabSkeleton />

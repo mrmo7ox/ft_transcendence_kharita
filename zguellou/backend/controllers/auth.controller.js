@@ -196,7 +196,7 @@ async function completeAuthentication({ user, deviceId, isNewDevice, req, res, r
 
     await sendNewDeviceAlertEmail({
       to: user.email,
-      deviceName: req.body.deviceName || 'Unknown',
+      deviceName: 'Unknown',
       locale,
       revokeToken,
       ip: ipAddress,
@@ -253,7 +253,7 @@ async function register(req, res, next) {
         user.id,
         fingerprint,
         deviceIdHash,
-        req.body.deviceName || 'Unknown',
+        'Unknown',
         req.headers['user-agent'],
         req.ip
       ]
@@ -285,7 +285,7 @@ async function register(req, res, next) {
       httpOnly: true,
       secure: process.env.NODE_ENV === 'production',
       sameSite: 'lax',
-      maxAge: 30 * 24 * 60 * 60 * 1000,
+      maxAge: 365 * 24 * 60 * 60 * 1000,
     });
 
     res.cookie('onboarding_entry', 'granted', {
@@ -417,7 +417,7 @@ async function login(req, res, next) {
           user.id,
           fingerprint,
           deviceIdHash,
-          req.body.deviceName || 'Unknown',
+          'Unknown',
           req.headers['user-agent'],
           req.ip
         ]
@@ -1250,7 +1250,7 @@ async function googleRedirect(req, res) {
     httpOnly: true,
     secure: process.env.NODE_ENV === 'production',
     sameSite: 'lax',
-    maxAge: 5 * 60 * 1000, // 5 minutes
+    maxAge: 5 * 60 * 1000,
   });
 
   const url = googleClient.generateAuthUrl({
@@ -1318,7 +1318,6 @@ async function googleCallback(req, res, next) {
     const { code, state } = req.query;
     const expectedState = req.cookies?.google_oauth_state;
     res.clearCookie('google_oauth_state');
-    console.log("req: ", req.headers);
 
     // CSRF validation kayna fl RFC 
     if (!code || !state || !expectedState || state !== expectedState) {
@@ -1443,7 +1442,7 @@ async function googleCallback(req, res, next) {
           user.id,
           fingerprint,
           deviceIdHash,
-          req.body.deviceName || 'Unknown',
+          'Unknown',
           req.headers['user-agent'],
           req.ip,
         ]

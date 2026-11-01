@@ -36,6 +36,9 @@ export default function PersonalInfoSection({
                         <p className={labelStyle}>{t('profile.firstName')}</p>
                         {isEditing ? (
                             <Input
+                                type="text"
+                                min={2}
+                                max={30}
                                 value={draft.first_name}
                                 error={fieldErrors.first_name}
                                 onChange={(e) => setDraft((d) => ({ ...d, first_name: e.target.value }))}
@@ -52,6 +55,8 @@ export default function PersonalInfoSection({
                         <p className={labelStyle}>{t('profile.lastName')}</p>
                         {isEditing ? (
                             <Input
+                                min={2}
+                                max={30}
                                 value={draft.last_name}
                                 error={fieldErrors.last_name}
                                 onChange={(e) => setDraft((d) => ({ ...d, last_name: e.target.value }))}

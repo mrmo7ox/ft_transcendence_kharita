@@ -224,7 +224,12 @@
         "passwordRequired": "Le mot de passe est requis.",
         "passwordInvalid": "8 caractères minimum, incluant majuscule, minuscule, chiffre et symbole.",
         "confirmPasswordRequired": "Veuillez confirmer votre mot de passe.",
-        "passwordsDoNotMatch": "Les mots de passe ne correspondent pas."
+        "passwordsDoNotMatch": "Les mots de passe ne correspondent pas.",
+        "numberMin": "La valeur doit être supérieure ou égale à {min}.",
+        "numberMax": "La valeur doit être inférieure ou égale à {max}.",
+        "numberRange": "La valeur doit être comprise entre {min} et {max}.",
+        "lengthRange": "La longueur doit être comprise entre {min} et {max} caractères.",
+        "numberInvalid": "Veuillez saisir un nombre valide."
     },
     "verify2fa": {
         "title": "VÉRIFIER L'IDENTITÉ",
@@ -468,7 +473,7 @@
             "diplomaYearError": "L'année du diplôme doit être comprise entre 2000 et {year}",
             "diplomaNote": "Note du diplôme",
             "gradeError": "Doit être comprise entre 0 et 20",
-            "invalidNumber": "Veuillez saisir un nombre entier positif (1 à 999).",
+            "invalidNumber": "Veuillez saisir un nombre entier positif (0 à 100).",
             "title": "Votre parcours académique",
             "subtitle": "Définissez votre niveau actuel pour débloquer un mapping de carrière personnalisé.",
             "skip": "ignorer"

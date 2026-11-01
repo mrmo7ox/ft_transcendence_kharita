@@ -1,7 +1,7 @@
 'use client'
 
-import { useState, useEffect, useCallback } from 'react'
-import { useTranslations, useLocale } from 'next-intl'
+import { useState, useEffect } from 'react'
+import { useTranslations } from 'next-intl'
 import { toast } from 'sonner'
 import { LuGraduationCap } from "react-icons/lu"
 import { FaBookOpen } from "react-icons/fa"
@@ -74,7 +74,6 @@ export interface Category
 
 const ProgramsDashboard = () => {
     const t = useTranslations('dashboard.programsDashboardTab')
-    const locale = useLocale()
     const [approvedPrograms, setApprovedPrograms] = useState<Program[]>([])
     const [pendingPrograms, setPendingPrograms] = useState<Program[]>([])
     const [diplomas, setDiplomas] = useState<Diploma[]>([])
@@ -86,7 +85,7 @@ const ProgramsDashboard = () => {
     const [jobs, setJobs] = useState<Jobs[]>([])
     const socket = useSocket()
 
-    const fetchPrograms = useCallback(async () => {
+    const fetchPrograms = async () => {
         try 
         {
             setIsLoading(true)
@@ -122,11 +121,11 @@ const ProgramsDashboard = () => {
         {
             setIsLoading(false)
         }
-    }, [authFetch, t])
+    }
 
     useEffect(() => {
         fetchPrograms()
-    }, [fetchPrograms, locale])
+    }, [])
 
     useEffect(() => {
         if (!socket) 
@@ -138,7 +137,7 @@ const ProgramsDashboard = () => {
             socket.off('program:new', onChange)
             socket.off('program:reviewed', onChange)
         }
-    }, [socket, fetchPrograms])
+    }, [socket])
 
     if (isLoading)
         return <ProgramsSkeleton />

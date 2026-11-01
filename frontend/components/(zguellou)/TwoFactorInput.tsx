@@ -11,14 +11,7 @@ interface TwoFactorInputProps {
   className?: string;
 }
 
-export default function TwoFactorInput({
-  value,
-  onChange,
-  onComplete,
-  disabled = false,
-  length = 6,
-  className = '',
-}: TwoFactorInputProps) {
+export default function TwoFactorInput({ value, onChange, onComplete, disabled = false, length = 6, className = '', }: TwoFactorInputProps) {
   const inputsRef = useRef<(HTMLInputElement | null)[]>([]);
 
   const digits = value.padEnd(length, ' ').slice(0, length).split('');
