@@ -69,7 +69,7 @@ app.use(
 const getLocale = require("./utils/locale");
 
 // Prevent caching of all API responses
-app.use("/api", (req, res, next) => {
+app.use("/api/auth", (req, res, next) => {
   res.setHeader(
     "Cache-Control",
     "no-store, no-cache, must-revalidate, private",

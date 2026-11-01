@@ -18,7 +18,7 @@ from path_finder import find_paths
 app = Flask(__name__)
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1)
 CORS(app, origins=[os.environ["FRONTEND_URL"]])
-Limiter(get_remote_address, app=app, default_limits=[os.environ.get("RATE_LIMIT", "60 per minute")])
+Limiter(get_remote_address, app=app, default_limits=[os.environ.get("RATE_LIMIT", "8000 per minute")])
 
 
 @app.before_request

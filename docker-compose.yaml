@@ -235,7 +235,6 @@ services:
     restart: unless-stopped
     volumes:
       - ./infra/prometheus:/etc/prometheus:ro
-      - prometheus_data:/prometheus
     networks:
       - transcendence_network
 
@@ -260,18 +259,13 @@ services:
     environment:
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD}
     volumes:
-      - ./infra/grafana/provisioning:/etc/grafana/provisioning:ro
-      - ./infra/grafana/dashboards:/etc/grafana/dashboards:ro
-      - grafana_data:/var/lib/grafana
+      - ./infra/grafana:/etc/grafana/provisioning:ro
     networks:
       - transcendence_network
 
 networks:
   transcendence_network:
     name: transcendence_network
-    driver: bridge
 
 volumes:
   db_data:
-  prometheus_data:
-  grafana_data:
