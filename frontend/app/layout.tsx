@@ -14,9 +14,10 @@ const cairo = Cairo({ subsets: ["arabic", "latin"], variable: "--font-cairo" });
 export async function generateMetadata(): Promise<Metadata> {
   const locale = await getLocale();
   const t = await getTranslations({ locale, namespace: 'metadata' });
-  const baseUrl = 'https://kharita.ma';
+  const baseUrl = process.env.NEXT_PUBLIC_FRONTEND_URL!;
   const brand = `/brand/${brandDir(locale)}`;
   return {
+    metadataBase: new URL(baseUrl),
     title: t('title'),
     description: t('description'),
     alternates: {

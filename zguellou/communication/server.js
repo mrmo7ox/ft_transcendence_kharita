@@ -10,7 +10,6 @@ if (missing.length > 0) {
 const express = require('express');
 const http = require('http');
 const cors = require('cors');
-const helmet = require('helmet');
 const compression = require('compression');
 const cookieParser = require('cookie-parser');
 const morgan = require('morgan');
@@ -28,9 +27,6 @@ const app = express();
 const server = http.createServer(app);
 const PORT = process.env.NOTIF_PORT || 7001;
 
-app.set('trust proxy', 1);
-
-app.use(helmet());
 app.use(compression());
 app.use(cors({
   origin: process.env.FRONTEND_URL || 'http://localhost:3000',
@@ -38,6 +34,8 @@ app.use(cors({
 }));
 app.use(cookieParser());
 app.use(express.json({ limit: '1mb' }));
+
+app.set('trust proxy', 1)
 
 morgan.token('url-redacted', (req) =>
   (req.originalUrl || req.url).replace(/([?&])token=[^&]+/g, '$1token=[REDACTED]'));

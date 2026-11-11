@@ -1,3 +1,4 @@
+import ArrowRightIcon from "@/public/icons/auth/ArrowRight";
 import { getTranslations } from "next-intl/server";
 import Link from "next/link";
 
@@ -43,8 +44,9 @@ export default async function Hero() {
       </p>
 
       <div className="mt-8 flex flex-wrap gap-4">
-        <Link href="/path" className={`${buttonBase} bg-(--color-accent-soft)`}>
-          {t("enterGrid")} →
+        <Link href="/path" className={`${buttonBase} bg-(--color-accent-soft) flex gap-3 items-center`}>
+          {t("enterGrid")}
+          <ArrowRightIcon className="h-4" />
         </Link>
         <a href="#contact" className={`${buttonBase} bg-(--color-surface)`}>
           {t("contactUs")}

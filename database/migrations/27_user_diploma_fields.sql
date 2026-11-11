@@ -7,6 +7,3 @@ CREATE TABLE IF NOT EXISTS user_diploma_fields (
   updated_at timestamptz NOT NULL DEFAULT now(),
   UNIQUE (user_diploma_id, field_id)
 );
-
-CREATE INDEX IF NOT EXISTS user_diploma_fields_user_diploma_id_idx ON user_diploma_fields (user_diploma_id);
-CREATE INDEX IF NOT EXISTS user_diploma_fields_field_id_idx ON user_diploma_fields (field_id);

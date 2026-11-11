@@ -100,7 +100,7 @@ export default function ChatbotPage() {
             }`.trim()
           )
         } catch (error) {
-          console.error("Profile fetch error:", error)
+
         }
       }
 
@@ -205,7 +205,7 @@ export default function ChatbotPage() {
       setInput("")
       setIsLoading(false)
     } catch (error) {
-      console.error("Failed to reset", error)
+      
     }
   }
 

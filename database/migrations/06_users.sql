@@ -34,5 +34,3 @@ CREATE TABLE IF NOT EXISTS users (
   CONSTRAINT users_admin_2fa_required CHECK (role NOT IN ('ADMIN', 'SUPERADMIN') OR is_2fa_enabled = true)
 
 );
-
-CREATE UNIQUE INDEX IF NOT EXISTS users_email_uidx ON users (email) WHERE email IS NOT NULL;

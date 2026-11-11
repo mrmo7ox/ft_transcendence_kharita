@@ -25,6 +25,7 @@ app.add_middleware(
     allow_origins=[os.getenv("FRONTEND_URL", "")],
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type", "Authorization"],
+    allow_credentials=True,
 )
 
 app.include_router(universities_router)

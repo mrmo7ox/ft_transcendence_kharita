@@ -388,7 +388,7 @@ export default function OnboardingPage() {
         setCategories((await categoriesRes.json()).categories);
         setDiplomas((await diplomasRes.json()).diplomas);
       } catch (err) {
-        console.error('Failed to load onboarding options', err);
+
       }
     }
     loadOptions();
@@ -408,7 +408,6 @@ export default function OnboardingPage() {
         const json = await res.json();
         setDiplomaFieldsList(json.fields || []);
       } catch (err) {
-        console.error('Failed to load diploma fields', err);
         setDiplomaFieldsList([]);
       }
     }
@@ -530,7 +529,6 @@ export default function OnboardingPage() {
       clearStorage();
       router.replace('/profile');
     } catch (err: any) {
-      console.error('Profile update error:', err);
       if (err.errors && Array.isArray(err.errors)) {
         const fieldErrorMap: Record<string, string> = {};
         err.errors.forEach((e: any) => {

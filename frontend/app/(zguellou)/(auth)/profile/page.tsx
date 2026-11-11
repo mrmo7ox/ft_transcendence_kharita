@@ -79,10 +79,7 @@ export default function ProfilePage() {
   // Auth & profile fetch
   useEffect(() => {
     if (!isInitialized) return;
-    if (!user) {
-      router.replace('/login');
-      return;
-    }
+    if (!user) return;
   }, [isInitialized, user, router]);
 
   useEffect(() => {
@@ -106,7 +103,6 @@ export default function ProfilePage() {
         const data = await res.json();
         setFullUser(data.user);
       } catch (error) {
-        console.error('Profile fetch error:', error);
       } finally {
         setLoadingProfile(false);
       }
@@ -130,7 +126,6 @@ export default function ProfilePage() {
         const data = await res.json();
         setAllCategories(data.categories || []);
       } catch (err) {
-        console.error('Failed to fetch categories', err);
       }
     };
     fetchCategories();
@@ -145,7 +140,6 @@ export default function ProfilePage() {
         setDiplomas(data.diplomas || []);
 
       } catch (err) {
-        console.error('Failed to fetch diplomas', err);
       }
     };
     fetchDiplomas();
@@ -165,7 +159,6 @@ export default function ProfilePage() {
         const data = await res.json();
         setDiplomaFieldsList(data.fields || []);
       } catch (err) {
-        console.error('Failed to fetch diploma fields', err);
         setDiplomaFieldsList([]);
       }
     };

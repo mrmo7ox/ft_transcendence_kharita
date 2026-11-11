@@ -122,7 +122,6 @@ export function AuthProvider({ children }: { children: ReactNode }) {
           });
         }
       } catch (error) {
-        console.error('Logout API error:', error);
       } finally {
         accessTokenRef.current = null;
         setAccessToken(null);

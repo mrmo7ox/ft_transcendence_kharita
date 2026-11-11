@@ -1,7 +1,3 @@
--- =============================================================
--- 30_seed_repo.sql -- original hand-written seed data (from seeds/)
--- =============================================================
-
 -- ---- seed: categories ----
 INSERT INTO categories (name) VALUES
   ('SCIENCE_TECHNOLOGY_ENGINEERING'),

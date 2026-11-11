@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react';
 import { useTranslations } from 'next-intl';
 import { useAuth } from '@/app/(zguellou)/providers/AuthProvider';
+import { useAuthFetch } from '@/app/(zguellou)/hooks/useAuthFetch';
 
 type Message = {
   id: number;
@@ -16,22 +17,19 @@ type ContactDashboardProps = {
   apiUrl?: string;
 };
 
+<ContactDashboard />
+
 export default function ContactDashboard({ apiUrl = `${process.env.NEXT_PUBLIC_YABOUNNA_API_URL}/contact` }: ContactDashboardProps) {
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(false);
   const t = useTranslations('dashboard');
-  const { getAccessToken, isInitialized } = useAuth();
+  const authFetch = useAuthFetch()
 
   useEffect(() => {
-    if (!isInitialized) return;
-
     async function fetchMessages() {
       try {
-        const token = getAccessToken();
-        const response = await fetch(apiUrl, {
-          headers: token ? { Authorization: `Bearer ${token}` } : {},
-        });
+        const response = await authFetch(apiUrl);
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const data: Message[] = await response.json();
         setMessages(data);
@@ -43,7 +41,7 @@ export default function ContactDashboard({ apiUrl = `${process.env.NEXT_PUBLIC_Y
     }
 
     fetchMessages();
-  }, [apiUrl, isInitialized, getAccessToken]);
+  }, []);
 
   return (
     <div className="text-(--color-text)">

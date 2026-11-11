@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import { useTranslations } from 'next-intl';
 import Input from '../input';
+import ArrowRightIcon from '@/public/icons/auth/ArrowRight';
 
 const API_URL = process.env.NEXT_PUBLIC_YABOUNNA_API_URL;
 
@@ -99,9 +100,10 @@ export default function Contact() {
           <button
             type="submit"
             disabled={status === 'sending'}
-            className="w-full border-2 border-(--color-text) bg-(--color-accent-soft) py-4 font-bold uppercase shadow-[4px_4px_0_0_var(--color-text)] transition-all duration-100 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_0_var(--color-text)] disabled:opacity-50 disabled:cursor-not-allowed"
+            className="cursor-pointer w-full border-2 border-(--color-text) bg-(--color-accent-soft) py-4 font-bold uppercase shadow-[4px_4px_0_0_var(--color-text)] transition-all duration-100 hover:translate-x-0.5 hover:translate-y-0.5 hover:shadow-[2px_2px_0_0_var(--color-text)] disabled:opacity-50 disabled:cursor-not-allowed flex gap-3 justify-center items-center"
           >
-            {status === 'sending' ? t('sending') : `${t('send')} →`}
+            {status === 'sending' ? t('sending') : `${t('send')}`}
+            {status !== 'sending' && <ArrowRightIcon className='h-5'/>}
           </button>
 
           <div role="status" aria-live="polite">

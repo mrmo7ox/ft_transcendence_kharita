@@ -64,6 +64,18 @@ export default function Paths(props: myprops) {
                   <p className="text-xs text-gray-500">
                     {e.uni_abrv} · {t("years", { count: e.years_of_study })}
                   </p>
+                 {e.job_titles?.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mt-2">
+                      {e.job_titles.map((job, k) => (
+                        <span
+                          key={k}
+                          className="text-[10px] font-bold px-2 py-0.5 rounded-md border-2 border-(--color-text) bg-white shadow-[2px_2px_0_0_rgba(0,0,0)]"
+                        >
+                          {job.title}
+                        </span>
+                      ))}
+                    </div>
+                  )}
                 </div>
                 {j < path.programs.length - 1 && (
                   <ArrowRightIcon className="w-4 rtl:rotate-180" />

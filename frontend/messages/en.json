@@ -1,41 +1,41 @@
 {
-  "logo": "Kharita",
-  "metadata": {
-    "title": "Kharita | Your guide to higher education in Morocco",
-    "description": "Explore Moroccan universities, programs, and opportunities. Find your path with Kharita - by Moroccan students, for Moroccan futures.",
-    "keywords": "Morocco, higher education, universities, orientation, study in Morocco, engineering schools, business schools, architecture, Kharita"
-  },
-  "navbar": {
-    "links": {
-      "path": "Path Generator",
-      "universities": "Universities",
-      "chatbot": "Chatbot"
+    "logo": "Kharita",
+    "metadata": {
+        "title": "Kharita | Your guide to higher education in Morocco",
+        "description": "Explore Moroccan universities, programs, and opportunities. Find your path with Kharita - by Moroccan students, for Moroccan futures.",
+        "keywords": "Morocco, higher education, universities, orientation, study in Morocco, engineering schools, business schools, architecture, Kharita"
     },
-    "getStarted": "Get Started",
-    "login": "Log in",
-    "dashboard": "Dashboard",
-    "profile": "Profile",
-    "language": {
-      "en": "EN",
-      "fr": "FR",
-      "ar": "AR"
+    "navbar": {
+        "links": {
+            "path": "Path Generator",
+            "universities": "Universities",
+            "chatbot": "Chatbot"
+        },
+        "getStarted": "Get Started",
+        "login": "Log in",
+        "dashboard": "Dashboard",
+        "profile": "Profile",
+        "language": {
+            "en": "EN",
+            "fr": "FR",
+            "ar": "AR"
+        },
+        "logout": "Logout"
     },
-    "logout": "Logout"
-  },
-  "map": {
-    "loading": "Loading...",
-    "reset-map": "Reset",
-    "error": "Could not load universities.",
-    "campuses": "Campuses",
-    "programs": "Programs",
-    "noPrograms": "No programs listed yet.",
-    "about": "About",
-    "type": {
-      "PUBLIC": "Public",
-      "SEMI_PUBLIC": "Semi-public",
-      "PRIVATE": "Private"
-    }
-  },
+    "map": {
+        "loading": "Loading...",
+        "reset-map": "Reset",
+        "error": "Could not load universities.",
+        "campuses": "Campuses",
+        "programs": "Programs",
+        "noPrograms": "No programs listed yet.",
+        "about": "About",
+        "type": {
+            "PUBLIC": "Public",
+            "SEMI_PUBLIC": "Semi-public",
+            "PRIVATE": "Private"
+        }
+    },
   "path": {
     "showPathways": "Show pathways",
     "results": {
@@ -132,998 +132,1003 @@
     "birthYear": "Year of birth",
     "graduationYear": "Year you got this diploma"
   },
-  "footer": {
-    "phrase": "By Moroccan students, for Moroccan futures.",
-    "links": {
-      "reddit": "Reddit",
-      "supportUs": "Support Us",
-      "privacy": "Privacy",
-      "service": "Terms",
-      "report": "Report a problem"
-    }
-  },
-  "homePage": "By Moroccan students, for Moroccan futures.",
-  "notFound": {
-    "title": "Page not found",
-    "description": "The page you're looking for doesn't exist.",
-    "home": "Go back home"
-  },
-  "error": {
-    "title": "Something went wrong",
-    "description": "An unexpected error occurred. Please try again.",
-    "home": "Go back home"
-  },
-  "register": {
-    "title": "Join\nThe Network.",
-    "subtitle": "THE GATEWAY // INITIALIZING IDENTITY",
-    "continueWithGoogle": "CONTINUE WITH GOOGLE",
-    "orEnterManually": "Or enter manually",
-    "email": {
-      "label": "Email address",
-      "placeholder": "nomad@kharita.ma"
+    "footer": {
+        "phrase": "By Moroccan students, for Moroccan futures.",
+        "links": {
+            "reddit": "Reddit",
+            "supportUs": "Support Us",
+            "privacy": "Privacy",
+            "service" : "Terms",
+            "report": "Report a problem"
+        }
     },
-    "password": {
-      "label": "Password",
-      "placeholder": "••••••••",
-      "helper": "Minimum 8 characters with uppercase, lowercase, a number, and a symbol."
+    "homePage": "By Moroccan students, for Moroccan futures.",
+    "notFound": {
+        "title": "Page not found",
+        "description": "The page you're looking for doesn't exist.",
+        "home": "Go back home"
     },
-    "submit": "INITIALIZE PROTOCOLE",
-    "submitting": "INITIALIZING...",
-    "terms": {
-      "prefix": "By proceeding, you accept the",
-      "link": "Terms of Service",
-      "suffix": "."
+    "error": {
+        "title": "Something went wrong",
+        "description": "An unexpected error occurred. Please try again.",
+        "home": "Go back home"
+    },
+    "register": {
+        "title": "Join\nThe Network.",
+        "subtitle": "THE GATEWAY // INITIALIZING IDENTITY",
+        "continueWithGoogle": "CONTINUE WITH GOOGLE",
+        "orEnterManually": "Or enter manually",
+        "email": {
+            "label": "Email address",
+            "placeholder": "nomad@kharita.ma"
+        },
+        "password": {
+            "label": "Password",
+            "placeholder": "••••••••",
+            "helper": "Minimum 8 characters with uppercase, lowercase, a number, and a symbol."
+        },
+        "submit": "INITIALIZE PROTOCOLE",
+        "submitting": "INITIALIZING...",
+        "terms": {
+            "prefix": "By proceeding, you accept the",
+            "link": "Terms of Service",
+            "suffix": "."
+        },
+        "login": {
+            "text": "Already have an account?",
+            "link": "Log in"
+        }
     },
     "login": {
-      "text": "Already have an account?",
-      "link": "Log in"
-    }
-  },
-  "login": {
-    "title": "ACCESS\nTHE GRID.",
-    "subtitle": "PROTOCOL // AUTHENTICATION",
-    "continueWithGoogle": "CONTINUE WITH GOOGLE",
-    "orEnterManually": "OR ENTER MANUALLY",
-    "email": {
-      "label": "EMAIL ADDRESS",
-      "placeholder": "nomad@kharita.ma"
+        "title": "ACCESS\nTHE GRID.",
+        "subtitle": "PROTOCOL // AUTHENTICATION",
+        "continueWithGoogle": "CONTINUE WITH GOOGLE",
+        "orEnterManually": "OR ENTER MANUALLY",
+        "email": {
+            "label": "EMAIL ADDRESS",
+            "placeholder": "nomad@kharita.ma"
+        },
+        "password": {
+            "label": "PASSWORD",
+            "placeholder": "••••••••"
+        },
+        "submit": "INITIALIZE LOGIN",
+        "submitting": "INITIALIZING...",
+        "errors": {
+            "invalidCredentials": "Invalid credentials. Please try again."
+        },
+        "unregisteredEntity": "Unregistered entity?",
+        "register": "REGISTER"
     },
-    "password": {
-      "label": "PASSWORD",
-      "placeholder": "••••••••"
+    "forgotPassword": {
+        "title1": "FORGOT PASSWORD?",
+        "title": "RESET ACCESS",
+        "description": "Lost your credentials in the grid? Provide your primary identifier to initialize the secure recovery sequence.",
+        "rememberPassword": "Remember your password?",
+        "backToLogin": "Back to login",
+        "emailLabel": "Email Address",
+        "emailPlaceholder": "nomad@kharita.ma",
+        "sendResetLink": "INITIALIZE RECOVERY",
+        "sending": "INITIALIZING...",
+        "success": "A password reset link has been sent to your email.",
+        "error": "Something went wrong."
     },
-    "submit": "INITIALIZE LOGIN",
-    "submitting": "INITIALIZING...",
-    "errors": {
-      "invalidCredentials": "Invalid credentials. Please try again."
-    },
-    "unregisteredEntity": "Unregistered entity?",
-    "register": "REGISTER"
-  },
-  "forgotPassword": {
-    "title1": "FORGOT PASSWORD?",
-    "title": "RESET ACCESS",
-    "description": "Lost your credentials in the grid? Provide your primary identifier to initialize the secure recovery sequence.",
-    "rememberPassword": "Remember your password?",
-    "backToLogin": "Back to login",
-    "emailLabel": "Email Address",
-    "emailPlaceholder": "nomad@kharita.ma",
-    "sendResetLink": "INITIALIZE RECOVERY",
-    "sending": "INITIALIZING...",
-    "success": "A password reset link has been sent to your email.",
-    "error": "Something went wrong."
-  },
-  "resetPassword": {
-    "title": "RESET PASSWORD",
-    "description": "Enter your new credentials to regain access to the grid.",
-    "passwordLabel": "New Password",
-    "passwordPlaceholder": "••••••••",
-    "passwordHelper": "8 characters minimum, including uppercase, lowercase, number and symbol.",
-    "confirmPasswordLabel": "Confirm Password",
-    "confirmPasswordPlaceholder": "••••••••",
-    "submit": "UPDATE PASSWORD",
-    "submitting": "UPDATING...",
-    "success": "Password updated successfully. Redirecting to login...",
-    "rememberPassword": "Remember your password?",
-    "backToLogin": "Back to login",
-    "errors": {
-      "missingToken": "Invalid or missing reset token. Please request a new password reset link.",
-      "generic": "Something went wrong. Please try again."
+    "resetPassword": {
+        "title": "RESET PASSWORD",
+        "description": "Enter your new credentials to regain access to the grid.",
+        "passwordLabel": "New Password",
+        "passwordPlaceholder": "••••••••",
+        "passwordHelper": "8 characters minimum, including uppercase, lowercase, number and symbol.",
+        "confirmPasswordLabel": "Confirm Password",
+        "confirmPasswordPlaceholder": "••••••••",
+        "submit": "UPDATE PASSWORD",
+        "submitting": "UPDATING...",
+        "success": "Password updated successfully. Redirecting to login...",
+        "rememberPassword": "Remember your password?",
+        "backToLogin": "Back to login",
+        "errors": {
+            "missingToken": "Invalid or missing reset token. Please request a new password reset link.",
+            "generic": "Something went wrong. Please try again."
+        },
+        "validation": {
+            "passwordRequired": "Password is required.",
+            "passwordInvalid": "Password must be at least 8 characters and include uppercase, lowercase, a number, and a special character.",
+            "passwordsDoNotMatch": "Passwords do not match."
+        }
     },
     "validation": {
-      "passwordRequired": "Password is required.",
-      "passwordInvalid": "Password must be at least 8 characters and include uppercase, lowercase, a number, and a special character.",
-      "passwordsDoNotMatch": "Passwords do not match."
-    }
-  },
-  "validation": {
-    "emailRequired": "Email is required.",
-    "emailInvalid": "Please enter a valid email address.",
-    "passwordRequired": "Password is required.",
-    "passwordInvalid": "8 characters minimum, including uppercase, lowercase, number and symbol.",
-    "confirmPasswordRequired": "Please confirm your password.",
-    "passwordsDoNotMatch": "Passwords do not match."
-  },
-  "verify2fa": {
-    "title": "VERIFY IDENTITY",
-    "description": "Enter the 6-digit code sent to your email to complete authentication.",
-    "instruction": "Enter the verification code",
-    "verify": "Verify Code",
-    "verifying": "Verifying...",
-    "resendCode": "Resend code",
-    "sending": "Sending...",
-    "backToLogin": "Back to Login",
-    "codeExpiresIn": "Code expires in:",
-    "codeExpired": "Code has expired. Please request a new one.",
-    "tryAgainIn": "You can try again in:",
-    "loading": "Loading...",
-    "requestNewCode": "Request new code",
-    "errors": {
-      "invalidCode": "Please enter a valid 6-digit code.",
-      "missingToken": "Invalid verification session. Please log in again.",
-      "tooManyRequests": "Too many requests. Please wait before trying again.",
-      "generic": "Something went wrong. Please try again.",
-      "sessionExpired": "Your verification session has expired. Please log in again."
+        "emailRequired": "Email is required.",
+        "emailInvalid": "Please enter a valid email address.",
+        "passwordRequired": "Password is required.",
+        "passwordInvalid": "8 characters minimum, including uppercase, lowercase, number and symbol.",
+        "confirmPasswordRequired": "Please confirm your password.",
+        "passwordsDoNotMatch": "Passwords do not match.",
+        "numberMin": "Value must be at least {min}.",
+        "numberMax": "Value must be at most {max}.",
+        "numberRange": "Value must be between {min} and {max}.",
+        "lengthRange": "Must be between {min} and {max} characters.",
+        "numberInvalid": "Please enter a valid number."
     },
-    "revoke": {
-      "title": "Secure Your Account",
-      "kicker": "Security // Suspicious Login",
-      "description": "If you did not initiate this login, revoke all active sessions now. You will be signed out everywhere and asked to set a new password.",
-      "confirm": "Revoke All Sessions",
-      "cancel": "No, This Was Me",
-      "revoking": "Revoking…",
-      "successTitle": "Account Secured",
-      "success": "All active sessions have been revoked. You will be redirected to login.",
-      "errors": {
-        "missingToken": "This link is missing or expired.",
-        "generic": "Something went wrong. Please try again."
-      }
-    }
-  },
-  "profile": {
-    "updatePassword": "Update",
-    "changePicture": "Change picture",
-    "uploading": "Uploading...",
-    "classOf": "Class of",
-    "title": "PROFILE",
-    "role": "Role",
-    "loading": "Loading...",
-    "redirecting": "Redirecting...",
-    "edit": "EDIT PROFILE",
-    "save": "Save",
-    "saving": "Saving...",
-    "cancel": "Cancel",
-    "editError": "Failed to update profile.",
-    "personalInfo": "Personal Information",
-    "firstName": "First Name",
-    "lastName": "Last Name",
-    "email": "Email",
-    "yearOfBirth": "Year of Birth",
-    "academicInfo": "Academic Information",
-    "schoolLevel": "School Level",
-    "middleSchool": "Middle School",
-    "highSchool": "High School",
-    "filiereId": "Filiere ID",
-    "dropout": "Dropout",
-    "yes": "Yes",
-    "no": "No",
-    "highestDiploma": "Highest Diploma",
-    "bacYear": "Bac Year",
-    "bacGrade": "Bac Grade",
-    "regionalNote": "Regional Note",
-    "nationalNote": "National Note",
-    "continuousNote": "Continuous Note",
-    "interests": "Interests & Preferences",
-    "interestedCategories": "Interested Categories",
-    "interestedCities": "Interested Cities",
-    "canAffordPrivate": "Can Afford Private School",
-    "maxBudget": "Max Private Budget",
-    "profilePicture": "Profile picture",
-    "diploma": "Diploma",
-    "diplomaName": "Diploma Name",
-    "diplomaNote": "Grade",
-    "diplomaYear": "Year",
-    "diplomaFields": "Additional Details",
-    "securitySettings": "Security Settings",
-    "imageMimeTypeError": "Only JPEG, PNG and WEBP images are allowed.",
-    "imageSizeError": "Image must be smaller than 10MB.",
-    "imageCorruptError": "This file doesn't look like a valid image.",
-    "2fa": {
-      "remaining": "remaining",
-      "title": "Two-Factor Authentication",
-      "status": "Status:",
-      "enabledStatus": "ENABLED",
-      "disabledStatus": "DISABLED",
-      "enabledDescription": "2FA is currently enabled",
-      "disabledDescription": "2FA is currently disabled",
-      "confirmPassword": "Confirm Password",
-      "passwordPlaceholder": "••••••••",
-      "confirm": "Confirm",
-      "cancel": "Cancel",
-      "enabled": "2FA enabled successfully!",
-      "disabled": "2FA disabled successfully!",
-      "toggleError": "Failed to toggle 2FA",
-      "adminRequired": "2FA is mandatory for admin accounts - cannot be disabled."
-    },
-    "changePassword": {
-      "title": "Change Password",
-      "currentPlaceholder": "Current password",
-      "newPlaceholder": "New password",
-      "confirmPlaceholder": "Confirm new password",
-      "passwordPlaceholder": "••••••••",
-      "newHelper": "At least 8 characters, with uppercase, lowercase, a digit and a special character.",
-      "currentRequired": "Current password is required.",
-      "confirm": "Update Password",
-      "saving": "Updating…",
-      "error": "Failed to change password."
-    },
-    "deleteAccount": {
-      "button": "DELETE ACCOUNT",
-      "title": "Delete Account",
-      "warning": "This permanently deletes your account and data. It cannot be undone.",
-      "passwordLabel": "Password",
-      "emailLabel": "Email",
-      "confirm": "Delete Account",
-      "deleting": "Deleting...",
-      "kicker": "Danger Zone // Account Deletion",
-      "error": "Failed to delete account."
-    }
-  },
-  "onboarding": {
-    "stepOf": "Step {step} of {total}",
-    "skipAll": "Skip All Steps",
-    "skipStep": "Skip this step",
-    "next": "Next",
-    "previous": "Previous",
-    "finish": "Finish",
-    "submitting": "INITIALIZING...",
-    "finishedMessage": "Onboarding flow finished - check the console.",
-    "step2": {
-      "firstName": "First name",
-      "lastName": "Last name",
-      "yearOfBirth": "Year of birth",
-      "yearOfBirthPlaceholder": "Choose your birth year",
-      "firstNameError": "First name must be between 2 and 30 characters",
-      "lastNameError": "Last name must be between 2 and 30 characters",
-      "firstNameInvalidChars": "First name contains invalid characters",
-      "lastNameInvalidChars": "Last name contains invalid characters",
-      "yearOfBirthError": "Year of birth must be between 1900 and {year}",
-      "title": "Tell Us About You",
-      "subtitle": "We use this information to personalize your learning experience and ensure your records are accurate.",
-      "firstNamePlaceholder": "John/Jane",
-      "lastNamePlaceholder": "Doe",
-      "footerNote": "You can complete more of your profile anytime from your profile page."
-    },
-    "step3": {
-      "schoolLevel": "School level",
-      "schoolLevelPlaceholder": "What's your current level?",
-      "middleSchool": "Middle School",
-      "highSchool": "High School",
-      "filiere": "Filière",
-      "filierePlaceholder": "Choose your filière",
-      "filiereError": "Invalid filière selection",
-      "dropout": "I left school before the baccalauréat",
-      "dropoutLabel": "I left school before completing my baccalaureat",
-      "diplomaLevel": "Diploma level",
-      "diplomaLevelPlaceholder": "Select your highest diploma level",
-      "levels": {
-        "bac": "Baccalaureate (BAC)",
-        "bacPlus2": "Bac +2 (DEUG/DEUST/DUT/BTS)",
-        "bacPlus3": "Bac +3 (Licence)",
-        "bacPlus5": "Bac +5 (Master/Engineering)",
-        "doctorate": "Doctorate (PhD)"
-      },
-      "diploma": "Diploma",
-      "diplomaPlaceholder": "Choose your diploma",
-      "diplomaYear": "Diploma year",
-      "diplomaDetails": "Diploma Details",
-      "diplomaYearPlaceholder": "Select the year you obtained your diploma",
-      "diplomaYearError": "Diploma year must be between 2000 and {year}",
-      "diplomaNote": "Diploma grade",
-      "gradeError": "Must be between 0 and 20",
-      "invalidNumber": "Please enter a positive integer (1 to 999).",
-      "title": "Your Academic Path",
-      "subtitle": "Define your current level to unlock personalized career mapping.",
-      "skip": "skip"
-    },
-    "step4": {
-      "title": "Final Alignment",
-      "subtitle": "Select your interests to finalize your personalized career map.",
-      "categoriesTitle": "Select your interests (pick 1 or more)"
-    }
-  },
-  "home": {
-    "hero": {
-      "badge": "The future is loading...",
-      "titleLine1": "Plan For Your",
-      "titleLine2": "Success.",
-      "description": "Traditional pathways are broken. Kharita is the brutalist compass for the next generation of students. Decode the system, share intel, and forge your own trajectory.",
-      "enterGrid": "Dive Into Your Dreams",
-      "contactUs": "Contact Us"
-    },
-    "helpUs": {
-      "title": "Help us",
-      "description": "Take part with us: add your program, your career path or your university. Don't hold back, share what you know with us!",
-      "addUniversity": "Add a university",
-      "addProgram": "Add a program"
-    },
-    "trajet": {
-      "title": "Our Trajectories",
-      "items": {
-        "sarah": {
-          "path": "CPGE → EMI",
-          "quote": "\"The grid helped me bypass the standard confusion. Found exactly the prep materials I needed without the fluff.\""
+    "verify2fa": {
+        "title": "VERIFY IDENTITY",
+        "description": "Enter the 6-digit code sent to your email to complete authentication.",
+        "instruction": "Enter the verification code",
+        "verify": "Verify Code",
+        "verifying": "Verifying...",
+        "resendCode": "Resend code",
+        "sending": "Sending...",
+        "backToLogin": "Back to Login",
+        "codeExpiresIn": "Code expires in:",
+        "codeExpired": "Code has expired. Please request a new one.",
+        "tryAgainIn": "You can try again in:",
+        "loading": "Loading...",
+        "requestNewCode": "Request new code",
+        "errors": {
+            "invalidCode": "Please enter a valid 6-digit code.",
+            "missingToken": "Invalid verification session. Please log in again.",
+            "tooManyRequests": "Too many requests. Please wait before trying again.",
+            "generic": "Something went wrong. Please try again.",
+            "sessionExpired": "Your verification session has expired. Please log in again."
         },
-        "omar": {
-          "path": "High school → INSA",
-          "quote": "\"Total visibility on the application process. The peer reviews were crucial. Avoided major pitfalls.\""
-        },
-        "mehdi": {
-          "path": "Self-taught → 1337",
-          "quote": "\"Raw data. No BS. Kharita gave me the coordinates, I just had to execute the plan.\""
-        },
-        "ayoub": {
-          "path": "CPGE → INPT",
-          "quote": "\"Science baccalaureate with 15.16. State engineer in Embedded Systems.\""
-        },
-        "fatihi": {
-          "path": "1337 → Software engineer",
-          "quote": "\"Intensive training, hands-on projects. Now a software engineer at Oracle.\""
+        "revoke": {
+            "title": "Secure Your Account",
+            "kicker": "Security // Suspicious Login",
+            "description": "If you did not initiate this login, revoke all active sessions now. You will be signed out everywhere and asked to set a new password.",
+            "confirm": "Revoke All Sessions",
+            "cancel": "No, This Was Me",
+            "revoking": "Revoking…",
+            "successTitle": "Account Secured",
+            "success": "All active sessions have been revoked. You will be redirected to login.",
+            "errors": {
+                "missingToken": "This link is missing or expired.",
+                "generic": "Something went wrong. Please try again."
+            }
         }
-      }
     },
-    "about": {
-      "badge": "About Us",
-      "title": "About Us",
-      "quote": "Built by students, for students. A decentralized network of shared academic intelligence.",
-      "description": "We aren't guidance counselors in suits. We are the ones currently navigating the trenches of higher education. Kharita aggregates raw data, personal experiences, and unfiltered advice to help you survive and thrive.",
-      "members": "10k+ Members",
-      "institutions": "50+ Institutions"
+    "profile": {
+        "updatePassword": "Update",
+        "changePicture": "Change picture",
+        "uploading": "Uploading...",
+        "classOf": "Class of",
+        "title": "PROFILE",
+        "role": "Role",
+        "loading": "Loading...",
+        "redirecting": "Redirecting...",
+        "edit": "EDIT PROFILE",
+        "save": "Save",
+        "saving": "Saving...",
+        "cancel": "Cancel",
+        "editError": "Failed to update profile.",
+        "personalInfo": "Personal Information",
+        "firstName": "First Name",
+        "lastName": "Last Name",
+        "email": "Email",
+        "yearOfBirth": "Year of Birth",
+        "academicInfo": "Academic Information",
+        "schoolLevel": "School Level",
+        "middleSchool": "Middle School",
+        "highSchool": "High School",
+        "filiereId": "Filiere ID",
+        "dropout": "Dropout",
+        "yes": "Yes",
+        "no": "No",
+        "highestDiploma": "Highest Diploma",
+        "bacYear": "Bac Year",
+        "bacGrade": "Bac Grade",
+        "regionalNote": "Regional Note",
+        "nationalNote": "National Note",
+        "continuousNote": "Continuous Note",
+        "interests": "Interests & Preferences",
+        "interestedCategories": "Interested Categories",
+        "interestedCities": "Interested Cities",
+        "canAffordPrivate": "Can Afford Private School",
+        "maxBudget": "Max Private Budget",
+        "profilePicture": "Profile picture",
+        "diploma": "Diploma",
+        "diplomaName": "Diploma Name",
+        "diplomaNote": "Grade",
+        "diplomaYear": "Year",
+        "diplomaFields": "Additional Details",
+        "securitySettings": "Security Settings",
+        "imageMimeTypeError": "Only JPEG, PNG and WEBP images are allowed.",
+        "imageSizeError": "Image must be smaller than 10MB.",
+        "imageCorruptError": "This file doesn't look like a valid image.",
+        "2fa": {
+            "remaining": "remaining",
+            "title": "Two-Factor Authentication",
+            "status": "Status:",
+            "enabledStatus": "ENABLED",
+            "disabledStatus": "DISABLED",
+            "enabledDescription": "2FA is currently enabled",
+            "disabledDescription": "2FA is currently disabled",
+            "confirmPassword": "Confirm Password",
+            "passwordPlaceholder": "••••••••",
+            "confirm": "Confirm",
+            "cancel": "Cancel",
+            "enabled": "2FA enabled successfully!",
+            "disabled": "2FA disabled successfully!",
+            "toggleError": "Failed to toggle 2FA",
+            "adminRequired": "2FA is mandatory for admin accounts - cannot be disabled."
+        },
+        "changePassword": {
+            "title": "Change Password",
+            "currentPlaceholder": "Current password",
+            "newPlaceholder": "New password",
+            "confirmPlaceholder": "Confirm new password",
+            "passwordPlaceholder": "••••••••",
+            "newHelper": "At least 8 characters, with uppercase, lowercase, a digit and a special character.",
+            "currentRequired": "Current password is required.",
+            "confirm": "Update Password",
+            "saving": "Updating…",
+            "error": "Failed to change password."
+        },
+        "deleteAccount": {
+            "button": "DELETE ACCOUNT",
+            "title": "Delete Account",
+            "warning": "This permanently deletes your account and data. It cannot be undone.",
+            "passwordLabel": "Password",
+            "emailLabel": "Email",
+            "confirm": "Delete Account",
+            "deleting": "Deleting...",
+            "kicker": "Danger Zone // Account Deletion",
+            "error": "Failed to delete account."
+        }
     },
-    "contact": {
-      "badge": "Incoming Signal",
-      "titleLine1": "Send us ",
-      "titleLine2": "a message",
-      "description": "A question? Need to make a connection? Leave us your contact details and your message. Our team will respond to you as soon as possible. Let's open the communication channel.",
-      "nameLabel": "FULL Name",
-      "namePlaceholder": "Enter Your Name...",
-      "emailLabel": "Email",
-      "emailPlaceholder": "nomad@kharita.ma",
-      "messageLabel": "Transmission Payload",
-      "messagePlaceholder": "Type your message here...",
-      "send": "Send Message",
-      "sending": "Transmitting...",
-      "success": "✓ Message sent successfully!",
-      "error": "✗ Something went wrong. Try again."
-    }
-  },
-  "chatbot": {
-    "title": "AI University Orientation Assistant",
-    "greeting": "Hello {userId}! 👋 I'm your AI University Orientation Assistant. Ask me anything about Moroccan universities, schools, or career paths.",
-    "subtitle": "Ask anything about Moroccan universities, schools and career paths.",
-    "reset": "Reset Chat",
-    "placeholder": "Ask a question about universities, schools or career paths...",
-    "send": "Send",
-    "thinking": "Thinking...",
-    "error": "Sorry, something went wrong. Please try again.",
-    "rateLimit": "You're sending messages too fast. Please wait a minute and try again.",
-    "cmdPrompt": "CMD_PROMPT",
-    "moroccanOrientation": "Moroccan Orientation",
-    "title_sug": "Suggested questions",
-    "questions": [
-      "What are the admission requirements?",
-      "What is the difference between EST and FST?",
-      "Can I study computer science after my BAC?",
-      "What opportunities are available after graduation?",
-      "What can I do if I don't get accepted?"
-    ]
-  },
-  "addUniversity": {
-    "title": "Add a new university",
-    "tabs": {
-      "EN": "English",
-      "FR": "French",
-      "AR": "Arabic"
+    "onboarding": {
+        "stepOf": "Step {step} of {total}",
+        "skipAll": "Skip All Steps",
+        "skipStep": "Skip this step",
+        "next": "Next",
+        "previous": "Previous",
+        "finish": "Finish",
+        "submitting": "INITIALIZING...",
+        "finishedMessage": "Onboarding flow finished - check the console.",
+        "step2": {
+            "firstName": "First name",
+            "lastName": "Last name",
+            "yearOfBirth": "Year of birth",
+            "yearOfBirthPlaceholder": "Choose your birth year",
+            "firstNameError": "First name must be between 2 and 30 characters",
+            "lastNameError": "Last name must be between 2 and 30 characters",
+            "firstNameInvalidChars": "First name contains invalid characters",
+            "lastNameInvalidChars": "Last name contains invalid characters",
+            "yearOfBirthError": "Year of birth must be between 1900 and {year}",
+            "title": "Tell Us About You",
+            "subtitle": "We use this information to personalize your learning experience and ensure your records are accurate.",
+            "firstNamePlaceholder": "John/Jane",
+            "lastNamePlaceholder": "Doe",
+            "footerNote": "You can complete more of your profile anytime from your profile page."
+        },
+        "step3": {
+            "schoolLevel": "School level",
+            "schoolLevelPlaceholder": "What's your current level?",
+            "middleSchool": "Middle School",
+            "highSchool": "High School",
+            "filiere": "Filière",
+            "filierePlaceholder": "Choose your filière",
+            "filiereError": "Invalid filière selection",
+            "dropout": "I left school before the baccalauréat",
+            "dropoutLabel": "I left school before completing my baccalaureat",
+            "diplomaLevel": "Diploma level",
+            "diplomaLevelPlaceholder": "Select your highest diploma level",
+            "levels": {
+                "bac": "Baccalaureate (BAC)",
+                "bacPlus2": "Bac +2 (DEUG/DEUST/DUT/BTS)",
+                "bacPlus3": "Bac +3 (Licence)",
+                "bacPlus5": "Bac +5 (Master/Engineering)",
+                "doctorate": "Doctorate (PhD)"
+            },
+            "diploma": "Diploma",
+            "diplomaPlaceholder": "Choose your diploma",
+            "diplomaYear": "Diploma year",
+            "diplomaDetails": "Diploma Details",
+            "diplomaYearPlaceholder": "Select the year you obtained your diploma",
+            "diplomaYearError": "Diploma year must be between 2000 and {year}",
+            "diplomaNote": "Diploma grade",
+            "gradeError": "Must be between 0 and 20",
+            "invalidNumber": "Please enter a positive integer (0 to 100).",
+            "title": "Your Academic Path",
+            "subtitle": "Define your current level to unlock personalized career mapping.",
+            "skip": "skip"
+        },
+        "step4": {
+            "title": "Final Alignment",
+            "subtitle": "Select your interests to finalize your personalized career map.",
+            "categoriesTitle": "Select your interests (pick 1 or more)"
+        }
     },
-    "generalInfo": "General info",
-    "name": "Name",
-    "namePlaceholder": "University Name",
-    "abbreviation": "Abbreviation",
-    "abbreviationPlaceholder": "e.g., ENSA",
-    "type": "Type",
-    "typePlaceholder": "Public, Private, etc.",
-    "typePublic": "Public",
-    "typeSemiPublic": "Semi-public",
-    "typePrivate": "Private",
-    "description": "Description",
-    "descriptionPlaceholder": "Enter a description...",
-    "dormAvailable": "Dorm available",
-    "scholarshipAvailable": "Scholarship available",
-    "campuses": "Campuses",
-    "campus": "Campus {number}",
-    "city": "City",
-    "selectCity": "Select a City",
-    "googleMaps": "Google Maps link",
-    "website": "Website",
-    "campusImage": "Campus image",
-    "chooseFile": "Choose file",
-    "noFileChosen": "No file chosen",
-    "addCampus": "Add another campus",
-    "cancel": "Cancel",
-    "save": "Save university",
-    "saving": "Saving...",
-    "success": "Your proposal has been sent.",
-    "errors": {
-      "nameRequired": "The name in {language} is required.",
-      "abbreviationInvalid": "The abbreviation must be 2 to 20 letters, digits or dashes.",
-      "typeRequired": "Please choose a type.",
-      "cityRequired": "Please choose a city for every campus.",
-      "duplicateCity": "Two campuses cannot be in the same city.",
-      "imageType": "Campus images must be JPEG, PNG or WEBP.",
-      "imageSize": "Campus images must be smaller than 10 MB.",
-      "citiesLoad": "The list of cities could not be loaded.",
-      "generic": "Something went wrong. Please try again.",
-      "network": "The server cannot be reached. Please try again."
-    }
-  },
-  "dashboard": {
-    "navbar": {
-      "universities": "universities",
-      "programs": "programs",
-      "users": "users",
-      "contact": "messages",
-      "diplomas": "diplomas",
-      "jobs": "jobs",
-      "reports": "reports"
+    "home": {
+        "hero": {
+            "badge": "The future is loading...",
+            "titleLine1": "Plan For Your",
+            "titleLine2": "Success.",
+            "description": "Traditional pathways are broken. Kharita is the brutalist compass for the next generation of students. Decode the system, share intel, and forge your own trajectory.",
+            "enterGrid": "Dive Into Your Dreams",
+            "contactUs": "Contact Us"
+        },
+        "helpUs": {
+            "title": "Help us",
+            "description": "Take part with us: add your program, your career path or your university. Don't hold back, share what you know with us!",
+            "addUniversity": "Add a university",
+            "addProgram": "Add a program"
+        },
+        "trajet": {
+            "title": "Our Trajectories",
+            "items": {
+                "sarah": {
+                    "path": "CPGE → EMI",
+                    "quote": "\"The grid helped me bypass the standard confusion. Found exactly the prep materials I needed without the fluff.\""
+                },
+                "omar": {
+                    "path": "High school → INSA",
+                    "quote": "\"Total visibility on the application process. The peer reviews were crucial. Avoided major pitfalls.\""
+                },
+                "mehdi": {
+                    "path": "Self-taught → 1337",
+                    "quote": "\"Raw data. No BS. Kharita gave me the coordinates, I just had to execute the plan.\""
+                },
+                "ayoub": {
+                    "path": "CPGE → INPT",
+                    "quote": "\"Science baccalaureate with 15.16. State engineer in Embedded Systems.\""
+                },
+                "fatihi": {
+                    "path": "1337 → Software engineer",
+                    "quote": "\"Intensive training, hands-on projects. Now a software engineer at Oracle.\""
+                }
+            }
+        },
+        "about": {
+            "badge": "About Us",
+            "title": "About Us",
+            "quote": "Built by students, for students. A decentralized network of shared academic intelligence.",
+            "description": "We aren't guidance counselors in suits. We are the ones currently navigating the trenches of higher education. Kharita aggregates raw data, personal experiences, and unfiltered advice to help you survive and thrive.",
+            "members": "10k+ Members",
+            "institutions": "50+ Institutions"
+        },
+        "contact": {
+            "badge": "Incoming Signal",
+            "titleLine1": "Send us ",
+            "titleLine2": "a message",
+            "description": "A question? Need to make a connection? Leave us your contact details and your message. Our team will respond to you as soon as possible. Let's open the communication channel.",
+            "nameLabel": "FULL Name",
+            "namePlaceholder": "Enter Your Name...",
+            "emailLabel": "Email",
+            "emailPlaceholder": "nomad@kharita.ma",
+            "messageLabel": "Transmission Payload",
+            "messagePlaceholder": "Type your message here...",
+            "send": "Send Message",
+            "sending": "Transmitting...",
+            "success": "✓ Message sent successfully!",
+            "error": "✗ Something went wrong. Try again."
+        }
     },
-    "universities": {
-      "totalUniversities": "Total universities",
-      "pendingApproval": "Pending approval",
-      "pendingUniversities": "Pending universities",
-      "approve": "Approve",
-      "reject": "Reject",
-      "view": "View",
-      "allUniversities": "All Universities",
-      "remove": "Delete",
-      "name": "Name",
-      "abbreviation": "Abbreviation",
-      "description": "Description",
-      "bourseAvailable": "Scholarship available",
-      "internatAvailable": "Dorm available",
-      "removeConfirmTitle": "Remove this university?",
-      "removeConfirmDescription": "Are you sure you want to remove {name}? This action cannot be undone.",
-      "cancel": "Cancel",
-      "typePublic": "Public",
-      "typeSemiPublic": "Semi-Public",
-      "typePrivate": "Private",
-      "addNewUniTitle": "Add a new university",
-      "generalInfo": "General Info",
-      "viewUniTitle": "University Details",
-      "moreLocations": "and {count} other{count, plural, =1 {} other {s}}",
-      "labels": {
+    "chatbot": {
+        "title": "AI University Orientation Assistant",
+        "greeting": "Hello {userId}! 👋🏻 I'm your AI University Orientation Assistant. Ask me anything about Moroccan universities, schools, or career paths.",
+        "subtitle": "Ask anything about Moroccan universities, schools and career paths.",
+        "reset": "Reset Chat",
+        "placeholder": "Ask a question about universities, schools or career paths...",
+        "send": "Send",
+        "thinking": "Thinking...",
+        "error": "Sorry, something went wrong. Please try again.",
+        "rateLimit": "You're sending messages too fast. Please wait a minute and try again.",
+        "cmdPrompt": "CMD_PROMPT",
+        "moroccanOrientation": "Moroccan Orientation",
+        "title_sug": "Suggested questions",
+        "questions": [
+            "How can I apply to 1337 School?",
+            "What is the difference between EST and FST schools?",
+            "Where can I study at a school to become a web developer?",
+            "What can I study after my BAC?",
+            "What subjects are tested in the ENSA entrance exam?"
+        ]
+    },
+    "addUniversity": {
+        "title": "Add a new university",
+        "tabs": {
+            "EN": "English",
+            "FR": "French",
+            "AR": "Arabic"
+        },
+        "generalInfo": "General info",
         "name": "Name",
         "namePlaceholder": "University Name",
         "abbreviation": "Abbreviation",
         "abbreviationPlaceholder": "e.g., ENSA",
         "type": "Type",
         "typePlaceholder": "Public, Private, etc.",
+        "typePublic": "Public",
+        "typeSemiPublic": "Semi-public",
+        "typePrivate": "Private",
         "description": "Description",
         "descriptionPlaceholder": "Enter a description...",
-        "googleMaps": "Google Maps Link",
-        "website": "Website",
-        "campusImage": "Campus Image",
-        "chooseFile": "Choose File",
-        "noFileChosen": "No file chosen",
-        "city": "City"
-      },
-      "branches": {
-        "title": "Campuses",
-        "branch": "Campus",
-        "removeBranch": "Remove Campus",
+        "dormAvailable": "Dorm available",
+        "scholarshipAvailable": "Scholarship available",
+        "campuses": "Campuses",
+        "campus": "Campus {number}",
+        "city": "City",
         "selectCity": "Select a City",
-        "addAnother": "Add Another Campus",
-        "remove": "Remove",
-        "cannotRemoveLast": "At least one location is required",
-        "googleMapsUnableToResolve": "Unable to resolve the link",
-        "googleMapsRequired": "A Google Maps link is required"
-      },
-      "actions": {
+        "googleMaps": "Google Maps link",
+        "website": "Website",
+        "campusImage": "Campus image",
+        "chooseFile": "Choose file",
+        "noFileChosen": "No file chosen",
+        "addCampus": "Add another campus",
         "cancel": "Cancel",
-        "save": "Save University",
-        "saving": "Saving university..."
-      },
-      "table": {
-        "university": "University",
-        "type": "Type",
-        "locations": "Locations",
-        "actions": "Actions"
-      },
-      "universityNameError": "University name cannot be empty",
-      "universityAbbreviationError": "University abbreviation cannot be empty",
-      "universityTypeError": "University type cannot be empty",
-      "universityDescriptionError": "University description cannot be empty",
-      "universityCityError": "City cannot be empty",
-      "universityGoogleMapLinkError": "Google Maps link cannot be empty",
-      "universityGoogleMapLinkErrorRegex": "Please provide a valid Google Maps link",
-      "universityWebsiteError": "Website cannot be empty",
-      "universityWebsiteErrorRegex": "Please provide a valid url",
-      "universityImageError": "Campus image is required",
-      "imageMimeTypeError": "Image must be a JPEG or PNG file",
-      "imageSizeError": "Image size cannot exceed 10MB",
-      "imageCorruptError": "Invalid or corrupted image file",
-      "update": "Update",
-      "publicUniversities": "Public universities",
-      "semiPublicUniversities": "Semi-public universities",
-      "privateUniversities": "Private universities",
-      "noPendingUniversities": "There is no pending universities at the moment",
-      "noAllUniversities": "There is no active universities at the moment",
-      "fetchUniversitiesError": "Failed to fetch universities",
-      "removeUniFetchError": "Failed to delete the university",
-      "uploadImageFailed": "Failed to upload the image",
-      "updateUniFetchError": "Failed to update the university",
-      "addUniFetchError": "Failed to create university",
-      "approveUniFetchError": "Failed to approve the university",
-      "rejectUniFetchError": "Failed to reject the university",
-      "removing": "Deleting...",
-      "updating": "Updating...",
-      "rejecting": "Rejecting...",
-      "approving": "Approving..."
+        "save": "Save university",
+        "saving": "Saving...",
+        "success": "Your proposal has been sent.",
+        "errors": {
+            "nameRequired": "The name in {language} is required.",
+            "abbreviationInvalid": "The abbreviation must be 2 to 20 letters, digits or dashes.",
+            "typeRequired": "Please choose a type.",
+            "cityRequired": "Please choose a city for every campus.",
+            "duplicateCity": "Two campuses cannot be in the same city.",
+            "imageType": "Campus images must be JPEG, PNG or WEBP.",
+            "imageSize": "Campus images must be smaller than 10 MB.",
+            "citiesLoad": "The list of cities could not be loaded.",
+            "generic": "Something went wrong. Please try again.",
+            "network": "The server cannot be reached. Please try again."
+        }
     },
-    "contact": {
-      "title": "messages",
-      "loading": "Loading messages...",
-      "error": "Failed to load messages.",
-      "no_message": "No messages yet.",
-      "name": "Name",
-      "email": "Email",
-      "message": "Message",
-      "date": "Date"
+    "dashboard": {
+        "navbar": {
+            "universities": "universities",
+            "programs": "programs",
+            "users": "users",
+            "contact": "messages",
+            "diplomas": "diplomas",
+            "jobs": "jobs",
+            "reports": "reports"
+        },
+        "universities": {
+            "totalUniversities": "Total universities",
+            "pendingApproval": "Pending approval",
+            "pendingUniversities": "Pending universities",
+            "approve": "Approve",
+            "reject": "Reject",
+            "view": "View",
+            "allUniversities": "All Universities",
+            "remove": "Delete",
+            "name": "Name",
+            "abbreviation": "Abbreviation",
+            "description": "Description",
+            "bourseAvailable": "Scholarship available",
+            "internatAvailable": "Dorm available",
+            "removeConfirmTitle": "Remove this university?",
+            "removeConfirmDescription": "Are you sure you want to remove {name}? This action cannot be undone.",
+            "cancel": "Cancel",
+            "typePublic": "Public",
+            "typeSemiPublic": "Semi-Public",
+            "typePrivate": "Private",
+            "addNewUniTitle": "Add a new university",
+            "generalInfo": "General Info",
+            "viewUniTitle": "University Details",
+            "moreLocations": "and {count} other{count, plural, =1 {} other {s}}",
+            "labels": {
+                "name": "Name",
+                "namePlaceholder": "University Name",
+                "abbreviation": "Abbreviation",
+                "abbreviationPlaceholder": "e.g., ENSA",
+                "type": "Type",
+                "typePlaceholder": "Public, Private, etc.",
+                "description": "Description",
+                "descriptionPlaceholder": "Enter a description...",
+                "googleMaps": "Google Maps Link",
+                "website": "Website",
+                "campusImage": "Campus Image",
+                "chooseFile": "Choose File",
+                "noFileChosen": "No file chosen",
+                "city": "City"
+            },
+            "branches": {
+                "title": "Campuses",
+                "branch": "Campus",
+                "removeBranch": "Remove Campus",
+                "selectCity": "Select a City",
+                "addAnother": "Add Another Campus",
+                "remove": "Remove",
+                "cannotRemoveLast": "At least one location is required",
+                "googleMapsUnableToResolve": "Unable to resolve the link",
+                "googleMapsRequired": "A Google Maps link is required"
+            },
+            "actions": {
+                "cancel": "Cancel",
+                "save": "Save University",
+                "saving": "Saving university..."
+            },
+            "table": {
+                "university": "University",
+                "type": "Type",
+                "locations": "Locations",
+                "actions": "Actions"
+            },
+            "universityNameError": "University name cannot be empty",
+            "universityAbbreviationError": "University abbreviation cannot be empty",
+            "universityTypeError": "University type cannot be empty",
+            "universityDescriptionError": "University description cannot be empty",
+            "universityCityError": "City cannot be empty",
+            "universityGoogleMapLinkError": "Google Maps link cannot be empty",
+            "universityGoogleMapLinkErrorRegex": "Please provide a valid Google Maps link",
+            "universityWebsiteError": "Website cannot be empty",
+            "universityWebsiteErrorRegex": "Please provide a valid url",
+            "universityImageError": "Campus image is required",
+            "imageMimeTypeError": "Image must be a JPEG or PNG file",
+            "imageSizeError": "Image size cannot exceed 10MB",
+            "imageCorruptError": "Invalid or corrupted image file",
+            "update": "Update",
+            "publicUniversities": "Public universities",
+            "semiPublicUniversities": "Semi-public universities",
+            "privateUniversities": "Private universities",
+            "noPendingUniversities": "There is no pending universities at the moment",
+            "noAllUniversities": "There is no active universities at the moment",
+            "fetchUniversitiesError": "Failed to fetch universities",
+            "removeUniFetchError": "Failed to delete the university",
+            "uploadImageFailed": "Failed to upload the image",
+            "updateUniFetchError": "Failed to update the university",
+            "addUniFetchError": "Failed to create university",
+            "approveUniFetchError": "Failed to approve the university",
+            "rejectUniFetchError": "Failed to reject the university",
+            "removing": "Deleting...",
+            "updating": "Updating...",
+            "rejecting": "Rejecting...",
+            "approving": "Approving..."
+        },
+        "contact": {
+            "title": "messages",
+            "loading": "Loading messages...",
+            "error": "Failed to load messages.",
+            "no_message": "No messages yet.",
+            "name": "Name",
+            "email": "Email",
+            "message": "Message",
+            "date": "Date"
+        },
+        "userDashboardTab": {
+            "totalUsers": "Total users",
+            "totalAdmins": "Total admins",
+            "totalSuperadmins": "Total superadmins",
+            "userInfo": "User Info",
+            "role": "Role",
+            "joinedDate": "Joined Date",
+            "actionsButton": "Actions",
+            "ADMIN": "Admin",
+            "SUPERADMIN": "Superadmin",
+            "USER": "User",
+            "remove": "Delete",
+            "removeUser": "Remove this user?",
+            "editRole": "Edit Role",
+            "editRoleTitle": "Change this user role ?",
+            "editRolePara": "Set {name} role to be one of the following roles bellow:",
+            "applyRole": "Apply new role",
+            "addAdminTitle": "Add new admin",
+            "adminFirstname": "Firstname",
+            "adminFirstnamePlaceholder": "Enter new admin firstname",
+            "adminLastname": "Lastname",
+            "adminLastnamePlaceholder": "Enter new admin lastname",
+            "adminEmail": "Email",
+            "adminEmailPlaceholder": "example@example.com",
+            "adminPassword": "Password",
+            "adminPasswordPlaceholder": "••••••••",
+            "fistnameError": "Firstname cannot be empty",
+            "lastnameError": "Lastname cannout be empty",
+            "emailError": "Email cannot be empty",
+            "emailErrorRegex": "Email is not valid",
+            "passwordError": "Password cannot be empty",
+            "allRoles": "All Roles",
+            "NoUsersAvailable": "There are no active users at the moment",
+            "userFetchError": "Failed to fetch users",
+            "deleteUserFetchError": "Failed to delete user",
+            "updateUserRoleFetchError": "Failed to update user role",
+            "addAdminFetchError": "Failed to create admin",
+            "removing": "Deleting...",
+            "applyingRole": "Applying new role...",
+            "adminSubmitting": "Creating new admin...",
+            "adminSubmit": "Create",
+            "noActionsAvailable": "No actions available"
+        },
+        "programsDashboardTab": {
+            "fetchProgramsError": "Failed to fetch programs",
+            "totalPrograms": "Total programs",
+            "pendingPrograms": "Pending programs",
+            "programName": "Name",
+            "programCategory": "Category",
+            "programUniversity": "University",
+            "programActions": "Actions",
+            "programView": "View",
+            "programDelete": "Delete",
+            "programNoProgram": "There are no programs at the moment",
+            "updating": "Updating...",
+            "update": "Update",
+            "approving": "Approving...",
+            "approve": "Approve",
+            "rejecting": "Rejecting...",
+            "reject": "Reject",
+            "diplomaCategory": "Diploma category",
+            "diplomaCategoryPlaceholder": "Select a category",
+            "programCategoryPlaceholder": "Select a category",
+            "outputDiploma": "Output diploma",
+            "outputDiplomaPlaceholder": "Enter output diploma",
+            "name": "Name",
+            "university": "University",
+            "universityPlaceholder": "Select a university",
+            "yearsOfStudy": "Years of study",
+            "monthlySubscription": "Monthly (MAD)",
+            "hasConcours": "Has entrance exam",
+            "maxAge": "Maximum age limit",
+            "DiplomaRecognitionAbroad": "Diploma recognized abroad",
+            "DiplomaRecognitionMorocco": "Diploma recognized in Morocco",
+            "RECOGNIZED": "Recognized",
+            "EVALUATION_REQUIRED": "Evaluation required",
+            "NOT_RECOGNIZED": "Not recognized",
+            "diplomaRecognitionPlaceholder": "Select recognition status",
+            "requirements": "Admission Requirements",
+            "addRequirement": "Add Requirement",
+            "requiredDiploma": "Required Diploma",
+            "requiredDiplomaPlaceholder": "Select required diploma",
+            "minGrade": "Minimum Grade",
+            "maxYearsSinceGraduation": "Max Years Since Graduation",
+            "requirement": "Requirement",
+            "programNameError": "Program name cannot be empty",
+            "programOutputDiplomaError": "Output diploma cannot be empty",
+            "yearsOfStudyError": "Years of study cannot be empty",
+            "yearsOfStudyMinError": "Years of study must be at least 1",
+            "monthlySubscriptionError": "Monthly subscription cannot be empty",
+            "maxAgeError": "Max age cannot be empty",
+            "requiredDiplomaError": "Required diploma cannot be empty",
+            "minGradeError": "Minimum grade cannot be empty",
+            "maxYearsSinceGraduationError": "Max years since graduation cannot be empty",
+            "minGradeNotInRangeError": "Minimum grade should be between 10 and 20",
+            "programUpdateGeneralError": "An error occured while trying to update this program",
+            "removeConfirmTitle": "Remove this program?",
+            "removeConfirmDescription": "Are you sure you want to remove {name}? This action cannot be undone.",
+            "remove": "Delete",
+            "removing": "Deleting...",
+            "removeProgramGeneralError": "An error occured while trying to remove this program",
+            "programApproveGeneralError": "An error occured while trying to approve this program",
+            "programRejectGeneralError": "An error occured while trying to reject this program",
+            "addNewProgramTitle": "Add New Program",
+            "generalInfo": "General Information",
+            "cancel": "Cancel",
+            "save": "Save",
+            "saving": "Saving...",
+            "programCategoryError": "Please select a category",
+            "programUniversityError": "Please select a university",
+            "programCreateGeneralError": "An error occurred while creating the program",
+            "jobTitle": "Job Title",
+            "jobTitlePlaceholder": "Select a job title",
+            "jobTitlesError": "Add at least one job title",
+            "jobTitles": "Job Titles"
+        },
+        "diplomasDashboardTab": {
+            "fetchDiplomasError": "An error occured while trying to fetch diplomas",
+            "totalDiplomas": "Total diplomas",
+            "totalBacDiplomas": "Total Baccalaureate Diplomas",
+            "totalBacPlus2Diplomas": "Total Bac+2 Diplomas",
+            "totalBacPlus3Diplomas": "Total Bac+3 Diplomas",
+            "totalBacPlus5Diplomas": "Total Bac+5 Diplomas",
+            "totalBacPlus8Diplomas": "Total Bac+8 Diplomas",
+            "filterAll": "All diplomas",
+            "filterBac": "Baccalaureate",
+            "filterBacPlus2": "Bac+2",
+            "filterBacPlus3": "Bac+3",
+            "filterBacPlus5": "Bac+5",
+            "filterBacPlus8": "Bac+8",
+            "tableHeaderName": "Diploma name",
+            "tableHeaderCategory": "Diploma category",
+            "tableHeaderActions": "Actions",
+            "noDiplomasAvailable": "No diplomas available for now",
+            "BAC": "Baccalaureate",
+            "BAC+2": "Bac+2",
+            "BAC+3": "Bac+3",
+            "BAC+5": "Bac+5",
+            "BAC+8": "Bac+8",
+            "diplomaView": "View",
+            "diplomaDelete": "Delete",
+            "removeConfirmDescription": "Are you sure you want to remove {name}? This action cannot be undone.",
+            "removeTitle": "Remove this diploma ?",
+            "remove": "Delete",
+            "removing": "Deleting...",
+            "deleteDiplomaGeneralError": "An error occured while trying to delete this diploma",
+            "update": "Update",
+            "updating": "Updating...",
+            "diplomaNameError": "Diploma name is required",
+            "updateDiplomaGeneralError": "An error occured while trying to update this diploma",
+            "categoryPlaceholder": "Select a category",
+            "addTitle": "Add a diploma",
+            "add": "Add",
+            "adding": "Adding...",
+            "addDiplomaGeneralError": "An error occured while trying to add this diploma"
+        },
+        "jobsDashboardTab": {
+            "fetchJobsError": "An error occured while tryin to fetch all the jobs",
+            "totalJobs": "Total jobs",
+            "averageSalary": "Average salary",
+            "tableHeaderName": "Job name",
+            "tableHeaderSalary": "Job Salary",
+            "tableHeaderActions": "Actions",
+            "noJobsAvailable": "No jobs are available for the moment",
+            "jobView": "View",
+            "jobDelete": "Delete",
+            "unit": "MAD",
+            "removeTitle": "Remove this job ?",
+            "removeConfirmDescription": "Are you sure you want to remove {name}? This action cannot be undone.",
+            "removing": "Deleting...",
+            "remove": "Delete",
+            "deleteJobGeneralError": "An error occured while trying to delete this job",
+            "jobNameError": "The job name cannot be empty",
+            "updating": "Updating...",
+            "update": "Update",
+            "jobSalaryError": "The job salary is invalid",
+            "updateJobGeneralError": "An error occured while trying to update this job",
+            "add": "Add",
+            "adding": "Adding...",
+            "addJobGeneralError": "An error occured while trying to add this job",
+            "addTitle": "Add a job"
+        },
+        "reportsTab": {
+            "loading": "Loading reports…",
+            "fetchError": "Couldn't load reports.",
+            "actionFailed": "Action failed. Please try again.",
+            "alreadyClaimed": "Another admin already claimed this report.",
+            "claimed": "You're now working on this report.",
+            "released": "Report released back to the queue.",
+            "closed": "Report marked as fixed.",
+            "submitting": "Submitting…",
+
+            "statOpen": "Open",
+            "statNew": "New",
+            "statInProgress": "In progress",
+            "statFixed": "Fixed",
+
+            "filterOpen": "Open",
+            "filterFixed": "Fixed",
+
+            "thTitle": "Title",
+            "thCategory": "Category",
+            "thReporter": "Reporter",
+            "thStatus": "Status",
+            "thAssigned": "Assigned to",
+            "thActions": "Actions",
+
+            "statusNew": "New",
+            "statusInProgress": "In progress",
+            "statusFixed": "Fixed",
+
+            "category": {
+                "bug": "Bug",
+                "wrong_info": "Wrong info",
+                "missing_info": "Missing info",
+                "ux": "Suggestion",
+                "other": "Other"
+            },
+
+            "reporterLabel": "Reporter",
+            "assignedLabel": "Assigned to",
+            "contentLabel": "Content",
+            "sourceLabel": "Page URL",
+            "userAgentLabel": "Browser",
+            "resolutionLabel": "Resolution",
+
+            "anonymous": "anonymous",
+            "unknownUser": "Unknown user",
+            "unknownAdmin": "Unknown admin",
+            "claimedByOther": "Only the assigned admin can close this report.",
+
+            "noReports": "No reports here.",
+            "view": "View",
+            "claim": "Claim",
+            "release": "Release",
+            "markFixed": "Mark fixed",
+
+            "closeModalTitle": "Mark as fixed",
+            "closeModalHelper": "Add an optional note for your team. The reporter will be emailed on close if they provided an address.",
+            "noteLabel": "Resolution note (optional)",
+            "noteTooLong": "Note must be {max} characters or fewer.",
+            "cancel": "Cancel",
+            "confirmClose": "Mark fixed",
+
+            "deleteModalTitle": "Delete this report?",
+            "deleteModalDescription": "Delete \"{title}\"? This cannot be undone.",
+            "deleting": "Deleting…",
+            "confirmDelete": "Delete",
+            "deleted": "Report deleted.",
+            "delete": "Delete"
+        }
     },
-    "userDashboardTab": {
-      "totalUsers": "Total users",
-      "totalAdmins": "Total admins",
-      "totalSuperadmins": "Total superadmins",
-      "userInfo": "User Info",
-      "role": "Role",
-      "joinedDate": "Joined Date",
-      "actionsButton": "Actions",
-      "ADMIN": "Admin",
-      "SUPERADMIN": "Superadmin",
-      "USER": "User",
-      "remove": "Delete",
-      "removeUser": "Remove this user?",
-      "editRole": "Edit Role",
-      "editRoleTitle": "Change this user role ?",
-      "editRolePara": "Set {name} role to be one of the following roles bellow:",
-      "applyRole": "Apply new role",
-      "addAdminTitle": "Add new admin",
-      "adminFirstname": "Firstname",
-      "adminFirstnamePlaceholder": "Enter new admin firstname",
-      "adminLastname": "Lastname",
-      "adminLastnamePlaceholder": "Enter new admin lastname",
-      "adminEmail": "Email",
-      "adminEmailPlaceholder": "example@example.com",
-      "adminPassword": "Password",
-      "adminPasswordPlaceholder": "••••••••",
-      "fistnameError": "Firstname cannot be empty",
-      "lastnameError": "Lastname cannout be empty",
-      "emailError": "Email cannot be empty",
-      "emailErrorRegex": "Email is not valid",
-      "passwordError": "Password cannot be empty",
-      "allRoles": "All Roles",
-      "NoUsersAvailable": "There are no active users at the moment",
-      "userFetchError": "Failed to fetch users",
-      "deleteUserFetchError": "Failed to delete user",
-      "updateUserRoleFetchError": "Failed to update user role",
-      "addAdminFetchError": "Failed to create admin",
-      "removing": "Deleting...",
-      "applyingRole": "Applying new role...",
-      "adminSubmitting": "Creating new admin...",
-      "adminSubmit": "Create",
-      "noActionsAvailable": "No actions available"
+    "notifications": {
+        "title": "Notifications",
+        "markAllRead": "Mark all read",
+        "unreadCount": "{count} unread",
+        "emptyAll": "Nothing yet.",
+        "emptyNotifications": "No notifications.",
+        "timeAgo": {
+            "now": "now",
+            "minutes": "{count}m",
+            "hours": "{count}h",
+            "days": "{count}d"
+        },
+        "announcement": {
+            "sidebarButton": "Announcement",
+            "modalTitle": "New announcement",
+            "titleLabel": "Title",
+            "contentLabel": "Content",
+            "titleRequired": "Title is required",
+            "contentRequired": "Content is required",
+            "titleTooLong": "Title must be {max} characters or fewer",
+            "contentTooLong": "Content must be {max} characters or fewer",
+            "send": "Send",
+            "sending": "Sending…",
+            "close": "Close",
+            "successToast": "Announcement sent to {count, plural, =1 {1 user} other {# users}}",
+            "errorToast": "Failed to send announcement"
+        },
+        "adminSection": "Pending work",
+        "admin": {
+            "universities": "Universities",
+            "programs": "Programs",
+            "reports": "Reports"
+        }
     },
-    "programsDashboardTab": {
-      "fetchProgramsError": "Failed to fetch programs",
-      "totalPrograms": "Total programs",
-      "pendingPrograms": "Pending programs",
-      "programName": "Name",
-      "programCategory": "Category",
-      "programUniversity": "University",
-      "programActions": "Actions",
-      "programView": "View",
-      "programDelete": "Delete",
-      "programNoProgram": "There are no programs at the moment",
-      "updating": "Updating...",
-      "update": "Update",
-      "approving": "Approving...",
-      "approve": "Approve",
-      "rejecting": "Rejecting...",
-      "reject": "Reject",
-      "diplomaCategory": "Diploma category",
-      "diplomaCategoryPlaceholder": "Select a category",
-      "programCategoryPlaceholder": "Select a category",
-      "outputDiploma": "Output diploma",
-      "outputDiplomaPlaceholder": "Enter output diploma",
-      "name": "Name",
-      "university": "University",
-      "universityPlaceholder": "Select a university",
-      "yearsOfStudy": "Years of study",
-      "monthlySubscription": "Monthly (MAD)",
-      "hasConcours": "Has entrance exam",
-      "maxAge": "Maximum age limit",
-      "DiplomaRecognitionAbroad": "Diploma recognized abroad",
-      "DiplomaRecognitionMorocco": "Diploma recognized in Morocco",
-      "RECOGNIZED": "Recognized",
-      "EVALUATION_REQUIRED": "Evaluation required",
-      "NOT_RECOGNIZED": "Not recognized",
-      "diplomaRecognitionPlaceholder": "Select recognition status",
-      "requirements": "Admission Requirements",
-      "addRequirement": "Add Requirement",
-      "requiredDiploma": "Required Diploma",
-      "requiredDiplomaPlaceholder": "Select required diploma",
-      "minGrade": "Minimum Grade",
-      "maxYearsSinceGraduation": "Max Years Since Graduation",
-      "requirement": "Requirement",
-      "programNameError": "Program name cannot be empty",
-      "programOutputDiplomaError": "Output diploma cannot be empty",
-      "yearsOfStudyError": "Years of study cannot be empty",
-      "yearsOfStudyMinError": "Years of study must be at least 1",
-      "monthlySubscriptionError": "Monthly subscription cannot be empty",
-      "maxAgeError": "Max age cannot be empty",
-      "requiredDiplomaError": "Required diploma cannot be empty",
-      "minGradeError": "Minimum grade cannot be empty",
-      "maxYearsSinceGraduationError": "Max years since graduation cannot be empty",
-      "minGradeNotInRangeError": "Minimum grade should be between 10 and 20",
-      "programUpdateGeneralError": "An error occured while trying to update this program",
-      "removeConfirmTitle": "Remove this program?",
-      "removeConfirmDescription": "Are you sure you want to remove {name}? This action cannot be undone.",
-      "remove": "Delete",
-      "removing": "Deleting...",
-      "removeProgramGeneralError": "An error occured while trying to remove this program",
-      "programApproveGeneralError": "An error occured while trying to approve this program",
-      "programRejectGeneralError": "An error occured while trying to reject this program",
-      "addNewProgramTitle": "Add New Program",
-      "generalInfo": "General Information",
-      "cancel": "Cancel",
-      "save": "Save",
-      "saving": "Saving...",
-      "programCategoryError": "Please select a category",
-      "programUniversityError": "Please select a university",
-      "programCreateGeneralError": "An error occurred while creating the program",
-      "jobTitle": "Job Title",
-      "jobTitlePlaceholder": "Select a job title",
-      "jobTitlesError": "Add at least one job title",
-      "jobTitles": "Job Titles"
+    "terms": {
+  "title": "Terms of Service",
+  "sections": {
+    "about": {
+      "title": "About Kharita",
+      "body": [
+        "Kharita is a free website built by a team of five Moroccan students. By using it, you agree to these terms. If you do not agree, please do not use the website."
+      ]
     },
-    "diplomasDashboardTab": {
-      "fetchDiplomasError": "An error occured while trying to fetch diplomas",
-      "totalDiplomas": "Total diplomas",
-      "totalBacDiplomas": "Total Baccalaureate Diplomas",
-      "totalBacPlus2Diplomas": "Total Bac+2 Diplomas",
-      "totalBacPlus3Diplomas": "Total Bac+3 Diplomas",
-      "totalBacPlus5Diplomas": "Total Bac+5 Diplomas",
-      "totalBacPlus8Diplomas": "Total Bac+8 Diplomas",
-      "filterAll": "All diplomas",
-      "filterBac": "Baccalaureate",
-      "filterBacPlus2": "Bac+2",
-      "filterBacPlus3": "Bac+3",
-      "filterBacPlus5": "Bac+5",
-      "filterBacPlus8": "Bac+8",
-      "tableHeaderName": "Diploma name",
-      "tableHeaderCategory": "Diploma category",
-      "tableHeaderActions": "Actions",
-      "noDiplomasAvailable": "No diplomas available for now",
-      "BAC": "Baccalaureate",
-      "BAC+2": "Bac+2",
-      "BAC+3": "Bac+3",
-      "BAC+5": "Bac+5",
-      "BAC+8": "Bac+8",
-      "diplomaView": "View",
-      "diplomaDelete": "Delete",
-      "removeConfirmDescription": "Are you sure you want to remove {name}? This action cannot be undone.",
-      "removeTitle": "Remove this diploma ?",
-      "remove": "Delete",
-      "removing": "Deleting...",
-      "deleteDiplomaGeneralError": "An error occured while trying to delete this diploma",
-      "update": "Update",
-      "updating": "Updating...",
-      "diplomaNameError": "Diploma name is required",
-      "updateDiplomaGeneralError": "An error occured while trying to update this diploma",
-      "categoryPlaceholder": "Select a category",
-      "addTitle": "Add a diploma",
-      "add": "Add",
-      "adding": "Adding...",
-      "addDiplomaGeneralError": "An error occured while trying to add this diploma"
+    "what": {
+      "title": "What Kharita does",
+      "body": [
+        "Kharita shows the paths from your diploma to programs, schools and jobs in Morocco. It also has a map of schools, a chatbot and a contact form."
+      ]
     },
-    "jobsDashboardTab": {
-      "fetchJobsError": "An error occured while tryin to fetch all the jobs",
-      "totalJobs": "Total jobs",
-      "averageSalary": "Average salary",
-      "tableHeaderName": "Job name",
-      "tableHeaderSalary": "Job Salary",
-      "tableHeaderActions": "Actions",
-      "noJobsAvailable": "No jobs are available for the moment",
-      "jobView": "View",
-      "jobDelete": "Delete",
-      "unit": "MAD",
-      "removeTitle": "Remove this job ?",
-      "removeConfirmDescription": "Are you sure you want to remove {name}? This action cannot be undone.",
-      "removing": "Deleting...",
-      "remove": "Delete",
-      "deleteJobGeneralError": "An error occured while trying to delete this job",
-      "jobNameError": "The job name cannot be empty",
-      "updating": "Updating...",
-      "update": "Update",
-      "jobSalaryError": "The job salary is invalid",
-      "updateJobGeneralError": "An error occured while trying to update this job",
-      "add": "Add",
-      "adding": "Adding...",
-      "addJobGeneralError": "An error occured while trying to add this job",
-      "addTitle": "Add a job"
+    "guide": {
+      "title": "Information is a guide, not a promise",
+      "list": [
+        "The information on Kharita (schools, programs, costs, exams, age limits, minimum grades) is written by our team and may be incomplete or out of date.",
+        "Always check the details with the official school, university or ministry before you decide or apply.",
+        "We are not responsible for decisions you make only from what you see on Kharita."
+      ]
     },
-    "reportsTab": {
-      "loading": "Loading reports…",
-      "fetchError": "Couldn't load reports.",
-      "actionFailed": "Action failed. Please try again.",
-      "alreadyClaimed": "Another admin already claimed this report.",
-      "claimed": "You're now working on this report.",
-      "released": "Report released back to the queue.",
-      "closed": "Report marked as fixed.",
-      "submitting": "Submitting…",
-
-      "statOpen": "Open",
-      "statNew": "New",
-      "statInProgress": "In progress",
-      "statFixed": "Fixed",
-
-      "filterOpen": "Open",
-      "filterFixed": "Fixed",
-
-      "thTitle": "Title",
-      "thCategory": "Category",
-      "thReporter": "Reporter",
-      "thStatus": "Status",
-      "thAssigned": "Assigned to",
-      "thActions": "Actions",
-
-      "statusNew": "New",
-      "statusInProgress": "In progress",
-      "statusFixed": "Fixed",
-
-      "category": {
-        "bug": "Bug",
-        "wrong_info": "Wrong info",
-        "missing_info": "Missing info",
-        "ux": "Suggestion",
-        "other": "Other"
-      },
-
-      "reporterLabel": "Reporter",
-      "assignedLabel": "Assigned to",
-      "contentLabel": "Content",
-      "sourceLabel": "Page URL",
-      "userAgentLabel": "Browser",
-      "resolutionLabel": "Resolution",
-
-      "anonymous": "anonymous",
-      "unknownUser": "Unknown user",
-      "unknownAdmin": "Unknown admin",
-      "claimedByOther": "Only the assigned admin can close this report.",
-
-      "noReports": "No reports here.",
-      "view": "View",
-      "claim": "Claim",
-      "release": "Release",
-      "markFixed": "Mark fixed",
-
-      "closeModalTitle": "Mark as fixed",
-      "closeModalHelper": "Add an optional note for your team. The reporter will be emailed on close if they provided an address.",
-      "noteLabel": "Resolution note (optional)",
-      "noteTooLong": "Note must be {max} characters or fewer.",
-      "cancel": "Cancel",
-      "confirmClose": "Mark fixed",
-
-      "deleteModalTitle": "Delete this report?",
-      "deleteModalDescription": "Delete \"{title}\"? This cannot be undone.",
-      "deleting": "Deleting…",
-      "confirmDelete": "Delete",
-      "deleted": "Report deleted.",
-      "delete": "Delete"
-    }
-  },
-  "notifications": {
-    "title": "Notifications",
-    "markAllRead": "Mark all read",
-    "unreadCount": "{count} unread",
-    "emptyAll": "Nothing yet.",
-    "emptyNotifications": "No notifications.",
-    "timeAgo": {
-      "now": "now",
-      "minutes": "{count}m",
-      "hours": "{count}h",
-      "days": "{count}d"
+    "account": {
+      "title": "Your account",
+      "list": [
+        "You do not need an account to look at paths, programs and schools.",
+        "If you create one, give true information and keep your password safe.",
+        "You are responsible for what happens under your account.",
+        "Tell us if you think someone else is using your account."
+      ]
     },
-    "announcement": {
-      "sidebarButton": "Announcement",
-      "modalTitle": "New announcement",
-      "titleLabel": "Title",
-      "contentLabel": "Content",
-      "titleRequired": "Title is required",
-      "contentRequired": "Content is required",
-      "titleTooLong": "Title must be {max} characters or fewer",
-      "contentTooLong": "Content must be {max} characters or fewer",
-      "send": "Send",
-      "sending": "Sending…",
-      "close": "Close",
-      "successToast": "Announcement sent to {count, plural, =1 {1 user} other {# users}}",
-      "errorToast": "Failed to send announcement"
+    "rules": {
+      "title": "What you must not do",
+      "list": [
+        "Do not break, attack or overload the website.",
+        "Do not try to access accounts, data or admin tools that are not yours.",
+        "Do not send false, offensive or illegal content through the contact form, the chatbot or the suggestion forms.",
+        "Do not copy the website data in bulk without asking us."
+      ]
     },
-    "adminSection": "Pending work",
-    "admin": {
-      "universities": "Universities",
-      "programs": "Programs",
-      "reports": "Reports"
-    }
-  },
-  "terms": {
-    "title": "Terms of Service",
-    "sections": {
-      "about": {
-        "title": "About Kharita",
-        "body": [
-          "Kharita is a free website built by a team of five Moroccan students. By using it, you agree to these terms. If you do not agree, please do not use the website."
-        ]
-      },
-      "what": {
-        "title": "What Kharita does",
-        "body": [
-          "Kharita shows the paths from your diploma to programs, schools and jobs in Morocco. It also has a map of schools, a chatbot and a contact form."
-        ]
-      },
-      "guide": {
-        "title": "Information is a guide, not a promise",
-        "list": [
-          "The information on Kharita (schools, programs, costs, exams, age limits, minimum grades) is written by our team and may be incomplete or out of date.",
-          "Always check the details with the official school, university or ministry before you decide or apply.",
-          "We are not responsible for decisions you make only from what you see on Kharita."
-        ]
-      },
-      "account": {
-        "title": "Your account",
-        "list": [
-          "You do not need an account to look at paths, programs and schools.",
-          "If you create one, give true information and keep your password safe.",
-          "You are responsible for what happens under your account.",
-          "Tell us if you think someone else is using your account."
-        ]
-      },
-      "rules": {
-        "title": "What you must not do",
-        "list": [
-          "Do not break, attack or overload the website.",
-          "Do not try to access accounts, data or admin tools that are not yours.",
-          "Do not send false, offensive or illegal content through the contact form, the chatbot or the suggestion forms.",
-          "Do not copy the website data in bulk without asking us."
-        ]
-      },
-      "suggestions": {
-        "title": "Your suggestions",
-        "body": [
-          "You can suggest new schools, programs or corrections. Our admins check every suggestion and may accept, change or refuse it. By sending it, you allow us to use it on Kharita."
-        ]
-      },
-      "chatbot": {
-        "title": "Chatbot",
-        "body": [
-          "The chatbot answers using real career stories. Its answers can be wrong or not fit your situation. Use them as ideas, not as official advice."
-        ]
-      },
-      "content": {
-        "title": "Our content",
-        "body": [
-          "The design, code and text of Kharita belong to the team. You can use the website for your own personal use, but you cannot sell or republish it as your own."
-        ]
-      },
-      "closing": {
-        "title": "Closing an account",
-        "body": [
-          "You can ask us to delete your account at any time. We may suspend or remove an account that breaks these terms."
-        ]
-      },
-      "changes": {
-        "title": "Changes",
-        "body": [
-          "We may update these terms as Kharita grows. The latest version is always on this page. If you keep using the website after a change, you accept the new terms."
-        ]
-      }
-    }
-  },
-  "privacy": {
-    "title": "Privacy Policy",
-    "sections": {
-      "who": {
-        "title": "Who we are",
-        "body": [
-          "Kharita is a free website built by a team of five Moroccan students. It helps students find the programs, schools and jobs that come after their diploma."
-        ]
-      },
-      "collect": {
-        "title": "What we collect",
-        "list": [
-          "Account data: your name, email and password (stored hashed, never in clear text). If you sign in with Google, we receive your name and email from Google.",
-          "Profile data: the diploma and interests you choose to save.",
-          "Messages: what you send through the contact form.",
-          "Suggestions: the schools and programs you propose.",
-          "Chatbot questions: what you type to the chatbot."
-        ]
-      },
-      "noAccount": {
-        "title": "What you can do without an account",
-        "body": [
-          "You can look at paths, programs and schools without creating an account and without giving us any personal data."
-        ]
-      },
-      "why": {
-        "title": "Why we use your data",
-        "list": [
-          "To log you in and keep your account safe (including two-step verification).",
-          "To show your paths directly, based on the diploma and interests you saved.",
-          "To answer your messages and chatbot questions.",
-          "To check and improve the information on the website."
-        ]
-      },
-      "access": {
-        "title": "Who can see it",
-        "body": [
-          "Only the Kharita team and admins can access personal data, and only to keep the website working and correct. We do not sell your data and we do not show ads."
-        ]
-      },
-      "storage": {
-        "title": "Where it is stored",
-        "body": [
-          "Your data is stored in our PostgreSQL database. Passwords are protected and sessions use secure tokens (JWT)."
-        ]
-      },
-      "rights": {
-        "title": "Your rights",
-        "body": [
-          "You can change your diploma and interests at any time. You can ask us to correct or delete your account and data by writing to us."
-        ]
-      },
-      "changes": {
-        "title": "Changes",
-        "body": [
-          "We may update this page as Kharita grows. The latest version is always on this page."
-        ]
-      }
-    }
-  },
-  "report": {
-    "title": "Report a problem",
-    "kicker": "Support // User Report",
-    "categoryLabel": "What kind of issue?",
-    "categories": {
-      "bug": "Bug",
-      "wrong_info": "Wrong info",
-      "missing_info": "Missing info",
-      "ux": "Suggestion",
-      "other": "Other"
+    "suggestions": {
+      "title": "Your suggestions",
+      "body": [
+        "You can suggest new schools, programs or corrections. Our admins check every suggestion and may accept, change or refuse it. By sending it, you allow us to use it on Kharita."
+      ]
     },
-    "titleLabel": "Short title",
-    "contentLabel": "Describe it in detail",
-    "emailLabel": "Email (optional)",
-    "emailHelper": "We'll only use this to update you when it's resolved.",
-    "submit": "Send report",
-    "submitting": "Sending…",
-    "cancel": "Cancel",
-    "successToast": "Thanks, your report has been sent.",
-    "errorToast": "Couldn't send your report. Please try again.",
-    "errors": {
-      "titleRequired": "Title is required",
-      "titleTooLong": "Title must be {max} characters or fewer",
-      "contentRequired": "Please describe the issue",
-      "contentTooLong": "Description must be {max} characters or fewer",
-      "emailInvalid": "Please enter a valid email"
+    "chatbot": {
+      "title": "Chatbot",
+      "body": [
+        "The chatbot answers using real career stories. Its answers can be wrong or not fit your situation. Use them as ideas, not as official advice."
+      ]
+    },
+    "content": {
+      "title": "Our content",
+      "body": [
+        "The design, code and text of Kharita belong to the team. You can use the website for your own personal use, but you cannot sell or republish it as your own."
+      ]
+    },
+    "closing": {
+      "title": "Closing an account",
+      "body": [
+        "You can ask us to delete your account at any time. We may suspend or remove an account that breaks these terms."
+      ]
+    },
+    "changes": {
+      "title": "Changes",
+      "body": [
+        "We may update these terms as Kharita grows. The latest version is always on this page. If you keep using the website after a change, you accept the new terms."
+      ]
     }
   }
+},
+    "privacy": {
+    "title": "Privacy Policy",
+    "sections": {
+        "who": {
+        "title": "Who we are",
+        "body": [
+            "Kharita is a free website built by a team of five Moroccan students. It helps students find the programs, schools and jobs that come after their diploma."
+        ]
+        },
+        "collect": {
+        "title": "What we collect",
+        "list": [
+            "Account data: your name, email and password (stored hashed, never in clear text). If you sign in with Google, we receive your name and email from Google.",
+            "Profile data: the diploma and interests you choose to save.",
+            "Messages: what you send through the contact form.",
+            "Suggestions: the schools and programs you propose.",
+            "Chatbot questions: what you type to the chatbot."
+        ]
+        },
+        "noAccount": {
+        "title": "What you can do without an account",
+        "body": [
+            "You can look at paths, programs and schools without creating an account and without giving us any personal data."
+        ]
+        },
+        "why": {
+        "title": "Why we use your data",
+        "list": [
+            "To log you in and keep your account safe (including two-step verification).",
+            "To show your paths directly, based on the diploma and interests you saved.",
+            "To answer your messages and chatbot questions.",
+            "To check and improve the information on the website."
+        ]
+        },
+        "access": {
+        "title": "Who can see it",
+        "body": [
+            "Only the Kharita team and admins can access personal data, and only to keep the website working and correct. We do not sell your data and we do not show ads."
+        ]
+        },
+        "storage": {
+        "title": "Where it is stored",
+        "body": [
+            "Your data is stored in our PostgreSQL database. Passwords are protected and sessions use secure tokens (JWT)."
+        ]
+        },
+        "rights": {
+        "title": "Your rights",
+        "body": [
+            "You can change your diploma and interests at any time. You can ask us to correct or delete your account and data by writing to us."
+        ]
+        },
+        "changes": {
+        "title": "Changes",
+        "body": [
+            "We may update this page as Kharita grows. The latest version is always on this page."
+        ]
+        }
+    }
+    },
+    "report": {
+        "title": "Report a problem",
+        "kicker": "Support // User Report",
+        "categoryLabel": "What kind of issue?",
+        "categories": {
+            "bug": "Bug",
+            "wrong_info": "Wrong info",
+            "missing_info": "Missing info",
+            "ux": "Suggestion",
+            "other": "Other"
+        },
+        "titleLabel": "Short title",
+        "contentLabel": "Describe it in detail",
+        "emailLabel": "Email (optional)",
+        "emailHelper": "We'll only use this to update you when it's resolved.",
+        "submit": "Send report",
+        "submitting": "Sending…",
+        "cancel": "Cancel",
+        "successToast": "Thanks, your report has been sent.",
+        "errorToast": "Couldn't send your report. Please try again.",
+        "errors": {
+            "titleRequired": "Title is required",
+            "titleTooLong": "Title must be {max} characters or fewer",
+            "contentRequired": "Please describe the issue",
+            "contentTooLong": "Description must be {max} characters or fewer",
+            "emailInvalid": "Please enter a valid email"
+        }
+    }
 }

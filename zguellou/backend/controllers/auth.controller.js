@@ -216,7 +216,8 @@ async function completeAuthentication({ user, deviceId, isNewDevice, req, res, r
 async function register(req, res, next) {
   try {
     const locale = getLocale(req);
-    const { email, password, first_name, last_name } = req.body;
+    const { email, password, first_name = "John", last_name = "Doe" } = req.body;
+    
     const normalizedEmail = email.toLowerCase().trim();
 
     const existing = await pool.query(

@@ -369,6 +369,24 @@ export default function Navbar() {
                 </>
               )}
 
+              { !user && (
+                <IconButton
+                    href="/login"
+                    onClick={closeMobileMenu}
+                    backgroundColor={
+                      isActiveRoute('/login')
+                        ? 'var(--color-accent-soft)'
+                        : 'var(--color-surface)'
+                    }
+                    hoverBackgroundColor="var(--color-accent-soft)"
+                    active={true}
+                    animated={false}
+                    className="w-full justify-start px-4 text-lg font-semibold"
+                  >
+                    {t('login')}
+                </IconButton>
+              )}
+
               <div className="mt-2 border-t-2 border-(--color-text) pt-4">
                 <p className="mb-3 text-sm font-bold">Language</p>
                 <div className="flex gap-2">

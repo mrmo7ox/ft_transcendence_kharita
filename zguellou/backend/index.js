@@ -4,7 +4,6 @@ require("dotenv");
 
 const express = require("express");
 const cors = require("cors");
-const helmet = require("helmet");
 const compression = require("compression");
 const cookieParser = require("cookie-parser");
 const morgan = require("morgan");
@@ -19,9 +18,6 @@ const diplomatController = require("./controllers/diplomat.controller");
 const app = express();
 const PORT = process.env.AUTH_BACKEND_PORT || 5000;
 
-app.set("trust proxy", 1);
-
-app.use(helmet());
 app.use(compression());
 
 app.use(
@@ -39,6 +35,8 @@ app.use(
 app.use(cookieParser());
 app.use(express.json({ limit: "10mb" }));
 app.use(express.urlencoded({ extended: true }));
+
+app.set('trust proxy', 1)
 
 morgan.token("body", (req) => {
   if (!req.body || req.method === "GET") return "-";

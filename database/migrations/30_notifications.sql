@@ -7,8 +7,3 @@ CREATE TABLE IF NOT EXISTS notifications (
   read_at     TIMESTAMPTZ,
   created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
 );
-
-CREATE INDEX idx_notifications_user_unread
-  ON notifications (user_id, created_at DESC) WHERE read_at IS NULL;
-CREATE INDEX idx_notifications_user_created
-  ON notifications (user_id, created_at DESC);

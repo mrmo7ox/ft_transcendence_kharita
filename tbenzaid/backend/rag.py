@@ -170,6 +170,7 @@ Ne dis jamais "Here's a thinking process", "Analyze User Input", "Let's analyze"
     return prompt
 
 def call_llm_stream(messages):
+    got_content = False
     key = os.getenv("API_KEY")
     serve = os.getenv("SERVER")
     model = os.getenv("MODEL")
@@ -197,13 +198,17 @@ def call_llm_stream(messages):
             if line.startswith("data: "):
                 data = json.loads(line[6:])
 
-                if data.get("choices"):
-                    content = data["choices"][0].get("delta", {}).get("content")
+                if data.get("error"):
+                    raise RuntimeError(f"LLM error")
 
+                for choice in data.get("choices", []):
+                    content = choice.get("delta", {}).get("content")
                     if content:
+                        got_content = True
                         yield content
 
-
+    if not got_content:
+        raise RuntimeError(f"LLM error")
 
 def classify_question(question, profile_text):
     prompt = f"""User profile:

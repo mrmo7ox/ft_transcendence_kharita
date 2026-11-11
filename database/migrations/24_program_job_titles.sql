@@ -4,8 +4,6 @@ CREATE TABLE IF NOT EXISTS program_job_titles (
   job_title_id UUID REFERENCES job_titles(id) ON DELETE CASCADE NOT NULL,
 
   created_at TIMESTAMPTZ NOT NULL DEFAULT now(),
-  updated_at TIMESTAMPTZ NOT NULL DEFAULT now()
+  updated_at TIMESTAMPTZ NOT NULL DEFAULT now(),
+  UNIQUE (program_id, job_title_id)
 );
-
-CREATE UNIQUE INDEX IF NOT EXISTS program_job_titles_program_id_job_title_id_uidx
-  ON program_job_titles (program_id, job_title_id);

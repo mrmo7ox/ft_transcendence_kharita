@@ -13,6 +13,3 @@ CREATE TABLE IF NOT EXISTS reports (
   created_at        TIMESTAMPTZ NOT NULL DEFAULT now(),
   resolved_at       TIMESTAMPTZ
 );
-
-CREATE INDEX idx_reports_open ON reports (created_at DESC) WHERE status IN ('new','in_progress');
-CREATE INDEX idx_reports_assigned ON reports (assigned_admin_id) WHERE status = 'in_progress';

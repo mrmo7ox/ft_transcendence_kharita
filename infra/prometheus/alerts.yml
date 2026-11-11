@@ -3,8 +3,12 @@ groups:
     rules:
       - alert: TargetDown
         expr: up == 0
-        for: 1m
+        for: 5s
+
+      - alert: PostgresDown
+        expr: pg_up == 0
+        for: 5s
 
       - alert: HighErrorRate
-        expr: sum by (service) (rate(traefik_service_requests_total{code=~"5.."}[5m])) / sum by (service) (rate(traefik_service_requests_total[5m])) > 0.05
-        for: 5m
+        expr: sum by (service) (rate(traefik_service_requests_total{code=~"5.."}[15s])) > 0
+        for: 5s

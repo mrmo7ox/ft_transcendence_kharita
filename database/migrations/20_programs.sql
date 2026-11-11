@@ -4,7 +4,7 @@ CREATE TABLE IF NOT EXISTS programs (
   category_id UUID REFERENCES categories(id) ON DELETE CASCADE NOT NULL,
   output_diploma_id UUID REFERENCES diplomas(id) ON DELETE CASCADE NULL,
   years_of_study SMALLINT NOT NULL,
-  monthly_subscription INT NULL CHECK (monthly_subscription >= 0), -- kant DECIMAL(10, 2) o zakaria rje3ha INT
+  monthly_subscription INT NULL CHECK (monthly_subscription >= 0),
   max_age SMALLINT NULL  CHECK (max_age > 0),
   has_concours BOOLEAN NOT NULL DEFAULT FALSE,
   diploma_recognition_abroad_status diploma_recognition_type NULL,
