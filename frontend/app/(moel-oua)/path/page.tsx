@@ -77,7 +77,7 @@ export default function PathPage() {
       const data = await res.json();
       const user = data.user;
 
-      const qeary = new URLSearchParams({
+      const searchQuery = new URLSearchParams({
         category_id: user.interested_categories[0]
           ? user.interested_categories[0].category_id
           : "",
@@ -86,7 +86,7 @@ export default function PathPage() {
         locale: local,
       });
       const pathRes = await fetch(
-        `${NEXT_PUBLIC_PATH_API_URL}/api/paths?${qeary}`,
+        `${NEXT_PUBLIC_PATH_API_URL}/api/paths?${searchQuery}`,
       );
       if (!pathRes.ok) {
         if (pathRes.status === 429) {

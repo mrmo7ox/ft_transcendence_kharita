@@ -6,7 +6,7 @@ this is my part of the project. it's a small flask api (port 5001) that answers 
 
 ## what i do
 
-- **path finder** (`path_finder.py`): you give me your diploma and the category you want, and you get the study paths that lead there. the real algorithm is private, so `find_paths` returns `[]` here.
+- **path finder** (`path_finder.py`): you give me your diploma and the category you want, and you get the study paths that lead there. the real algorithm is private, so in this public version `find_paths` returns `[]`. you can see it working on [kharita.ma](https://kharita.ma).
 - **universities**: list of approved universities with their location on the map, and a details page for one university with all its programs.
 - **translations**: everything comes back in `EN`, `FR` or `AR` (`?locale=fr`). if a translation is missing i fall back to english so nothing comes back empty.
 

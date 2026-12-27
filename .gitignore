@@ -43,3 +43,5 @@ en.subject.pdf
 
 tbenzaid/backend/vectorstore/
 tbenzaid/backend/vectorstore/*
+
+*.tsbuildinfo

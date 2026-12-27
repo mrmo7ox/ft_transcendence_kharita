@@ -2,6 +2,12 @@ _This project has been created as part of the 42 curriculum by moel-oua, ctoujan
 
 # Kharita
 
+> **About this repository**
+>
+> - Live website: **[kharita.ma](https://kharita.ma)**. The live site has since been rebuilt in SvelteKit. This is the original version, built by the whole team with Next.js and microservices.
+> - The path-finding algorithm is private. In this public version `find_paths` returns `[]`, so the path page shows no results.
+> - The database comes with a small sample of schools and no user accounts.
+
 ## Description
 
 **Kharita** ("map") is a web platform that helps students in Morocco plan their studies and careers. A student enters their diploma and the field they want to work in, and Kharita shows every path that gets them there, with eligibility checks at each step. It also shows universities and has an AI assistant for orientation questions.
@@ -51,6 +57,12 @@ _This project has been created as part of the 42 curriculum by moel-oua, ctoujan
 
 4. Open **https://localhost:3000** in your browser. The certificate is self-signed, so you will need to accept the browser warning.
 
+5. To open the admin dashboard, register an account, then run `make psql` and give it the admin role:
+
+   ```sql
+   UPDATE users SET role = 'SUPERADMIN' WHERE email = 'you@example.com';
+   ```
+
 ### Make targets
 
 | Command                 | Action                                             |
@@ -81,11 +93,11 @@ Each service has its own README with more detail: [moel-oua](moel-oua/README.md)
 
 | Login    | Role(s)                     | Responsibilities                                                                                                                      |
 | -------- | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| zguellou | Developer                   | Authentication service (JWT, OAuth, 2FA, sessions) and the real-time notification service                                             |
-| moel-oua | Product Owner , Developer   | Product vision, prioritizes features, and ensures the project meets user needs, Path finder algorithm, universities API, translations |
-| tbenzaid | Developer                   | AI chatbot (RAG + LLM) and its frontend page                                                                                          |
-| yabounna | Project Manager , Developer | Facilitates team coordination and removes obstacles, Contact form and the university/program proposal API                             |
-| ctoujana | Technical Lead, Developer   | Oversees technical decisions and architecture, Admin dashboard backend and image uploader service                                     |
+| [zguellou](https://github.com/itsmeyeshua) | Developer                   | Authentication service (JWT, OAuth, 2FA, sessions) and the real-time notification service                                             |
+| [moel-oua](https://github.com/mrmo7ox) | Product Owner , Developer   | Product vision, prioritizes features, and ensures the project meets user needs, Path finder algorithm, universities API, translations |
+| [tbenzaid](https://github.com/talhabenzaid) | Developer                   | AI chatbot (RAG + LLM) and its frontend page                                                                                          |
+| [yabounna](https://github.com/AbounnasrYoussef) | Project Manager , Developer | Facilitates team coordination and removes obstacles, Contact form and the university/program proposal API                             |
+| [ctoujana](https://github.com/Charaf3334) | Technical Lead, Developer   | Oversees technical decisions and architecture, Admin dashboard backend and image uploader service                                     |
 
 ## Project Management
 
@@ -127,7 +139,7 @@ The schema lives in [database/migrations](database/migrations) (plain SQL, appli
 | ------------------------------------------------------------------------ | --------- | ------------------------------------------------------------------------------- |
 | Authentication (email, Google OAuth, 2FA, password reset, device alerts) | zguellou  | Secure login with JWT access/refresh tokens and rate limiting                   |
 | Real-time notifications & reports                                        | zguellou  | Socket.IO events sent to admins (new university, new report, ...)               |
-| Path finder                                                              | moel-oua  | Finds every study path to a target category and checks eligibility at each step |
+| Path finder                                                              | moel-oua  | Finds study paths to a target category (algorithm not included in this version)  |
 | University details                                                       | moel-oua  | Approved universities, with their programs                                      |
 | AI chatbot                                                               | tbenzaid  | RAG-based assistant that streams its answers, in 3 languages                    |
 | Contact form & proposals                                                 | yabounna  | Visitors send messages and propose universities and programs, saved as pending  |
@@ -187,3 +199,7 @@ The schema lives in [database/migrations](database/migrations) (plain SQL, appli
 ### How AI was used
 
 We used AI tools mainly for **debugging** (understanding errors and finding the cause of bugs) and **optimization** (reviewing slow queries and code we had already written). The architecture, the features and the final code were designed, written and reviewed by the team, and css styling.
+
+## License
+
+All rights reserved. The code is public so it can be read and reviewed. See [LICENSE](LICENSE).

@@ -19,8 +19,7 @@ reset:
 	@until docker compose exec -T db pg_isready -U admin; do sleep 1; done
 
 destroy:
-	@make down
-	docker rm -f $(docker ps -aq) 2>/dev/null; docker system prune -a --volumes -f
+	docker compose down -v --rmi local
 
 psql:
 	docker compose exec db psql -U admin -d tawjih

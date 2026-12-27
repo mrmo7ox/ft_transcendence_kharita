@@ -107,7 +107,7 @@ export default function PathForm(props: PathFormtype) {
         );
         const diploma = props.diploms.find((e) => e.name === diplomaValue);
 
-        const qeary = new URLSearchParams({
+        const searchQuery = new URLSearchParams({
           category_id: category ? category.id : "",
           diploma_id: diploma ? diploma.id : "",
           grade: gradeValue,
@@ -116,7 +116,7 @@ export default function PathForm(props: PathFormtype) {
           locale: lang,
         });
         const res = await fetch(
-          `${NEXT_PUBLIC_PATH_API_URL}/api/paths?${qeary}`,
+          `${NEXT_PUBLIC_PATH_API_URL}/api/paths?${searchQuery}`,
         );
         if (!res.ok) {
           if (res.status === 429) {
